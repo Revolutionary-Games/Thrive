@@ -81,7 +81,6 @@ public class TissueComposition
         var occupiedHexes = new List<HashSet<Hex>>(cells.Count);
         var temporaryStorage = new List<Hex>();
 
-        var layout = species.ModifiableGameplayCells;
         var hexOwners = new Dictionary<Hex, int>();
 
         foreach (var cell in cells)
@@ -95,7 +94,7 @@ public class TissueComposition
             cellTypes.Add(cellType);
             cellTypeList.Add(cellType);
 
-            layout.GetHexComponentPositions(template, temporaryStorage);
+            CellLayout<CellTemplate>.GetHexComponentPositionsFor(template, temporaryStorage);
             var occupied = new HashSet<Hex>();
 
             foreach (var localHex in temporaryStorage)
