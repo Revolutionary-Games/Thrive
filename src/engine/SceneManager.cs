@@ -262,31 +262,49 @@ public partial class SceneManager : Node
     [Command("load", true, "Switches to the specified scene, given its resource path.")]
     private static bool CommandLoadScene(string scenePath)
     {
-        bool overrideGameStartAgain = false;
-
-        if (scenePath.Equals("multicellular", StringComparison.OrdinalIgnoreCase) ||
-            scenePath.Equals("MulticellularStage", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrEmpty(scenePath))
         {
-            scenePath = "res://src/stage_starters/MulticellularStageStarter.tscn";
-            overrideGameStartAgain = true;
-        }
-        else if (!ResourceLoader.Exists(scenePath))
-        {
-            GD.PrintErr("Load command: the resource at the specified path does not exist.");
+            GD.PrintErr("Please specify a scene path");
             return false;
+        }
+
+        if (!ResourceLoader.Exists(scenePath))
+        {
+            // This is either a starter alias or the path does not exist. Let's try to match the starter aliases.
+            // Process the parameter to check for starter aliases. If it ends with Stage, strip it off ignoring case
+            // since it will be appended later anyway.
+            if (scenePath.EndsWith("Stage", StringComparison.OrdinalIgnoreCase))
+            {
+                scenePath = scenePath.Substring(0, scenePath.Length - 5);
+            }
+
+            if (scenePath.Length > 0)
+            {
+                // To lowercase, then first letter to uppercase. Afterwards append "Stage" and build full starter
+                // string.
+                // For example, "load aware" will go "aware -> Aware -> AwareStage" and then produce the starter path.
+                scenePath = char.ToUpperInvariant(scenePath[0]) + scenePath.Substring(1).ToLowerInvariant();
+                scenePath += "Stage";
+                scenePath = $"res://src/stage_starters/{scenePath}Starter.tscn";
+            }
+
+            GD.Print($"Trying to load starter from alias: {scenePath}");
+
+            // Check if the alias exists
+            if (scenePath.Length == 0 || !ResourceLoader.Exists(scenePath))
+            {
+                GD.PrintErr("Load command: the specified starter alias or resource path does not exist.");
+                return false;
+            }
         }
 
         CheatManager.OnCheatsDisabled();
         AchievementsManager.ReportNewGameStarted(true);
 
-        Instance.SwitchToScene(scenePath);
+        var newScene = Instance.SwitchToScene(scenePath);
 
-        // When using a scene starter, we need to report a second new game start to get the cheated flags updated
-        if (overrideGameStartAgain)
-        {
-            // Due to the way the scene switch works, this needs a bunch of delay
-            Invoke.Instance.Delay(() => { AchievementsManager.ReportNewGameStarted(true); }, 1);
-        }
+        (newScene as SimpleStageStarter)?.IsStartedUsingCheats = true;
+        (newScene as ComplexStageStarterBase)?.IsStartedUsingCheats = true;
 
         return true;
     }
