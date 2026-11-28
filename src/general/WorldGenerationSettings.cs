@@ -374,6 +374,8 @@ public class WorldGenerationSettings : IArchivable
             ++instance.RadiationLevel;
         }
 
+        instance.CompoundLevelEffect = (CompoundLevelEffectOnEvents)reader.ReadInt32();
+
         return instance;
     }
 
@@ -408,6 +410,8 @@ public class WorldGenerationSettings : IArchivable
         writer.Write(EasterEggs);
 
         writer.Write(AlwaysResetEnvironment);
+
+        writer.Write((int)CompoundLevelEffect);
     }
 
     /// <summary>
