@@ -18,7 +18,7 @@ using Xoshiro.PRNG64;
 /// </remarks>
 public class GameWorld : IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 3;
+    public const ushort SERIALIZATION_VERSION = 4;
 
     /// <summary>
     ///   Stores some instances to be used between many different auto-evo runs
@@ -341,6 +341,11 @@ public class GameWorld : IArchivable
                 false);
         }
 
+        if (version >= 4)
+        {
+            instance.eventCompoundModifiers = reader.ReadObject<Dictionary<Compound, float>>();
+        }
+
         return instance;
     }
 
@@ -365,6 +370,8 @@ public class GameWorld : IArchivable
         writer.Write(TotalPassedTime);
 
         writer.WriteObjectOrNull(CurrentExternalEffects);
+
+        writer.WriteObject(eventCompoundModifiers);
     }
 
     /// <summary>

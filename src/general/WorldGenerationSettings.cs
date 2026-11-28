@@ -365,6 +365,9 @@ public class WorldGenerationSettings : IArchivable
 
         if (version < 3)
         {
+            // Preserves old behaviour
+            instance.CompoundLevelEffect = CompoundLevelEffectOnEvents.None;
+
             // To compensate for the new NONE option
             ++instance.HydrogenSulfideLevel;
             ++instance.GlucoseLevel;
@@ -373,8 +376,10 @@ public class WorldGenerationSettings : IArchivable
             ++instance.PhosphatesLevel;
             ++instance.RadiationLevel;
         }
-
-        instance.CompoundLevelEffect = (CompoundLevelEffectOnEvents)reader.ReadInt32();
+        else
+        {
+            instance.CompoundLevelEffect = (CompoundLevelEffectOnEvents)reader.ReadInt32();
+        }
 
         return instance;
     }
