@@ -37,132 +37,7 @@ public static class CellBodyPlanInternalCalculations
     /// </summary>
     public static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate = false)
     {
-        var leader = cells[0].Data!;
-
-        // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
-        if (cells.Count == 1)
-        {
-            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(leader.Data, cells);
-
-            return MicrobeInternalCalculations.CalculateSpeed(leader.ModifiableOrganelles, leader.MembraneType,
-                leader.MembraneRigidity, leader.IsBacteria, leaderTotalSpecializationBonus, useEstimate);
-        }
-
-        var speed = MicrobeInternalCalculations.CalculateBaseMovement(leader.MembraneType, leader.MembraneRigidity,
-            leader.ModifiableOrganelles.HexCount, leader.IsBacteria);
-
-        ModifyCellSpeedWithColony(ref speed, cells.Count);
-
-        var totalMass = 0.0f;
-
-        // Store a representative member index so the common case can keep the mass table on the stack.
-        int capacity = useEstimate ? cells.Count : 0;
-        Span<(int Member, float Mass)> masses = capacity <= 64 ?
-            stackalloc (int, float)[capacity] :
-            new (int, float)[capacity];
-        int typeCount = 0;
-        int memberIndex = 0;
-
-        var addedSpeed = 0.0f;
-        var axonPower = 0.0f;
-        var axonCount = 0;
-        var actomyosinCount = 0.0f;
-
-        foreach (var hex in cells)
-        {
-            var cell = hex.Data!;
-
-            var cellActomyosinCount = 0;
-
-            // Calculate cell specialization bonus
-            var totalSpecializationBonus = cell.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
-
-            int typeIndex = 0;
-            if (useEstimate)
-            {
-                while (typeIndex < typeCount &&
-                       !ReferenceEquals(cells[masses[typeIndex].Member].Data!.ModifiableCellType,
-                           cell.ModifiableCellType))
-                {
-                    ++typeIndex;
-                }
-            }
-
-            bool needsMass = useEstimate && typeIndex == typeCount;
-            int memberHexCount = 0;
-            foreach (var organelle in cell.Organelles)
-            {
-                if (needsMass)
-                    memberHexCount += organelle.Definition.HexCount;
-
-                if (organelle.Definition.HasActomyosinComponent)
-                    ++cellActomyosinCount;
-
-                if (organelle.Definition.HasAxonFeature)
-                {
-                    axonPower += totalSpecializationBonus;
-                    ++axonCount;
-                }
-
-                if (!organelle.Definition.HasMovementComponent)
-                    continue;
-
-                var upgradeForce = 0.0f;
-
-                if (organelle.Upgrades?.CustomUpgradeData is FlagellumUpgrades flagellumUpgrades)
-                {
-                    upgradeForce = Constants.FLAGELLA_MAX_UPGRADE_FORCE * flagellumUpgrades.LengthFraction;
-                }
-
-                var flagellumForce = (Constants.FLAGELLA_BASE_FORCE + upgradeForce)
-                    * organelle.Definition.Components.Movement!.Momentum;
-
-                if (!cell.IsBacteria)
-                    flagellumForce *= Constants.EUKARYOTIC_MOVEMENT_FORCE_MULTIPLIER;
-
-                flagellumForce *= totalSpecializationBonus;
-
-                addedSpeed += flagellumForce;
-            }
-
-            if (useEstimate)
-            {
-                if (needsMass)
-                {
-                    float mass = MicrobeInternalCalculations.EstimateShapeMass(cell.ModifiableOrganelles,
-                        memberHexCount, cell.IsBacteria);
-                    masses[typeCount++] = (memberIndex, mass);
-                }
-
-                totalMass += masses[typeIndex].Mass;
-            }
-            else
-            {
-                totalMass += MicrobeInternalCalculations.CalculateShapeMass(cell.ModifiableOrganelles,
-                    cell.MembraneType, cell.IsBacteria);
-            }
-
-            ++memberIndex;
-
-            if (cellActomyosinCount > 0)
-            {
-                // The first actomyosin in a cell counts fully, while additional ones have diminishing returns.
-                actomyosinCount += CalculateEffectiveActomyosinCount(cellActomyosinCount) * totalSpecializationBonus;
-            }
-        }
-
-        // The coordination bonus from axons should apply to all propulsion granted by organelles
-        var axonMovementMultiplier = CalculateAxonMovementMultiplier(axonPower, axonCount);
-
-        // Actomyosin buffs the base movement of cells (not from organelles)
-        speed *= CalculateActomyosinMovementMultiplier(actomyosinCount * axonMovementMultiplier);
-
-        // This matches the bonus applied to colony members in MicrobeMovementSystem.
-        addedSpeed *= axonMovementMultiplier;
-
-        return (speed + addedSpeed) / totalMass;
+        return CalculateSpeed(cells, useEstimate, null);
     }
 
     /// <summary>
@@ -627,5 +502,149 @@ public static class CellBodyPlanInternalCalculations
         conditionResults.Add((adjacencyPass,
             Localization.Translate("MACROSCOPIC_CONDITION_AVERAGE_ADJACENCY")
                 .FormatSafe(currentAdjacency, targetAdjacency)));
+    }
+
+    internal static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate,
+        int? registeredCellTypeCount)
+    {
+        var leader = cells[0].Data!;
+
+        // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
+        if (cells.Count == 1)
+        {
+            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus *
+                GetAdjacencySpecializationBonusFromBodyPlan(leader.Data, cells);
+
+            return MicrobeInternalCalculations.CalculateSpeed(leader.ModifiableOrganelles, leader.MembraneType,
+                leader.MembraneRigidity, leader.IsBacteria, leaderTotalSpecializationBonus, useEstimate);
+        }
+
+        var speed = MicrobeInternalCalculations.CalculateBaseMovement(leader.MembraneType, leader.MembraneRigidity,
+            leader.ModifiableOrganelles.HexCount, leader.IsBacteria);
+
+        ModifyCellSpeedWithColony(ref speed, cells.Count);
+
+        var totalMass = 0.0f;
+
+        // Store a representative member index so the common case can keep the mass table on the stack.
+        int reportedTypes = registeredCellTypeCount.GetValueOrDefault(int.MaxValue);
+        if (reportedTypes < 0)
+            reportedTypes = int.MaxValue;
+
+        int capacity = useEstimate ? Math.Min(cells.Count, reportedTypes) : 0;
+        Span<(int Member, float Mass)> masses = capacity <= 64 ?
+            stackalloc (int, float)[capacity] :
+            new (int, float)[capacity];
+        int typeCount = 0;
+        int memberIndex = 0;
+
+        var addedSpeed = 0.0f;
+        var axonPower = 0.0f;
+        var axonCount = 0;
+        var actomyosinCount = 0.0f;
+
+        foreach (var hex in cells)
+        {
+            var cell = hex.Data!;
+
+            var cellActomyosinCount = 0;
+
+            // Calculate cell specialization bonus
+            var totalSpecializationBonus = cell.CellTypeSpecializationBonus *
+                GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+
+            int typeIndex = 0;
+            if (useEstimate)
+            {
+                while (typeIndex < typeCount &&
+                       !ReferenceEquals(cells[masses[typeIndex].Member].Data!.ModifiableCellType,
+                           cell.ModifiableCellType))
+                {
+                    ++typeIndex;
+                }
+            }
+
+            bool needsMass = useEstimate && typeIndex == typeCount;
+            int memberHexCount = 0;
+            foreach (var organelle in cell.Organelles)
+            {
+                if (needsMass)
+                    memberHexCount += organelle.Definition.HexCount;
+
+                if (organelle.Definition.HasActomyosinComponent)
+                    ++cellActomyosinCount;
+
+                if (organelle.Definition.HasAxonFeature)
+                {
+                    axonPower += totalSpecializationBonus;
+                    ++axonCount;
+                }
+
+                if (!organelle.Definition.HasMovementComponent)
+                    continue;
+
+                var upgradeForce = 0.0f;
+
+                if (organelle.Upgrades?.CustomUpgradeData is FlagellumUpgrades flagellumUpgrades)
+                {
+                    upgradeForce = Constants.FLAGELLA_MAX_UPGRADE_FORCE * flagellumUpgrades.LengthFraction;
+                }
+
+                var flagellumForce = (Constants.FLAGELLA_BASE_FORCE + upgradeForce)
+                    * organelle.Definition.Components.Movement!.Momentum;
+
+                if (!cell.IsBacteria)
+                    flagellumForce *= Constants.EUKARYOTIC_MOVEMENT_FORCE_MULTIPLIER;
+
+                flagellumForce *= totalSpecializationBonus;
+
+                addedSpeed += flagellumForce;
+            }
+
+            if (useEstimate)
+            {
+                if (needsMass)
+                {
+                    float mass = MicrobeInternalCalculations.EstimateShapeMass(cell.ModifiableOrganelles,
+                        memberHexCount, cell.IsBacteria);
+
+                    // An incomplete registration can underestimate the number of distinct members' types.
+                    if (typeCount == masses.Length)
+                    {
+                        var expanded = new (int Member, float Mass)[cells.Count];
+                        masses.CopyTo(expanded);
+                        masses = expanded;
+                    }
+
+                    masses[typeCount++] = (memberIndex, mass);
+                }
+
+                totalMass += masses[typeIndex].Mass;
+            }
+            else
+            {
+                totalMass += MicrobeInternalCalculations.CalculateShapeMass(cell.ModifiableOrganelles,
+                    cell.MembraneType, cell.IsBacteria);
+            }
+
+            ++memberIndex;
+
+            if (cellActomyosinCount > 0)
+            {
+                // The first actomyosin in a cell counts fully, while additional ones have diminishing returns.
+                actomyosinCount += CalculateEffectiveActomyosinCount(cellActomyosinCount) * totalSpecializationBonus;
+            }
+        }
+
+        // The coordination bonus from axons should apply to all propulsion granted by organelles
+        var axonMovementMultiplier = CalculateAxonMovementMultiplier(axonPower, axonCount);
+
+        // Actomyosin buffs the base movement of cells (not from organelles)
+        speed *= CalculateActomyosinMovementMultiplier(actomyosinCount * axonMovementMultiplier);
+
+        // This matches the bonus applied to colony members in MicrobeMovementSystem.
+        addedSpeed *= axonMovementMultiplier;
+
+        return (speed + addedSpeed) / totalMass;
     }
 }
