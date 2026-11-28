@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Godot;
 using Newtonsoft.Json;
@@ -859,6 +859,9 @@ public partial class MacroscopicStage : CreatureStageBase<MacroscopicCreature, D
                 Rough = true,
             },
         };
+
+        // Mark the ground on ground layer
+        ground.SetCollisionLayerValue(Constants.GROUND_COLLISION_LAYER, true);
 
         ground.AddChild(new CollisionShape3D
         {
