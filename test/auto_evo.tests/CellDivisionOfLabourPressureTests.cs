@@ -214,6 +214,24 @@ public class CellDivisionOfLabourPressureTests
         AssertThat(score).IsLess(CellDivisionOfLabourPressure.MAX_SCORE + EPSILON);
     }
 
+    /// <summary>
+    ///   Photosynthesis is only a real role where the patch receives sunlight. In a dark patch it must not add a
+    ///   role bonus that makes nonfunctional tissue look like a division of labour.
+    /// </summary>
+    [TestCase]
+    public void PhotosynthesisRoleBonusRequiresSunlight()
+    {
+        var mover = CreateCellType("Mover", "flagellum");
+        var photo = CreateCellType("Photo", "chromatophore");
+        var species = SimulationCacheTestFixtures.CreateMulticellular(4108, "labour",
+            (mover, new Hex(0, 0)), (photo, new Hex(1, 0)));
+
+        var darkScore = Score(species, CreatePatch());
+        var lightScore = Score(species, CreateSunlitPatch());
+
+        AssertNear(lightScore - darkScore, CellDivisionOfLabourPressure.ROLE_BONUS);
+    }
+
     private static AutoEvoGlobalCache CreateGlobalCache()
     {
         return new AutoEvoGlobalCache(new WorldGenerationSettings { Seed = 3 });
@@ -221,8 +239,13 @@ public class CellDivisionOfLabourPressureTests
 
     private static float Score(Species species)
     {
+        return Score(species, CreatePatch());
+    }
+
+    private static float Score(Species species, Patch patch)
+    {
         var pressure = new CellDivisionOfLabourPressure(1);
-        var score = pressure.Score(species, CreatePatch(), SimulationCacheTestFixtures.CreateCache());
+        var score = pressure.Score(species, patch, SimulationCacheTestFixtures.CreateCache());
         AssertThat(float.IsFinite(score)).IsTrue();
         AssertThat(pressure.GetEnergy(CreatePatch())).IsEqual(0.0f);
         AssertThat(pressure.Name.ToString()).IsNotEmpty();
@@ -255,6 +278,16 @@ public class CellDivisionOfLabourPressureTests
             hexes += organelle.Definition.HexCount;
 
         return Math.Max(hexes, 1);
+    }
+
+    private static Patch CreateSunlitPatch()
+    {
+        var patch = CreatePatch();
+        patch.Biome.ChangeableCompounds[Compound.Sunlight] = new BiomeCompoundProperties
+        {
+            Ambient = 1.0f,
+        };
+        return patch;
     }
 
     private static Patch CreatePatch()

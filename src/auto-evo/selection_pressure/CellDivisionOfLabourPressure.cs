@@ -1,6 +1,7 @@
 ﻿namespace AutoEvo;
 
 using System;
+using System.Collections.Generic;
 using SharedBase.Archive;
 
 /// <summary>
@@ -80,7 +81,7 @@ public class CellDivisionOfLabourPressure : SelectionPressure
         new AddCellWithOrganelle(organelle => organelle.HasSlimeJetComponent),
         new AddCellWithOrganelle(organelle => organelle.HasChemoreceptorComponent),
         new AddCellWithOrganelle(CellFunctionalRoleCalculator.IsDedicatedStorage),
-        new AddCellWithOrganelle(CellFunctionalRoleCalculator.UsesSunlight),
+        new SunlightGatedMutation(new AddCellWithOrganelle(CellFunctionalRoleCalculator.UsesSunlight)),
     ])
     {
     }
@@ -126,7 +127,11 @@ public class CellDivisionOfLabourPressure : SelectionPressure
         // Only roles that are covered by a subset of the contributing cell types count. A single do-everything
         // cell type, or an all-purpose type paired with a plain cytoplasm filler, must not look like a division of
         // labour just because it has more than one cell type in the body plan
-        var roleBonus = composition.DividedRoleCount * ROLE_BONUS;
+        var dividedRoles = composition.DividedRoles;
+        if (!HasUsableSunlight(patch.Biome))
+            dividedRoles &= ~CellFunctionalRole.Photosynthesis;
+
+        var roleBonus = CellFunctionalRoleCalculator.CountRoles(dividedRoles) * ROLE_BONUS;
 
         var cellTypeBonus = Math.Min(composition.ContributingCellTypeCount - 1, MAX_BONUSED_CELL_TYPES) *
             CELL_TYPE_BONUS;
@@ -143,5 +148,40 @@ public class CellDivisionOfLabourPressure : SelectionPressure
     public override float GetEnergy(Patch patch)
     {
         return 0;
+    }
+
+    /// <summary>
+    ///   Photosynthesis only has a payoff where the patch actually receives usable sunlight. The miche tree uses
+    ///   the same threshold when it decides whether to add a sunlight branch at all.
+    /// </summary>
+    private static bool HasUsableSunlight(BiomeConditions biome)
+    {
+        return biome.TryGetCompound(Compound.Sunlight, CompoundAmountType.Biome, out var sunlight) &&
+            sunlight.Ambient >= 0.25f;
+    }
+
+    /// <summary>
+    ///   Wraps a mutation strategy that only makes sense in sunlight, so dark patches do not spend MP on
+    ///   nonfunctional photosynthetic tissue.
+    /// </summary>
+    private sealed class SunlightGatedMutation : IMutationStrategy<Species>
+    {
+        private readonly IMutationStrategy<Species> inner;
+
+        public SunlightGatedMutation(IMutationStrategy<Species> inner)
+        {
+            this.inner = inner;
+        }
+
+        public bool Repeatable => inner.Repeatable;
+
+        public List<CommonMutationFunctions.Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
+            Random random, BiomeConditions biomeToConsider)
+        {
+            if (!HasUsableSunlight(biomeToConsider))
+                return null;
+
+            return inner.MutationsOf(baseSpecies, mp, lawk, random, biomeToConsider);
+        }
     }
 }
