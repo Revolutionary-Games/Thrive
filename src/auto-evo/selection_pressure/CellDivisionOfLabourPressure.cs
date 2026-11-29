@@ -57,13 +57,6 @@ public class CellDivisionOfLabourPressure : SelectionPressure
     /// </summary>
     public const float MAX_SCORE = BASELINE_SCORE + MAX_BONUSED_CELL_TYPES * CELL_TYPE_BONUS + 5 * ROLE_BONUS;
 
-    /// <summary>
-    ///   Whether this unplanned experimental pressure is inserted into the auto-evo miche tree. It is off by
-    ///   default so that normal games and existing saves do not change behaviour until the design has been accepted
-    ///   upstream. Flip this to true to opt in when testing the pressure.
-    /// </summary>
-    public static bool Enabled { get; set; } = false;
-
     // Needed for translation extraction
     // ReSharper disable ArrangeObjectCreationWhenTypeEvident
     private static readonly LocalizedString NameString =
@@ -84,6 +77,13 @@ public class CellDivisionOfLabourPressure : SelectionPressure
     ])
     {
     }
+
+    /// <summary>
+    ///   Whether this unplanned experimental pressure is inserted into the auto-evo miche tree. It is off by
+    ///   default so that normal games and existing saves do not change behaviour until the design has been accepted
+    ///   upstream. Flip this to true to opt in when testing the pressure.
+    /// </summary>
+    public static bool Enabled { get; set; } = false;
 
     public override LocalizedString Name => NameString;
 

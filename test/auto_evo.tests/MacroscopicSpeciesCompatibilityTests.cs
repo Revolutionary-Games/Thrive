@@ -150,7 +150,8 @@ public class MacroscopicSpeciesCompatibilityTests
 
             foreach (var predationMiche in predationMiches)
             {
-                AssertThat(predationMiche.BackTraversal(new List<Miche>()).Any(miche => ReferenceEquals(miche, division))).IsTrue();
+                var traversal = predationMiche.BackTraversal(new List<Miche>());
+                AssertThat(traversal.Any(miche => ReferenceEquals(miche, division))).IsTrue();
             }
         }
         finally
