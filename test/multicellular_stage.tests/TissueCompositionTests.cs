@@ -175,8 +175,7 @@ public class TissueCompositionTests
 
         // This is a role-classification test, not a playable body: a cytoplasm-only cell has no gameplay hex. It
         // still must not make an all-purpose cell type look like a differentiated body plan.
-        var composition = TissueComposition.FromCellTypes(
-            new List<IReadOnlyCellDefinition> { allInOne, filler }, 2);
+        var composition = TissueComposition.FromCellTypes(new List<IReadOnlyCellDefinition> { allInOne, filler }, 2);
 
         AssertThat(composition.CellTypeCount).IsEqual(2);
         AssertThat(composition.ContributingCellTypeCount).IsEqual(1);
