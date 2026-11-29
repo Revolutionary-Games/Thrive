@@ -30,6 +30,10 @@ public class TissueCompositionTests
         // Only the dedicated storage organelle counts. Incidental capacity on metabolic organelles must not make
         // every mitochondrion or chromatophore look like a storage tissue.
         AssertThat(RolesOf("vacuole")).IsEqual(CellFunctionalRole.Storage);
+        AssertThat(CellFunctionalRoleCalculator.IsDedicatedStorage(
+            SimulationParameters.Instance.GetOrganelleType("nucleus"))).IsFalse();
+        AssertThat(CellFunctionalRoleCalculator.IsDedicatedStorage(
+            SimulationParameters.Instance.GetOrganelleType("bindingAgent"))).IsFalse();
         AssertThat(RolesOf("mitochondrion")).IsEqual(CellFunctionalRole.None);
         AssertThat(RolesOf("chromatophore")).IsEqual(CellFunctionalRole.Photosynthesis);
         AssertThat(RolesOf("oxytoxy")).IsEqual(CellFunctionalRole.Defense);

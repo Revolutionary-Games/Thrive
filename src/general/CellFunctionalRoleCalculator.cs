@@ -111,6 +111,11 @@ public static class CellFunctionalRoleCalculator
     /// </summary>
     public static bool IsDedicatedStorage(OrganelleDefinition definition)
     {
+        // Base material is never a dedicated storage specialisation, even though the nucleus carries enough
+        // capacity to pass the threshold. Otherwise the storage mutation factory could add a second nucleus.
+        if (definition.InternalName is BaseCellOrganelle or BindingAgentOrganelle or NucleusOrganelle)
+            return false;
+
         var storage = definition.Components.Storage;
         return storage != null && storage.Capacity >= DedicatedStorageCapacity;
     }
