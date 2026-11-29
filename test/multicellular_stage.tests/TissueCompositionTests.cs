@@ -190,6 +190,20 @@ public class TissueCompositionTests
     }
 
     [TestCase]
+    public void ManualPlayerLayoutExpandsMultiHexFootprintsWhenCountingBlocks()
+    {
+        var multi = CreateCellType("Multi", "flagellum", "pilus");
+        var species = SimulationCacheTestFixtures.CreateMulticellular(4107, "tissue",
+            (multi, new Hex(0, 0)), (multi, new Hex(2, 0)));
+        species.UsesManualPlayerLayout = true;
+
+        // The roots are two hexes apart, but each cell spans two hexes, so the footprints touch
+        var composition = TissueComposition.FromMulticellular(species);
+        AssertThat(composition.TissueCount).IsEqual(2);
+        AssertThat(composition.TissueBlockCount).IsEqual(1);
+    }
+
+    [TestCase]
     public void FromCellTypes_AllPurposeTypeWithPlainFillerHasNoDividedRoles()
     {
         var allInOne = CreateCellType("AllInOne", "flagellum", "pilus", "chemoreceptor");

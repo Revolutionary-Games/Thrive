@@ -104,12 +104,16 @@ public class TissueComposition
         var cellTypes = new List<CellType>();
         var positions = new List<Hex>();
         var owners = new Dictionary<Hex, int>();
+        List<CellTemplate>? manualCells = null;
 
         if (species.UsesManualPlayerLayout)
         {
-            foreach (var cell in species.GameplayCells)
+            manualCells = new List<CellTemplate>();
+
+            foreach (var cell in species.ModifiableGameplayCells)
             {
                 AddCell(cell.CellType, cell.Position);
+                manualCells.Add(cell);
             }
         }
         else
@@ -132,7 +136,9 @@ public class TissueComposition
             owners[position] = index;
         }
 
-        return FromCellTypes(cellTypes, CountBlocks(cellTypes, positions, owners));
+        return FromCellTypes(cellTypes, manualCells != null ?
+            CountBlocksWithFootprints(manualCells, species.ModifiableGameplayCells) :
+            CountBlocks(cellTypes, positions, owners));
     }
 
     /// <summary>
@@ -226,6 +232,73 @@ public class TissueComposition
     {
         return $"Tissues: {TissueCount}, blocks: {TissueBlockCount}, cell types: {CellTypeCount}, " +
             $"roles: {RoleCount}";
+    }
+
+    /// <summary>
+    ///   Counts blocks for manual player layouts. Manual cells can be multi-hex, so two cells of the same type may
+    ///   touch through organelle hexes while their roots are farther apart. Each cell's oriented footprint is used
+    ///   for the neighbour test, matching how the gameplay layout itself determines contact.
+    /// </summary>
+    private static int CountBlocksWithFootprints(IReadOnlyList<CellTemplate> cells, CellLayout<CellTemplate> layout)
+    {
+        var ownerByHex = new Dictionary<Hex, int>();
+        var footprints = new List<Hex>[cells.Count];
+        var temporary = new List<Hex>();
+
+        for (var i = 0; i < cells.Count; ++i)
+        {
+            layout.GetHexComponentPositions(cells[i], temporary);
+            var footprint = new List<Hex>(temporary.Count);
+
+            foreach (var localHex in temporary)
+            {
+                var hex = cells[i].Position + localHex;
+                footprint.Add(hex);
+                ownerByHex[hex] = i;
+            }
+
+            footprints[i] = footprint;
+        }
+
+        var blocks = 0;
+        var visited = new bool[cells.Count];
+        var queue = new Queue<int>();
+
+        for (var i = 0; i < cells.Count; ++i)
+        {
+            if (visited[i])
+                continue;
+
+            ++blocks;
+            visited[i] = true;
+            queue.Clear();
+            queue.Enqueue(i);
+
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+
+                foreach (var hex in footprints[current])
+                {
+                    foreach (var offset in Hex.HexNeighbourOffset.Values)
+                    {
+                        if (!ownerByHex.TryGetValue(hex + offset, out var neighbourIndex) ||
+                            neighbourIndex == current || visited[neighbourIndex])
+                        {
+                            continue;
+                        }
+
+                        if (ReferenceEquals(cells[neighbourIndex].CellType, cells[current].CellType))
+                        {
+                            visited[neighbourIndex] = true;
+                            queue.Enqueue(neighbourIndex);
+                        }
+                    }
+                }
+            }
+        }
+
+        return blocks;
     }
 
     private static int CountBlocks(IReadOnlyList<CellType> cellTypes, IReadOnlyList<Hex> positions,
