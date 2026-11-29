@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using AutoEvo;
 using GdUnit4;
 using SharedBase.Archive;
@@ -103,6 +104,61 @@ public class MacroscopicSpeciesCompatibilityTests
             .IsEqual(multicellularScoreWithoutMacroscopicPredator);
     }
 
+    [TestCase]
+    public void GenerateMiche_DivisionOfLabourNodeShapeFollowsFeatureFlag()
+    {
+        var fixture = CreateSpeciesFixture();
+        fixture.Patch.SpeciesInPatch.Clear();
+        fixture.Patch.AddSpecies(fixture.Microbe, TestPopulation);
+        fixture.Patch.AddSpecies(fixture.Multicellular, TestPopulation);
+        var cache = fixture.World.AutoEvoGlobalCache;
+        var generateMiche = new GenerateMiche(fixture.Patch, new SimulationCache(fixture.WorldSettings), cache);
+        var previous = CellDivisionOfLabourPressure.Enabled;
+
+        try
+        {
+            CellDivisionOfLabourPressure.Enabled = false;
+
+            var disabledTree = generateMiche.GenerateMicheTree(cache);
+            AssertThat(FindMiche(disabledTree, cache.CellDivisionOfLabourPressure)).IsNull();
+
+            var disabledEnergy = FindMiche(disabledTree, cache.EnergyConsumptionPressure);
+            var disabledTolerance = FindMiche(disabledTree, cache.EnvironmentalTolerancesPressure);
+
+            AssertThat(disabledTolerance.Parent).IsSame(disabledEnergy);
+            AssertThat(disabledEnergy.Children.Count).IsEqual(1);
+
+            CellDivisionOfLabourPressure.Enabled = true;
+
+            var enabledTree = generateMiche.GenerateMicheTree(cache);
+            var enabledEnergy = FindMiche(enabledTree, cache.EnergyConsumptionPressure);
+            var enabledTolerance = FindMiche(enabledTree, cache.EnvironmentalTolerancesPressure);
+            var division = FindMiche(enabledTree, cache.CellDivisionOfLabourPressure);
+
+            AssertThat(division).IsNotNull();
+            AssertThat(division.Parent).IsSame(enabledEnergy);
+            AssertThat(enabledTolerance.Parent).IsSame(division);
+            AssertThat(enabledEnergy.Children.Count).IsEqual(1);
+            AssertThat(division.Children.Count).IsEqual(1);
+
+            var phosphate = FindMiche(enabledTree, cache.PhosphatePressure);
+            AssertThat(phosphate.Parent).IsSame(enabledTolerance);
+
+            var predationMiches = new List<Miche>();
+            CollectPredationMiches(enabledTree, predationMiches);
+            AssertThat(predationMiches.Count).IsGreater(0);
+
+            foreach (var predationMiche in predationMiches)
+            {
+                AssertThat(predationMiche.BackTraversal(new List<Miche>()).Any(miche => ReferenceEquals(miche, division))).IsTrue();
+            }
+        }
+        finally
+        {
+            CellDivisionOfLabourPressure.Enabled = previous;
+        }
+    }
+
     /// <summary>
     ///   In a patch with one microbe and one macroscopic species, no prey-specific pressure is generated.
     ///   Population calculation preserves the macroscopic population while recording the microbe's energy cost.
@@ -188,6 +244,31 @@ public class MacroscopicSpeciesCompatibilityTests
         AssertThat(inserted).IsTrue();
         AssertThat(pressure.ScoreCalls).IsEqual(1);
         AssertThat(miche.Occupant).IsSame(species);
+    }
+
+    private static Miche FindMiche(Miche root, SelectionPressure pressure)
+    {
+        if (ReferenceEquals(root.Pressure, pressure))
+            return root;
+
+        foreach (var child in root.Children)
+        {
+            var found = FindMiche(child, pressure);
+
+            if (found != null)
+                return found;
+        }
+
+        return null!;
+    }
+
+    private static void CollectPredationMiches(Miche miche, List<Miche> result)
+    {
+        if (miche.Pressure is PredationEffectivenessPressure)
+            result.Add(miche);
+
+        foreach (var child in miche.Children)
+            CollectPredationMiches(child, result);
     }
 
     private static SpeciesFixture CreateSpeciesFixture()

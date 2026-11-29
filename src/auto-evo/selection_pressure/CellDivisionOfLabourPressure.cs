@@ -62,7 +62,7 @@ public class CellDivisionOfLabourPressure : SelectionPressure
     ///   default so that normal games and existing saves do not change behaviour until the design has been accepted
     ///   upstream. Flip this to true to opt in when testing the pressure.
     /// </summary>
-    public static readonly bool Enabled = false;
+    public static bool Enabled { get; set; } = false;
 
     // Needed for translation extraction
     // ReSharper disable ArrangeObjectCreationWhenTypeEvident
