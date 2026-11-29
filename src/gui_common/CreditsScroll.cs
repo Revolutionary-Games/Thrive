@@ -268,10 +268,7 @@ public partial class CreditsScroll : Control
             CreateDynamicPart(offset, Localization.Translate("CURRENT_DEVELOPERS"), SectionNameFont);
         offset += (int)currentLabel.Height + OffsetAfterSection;
 
-        foreach (var pair in credits.Developers.Current)
-        {
-            offset = CreateTeamNameList(offset, pair.Key, pair.Value.Select(p => p.Person));
-        }
+        CreateDeveloperTeamLists(offset, credits.Developers.Current, 1);
 
         // Queue the next section to show once the last item becomes visible
         dynamicParts[^1].OnBecomeVisible += LoadPastDevelopers;
@@ -301,10 +298,7 @@ public partial class CreditsScroll : Control
         var currentLabel = CreateDynamicPart(offset, Localization.Translate("PAST_DEVELOPERS"), SectionNameFont);
         offset += (int)currentLabel.Height + OffsetAfterSection;
 
-        foreach (var pair in credits.Developers.Past)
-        {
-            offset = CreateTeamNameList(offset, pair.Key, pair.Value.Select(p => p.Person), 2);
-        }
+        CreateDeveloperTeamLists(offset, credits.Developers.Past, 2);
 
         dynamicParts[^1].OnBecomeVisible += LoadOutsideDevelopers;
     }
@@ -320,10 +314,7 @@ public partial class CreditsScroll : Control
         var patreonPromptLabel = CreateDynamicPart(offset, Localization.Translate("YOU_CAN_MAKE_PULL_REQUEST"));
         offset += (int)patreonPromptLabel.Height + OffsetAfterSection - 15;
 
-        foreach (var pair in credits.Developers.Outside)
-        {
-            offset = CreateTeamNameList(offset, pair.Key, pair.Value.Select(p => p.Person));
-        }
+        CreateDeveloperTeamLists(offset, credits.Developers.Outside, 1);
 
         dynamicParts[^1].OnBecomeVisible += LoadPatrons;
     }
@@ -643,6 +634,15 @@ public partial class CreditsScroll : Control
 
         AddDynamicItem(label);
         return label;
+    }
+
+    private void CreateDeveloperTeamLists(int offset, Dictionary<string, List<GameCredits.DeveloperPerson>> teams,
+        int columns)
+    {
+        foreach (var (team, members) in teams)
+        {
+            offset = CreateTeamNameList(offset, team, members.Select(p => p.Person), columns);
+        }
     }
 
     private int CreateTeamNameList(int offset, string team, IEnumerable<string> people, int columns = 1)
