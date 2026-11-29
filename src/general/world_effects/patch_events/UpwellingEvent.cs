@@ -247,7 +247,7 @@ public class UpwellingEvent : IWorldEffect
         Compound compound)
     {
         PatchEventUtils.ApplyChunksConfiguration(patch, templateBiome, chunkGroup, chunkDensityMultipliers, compound,
-            random, true);
+            random, true, compoundSettingsMultiplier: targetWorld.GetEventCompoundProductionCoefficient(compound));
     }
 
     private void LogEvent(Patch patch)
