@@ -35,6 +35,27 @@ public partial class CreditsScroll : Control
     private const string TestingTeamName = "Testing Team";
     private const string ProjectManagementTeamName = "Project Management Team";
 
+    private static readonly
+        (string Team, LocalizedString LeadHeading, LocalizedString LeadHeadingPlural)[] TeamLeads =
+        [
+            (ProgrammingTeamName, new LocalizedString("LEAD_PROGRAMMER"),
+                new LocalizedString("LEAD_PROGRAMMERS")),
+            (TheoryTeamName, new LocalizedString("LEAD_THEORIST"),
+                new LocalizedString("LEAD_THEORISTS")),
+            (GraphicsTeamName, new LocalizedString("LEAD_ARTIST"),
+                new LocalizedString("LEAD_ARTISTS")),
+            (SoundTeamName, new LocalizedString("SOUND_TEAM_LEAD"),
+                new LocalizedString("SOUND_TEAM_LEADS")),
+            (OutreachTeamName, new LocalizedString("LEAD_OUTREACH_PERSON"),
+                new LocalizedString("LEAD_OUTREACH_PEOPLE")),
+            (GameDesignTeamName, new LocalizedString("LEAD_GAME_DESIGNER"),
+                new LocalizedString("LEAD_GAME_DESIGNERS")),
+            (TestingTeamName, new LocalizedString("LEAD_TESTER"),
+                new LocalizedString("LEAD_TESTERS")),
+            (ProjectManagementTeamName, new LocalizedString("LEAD_PROJECT_MANAGER"),
+                new LocalizedString("LEAD_PROJECT_MANAGERS")),
+        ];
+
     private readonly List<DynamicPart> dynamicParts = new();
     private readonly List<DynamicPart> destroyedDynamicParts = new();
 
@@ -195,7 +216,7 @@ public partial class CreditsScroll : Control
     {
         scrolling = true;
 
-        if (scrollOffset == 0 && phase != CreditsPhase.NotRunning && phase == CreditsPhase.GameName)
+        if (scrollOffset == 0 && phase == CreditsPhase.GameName)
             return;
 
         Setup();
@@ -238,57 +259,7 @@ public partial class CreditsScroll : Control
     {
         int offset = GetNextDynamicSectionOffset();
 
-        var leadLabel = CreateDynamicPart(offset, Localization.Translate("LEAD_DEVELOPERS"), SectionNameFont);
-        offset += (int)leadLabel.Height + OffsetAfterSection;
-
-        // Team leads
-        if (credits.Developers.Current.TryGetValue(ProgrammingTeamName, out var members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_PROGRAMMER"),
-                Localization.Translate("LEAD_PROGRAMMERS"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(TheoryTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_THEORIST"),
-                Localization.Translate("LEAD_THEORISTS"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(GraphicsTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_ARTIST"),
-                Localization.Translate("LEAD_ARTISTS"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(SoundTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("SOUND_TEAM_LEAD"),
-                Localization.Translate("SOUND_TEAM_LEADS"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(OutreachTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_OUTREACH_PERSON"),
-                Localization.Translate("LEAD_OUTREACH_PEOPLE"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(GameDesignTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_GAME_DESIGNER"),
-                Localization.Translate("LEAD_GAME_DESIGNERS"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(TestingTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_TESTER"),
-                Localization.Translate("LEAD_TESTERS"), FindLeadsInTeam(members));
-        }
-
-        if (credits.Developers.Current.TryGetValue(ProjectManagementTeamName, out members))
-        {
-            offset = CreateTeamLeadsList(offset, Localization.Translate("LEAD_PROJECT_MANAGER"),
-                Localization.Translate("LEAD_PROJECT_MANAGERS"), FindLeadsInTeam(members));
-        }
+        offset = LoadCurrentTeamLeads(offset);
 
         offset += OffsetBeforeNextDynamicPart;
 
@@ -303,7 +274,24 @@ public partial class CreditsScroll : Control
         }
 
         // Queue the next section to show once the last item becomes visible
-        dynamicParts.Last().OnBecomeVisible += LoadPastDevelopers;
+        dynamicParts[^1].OnBecomeVisible += LoadPastDevelopers;
+    }
+
+    private int LoadCurrentTeamLeads(int offset)
+    {
+        var leadLabel = CreateDynamicPart(offset, Localization.Translate("LEAD_DEVELOPERS"), SectionNameFont);
+        offset += (int)leadLabel.Height + OffsetAfterSection;
+
+        // Team leads
+        foreach (var pair in TeamLeads)
+        {
+            if (!credits.Developers.Current.TryGetValue(pair.Team, out var members))
+                continue;
+
+            offset = CreateTeamLeadsList(offset, pair.LeadHeading, pair.LeadHeadingPlural, FindLeadsInTeam(members));
+        }
+
+        return offset;
     }
 
     private void LoadPastDevelopers()
@@ -318,7 +306,7 @@ public partial class CreditsScroll : Control
             offset = CreateTeamNameList(offset, pair.Key, pair.Value.Select(p => p.Person), 2);
         }
 
-        dynamicParts.Last().OnBecomeVisible += LoadOutsideDevelopers;
+        dynamicParts[^1].OnBecomeVisible += LoadOutsideDevelopers;
     }
 
     private void LoadOutsideDevelopers()
@@ -337,7 +325,7 @@ public partial class CreditsScroll : Control
             offset = CreateTeamNameList(offset, pair.Key, pair.Value.Select(p => p.Person));
         }
 
-        dynamicParts.Last().OnBecomeVisible += LoadPatrons;
+        dynamicParts[^1].OnBecomeVisible += LoadPatrons;
     }
 
     private void LoadPatrons()
@@ -360,7 +348,7 @@ public partial class CreditsScroll : Control
         CreateTeamNameList(offset, "SUPPORTER_PATRONS",
             credits.Patrons.SupporterPatrons, 2);
 
-        dynamicParts.Last().OnBecomeVisible += LoadDonators;
+        dynamicParts[^1].OnBecomeVisible += LoadDonators;
     }
 
     private void LoadDonators()
@@ -383,7 +371,7 @@ public partial class CreditsScroll : Control
             offset += OffsetAfterSection;
         }
 
-        dynamicParts.Last().OnBecomeVisible += LoadTranslators;
+        dynamicParts[^1].OnBecomeVisible += LoadTranslators;
     }
 
     private void LoadTranslators()
@@ -397,7 +385,7 @@ public partial class CreditsScroll : Control
         // on most languages
         CreateDynamicPart(offset, credits.Translators, 3);
 
-        dynamicParts.Last().OnBecomeVisible += LoadLicenses;
+        dynamicParts[^1].OnBecomeVisible += LoadLicenses;
     }
 
     private void LoadLicenses()
@@ -447,20 +435,22 @@ public partial class CreditsScroll : Control
     private void LoadFullLicenseTexts()
     {
         var assetsLicenseLabel = CreateFileLoadedPart(GetNextDynamicSectionOffset(), Constants.ASSETS_LICENSE_FILE);
-        assetsLicenseLabel.OnBecomeVisible += () =>
-        {
-            // As licenses are boring speed this up
-            speedModifier = LicenseTextSpeedMultiplier;
+        assetsLicenseLabel.OnBecomeVisible += OnAssetsLicenseVisible;
+    }
 
-            if (ShowGPLLicense && !steamVersion)
-            {
-                LoadGPLLicense();
-            }
-            else
-            {
-                LoadOFLLicense();
-            }
-        };
+    private void OnAssetsLicenseVisible()
+    {
+        // As licenses are boring speed this up
+        speedModifier = LicenseTextSpeedMultiplier;
+
+        if (ShowGPLLicense && !steamVersion)
+        {
+            LoadGPLLicense();
+        }
+        else
+        {
+            LoadOFLLicense();
+        }
     }
 
     private void LoadGPLLicense()
@@ -489,34 +479,39 @@ public partial class CreditsScroll : Control
         var godotLicenseLabel =
             CreateFileLoadedPart(GetNextDynamicSectionOffset() + OffsetBeforeNextDynamicPart,
                 Constants.GODOT_LICENSE_FILE);
-        godotLicenseLabel.OnBecomeVisible += () =>
-        {
-            int offset = GetNextDynamicSectionOffset();
+        godotLicenseLabel.OnBecomeVisible += LoadEndOfGodotLicenseMarker;
+    }
 
-            // An empty text to detect when licenses are about to end
-            var endOfLicensesMarker = CreateDynamicPart(offset, " ");
+    private void LoadEndOfGodotLicenseMarker()
+    {
+        int offset = GetNextDynamicSectionOffset();
 
-            endOfLicensesMarker.OnBecomeVisible += () =>
-            {
-                // Show the runtime licences
-                var runtimeLicenseLabel =
-                    CreateFileLoadedPart(GetNextDynamicSectionOffset() + OffsetBeforeNextDynamicPart,
-                        Constants.RUNTIME_LICENSE_FILE);
+        // An empty text to detect when licenses are about to end
+        var endOfLicensesMarker = CreateDynamicPart(offset, " ");
+        endOfLicensesMarker.OnBecomeVisible += LoadRuntimeLicense;
+    }
 
-                runtimeLicenseLabel.OnBecomeVisible += () =>
-                {
-                    int offset2 = GetNextDynamicSectionOffset();
-                    var secondEndMarker = CreateDynamicPart(offset2, " ");
+    private void LoadRuntimeLicense()
+    {
+        // Show the runtime licences
+        var runtimeLicenseLabel =
+            CreateFileLoadedPart(GetNextDynamicSectionOffset() + OffsetBeforeNextDynamicPart,
+                Constants.RUNTIME_LICENSE_FILE);
+        runtimeLicenseLabel.OnBecomeVisible += LoadEndOfLicensesMarker;
+    }
 
-                    secondEndMarker.OnBecomeVisible += () =>
-                    {
-                        // Restore normal speed after licences are pretty much over
-                        speedModifier = 1.0f;
-                        LoadEndRemarks();
-                    };
-                };
-            };
-        };
+    private void LoadEndOfLicensesMarker()
+    {
+        int offset2 = GetNextDynamicSectionOffset();
+        var secondEndMarker = CreateDynamicPart(offset2, " ");
+        secondEndMarker.OnBecomeVisible += FinishLicenseTexts;
+    }
+
+    private void FinishLicenseTexts()
+    {
+        // Restore normal speed after licences are pretty much over
+        speedModifier = 1.0f;
+        LoadEndRemarks();
     }
 
     private void LoadEndRemarks()
@@ -599,19 +594,12 @@ public partial class CreditsScroll : Control
 
         using (var textEnumerator = texts.GetEnumerator())
         {
-            bool done = false;
-            while (!done)
+            int columnIndex = 0;
+            while (textEnumerator.MoveNext())
             {
-                foreach (var column in splitTexts)
-                {
-                    if (!textEnumerator.MoveNext())
-                    {
-                        done = true;
-                        break;
-                    }
-
-                    column.AppendLine(textEnumerator.Current);
-                }
+                var column = splitTexts[columnIndex];
+                column.AppendLine(textEnumerator.Current);
+                columnIndex = (columnIndex + 1) % columns;
             }
         }
 
@@ -704,26 +692,25 @@ public partial class CreditsScroll : Control
         return label;
     }
 
-    private IEnumerable<string> FindLeadsInTeam(IEnumerable<GameCredits.DeveloperPerson> people)
+    private List<string> FindLeadsInTeam(List<GameCredits.DeveloperPerson> people)
     {
-        return people.Where(p => p.Lead).Select(p => p.Person);
+        return people.Where(p => p.Lead).Select(p => p.Person).ToList();
     }
 
-    private int CreateTeamLeadsList(int offset, string leadHeading, string leadHeadingPlural, IEnumerable<string> leads)
+    private int CreateTeamLeadsList(int offset, LocalizedString leadHeading, LocalizedString leadHeadingPlural,
+        List<string> leads)
     {
-        var leadsList = leads.ToList();
-
-        if (leadsList.Count < 1)
+        if (leads.Count < 1)
             return offset;
 
-        var teamNameLabel =
-            CreateDynamicPart(offset, leadsList.Count > 1 ? leadHeadingPlural : leadHeading, TeamNameFont);
+        var teamNameLabel = CreateDynamicPart(offset,
+            (leads.Count > 1 ? leadHeadingPlural : leadHeading).ToString(), TeamNameFont);
         offset += (int)teamNameLabel.Height + OffsetAfterTeamName;
 
         // Combine the names to a single list for probably more efficiency
         // If past team leads need to be marked might need to use rich text label or some other approach there.
         // And this method might need to be split into separate implementations as not all places would need that.
-        var memberLabel = CreateDynamicPart(offset, string.Join("\n", leadsList));
+        var memberLabel = CreateDynamicPart(offset, string.Join("\n", leads));
         offset += (int)memberLabel.Height + ExtraOffsetAfterTeam;
 
         return offset;
