@@ -841,22 +841,23 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         patchDisplayed = patch;
         patchListMenu.Text = patch.Name.ToString();
 
-        if (generationDisplayed != world.CurrentGeneration &&
-            world.MicheHistoryList[generationDisplayed].TryGetValue(patch, out Miche? miche))
-        {
-            micheTree.SetMiche(miche);
-        }
-        else
+        if (generationDisplayed == world.CurrentGeneration ||
+            !world.MicheHistoryList[generationDisplayed].TryGetValue(patch, out Miche? miche))
         {
             var cache = new SimulationCache(world.WorldSettings);
             var globalCache = new AutoEvoGlobalCache(world.WorldSettings);
 
             var generateMiche = new GenerateMiche(patch, cache, globalCache);
-            var newMiche = generateMiche.GenerateMicheTree(globalCache);
+            miche = generateMiche.GenerateMicheTree(globalCache);
+            generateMiche.PopulateMiche(miche);
+        }
 
-            generateMiche.PopulateMiche(newMiche);
-
-            micheTree.SetMiche(newMiche);
+        if (micheTree.SetMiche(miche))
+        {
+            micheSpeciesDetailsPanel.PreviewSpecies = null;
+            micheDetailsPanel.ClearPreview();
+            micheDetailsPanel.Visible = false;
+            micheSpeciesDetailsPanel.Visible = false;
         }
     }
 

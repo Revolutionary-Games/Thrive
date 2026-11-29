@@ -120,15 +120,20 @@ public partial class MicheTree : Control
         }
     }
 
-    public void SetMiche(Miche miche)
+    /// <summary>
+    ///   Displays the given miche tree, keeping its rows when the same root is supplied again.
+    /// </summary>
+    /// <returns>True if the displayed tree was rebuilt.</returns>
+    public bool SetMiche(Miche miche)
     {
         if (ReferenceEquals(rootMiche, miche))
-            return;
+            return false;
 
         Clear();
 
         rootMiche = miche;
         treeWidth = AddMiche(miche, null, 0, 0, false);
+        return true;
     }
 
     public void Clear()
