@@ -92,30 +92,44 @@ public class TissueComposition
     public bool HasDivisionOfLabour => DividedRoleCount > 0;
 
     /// <summary>
-    ///   Builds a composition from the editor body plan of a multicellular species. Editor cells are the single
-    ///   authoring hexes of the body plan, so adjacency is counted there instead of expanding each cell template's
-    ///   gameplay organelles. Expanding templates mixed the two coordinate systems and could connect cells through
-    ///   a footprint that the editor does not treat as part of the cell.
+    ///   Builds a composition from a multicellular body plan. Normal species use the compact editor cells so
+    ///   adjacency is the authored topology, not the expanded organelle footprint. Manual player layouts use the
+    ///   final gameplay positions, because that is the body the player actually built.
     /// </summary>
     public static TissueComposition FromMulticellular(MulticellularSpecies species)
     {
-        var cells = species.EditorCells;
-        var cellTypes = new List<CellType>(cells.Count);
-        var positions = new List<Hex>(cells.Count);
-        var owners = new Dictionary<Hex, int>(cells.Count);
+        // Manual player layouts keep compact editor positions but store the final physical body in the gameplay
+        // layout. Fragmentation must follow the body the player actually built. Auto-evo clones do not copy the
+        // manual flag, so this branch never touches their intentionally missing gameplay layout.
+        var cellTypes = new List<CellType>();
+        var positions = new List<Hex>();
+        var owners = new Dictionary<Hex, int>();
 
-        foreach (var cell in cells)
+        if (species.UsesManualPlayerLayout)
         {
-            if (cell.Data is not CellTemplate template)
-                continue;
+            foreach (var cell in species.GameplayCells)
+            {
+                AddCell(cell.CellType, cell.Position);
+            }
+        }
+        else
+        {
+            foreach (var cell in species.EditorCells)
+            {
+                if (cell.Data is CellTemplate template)
+                    AddCell(template.CellType, cell.Position);
+            }
+        }
 
-            if (template.CellType is not CellType cellType)
-                continue;
+        void AddCell(IReadOnlyCellTypeDefinition definition, Hex position)
+        {
+            if (definition is not CellType cellType)
+                return;
 
             var index = cellTypes.Count;
             cellTypes.Add(cellType);
-            positions.Add(cell.Position);
-            owners[cell.Position] = index;
+            positions.Add(position);
+            owners[position] = index;
         }
 
         return FromCellTypes(cellTypes, CountBlocks(cellTypes, positions, owners));

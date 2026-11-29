@@ -175,6 +175,21 @@ public class TissueCompositionTests
     }
 
     [TestCase]
+    public void ManualPlayerLayoutUsesGameplayPositionsForTissueBlocks()
+    {
+        var mover = CreateCellType("Mover", "flagellum");
+        var species = SimulationCacheTestFixtures.CreateMulticellular(4106, "tissue",
+            (mover, new Hex(0, 0)), (mover, new Hex(1, 0)));
+        species.UsesManualPlayerLayout = true;
+
+        // The editor layout stays compact, but the player moved the second cell away in the manual layout
+        species.ModifiableGameplayCells[1].Position = new Hex(5, 0);
+
+        var composition = TissueComposition.FromMulticellular(species);
+        AssertThat(composition.TissueBlockCount).IsEqual(2);
+    }
+
+    [TestCase]
     public void FromCellTypes_AllPurposeTypeWithPlainFillerHasNoDividedRoles()
     {
         var allInOne = CreateCellType("AllInOne", "flagellum", "pilus", "chemoreceptor");
