@@ -54,8 +54,9 @@ public class CellDivisionOfLabourPressureTests
         var species = SimulationCacheTestFixtures.CreateMulticellular(2102, "labour",
             (mover, new Hex(0, 0)), (defender, new Hex(1, 0)));
 
+        // Movement is covered by both cell types, so only the defence role is actually divided between them
         var expected = CellDivisionOfLabourPressure.BASELINE_SCORE +
-            CellDivisionOfLabourPressure.CELL_TYPE_BONUS + 2 * CellDivisionOfLabourPressure.ROLE_BONUS;
+            CellDivisionOfLabourPressure.CELL_TYPE_BONUS + CellDivisionOfLabourPressure.ROLE_BONUS;
         AssertNear(Score(species), expected);
     }
 

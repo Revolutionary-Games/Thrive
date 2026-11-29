@@ -41,17 +41,25 @@ public class GenerateMiche : IRunStep
         avoidPredationMiche.AddChild(energyConsumptionMiche);
         energyConsumptionMiche.AddChild(environmentalToleranceMiche);
 
-        // Structural niche: species that divide labour between specialised cell types get a niche of their own.
-        // This is a separate branch from the energy sources as multicellular division of labour is not a food
-        // source, it is a way to use the existing food sources more effectively.
-        var divisionOfLabourMiche = new Miche(globalCache.CellDivisionOfLabourPressure);
-        rootMiche.AddChild(divisionOfLabourMiche);
-
-        // "Autotrophic" Miches
         var phosphateMiche = new Miche(globalCache.PhosphatePressure);
         var ammoniaMiche = new Miche(globalCache.AmmoniaPressure);
 
-        environmentalToleranceMiche.AddChild(phosphateMiche);
+        // Structural pressure: division of labour is not a food source, it is a way to use existing food sources
+        // more effectively. It therefore belongs on the shared path of every energy leaf, not on a zero-energy
+        // sibling of the root, otherwise its score never reaches any food leaf and cannot support a population.
+        // The pressure is off by default until its design is accepted upstream.
+        if (CellDivisionOfLabourPressure.Enabled)
+        {
+            var divisionOfLabourMiche = new Miche(globalCache.CellDivisionOfLabourPressure);
+            environmentalToleranceMiche.AddChild(divisionOfLabourMiche);
+            divisionOfLabourMiche.AddChild(phosphateMiche);
+        }
+        else
+        {
+            environmentalToleranceMiche.AddChild(phosphateMiche);
+        }
+
+        // "Autotrophic" Miches
         phosphateMiche.AddChild(ammoniaMiche);
 
         AddGlucoseBranch(ammoniaMiche, globalCache);

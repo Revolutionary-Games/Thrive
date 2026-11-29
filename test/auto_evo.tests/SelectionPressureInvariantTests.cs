@@ -82,8 +82,8 @@ public class SelectionPressureInvariantTests
                 // And a cold cache must reproduce the same value
                 var coldCache = SimulationCacheTestFixtures.CreateCache();
                 var cold = pressure.Score(species, patch, coldCache);
-                if (Math.Abs(cold - score) > EPSILON)
-                    failures.Add($"{pressureName}: cold cache score differs {score} -> {cold}");
+                if (!float.IsFinite(cold) || Math.Abs(cold - score) > EPSILON)
+                    failures.Add($"{pressureName}: cold cache score differs or is not finite {score} -> {cold}");
 
                 var energy = pressure.GetEnergy(patch);
                 if (!float.IsFinite(energy))

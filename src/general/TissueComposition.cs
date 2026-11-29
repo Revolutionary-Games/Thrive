@@ -19,13 +19,16 @@ using System.Numerics;
 /// </remarks>
 public class TissueComposition
 {
-    private TissueComposition(int tissueCount, int cellTypeCount, int tissueBlockCount,
-        CellFunctionalRole coveredRoles, IReadOnlyDictionary<CellFunctionalRole, int> tissuesPerRole)
+    private TissueComposition(int tissueCount, int cellTypeCount, int contributingCellTypeCount,
+        int tissueBlockCount, CellFunctionalRole coveredRoles, CellFunctionalRole dividedRoles,
+        IReadOnlyDictionary<CellFunctionalRole, int> tissuesPerRole)
     {
         TissueCount = tissueCount;
         CellTypeCount = cellTypeCount;
+        ContributingCellTypeCount = contributingCellTypeCount;
         TissueBlockCount = tissueBlockCount;
         CoveredRoles = coveredRoles;
+        DividedRoles = dividedRoles;
         TissuesPerRole = tissuesPerRole;
     }
 
@@ -38,6 +41,12 @@ public class TissueComposition
     ///   Number of distinct cell types used by the body plan.
     /// </summary>
     public int CellTypeCount { get; }
+
+    /// <summary>
+    ///   Number of distinct cell types that actually contribute at least one functional role. A cell type that only
+    ///   exists as a plain cytoplasm filler does not count as a specialised tissue.
+    /// </summary>
+    public int ContributingCellTypeCount { get; }
 
     /// <summary>
     ///   Number of contiguous tissue blocks. A block is a connected group of touching tissue units of the same cell
@@ -61,27 +70,39 @@ public class TissueComposition
     public int MovementTissueCount => TissuesPerRole[CellFunctionalRole.Movement];
 
     /// <summary>
+    ///   Roles that are covered by only some of the contributing cell types. These are the roles that actually
+    ///   require a division of labour, as opposed to a role every cell type already covers.
+    /// </summary>
+    public CellFunctionalRole DividedRoles { get; }
+
+    /// <summary>
     ///   Number of distinct functional roles covered by the body plan.
     /// </summary>
     public int RoleCount => BitOperations.PopCount((uint)CoveredRoles);
 
     /// <summary>
-    ///   True when the body plan is made of at least two cell types, which is the minimum for division of labour.
+    ///   Number of roles that are covered by only a subset of the contributing cell types.
     /// </summary>
-    public bool HasDivisionOfLabour => CellTypeCount >= 2;
+    public int DividedRoleCount => BitOperations.PopCount((uint)DividedRoles);
 
     /// <summary>
-    ///   Builds the composition of a multicellular species from its gameplay cells.
+    ///   True when at least one role is actually distributed between contributing cell types, rather than one type
+    ///   covering every role by itself.
+    /// </summary>
+    public bool HasDivisionOfLabour => DividedRoleCount > 0;
+
+    /// <summary>
+    ///   Builds a composition from the editor body plan of a multicellular species. Editor cells are the single
+    ///   authoring hexes of the body plan, so adjacency is counted there instead of expanding each cell template's
+    ///   gameplay organelles. Expanding templates mixed the two coordinate systems and could connect cells through
+    ///   a footprint that the editor does not treat as part of the cell.
     /// </summary>
     public static TissueComposition FromMulticellular(MulticellularSpecies species)
     {
         var cells = species.EditorCells;
-        var cellTypes = new List<IReadOnlyCellDefinition>(cells.Count);
-        var cellTypeList = new List<CellType>(cells.Count);
-        var occupiedHexes = new List<HashSet<Hex>>(cells.Count);
-        var temporaryStorage = new List<Hex>();
-
-        var hexOwners = new Dictionary<Hex, int>();
+        var cellTypes = new List<CellType>(cells.Count);
+        var positions = new List<Hex>(cells.Count);
+        var owners = new Dictionary<Hex, int>(cells.Count);
 
         foreach (var cell in cells)
         {
@@ -91,29 +112,15 @@ public class TissueComposition
             if (template.CellType is not CellType cellType)
                 continue;
 
+            var index = cellTypes.Count;
             cellTypes.Add(cellType);
-            cellTypeList.Add(cellType);
-
-            CellLayout<CellTemplate>.GetHexComponentPositionsFor(template, temporaryStorage);
-            var occupied = new HashSet<Hex>();
-
-            foreach (var localHex in temporaryStorage)
-                occupied.Add(localHex + cell.Position);
-
-            foreach (var occupiedHex in occupied)
-                hexOwners.TryAdd(occupiedHex, occupiedHexes.Count);
-
-            occupiedHexes.Add(occupied);
+            positions.Add(cell.Position);
+            owners[cell.Position] = index;
         }
 
-        return FromCellTypes(cellTypes,
-            CountBlocks(cellTypeList, occupiedHexes, hexOwners));
+        return FromCellTypes(cellTypes, CountBlocks(cellTypes, positions, owners));
     }
 
-    /// <summary>
-    ///   Counts connected blocks of cells that share the same cell type. Cells of the same type that only touch through
-    ///   a different cell type are separate blocks.
-    /// </summary>
     /// <summary>
     ///   Builds the composition of a macroscopic species from its placed metaballs.
     /// </summary>
@@ -143,29 +150,62 @@ public class TissueComposition
     public static TissueComposition FromCellTypes(IReadOnlyList<IReadOnlyCellDefinition> tissueCellTypes,
         int tissueBlockCount)
     {
-        var distinctTypes = new HashSet<IReadOnlyCellDefinition>(ReferenceEqualityComparer.Instance);
+        var typeIndices = new Dictionary<IReadOnlyCellDefinition, int>(ReferenceEqualityComparer.Instance);
+        var rolesByType = new List<CellFunctionalRole>();
         var roles = CellFunctionalRole.None;
         var tissuesPerRole = new Dictionary<CellFunctionalRole, int>();
 
         foreach (var cellType in tissueCellTypes)
         {
-            var typeRoles = CellFunctionalRoleCalculator.GetTissueRoles(cellType);
-            roles |= typeRoles;
+            var typeIndex = typeIndices.Count;
 
-            foreach (var role in CellFunctionalRoleCalculator.Split(typeRoles))
+            if (!typeIndices.TryGetValue(cellType, out var existing))
+            {
+                typeIndices[cellType] = typeIndex;
+                var typeRoles = CellFunctionalRoleCalculator.GetTissueRoles(cellType);
+                rolesByType.Add(typeRoles);
+                roles |= typeRoles;
+            }
+            else
+            {
+                typeIndex = existing;
+            }
+
+            // Multiplicity is kept: two tissue units of the same cell type count as two tissues for that role, while
+            // the role itself is only classified once per distinct cell type.
+            foreach (var role in CellFunctionalRoleCalculator.Split(rolesByType[typeIndex]))
             {
                 tissuesPerRole.TryGetValue(role, out var current);
                 tissuesPerRole[role] = current + 1;
             }
-
-            distinctTypes.Add(cellType);
         }
 
         foreach (var role in CellFunctionalRoleCalculator.AllRoles)
             tissuesPerRole.TryAdd(role, 0);
 
-        return new TissueComposition(tissueCellTypes.Count, distinctTypes.Count, tissueBlockCount, roles,
-            tissuesPerRole);
+        var contributingTypes = 0;
+        foreach (var typeRoles in rolesByType)
+        {
+            if (typeRoles != CellFunctionalRole.None)
+                ++contributingTypes;
+        }
+
+        var dividedRoles = CellFunctionalRole.None;
+        foreach (var role in CellFunctionalRoleCalculator.AllRoles)
+        {
+            var coveringTypes = 0;
+            foreach (var typeRoles in rolesByType)
+            {
+                if ((typeRoles & role) != 0)
+                    ++coveringTypes;
+            }
+
+            if (coveringTypes > 0 && coveringTypes < contributingTypes)
+                dividedRoles |= role;
+        }
+
+        return new TissueComposition(tissueCellTypes.Count, typeIndices.Count, contributingTypes, tissueBlockCount,
+            roles, dividedRoles, tissuesPerRole);
     }
 
     public override string ToString()
@@ -174,11 +214,12 @@ public class TissueComposition
             $"roles: {RoleCount}";
     }
 
-    private static int CountBlocks(IReadOnlyList<CellType> cellTypes, IReadOnlyList<HashSet<Hex>> occupiedHexes,
-        IReadOnlyDictionary<Hex, int> hexOwners)
+    private static int CountBlocks(IReadOnlyList<CellType> cellTypes, IReadOnlyList<Hex> positions,
+        IReadOnlyDictionary<Hex, int> owners)
     {
         var blocks = 0;
         var visited = new bool[cellTypes.Count];
+        var queue = new Queue<int>();
 
         for (var i = 0; i < cellTypes.Count; ++i)
         {
@@ -187,30 +228,24 @@ public class TissueComposition
 
             ++blocks;
             visited[i] = true;
-            var queue = new Queue<int>();
+            queue.Clear();
             queue.Enqueue(i);
 
             while (queue.Count > 0)
             {
                 var current = queue.Dequeue();
 
-                foreach (var hex in occupiedHexes[current])
+                foreach (var offset in Hex.HexNeighbourOffset.Values)
                 {
-                    foreach (var offset in Hex.HexNeighbourOffset.Values)
+                    var neighbourHex = positions[current] + offset;
+
+                    if (!owners.TryGetValue(neighbourHex, out var neighbourIndex) || visited[neighbourIndex])
+                        continue;
+
+                    if (ReferenceEquals(cellTypes[neighbourIndex], cellTypes[current]))
                     {
-                        var neighbour = hex + offset;
-
-                        if (!hexOwners.TryGetValue(neighbour, out var neighbourIndex) ||
-                            visited[neighbourIndex] || neighbourIndex >= cellTypes.Count)
-                        {
-                            continue;
-                        }
-
-                        if (ReferenceEquals(cellTypes[neighbourIndex], cellTypes[current]))
-                        {
-                            visited[neighbourIndex] = true;
-                            queue.Enqueue(neighbourIndex);
-                        }
+                        visited[neighbourIndex] = true;
+                        queue.Enqueue(neighbourIndex);
                     }
                 }
             }

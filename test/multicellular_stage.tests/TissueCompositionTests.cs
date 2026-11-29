@@ -18,6 +18,7 @@ public class TissueCompositionTests
         AssertThat(RolesOf("flagellum")).IsEqual(CellFunctionalRole.Movement);
         AssertThat(RolesOf("cilia")).IsEqual(CellFunctionalRole.Movement);
         AssertThat(RolesOf("pilus")).IsEqual(CellFunctionalRole.Defense);
+        AssertThat(RolesOf("actomyosin")).IsEqual(CellFunctionalRole.Movement);
 
         // The toxin vacuole also holds compounds, so it covers defense and storage at the same time
         AssertThat(RolesOf("oxytoxy")).IsEqual(CellFunctionalRole.Defense | CellFunctionalRole.Storage);
@@ -145,6 +146,40 @@ public class TissueCompositionTests
 
         AssertThat(composition.TissueCount).IsEqual(3);
         AssertThat(composition.TissueBlockCount).IsEqual(3);
+    }
+
+    [TestCase]
+    public void TissueBlocksStaySeparateForMultiHexCells()
+    {
+        // Editor adjacency is the body-plan topology. A multi-hex cell type must not merge with a distant copy just
+        // because its gameplay footprint is larger than the single editor hex it occupies.
+        var multi = CreateCellType("Multi", "flagellum", "pilus");
+        var other = CreateCellType("Other", "flagellum");
+
+        var species = SimulationCacheTestFixtures.CreateMulticellular(4103, "tissue",
+            (multi, new Hex(0, 0)), (other, new Hex(Footprint(multi), 0)),
+            (multi, new Hex(Footprint(multi) + 1, 0)));
+
+        var composition = TissueComposition.FromMulticellular(species);
+
+        AssertThat(composition.TissueBlockCount).IsEqual(3);
+    }
+
+    [TestCase]
+    public void FromCellTypes_AllPurposeTypeWithPlainFillerHasNoDividedRoles()
+    {
+        var allInOne = CreateCellType("AllInOne", "flagellum", "pilus", "chemoreceptor");
+        var filler = CreateCellType("Filler", "cytoplasm");
+
+        // This is a role-classification test, not a playable body: a cytoplasm-only cell has no gameplay hex. It
+        // still must not make an all-purpose cell type look like a differentiated body plan.
+        var composition = TissueComposition.FromCellTypes(
+            new List<IReadOnlyCellDefinition> { allInOne, filler }, 2);
+
+        AssertThat(composition.CellTypeCount).IsEqual(2);
+        AssertThat(composition.ContributingCellTypeCount).IsEqual(1);
+        AssertThat(composition.DividedRoleCount).IsEqual(0);
+        AssertThat(composition.HasDivisionOfLabour).IsFalse();
     }
 
     [TestCase]

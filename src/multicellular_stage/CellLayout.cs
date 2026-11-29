@@ -69,35 +69,6 @@ public class CellLayout<T> : HexLayout<T>, IReadOnlyCellLayout<T>, IArchivable
         writer.WriteObject((IArchivable)obj);
     }
 
-    /// <summary>
-    ///   Calculates the hex components of a cell without needing an actual layout instance. This is useful for
-    ///   auto-evo clones that intentionally have no gameplay layout.
-    /// </summary>
-    /// <param name="hex">The cell to calculate the hex components for</param>
-    /// <param name="result">Where to store the resulting hexes</param>
-    public static void GetHexComponentPositionsFor(T hex, List<Hex> result)
-    {
-        result.Clear();
-
-        var organellesInternal = hex.ModifiableOrganelles.Organelles;
-        int organelleCount = organellesInternal.Count;
-
-        for (int i = 0; i < organelleCount; ++i)
-        {
-            var organelle = organellesInternal[i];
-
-            var organelleHexes = organelle.Definition.GetRotatedHexes(organelle.Orientation);
-            int hexCount = organelleHexes.Count;
-
-            for (int j = 0; j < hexCount; ++j)
-            {
-                // Very important to also rotate the position by the orientation of the cell (the hex)
-                result.Add(Hex.RotateAxialNTimes(organelleHexes[j], hex.Orientation) +
-                    Hex.RotateAxialNTimes(organelle.Position, hex.Orientation));
-            }
-        }
-    }
-
     public void WriteToArchive(ISArchiveWriter writer)
     {
         writer.WriteObject(ExistingHexes);
@@ -196,6 +167,24 @@ public class CellLayout<T> : HexLayout<T>, IReadOnlyCellLayout<T>, IArchivable
 
     public override void GetHexComponentPositions(T hex, List<Hex> result)
     {
-        GetHexComponentPositionsFor(hex, result);
+        result.Clear();
+
+        var organellesInternal = hex.ModifiableOrganelles.Organelles;
+        int organelleCount = organellesInternal.Count;
+
+        for (int i = 0; i < organelleCount; ++i)
+        {
+            var organelle = organellesInternal[i];
+
+            var organelleHexes = organelle.Definition.GetRotatedHexes(organelle.Orientation);
+            int hexCount = organelleHexes.Count;
+
+            for (int j = 0; j < hexCount; ++j)
+            {
+                // Very important to also rotate the position by the orientation of the cell (the hex)
+                result.Add(Hex.RotateAxialNTimes(organelleHexes[j], hex.Orientation) +
+                    Hex.RotateAxialNTimes(organelle.Position, hex.Orientation));
+            }
+        }
     }
 }

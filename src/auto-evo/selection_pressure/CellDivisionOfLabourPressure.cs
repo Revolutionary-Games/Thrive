@@ -31,7 +31,8 @@ public class CellDivisionOfLabourPressure : SelectionPressure
     public const float CELL_TYPE_BONUS = 0.25f;
 
     /// <summary>
-    ///   Score added per distinct functional role covered by the body plan.
+    ///   Score added per functional role that is actually divided between cell types, rather than covered by every
+    ///   cell type at once.
     /// </summary>
     public const float ROLE_BONUS = 0.2f;
 
@@ -56,6 +57,13 @@ public class CellDivisionOfLabourPressure : SelectionPressure
     /// </summary>
     public const float MAX_SCORE = BASELINE_SCORE + MAX_BONUSED_CELL_TYPES * CELL_TYPE_BONUS + 5 * ROLE_BONUS;
 
+    /// <summary>
+    ///   Whether this unplanned experimental pressure is inserted into the auto-evo miche tree. It is off by
+    ///   default so that normal games and existing saves do not change behaviour until the design has been accepted
+    ///   upstream. Flip this to true to opt in when testing the pressure.
+    /// </summary>
+    public static readonly bool Enabled = false;
+
     // Needed for translation extraction
     // ReSharper disable ArrangeObjectCreationWhenTypeEvident
     private static readonly LocalizedString NameString =
@@ -65,6 +73,7 @@ public class CellDivisionOfLabourPressure : SelectionPressure
 
     public CellDivisionOfLabourPressure(float weight) : base(weight, [
         new AddCellWithOrganelle(organelle => organelle.HasMovementComponent),
+        new AddCellWithOrganelle(organelle => organelle.HasActomyosinComponent),
         new AddCellWithOrganelle(organelle => organelle.HasCiliaComponent),
         new AddCellWithOrganelle(organelle => organelle.HasPilusComponent),
         new AddCellWithOrganelle(organelle => organelle.HasAgentVacuoleComponent),
@@ -113,11 +122,13 @@ public class CellDivisionOfLabourPressure : SelectionPressure
         if (composition.TissueCount < 2)
             return BASELINE_SCORE;
 
-        // Roles only count when they are split between at least two cell types, otherwise a single do-everything
-        // cell type would score as if it were a differentiated body plan
-        var roleBonus = composition.HasDivisionOfLabour ? composition.RoleCount * ROLE_BONUS : 0;
+        // Only roles that are covered by a subset of the contributing cell types count. A single do-everything
+        // cell type, or an all-purpose type paired with a plain cytoplasm filler, must not look like a division of
+        // labour just because it has more than one cell type in the body plan
+        var roleBonus = composition.DividedRoleCount * ROLE_BONUS;
 
-        var cellTypeBonus = Math.Min(composition.CellTypeCount - 1, MAX_BONUSED_CELL_TYPES) * CELL_TYPE_BONUS;
+        var cellTypeBonus = Math.Min(composition.ContributingCellTypeCount - 1, MAX_BONUSED_CELL_TYPES) *
+            CELL_TYPE_BONUS;
 
         // One contiguous block per cell type is the ideal arrangement. Every extra block means the same tissue is
         // scattered around the body, which is penalised but never below the baseline so species are not pruned out

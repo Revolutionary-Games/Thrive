@@ -62,7 +62,7 @@ public static class CellFunctionalRoleCalculator
         // Myofibril is the macroscopic muscle tissue, it must count as movement just like a flagellum does, otherwise
         // the locomotion classification and the muscle tissue checks disagree about the same body
         if (definition.HasMovementComponent || definition.HasCiliaComponent ||
-            definition.HasFeatureTag(OrganelleFeatureTag.Myofibril))
+            definition.HasActomyosinComponent || definition.HasFeatureTag(OrganelleFeatureTag.Myofibril))
         {
             roles |= CellFunctionalRole.Movement;
         }
