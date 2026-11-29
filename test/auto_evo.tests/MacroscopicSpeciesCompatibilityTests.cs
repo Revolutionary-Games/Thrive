@@ -113,50 +113,37 @@ public class MacroscopicSpeciesCompatibilityTests
         fixture.Patch.AddSpecies(fixture.Multicellular, TestPopulation);
         var cache = fixture.World.AutoEvoGlobalCache;
         var generateMiche = new GenerateMiche(fixture.Patch, new SimulationCache(fixture.WorldSettings), cache);
-        var previous = CellDivisionOfLabourPressure.Enabled;
 
-        try
+        var disabledTree = generateMiche.GenerateMicheTree(cache, false);
+        AssertThat(FindMiche(disabledTree, cache.CellDivisionOfLabourPressure)).IsNull();
+
+        var disabledEnergy = FindMiche(disabledTree, cache.EnergyConsumptionPressure)!;
+        var disabledTolerance = FindMiche(disabledTree, cache.EnvironmentalTolerancesPressure)!;
+
+        AssertThat(disabledTolerance.Parent).IsSame(disabledEnergy);
+        AssertThat(disabledEnergy.Children.Count).IsEqual(1);
+
+        var enabledTree = generateMiche.GenerateMicheTree(cache, true);
+        var enabledEnergy = FindMiche(enabledTree, cache.EnergyConsumptionPressure)!;
+        var enabledTolerance = FindMiche(enabledTree, cache.EnvironmentalTolerancesPressure)!;
+        var division = FindMiche(enabledTree, cache.CellDivisionOfLabourPressure)!;
+
+        AssertThat(division.Parent).IsSame(enabledEnergy);
+        AssertThat(enabledTolerance.Parent).IsSame(division);
+        AssertThat(enabledEnergy.Children.Count).IsEqual(1);
+        AssertThat(division.Children.Count).IsEqual(1);
+
+        var phosphate = FindMiche(enabledTree, cache.PhosphatePressure)!;
+        AssertThat(phosphate.Parent).IsSame(enabledTolerance);
+
+        var predationMiches = new List<Miche>();
+        CollectPredationMiches(enabledTree, predationMiches);
+        AssertThat(predationMiches.Count).IsGreater(0);
+
+        foreach (var predationMiche in predationMiches)
         {
-            CellDivisionOfLabourPressure.Enabled = false;
-
-            var disabledTree = generateMiche.GenerateMicheTree(cache);
-            AssertThat(FindMiche(disabledTree, cache.CellDivisionOfLabourPressure)).IsNull();
-
-            var disabledEnergy = FindMiche(disabledTree, cache.EnergyConsumptionPressure)!;
-            var disabledTolerance = FindMiche(disabledTree, cache.EnvironmentalTolerancesPressure)!;
-
-            AssertThat(disabledTolerance.Parent).IsSame(disabledEnergy);
-            AssertThat(disabledEnergy.Children.Count).IsEqual(1);
-
-            CellDivisionOfLabourPressure.Enabled = true;
-
-            var enabledTree = generateMiche.GenerateMicheTree(cache);
-            var enabledEnergy = FindMiche(enabledTree, cache.EnergyConsumptionPressure)!;
-            var enabledTolerance = FindMiche(enabledTree, cache.EnvironmentalTolerancesPressure)!;
-            var division = FindMiche(enabledTree, cache.CellDivisionOfLabourPressure)!;
-
-            AssertThat(division).IsNotNull();
-            AssertThat(division.Parent).IsSame(enabledEnergy);
-            AssertThat(enabledTolerance.Parent).IsSame(division);
-            AssertThat(enabledEnergy.Children.Count).IsEqual(1);
-            AssertThat(division.Children.Count).IsEqual(1);
-
-            var phosphate = FindMiche(enabledTree, cache.PhosphatePressure)!;
-            AssertThat(phosphate.Parent).IsSame(enabledTolerance);
-
-            var predationMiches = new List<Miche>();
-            CollectPredationMiches(enabledTree, predationMiches);
-            AssertThat(predationMiches.Count).IsGreater(0);
-
-            foreach (var predationMiche in predationMiches)
-            {
-                var traversal = predationMiche.BackTraversal(new List<Miche>());
-                AssertThat(traversal.Any(miche => ReferenceEquals(miche, division))).IsTrue();
-            }
-        }
-        finally
-        {
-            CellDivisionOfLabourPressure.Enabled = previous;
+            var traversal = predationMiche.BackTraversal(new List<Miche>());
+            AssertThat(traversal.Any(miche => ReferenceEquals(miche, division))).IsTrue();
         }
     }
 

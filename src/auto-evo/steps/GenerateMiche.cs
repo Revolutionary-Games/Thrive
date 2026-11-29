@@ -30,6 +30,15 @@ public class GenerateMiche : IRunStep
 
     public Miche GenerateMicheTree(AutoEvoGlobalCache globalCache)
     {
+        return GenerateMicheTree(globalCache, CellDivisionOfLabourPressure.Enabled);
+    }
+
+    /// <summary>
+    ///   Builds the miche tree with an explicit choice for the experimental division of labour node. Kept separate
+    ///   so tests can verify both tree shapes without mutating global state.
+    /// </summary>
+    public Miche GenerateMicheTree(AutoEvoGlobalCache globalCache, bool includeDivisionOfLabour)
+    {
         var rootMiche = new Miche(globalCache.RootPressure);
         var metabolicStabilityMiche = new Miche(globalCache.MetabolicStabilityPressure);
         var avoidPredationMiche = new Miche(globalCache.GeneralAvoidPredationSelectionPressure);
@@ -47,7 +56,7 @@ public class GenerateMiche : IRunStep
         // more effectively. It therefore belongs above every energy branch, including predation and the autotrophic
         // branches, not on a zero-energy sibling of the root. Otherwise its score never reaches a food leaf and
         // cannot support a population. The pressure is off by default until its design is accepted upstream.
-        if (CellDivisionOfLabourPressure.Enabled)
+        if (includeDivisionOfLabour)
         {
             var divisionOfLabourMiche = new Miche(globalCache.CellDivisionOfLabourPressure);
             energyConsumptionMiche.AddChild(divisionOfLabourMiche);
