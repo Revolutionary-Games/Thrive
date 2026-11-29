@@ -190,6 +190,24 @@ public class TissueCompositionTests
     }
 
     [TestCase]
+    public void ManualLayoutPredictionFallsBackToEditorCellsWhenGameplayLayoutIsEmpty()
+    {
+        var mover = CreateCellType("Mover", "flagellum");
+        var defender = CreateCellType("Defender", "pilus");
+        var species = SimulationCacheTestFixtures.CreateMulticellular(4109, "tissue",
+            (mover, new Hex(0, 0)), (defender, new Hex(1, 0)));
+        species.UsesManualPlayerLayout = true;
+
+        // The editor prediction species has the manual flag but only editor cells populated
+        species.ModifiableGameplayCells.Clear();
+
+        var composition = TissueComposition.FromMulticellular(species);
+        AssertThat(composition.TissueCount).IsEqual(2);
+        AssertThat(composition.CellTypeCount).IsEqual(2);
+        AssertThat(composition.HasDivisionOfLabour).IsTrue();
+    }
+
+    [TestCase]
     public void ManualPlayerLayoutExpandsMultiHexFootprintsWhenCountingBlocks()
     {
         var multi = CreateCellType("Multi", "flagellum", "pilus");

@@ -106,7 +106,7 @@ public class TissueComposition
         var owners = new Dictionary<Hex, int>();
         List<CellTemplate>? manualCells = null;
 
-        if (species.UsesManualPlayerLayout)
+        if (species.UsesManualPlayerLayout && species.ModifiableGameplayCells is { Count: > 0 })
         {
             manualCells = new List<CellTemplate>();
 
