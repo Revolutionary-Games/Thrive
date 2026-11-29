@@ -22,15 +22,17 @@ public class TissueCompositionTests
         AssertThat(RolesOf("bindingAgent")).IsEqual(CellFunctionalRole.None);
         AssertThat(RolesOf("nucleus")).IsEqual(CellFunctionalRole.None);
         AssertThat(RolesOf("slimeJet") & CellFunctionalRole.Defense).IsEqual(CellFunctionalRole.Defense);
-
-        // The toxin vacuole also holds compounds, so it covers defense and storage at the same time
-        AssertThat(RolesOf("oxytoxy")).IsEqual(CellFunctionalRole.Defense | CellFunctionalRole.Storage);
         AssertThat(RolesOf("chemoreceptor")).IsEqual(CellFunctionalRole.Sensing);
-        AssertThat(RolesOf("vacuole")).IsEqual(CellFunctionalRole.Storage);
 
-        // The chromatophore also stores the glucose it makes, so it covers storage and photosynthesis
-        AssertThat(RolesOf("chromatophore")).IsEqual(CellFunctionalRole.Photosynthesis |
-            CellFunctionalRole.Storage);
+        // Axons drive colony propulsion through axonPower, so they are functional movement tissue
+        AssertThat(RolesOf("axon")).IsEqual(CellFunctionalRole.Movement);
+
+        // Only the dedicated storage organelle counts. Incidental capacity on metabolic organelles must not make
+        // every mitochondrion or chromatophore look like a storage tissue.
+        AssertThat(RolesOf("vacuole")).IsEqual(CellFunctionalRole.Storage);
+        AssertThat(RolesOf("mitochondrion")).IsEqual(CellFunctionalRole.None);
+        AssertThat(RolesOf("chromatophore")).IsEqual(CellFunctionalRole.Photosynthesis);
+        AssertThat(RolesOf("oxytoxy")).IsEqual(CellFunctionalRole.Defense);
     }
 
     [TestCase]

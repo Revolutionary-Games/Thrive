@@ -25,6 +25,13 @@ public static class CellFunctionalRoleCalculator
     public const string NucleusOrganelle = "nucleus";
 
     /// <summary>
+    ///   Storage capacity that counts as a dedicated storage tissue. Shared metabolic organelles carry a small
+    ///   incidental amount of storage; counting that would make almost every cell type look like a storage
+    ///   specialist and hide real division of labour.
+    /// </summary>
+    public const float DedicatedStorageCapacity = 2.0f;
+
+    /// <summary>
     ///   All roles in a stable order for iteration and display purposes.
     /// </summary>
     public static readonly CellFunctionalRole[] AllRoles =
@@ -74,7 +81,8 @@ public static class CellFunctionalRoleCalculator
         // Myofibril is the macroscopic muscle tissue, it must count as movement just like a flagellum does, otherwise
         // the locomotion classification and the muscle tissue checks disagree about the same body
         if (definition.HasMovementComponent || definition.HasCiliaComponent ||
-            definition.HasActomyosinComponent || definition.HasFeatureTag(OrganelleFeatureTag.Myofibril))
+            definition.HasActomyosinComponent || definition.HasFeatureTag(OrganelleFeatureTag.Myofibril) ||
+            definition.HasFeatureTag(OrganelleFeatureTag.Axon))
         {
             roles |= CellFunctionalRole.Movement;
         }
@@ -88,13 +96,23 @@ public static class CellFunctionalRoleCalculator
         if (definition.HasChemoreceptorComponent)
             roles |= CellFunctionalRole.Sensing;
 
-        if (definition.Components.Storage != null)
+        if (IsDedicatedStorage(definition))
             roles |= CellFunctionalRole.Storage;
 
         if (UsesSunlight(definition))
             roles |= CellFunctionalRole.Photosynthesis;
 
         return roles;
+    }
+
+    /// <summary>
+    ///   Whether this organelle's storage is a primary specialisation rather than incidental capacity used by its
+    ///   metabolism. The vacuole is the dedicated storage organelle; metabolic organelles stay well below the limit.
+    /// </summary>
+    public static bool IsDedicatedStorage(OrganelleDefinition definition)
+    {
+        var storage = definition.Components.Storage;
+        return storage != null && storage.Capacity >= DedicatedStorageCapacity;
     }
 
     /// <summary>

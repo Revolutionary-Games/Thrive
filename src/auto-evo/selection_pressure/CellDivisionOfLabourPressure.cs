@@ -79,8 +79,8 @@ public class CellDivisionOfLabourPressure : SelectionPressure
         new AddCellWithOrganelle(organelle => organelle.HasAgentVacuoleComponent),
         new AddCellWithOrganelle(organelle => organelle.HasSlimeJetComponent),
         new AddCellWithOrganelle(organelle => organelle.HasChemoreceptorComponent),
-        new AddCellWithOrganelle(organelle => organelle.HasComponentFactory<StorageComponentFactory>()),
-        AddCellWithOrganelle.ThatCreateCompound(Compound.Glucose),
+        new AddCellWithOrganelle(CellFunctionalRoleCalculator.IsDedicatedStorage),
+        new AddCellWithOrganelle(CellFunctionalRoleCalculator.UsesSunlight),
     ])
     {
     }
