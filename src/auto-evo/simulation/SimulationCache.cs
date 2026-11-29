@@ -295,7 +295,7 @@ public class SimulationCache
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             cached = CellBodyPlanInternalCalculations.CalculateSpeed(multicellularSpecies.ModifiableEditorCells,
-                true, multicellularSpecies.ModifiableCellTypes.Count);
+                true, multicellularSpecies.CellTypes.Count);
         }
         else
         {
