@@ -1203,7 +1203,7 @@ public class GameWorld : IArchivable
             WorldGenerationSettings.CompoundLevel.Average => 1.0f,
             WorldGenerationSettings.CompoundLevel.High => 1.5f,
             WorldGenerationSettings.CompoundLevel.VeryHigh => 3.0f,
-            _ => throw new ArgumentOutOfRangeException($"Not expected compound level: {level}"),
+            _ => throw new ArgumentOutOfRangeException($"Unexpected compound level option: {level}"),
         };
 
         modifier = 1.0f + (modifier - 1.0f) * effect switch
@@ -1211,7 +1211,7 @@ public class GameWorld : IArchivable
             WorldGenerationSettings.CompoundLevelEffectOnEvents.None => 0.0f,
             WorldGenerationSettings.CompoundLevelEffectOnEvents.Medium => 0.5f,
             WorldGenerationSettings.CompoundLevelEffectOnEvents.Full => 1.0f,
-            _ => throw new ArgumentOutOfRangeException($"Not expected compound level effect level: {effect}"),
+            _ => throw new ArgumentOutOfRangeException($"Unexpected compound level effect option: {effect}"),
         };
 
         eventCompoundModifiers.Add(compound, modifier);
