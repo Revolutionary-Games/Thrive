@@ -647,7 +647,12 @@ public partial class CreditsScroll : Control
 
     private int CreateTeamNameList(int offset, string team, IEnumerable<string> people, int columns = 1)
     {
-        var teamNameLabel = CreateDynamicPart(offset, GetTranslatedHeading(team), TeamNameFont);
+        return CreateNamesWithHeading(offset, GetTranslatedHeading(team), people, columns);
+    }
+
+    private int CreateNamesWithHeading(int offset, string heading, IEnumerable<string> people, int columns)
+    {
+        var teamNameLabel = CreateDynamicPart(offset, heading, TeamNameFont);
         offset += (int)teamNameLabel.Height + OffsetAfterTeamName;
 
         // Combine the names to a single list for probably more efficiency
@@ -703,17 +708,8 @@ public partial class CreditsScroll : Control
         if (leads.Count < 1)
             return offset;
 
-        var teamNameLabel = CreateDynamicPart(offset,
-            (leads.Count > 1 ? leadHeadingPlural : leadHeading).ToString(), TeamNameFont);
-        offset += (int)teamNameLabel.Height + OffsetAfterTeamName;
-
-        // Combine the names to a single list for probably more efficiency
-        // If past team leads need to be marked might need to use rich text label or some other approach there.
-        // And this method might need to be split into separate implementations as not all places would need that.
-        var memberLabel = CreateDynamicPart(offset, string.Join("\n", leads));
-        offset += (int)memberLabel.Height + ExtraOffsetAfterTeam;
-
-        return offset;
+        var heading = leads.Count > 1 ? leadHeadingPlural : leadHeading;
+        return CreateNamesWithHeading(offset, heading.ToString(), leads, 1);
     }
 
     private void UpdateStaticItemPositions()
