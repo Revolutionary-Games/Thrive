@@ -195,6 +195,25 @@ public class CellDivisionOfLabourPressureTests
             CellDivisionOfLabourPressure.BASELINE_SCORE), 0.0f);
     }
 
+    /// <summary>
+    ///   Auto-evo mutation candidates are cloned with editor cells only and have no gameplay layout until
+    ///   FinalApply. Scoring such a candidate must not throw or depend on ModifiableGameplayCells.
+    /// </summary>
+    [TestCase]
+    public void AutoEvoEditorOnlyCloneIsScoredWithoutGameplayLayout()
+    {
+        var mover = CreateCellType("Mover", "flagellum");
+        var defender = CreateCellType("Defender", "pilus");
+        var species = SimulationCacheTestFixtures.CreateMulticellular(4104, "labour",
+            (mover, new Hex(0, 0)), (defender, new Hex(1, 0)));
+
+        var clone = species.Clone(true, false);
+        var score = Score(clone);
+
+        AssertThat(score).IsGreater(CellDivisionOfLabourPressure.BASELINE_SCORE);
+        AssertThat(score).IsLess(CellDivisionOfLabourPressure.MAX_SCORE + EPSILON);
+    }
+
     private static AutoEvoGlobalCache CreateGlobalCache()
     {
         return new AutoEvoGlobalCache(new WorldGenerationSettings { Seed = 3 });
