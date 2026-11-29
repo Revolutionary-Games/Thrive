@@ -122,8 +122,8 @@ public class MacroscopicSpeciesCompatibilityTests
             var disabledTree = generateMiche.GenerateMicheTree(cache);
             AssertThat(FindMiche(disabledTree, cache.CellDivisionOfLabourPressure)).IsNull();
 
-            var disabledEnergy = FindMiche(disabledTree, cache.EnergyConsumptionPressure);
-            var disabledTolerance = FindMiche(disabledTree, cache.EnvironmentalTolerancesPressure);
+            var disabledEnergy = FindMiche(disabledTree, cache.EnergyConsumptionPressure)!;
+            var disabledTolerance = FindMiche(disabledTree, cache.EnvironmentalTolerancesPressure)!;
 
             AssertThat(disabledTolerance.Parent).IsSame(disabledEnergy);
             AssertThat(disabledEnergy.Children.Count).IsEqual(1);
@@ -131,9 +131,9 @@ public class MacroscopicSpeciesCompatibilityTests
             CellDivisionOfLabourPressure.Enabled = true;
 
             var enabledTree = generateMiche.GenerateMicheTree(cache);
-            var enabledEnergy = FindMiche(enabledTree, cache.EnergyConsumptionPressure);
-            var enabledTolerance = FindMiche(enabledTree, cache.EnvironmentalTolerancesPressure);
-            var division = FindMiche(enabledTree, cache.CellDivisionOfLabourPressure);
+            var enabledEnergy = FindMiche(enabledTree, cache.EnergyConsumptionPressure)!;
+            var enabledTolerance = FindMiche(enabledTree, cache.EnvironmentalTolerancesPressure)!;
+            var division = FindMiche(enabledTree, cache.CellDivisionOfLabourPressure)!;
 
             AssertThat(division).IsNotNull();
             AssertThat(division.Parent).IsSame(enabledEnergy);
@@ -141,7 +141,7 @@ public class MacroscopicSpeciesCompatibilityTests
             AssertThat(enabledEnergy.Children.Count).IsEqual(1);
             AssertThat(division.Children.Count).IsEqual(1);
 
-            var phosphate = FindMiche(enabledTree, cache.PhosphatePressure);
+            var phosphate = FindMiche(enabledTree, cache.PhosphatePressure)!;
             AssertThat(phosphate.Parent).IsSame(enabledTolerance);
 
             var predationMiches = new List<Miche>();
@@ -247,7 +247,7 @@ public class MacroscopicSpeciesCompatibilityTests
         AssertThat(miche.Occupant).IsSame(species);
     }
 
-    private static Miche FindMiche(Miche root, SelectionPressure pressure)
+    private static Miche? FindMiche(Miche root, SelectionPressure pressure)
     {
         if (ReferenceEquals(root.Pressure, pressure))
             return root;
@@ -260,7 +260,7 @@ public class MacroscopicSpeciesCompatibilityTests
                 return found;
         }
 
-        return null!;
+        return null;
     }
 
     private static void CollectPredationMiches(Miche miche, List<Miche> result)
