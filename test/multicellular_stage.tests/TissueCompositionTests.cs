@@ -19,6 +19,8 @@ public class TissueCompositionTests
         AssertThat(RolesOf("cilia")).IsEqual(CellFunctionalRole.Movement);
         AssertThat(RolesOf("pilus")).IsEqual(CellFunctionalRole.Defense);
         AssertThat(RolesOf("actomyosin")).IsEqual(CellFunctionalRole.Movement);
+        AssertThat(RolesOf("bindingAgent")).IsEqual(CellFunctionalRole.None);
+        AssertThat(RolesOf("slimeJet") & CellFunctionalRole.Defense).IsEqual(CellFunctionalRole.Defense);
 
         // The toxin vacuole also holds compounds, so it covers defense and storage at the same time
         AssertThat(RolesOf("oxytoxy")).IsEqual(CellFunctionalRole.Defense | CellFunctionalRole.Storage);

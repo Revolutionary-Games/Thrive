@@ -13,6 +13,12 @@ public static class CellFunctionalRoleCalculator
     public const string BaseCellOrganelle = "cytoplasm";
 
     /// <summary>
+    ///   Internal name of the mandatory multicellular binding agent. Like cytoplasm it is base cell material, and
+    ///   its storage component must not make every cell type look like a storage tissue.
+    /// </summary>
+    public const string BindingAgentOrganelle = "bindingAgent";
+
+    /// <summary>
     ///   All roles in a stable order for iteration and display purposes.
     /// </summary>
     public static readonly CellFunctionalRole[] AllRoles =
@@ -56,7 +62,7 @@ public static class CellFunctionalRoleCalculator
         // Cytoplasm is the base cell material every cell has, including its small amount of storage. Counting it would
         // make every cell look like it has a storage tissue and hide the difference between plain cells and cells
         // that actually specialise in storing compounds
-        if (definition.InternalName == BaseCellOrganelle)
+        if (definition.InternalName is BaseCellOrganelle or BindingAgentOrganelle)
             return roles;
 
         // Myofibril is the macroscopic muscle tissue, it must count as movement just like a flagellum does, otherwise
@@ -67,8 +73,11 @@ public static class CellFunctionalRoleCalculator
             roles |= CellFunctionalRole.Movement;
         }
 
-        if (definition.HasPilusComponent || definition.HasAgentVacuoleComponent)
+        if (definition.HasPilusComponent || definition.HasAgentVacuoleComponent ||
+            definition.HasSlimeJetComponent)
+        {
             roles |= CellFunctionalRole.Defense;
+        }
 
         if (definition.HasChemoreceptorComponent)
             roles |= CellFunctionalRole.Sensing;
