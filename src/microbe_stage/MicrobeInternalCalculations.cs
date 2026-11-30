@@ -1040,12 +1040,12 @@ public static class MicrobeInternalCalculations
     }
 
     /// <summary>
-    ///   Estimates the base speed of a single-celled Auto-Evo candidate without creating its collision shape.
+    ///   Calculates a microbe species' base speed using its organelle layout and membrane properties.
     /// </summary>
-    internal static float CalculateSpeedForAutoEvo(MicrobeSpecies species)
+    internal static float CalculateSpeed(MicrobeSpecies species, bool useEstimate)
     {
         return CalculateSpeed(species.Organelles.Organelles, species.MembraneType, species.MembraneRigidity,
-            species.IsBacteria, species.CellTypeSpecializationBonus, true);
+            species.IsBacteria, species.CellTypeSpecializationBonus, useEstimate);
     }
 
     /// <summary>
