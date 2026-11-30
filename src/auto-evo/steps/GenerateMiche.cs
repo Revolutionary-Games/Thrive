@@ -30,6 +30,15 @@ public class GenerateMiche : IRunStep
 
     public Miche GenerateMicheTree(AutoEvoGlobalCache globalCache)
     {
+        return GenerateMicheTree(globalCache, CellDivisionOfLabourPressure.Enabled);
+    }
+
+    /// <summary>
+    ///   Builds the miche tree with an explicit choice for the experimental division of labour node. Kept separate
+    ///   so tests can verify both tree shapes without mutating global state.
+    /// </summary>
+    public Miche GenerateMicheTree(AutoEvoGlobalCache globalCache, bool includeDivisionOfLabour)
+    {
         var rootMiche = new Miche(globalCache.RootPressure);
         var metabolicStabilityMiche = new Miche(globalCache.MetabolicStabilityPressure);
         var avoidPredationMiche = new Miche(globalCache.GeneralAvoidPredationSelectionPressure);
@@ -39,13 +48,28 @@ public class GenerateMiche : IRunStep
         rootMiche.AddChild(metabolicStabilityMiche);
         metabolicStabilityMiche.AddChild(avoidPredationMiche);
         avoidPredationMiche.AddChild(energyConsumptionMiche);
-        energyConsumptionMiche.AddChild(environmentalToleranceMiche);
 
-        // "Autotrophic" Miches
         var phosphateMiche = new Miche(globalCache.PhosphatePressure);
         var ammoniaMiche = new Miche(globalCache.AmmoniaPressure);
 
+        // Structural pressure: division of labour is not a food source, it is a way to use existing food sources
+        // more effectively. It therefore belongs above every energy branch, including predation and the autotrophic
+        // branches, not on a zero-energy sibling of the root. Otherwise its score never reaches a food leaf and
+        // cannot support a population. The pressure is off by default until its design is accepted upstream.
+        if (includeDivisionOfLabour)
+        {
+            var divisionOfLabourMiche = new Miche(globalCache.CellDivisionOfLabourPressure);
+            energyConsumptionMiche.AddChild(divisionOfLabourMiche);
+            divisionOfLabourMiche.AddChild(environmentalToleranceMiche);
+        }
+        else
+        {
+            energyConsumptionMiche.AddChild(environmentalToleranceMiche);
+        }
+
         environmentalToleranceMiche.AddChild(phosphateMiche);
+
+        // "Autotrophic" Miches
         phosphateMiche.AddChild(ammoniaMiche);
 
         AddGlucoseBranch(ammoniaMiche, globalCache);
