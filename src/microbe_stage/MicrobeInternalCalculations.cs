@@ -300,9 +300,10 @@ public static class MicrobeInternalCalculations
     ///   but potentially also cell adjacency and axon bonuses.
     /// </param>
     /// <param name="useEstimate">
-    ///   If true, estimates mass from organelle densities and hex counts for a one-member multicellular species.
-    ///   Otherwise, uses the mass of the physical shape. Auto-Evo uses <see cref="CalculateSpeedForAutoEvo"/>
-    ///   for single-celled species to account for the layout of their organelles.
+    ///   Getting the exact mass requires a membrane outline and a collision shape. Building these for every
+    ///   Auto-Evo candidate takes too long. Set this to true to estimate mass from organelle densities and hex
+    ///   counts for a one-member multicellular species. For single-celled candidates, Auto-Evo instead calls
+    ///   <see cref="CalculateSpeedForAutoEvo"/> to account for the layout of their organelles.
     /// </param>
     /// <returns>
     ///   A single speed value taking into account both thrust and drag.
@@ -1137,6 +1138,13 @@ public static class MicrobeInternalCalculations
         return baseMovementForce + organelleThrust;
     }
 
+    /// <summary>
+    ///   Estimates the mass enclosed by the membrane. The same organelles can form a compact cell or a long, thin
+    ///   one. To account for their layout, trace the convex hull around the occupied hex centres, like stretching
+    ///   a rubber band around them. Expand it by the membrane margin to include the space beyond the outermost
+    ///   centres. With a collision shape one unit thick, its area times the volume-weighted average density gives
+    ///   the estimated mass.
+    /// </summary>
     private static float EstimateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, int hexCount, bool isBacteria)
     {
         if (hexCount == 0)
@@ -1153,7 +1161,8 @@ public static class MicrobeInternalCalculations
         }
         else if (hexCount <= 32)
         {
-            // Up to 32 connected hexes fit in 63 columns centred on the first organelle, one bit per column.
+            // For 2 to 32 hexes, scanning the columns is faster than sorting every hex centre. Up to 32 connected
+            // hexes fit in 63 column slots centred on the first organelle, so one 64-bit mask covers the whole range.
             area = CalculateMembraneAreaByColumns(organelles, hexCount, out averageDensity);
         }
         else
@@ -1168,6 +1177,10 @@ public static class MicrobeInternalCalculations
         return area * averageDensity;
     }
 
+    /// <summary>
+    ///   Traces the hull from the lowest and highest occupied hex in each column. Falls back to sorting if a
+    ///   hex lies outside the column range.
+    /// </summary>
     private static float CalculateMembraneAreaByColumns(IReadOnlyList<OrganelleTemplate> organelles, int hexCount,
         out float averageDensity)
     {
@@ -1244,6 +1257,10 @@ public static class MicrobeInternalCalculations
         return true;
     }
 
+    /// <summary>
+    ///   Sorts the occupied hex centres by column and then by row. Scanning them in both directions traces the
+    ///   lower and upper edges of the same convex hull without a limit on the column range.
+    /// </summary>
     private static float CalculateMembraneAreaBySorting(IReadOnlyList<OrganelleTemplate> organelles, int hexCount,
         out float averageDensity)
     {
