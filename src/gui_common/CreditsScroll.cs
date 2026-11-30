@@ -283,7 +283,10 @@ public partial class CreditsScroll : Control
         foreach (var pair in TeamLeads)
         {
             if (!credits.Developers.Current.TryGetValue(pair.Team, out var members))
+            {
+                GD.PrintErr($"Failed to find team {pair.Team} in current developers");
                 continue;
+            }
 
             offset = CreateTeamLeadsList(offset, pair.LeadHeading, pair.LeadHeadingPlural, FindLeadsInTeam(members));
         }
