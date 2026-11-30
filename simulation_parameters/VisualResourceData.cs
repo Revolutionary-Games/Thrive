@@ -96,8 +96,4 @@ public class VisualResourceData : IRegistryType, IResource
         // Instead, individual game states should manage scenes that must be loaded while they might instance them
         // See StageResourcesList
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

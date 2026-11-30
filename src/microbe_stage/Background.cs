@@ -48,8 +48,4 @@ public class Background : IRegistryType
         if (ParticleEffect != null)
             ParticleEffectScene = GD.Load<PackedScene>(ParticleEffect);
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

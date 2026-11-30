@@ -6,5 +6,8 @@
 public interface IStructureComponentFactory
 {
     public StructureComponent Create(PlacedStructure owningStructure);
-    public void Check(string name);
+
+    public void Check(string name)
+    {
+    }
 }

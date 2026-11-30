@@ -149,11 +149,6 @@ public partial class SpaceFleet : Node3D, IEntityWithNameLabel, IStrategicUnit
         EmitSignal(SignalName.OnSelected, this);
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     /// <summary>
     ///   Sets the content of this fleet to the given ship(s)
     /// </summary>

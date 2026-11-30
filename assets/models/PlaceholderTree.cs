@@ -84,11 +84,6 @@ public partial class PlaceholderTree : StaticBody3D, IInteractableEntity, IHarve
         return false;
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     public EquipmentCategory? CheckRequiredTool(ICollection<EquipmentCategory> availableTools)
     {
         if (!availableTools.Contains(EquipmentCategory.Axe))
