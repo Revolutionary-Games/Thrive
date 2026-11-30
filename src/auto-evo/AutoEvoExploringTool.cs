@@ -708,9 +708,11 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
         micheDetailsPanel.WorldSettings = world.WorldSettings;
 
+        var map = world.GameProperties.GameWorld.Map;
         patchMapDrawer.ClearMap();
-        patchMapDrawer.Map = world.GameProperties.GameWorld.Map;
-        patchMapDrawer.SelectedPatch = patchMapDrawer.PlayerPatch;
+        patchMapDrawer.SelectedPatch = null;
+        patchMapDrawer.Map = map;
+        patchMapDrawer.PlayerPatch = map.CurrentPatch;
         patchDetailsPanel.SelectedPatch = patchMapDrawer.PlayerPatch;
 
         // Rebuild history list
@@ -738,8 +740,8 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         UpdateCurrentWorldStatistics();
         patchMapDrawer.UpdatePatchEvents(world.PatchHistoryList[generationDisplayed]);
 
-        if (patchMapDrawer.PlayerPatch != null)
-            PatchListMenuUpdate(patchMapDrawer.PlayerPatch);
+        // Selecting the player patch displays its snapshot for the current generation.
+        patchMapDrawer.SelectedPatch = patchMapDrawer.PlayerPatch;
 
         world.GameProperties.GameWorld.BuildEvolutionaryTree(evolutionaryTree);
 
