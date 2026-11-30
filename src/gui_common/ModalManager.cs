@@ -131,7 +131,7 @@ public partial class ModalManager : NodeWithInput
     /// <summary>
     ///   Closes the top-most modal popup, if any.
     /// </summary>
-    [RunOnKeyDown("ui_cancel", Priority = Constants.POPUP_CANCEL_PRIORITY)]
+    [RunOnKeyDown("ui_cancel", Priority = Constants.POPUP_CANCEL_PRIORITY, RunWhilePaused = true)]
     public bool HideTopMostPopup()
     {
         if (modalStack.Count <= 0)

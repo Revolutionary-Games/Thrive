@@ -179,6 +179,7 @@ public class RunOnKeyAttribute : InputAttribute
     public override void FocusLost()
     {
         HeldDown = false;
+        primed = false;
     }
 
     protected void Prime()

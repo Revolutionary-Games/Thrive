@@ -191,7 +191,7 @@ public partial class TabButtons : HBoxContainer
     // Due to the way our input system works, we need to listen to all the types of inputs at once and then after
     // receiving the input determine if those inputs were relevant for us
 
-    [RunOnKeyDown("ui_tab_right", Priority = 1)]
+    [RunOnKeyDown("ui_tab_right", Priority = 1, RunWhilePaused = true)]
     public bool OnNextPrimaryTab()
     {
         if (LevelOnScreen != TabLevel.Primary)
@@ -206,7 +206,7 @@ public partial class TabButtons : HBoxContainer
         return true;
     }
 
-    [RunOnKeyDown("ui_tab_secondary_right", Priority = 1)]
+    [RunOnKeyDown("ui_tab_secondary_right", Priority = 1, RunWhilePaused = true)]
     public bool OnNextSecondaryTab()
     {
         if (LevelOnScreen != TabLevel.Secondary)
@@ -220,7 +220,7 @@ public partial class TabButtons : HBoxContainer
         return true;
     }
 
-    [RunOnKeyDown("ui_tab_left", Priority = 1)]
+    [RunOnKeyDown("ui_tab_left", Priority = 1, RunWhilePaused = true)]
     public bool OnPreviousPrimaryTab()
     {
         if (LevelOnScreen != TabLevel.Primary)
@@ -234,7 +234,7 @@ public partial class TabButtons : HBoxContainer
         return true;
     }
 
-    [RunOnKeyDown("ui_tab_secondary_left", Priority = 1)]
+    [RunOnKeyDown("ui_tab_secondary_left", Priority = 1, RunWhilePaused = true)]
     public bool OnPreviousSecondaryTab()
     {
         if (LevelOnScreen != TabLevel.Secondary)

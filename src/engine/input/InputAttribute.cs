@@ -27,6 +27,11 @@ public abstract class InputAttribute : Attribute
     public bool OnlyUnhandled { get; set; } = true;
 
     /// <summary>
+    ///   Whether this attribute can handle input and run its callback while the game is paused
+    /// </summary>
+    public bool RunWhilePaused { get; set; }
+
+    /// <summary>
     ///   Defines the priority of the input.
     ///   Priority defines which method gets to consume an input if two method match the input. Higher priority value
     ///   means the input gets processed sooner (inputs are processed in descending order).
@@ -65,8 +70,7 @@ public abstract class InputAttribute : Attribute
     public abstract void OnProcess(double delta);
 
     /// <summary>
-    ///   Called when the games window lost it's focus.
-    ///   Is used to reset things to their unpressed state.
+    ///   Resets the input to its unpressed state after focus loss or a pause that blocked this attribute
     /// </summary>
     public abstract void FocusLost();
 
