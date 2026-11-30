@@ -197,7 +197,7 @@ public partial class TabButtons : HBoxContainer
         if (LevelOnScreen != TabLevel.Primary)
             return false;
 
-        if (!IsVisibleInTree())
+        if (!CanNavigateTabs())
             return false;
 
         TryToMoveToNextTab();
@@ -212,7 +212,7 @@ public partial class TabButtons : HBoxContainer
         if (LevelOnScreen != TabLevel.Secondary)
             return false;
 
-        if (!IsVisibleInTree())
+        if (!CanNavigateTabs())
             return false;
 
         TryToMoveToNextTab();
@@ -226,7 +226,7 @@ public partial class TabButtons : HBoxContainer
         if (LevelOnScreen != TabLevel.Primary)
             return false;
 
-        if (!IsVisibleInTree())
+        if (!CanNavigateTabs())
             return false;
 
         TryToMoveToPreviousTab();
@@ -240,7 +240,7 @@ public partial class TabButtons : HBoxContainer
         if (LevelOnScreen != TabLevel.Secondary)
             return false;
 
-        if (!IsVisibleInTree())
+        if (!CanNavigateTabs())
             return false;
 
         TryToMoveToPreviousTab();
@@ -290,6 +290,15 @@ public partial class TabButtons : HBoxContainer
         }
 
         base.Dispose(disposing);
+    }
+
+    private bool CanNavigateTabs()
+    {
+        if (!IsVisibleInTree())
+            return false;
+
+        var pauseMenu = PauseMenu.Instance;
+        return !pauseMenu.Visible || pauseMenu.IsAncestorOf(this);
     }
 
     private void TryToMoveToNextTab()
@@ -349,7 +358,7 @@ public partial class TabButtons : HBoxContainer
                     if (previousButton != null)
                     {
                         PressButton(previousButton);
-                        break;
+                        return;
                     }
 
                     // If we don't have a previous button, then we loop until the end and rely on the previous button
