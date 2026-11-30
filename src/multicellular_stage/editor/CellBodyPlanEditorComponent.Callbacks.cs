@@ -44,18 +44,21 @@ public partial class CellBodyPlanEditorComponent
     private void DoCellRemoveAction(CellRemoveActionData data)
     {
         editedMicrobeCells.Remove(data.RemovedHex);
+        UpdateSpecializationDisplay();
     }
 
     [ArchiveAllowedMethod]
     private void UndoCellRemoveAction(CellRemoveActionData data)
     {
         editedMicrobeCells.AddFast(data.RemovedHex, hexTemporaryMemory, hexTemporaryMemory2);
+        UpdateSpecializationDisplay();
     }
 
     [ArchiveAllowedMethod]
     private void DoCellPlaceAction(CellPlacementActionData data)
     {
         editedMicrobeCells.AddFast(data.PlacedHex, hexTemporaryMemory, hexTemporaryMemory2);
+        UpdateSpecializationDisplay();
     }
 
     [ArchiveAllowedMethod]
@@ -63,6 +66,8 @@ public partial class CellBodyPlanEditorComponent
     {
         if (!editedMicrobeCells.Remove(data.PlacedHex))
             GD.PrintErr("Failed to remove placed cell from layout");
+
+        UpdateSpecializationDisplay();
     }
 
     [ArchiveAllowedMethod]
@@ -116,14 +121,13 @@ public partial class CellBodyPlanEditorComponent
         {
             cellDataDirty = true;
             UpdateAlreadyPlacedVisuals();
-
-            UpdateSpecializationDisplay();
         }
         else
         {
             editedMicrobeCells.AddFast(data.MovedHex, hexTemporaryMemory, hexTemporaryMemory2);
         }
 
+        UpdateSpecializationDisplay();
         cellDataDirty = true;
     }
 
