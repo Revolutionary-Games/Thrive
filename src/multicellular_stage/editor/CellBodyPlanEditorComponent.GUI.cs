@@ -435,6 +435,9 @@ public partial class CellBodyPlanEditorComponent
 
     private void UpdateSpecializationDisplay()
     {
+        if (!IsInsideTree())
+            return;
+
         double totalSpecialization = 0;
         float maxSpecialization = -1;
         string mostSpecializedCellName = Localization.Translate("NONE");

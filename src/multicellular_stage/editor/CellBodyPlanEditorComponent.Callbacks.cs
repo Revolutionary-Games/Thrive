@@ -24,6 +24,7 @@ public partial class CellBodyPlanEditorComponent
     {
         data.Cell.Data!.IsCavity = data.NewIsCavity;
         InvalidateCalculatedLayout();
+        UpdateSpecializationDisplay();
         cellDataDirty = true;
 
         if (data.NewIsCavity)
@@ -37,6 +38,7 @@ public partial class CellBodyPlanEditorComponent
     {
         data.Cell.Data!.IsCavity = data.OldIsCavity;
         InvalidateCalculatedLayout();
+        UpdateSpecializationDisplay();
         cellDataDirty = true;
     }
 
