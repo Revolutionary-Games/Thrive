@@ -581,9 +581,15 @@ public class OrganelleDefinition : RegistryType, IPlayerReadableName
             throw new InvalidRegistryDataException(name, GetType().Name, "Description is not set or empty");
         }
 
-        if (Density < 100)
+        if (!float.IsFinite(Density) || Density < 100)
         {
-            throw new InvalidRegistryDataException(name, GetType().Name, "Density is unset or unrealistically low");
+            throw new InvalidRegistryDataException(name, GetType().Name, "Density must be finite and at least 100");
+        }
+
+        if (!float.IsFinite(RelativeDensityVolume) || RelativeDensityVolume < 0)
+        {
+            throw new InvalidRegistryDataException(name, GetType().Name,
+                "RelativeDensityVolume must be finite and non-negative");
         }
 
         if (InitialComposition == null || InitialComposition.Count < 1)
@@ -609,6 +615,13 @@ public class OrganelleDefinition : RegistryType, IPlayerReadableName
         if (Hexes == null || Hexes.Count < 1)
         {
             throw new InvalidRegistryDataException(name, GetType().Name, "Hexes is empty");
+        }
+
+        var densityVolume = HexCount * RelativeDensityVolume;
+        if (!float.IsFinite(Density * densityVolume))
+        {
+            throw new InvalidRegistryDataException(name, GetType().Name,
+                "Density, RelativeDensityVolume and HexCount produce a non-finite mass contribution");
         }
 
         if (string.IsNullOrEmpty(graphics.ScenePath) && string.IsNullOrEmpty(corpseChunkGraphics.ScenePath))
