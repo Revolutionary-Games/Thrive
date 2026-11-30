@@ -526,7 +526,8 @@ public static class CellBodyPlanInternalCalculations
 
         var totalMass = 0.0f;
 
-        // Store a representative member index so the common case can keep the mass table on the stack.
+        // Cells of the same type share the same mass estimate. For each type we encounter,
+        // store the first cell's index alongside its estimated mass.
         int reportedTypes = registeredCellTypeCount.GetValueOrDefault(int.MaxValue);
         if (reportedTypes < 0)
             reportedTypes = int.MaxValue;
@@ -556,6 +557,8 @@ public static class CellBodyPlanInternalCalculations
             int typeIndex = 0;
             if (useEstimate)
             {
+                // Look up each saved cell and compare its type with the current cell's type.
+                // If none matches, typeIndex reaches typeCount and we calculate a new mass estimate.
                 while (typeIndex < typeCount &&
                        !ReferenceEquals(cells[masses[typeIndex].Member].Data!.ModifiableCellType,
                            cell.ModifiableCellType))
@@ -608,7 +611,8 @@ public static class CellBodyPlanInternalCalculations
                     float mass = MicrobeInternalCalculations.EstimateShapeMass(cell.ModifiableOrganelles,
                         memberHexCount, cell.IsBacteria);
 
-                    // An incomplete registration can underestimate the number of distinct members' types.
+                    // If we find more cell types than were registered, copy the saved estimates into a larger array.
+                    // Make room for every cell so that even if each has a different type, they all fit.
                     if (typeCount == masses.Length)
                     {
                         var expanded = new (int Member, float Mass)[cells.Count];
