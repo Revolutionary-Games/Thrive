@@ -71,7 +71,7 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
         }
     }
 
-    private InputBindingEditor? Editor => ((IInputBindingContext)this).Editor;
+    private InputBindingEditor? BindingEditor => ((IInputBindingContext)this).Editor;
 
     public override void _Ready()
     {
@@ -169,7 +169,7 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
                 return;
         }
 
-        var editor = Editor;
+        var editor = BindingEditor;
 
         if (editor == null)
         {
@@ -205,7 +205,7 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
     /// </summary>
     public override void _Input(InputEvent @event)
     {
-        var editor = Editor;
+        var editor = BindingEditor;
 
         if (editor == null)
         {
@@ -376,7 +376,7 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
             return;
         }
 
-        var editor = Editor;
+        var editor = BindingEditor;
         if (editor != null)
         {
             // Check conflicts, and don't proceed if there is a conflict
@@ -495,9 +495,9 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
             return true;
         }
 
-        var associatedAction = Action;
+        var bindings = Action?.Bindings;
 
-        if (associatedAction?.Bindings == null)
+        if (bindings == null)
         {
             GD.PrintErr("Can't check conflicts because associated action or its inputs is null");
             return false;
@@ -505,12 +505,12 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
 
         // Check if the input is already defined for this action
         // This code works by finding a pair
-        for (var i = 0; i < associatedAction.Bindings.Count; ++i)
+        for (var i = 0; i < bindings.Count; ++i)
         {
-            for (var x = i + 1; x < associatedAction.Bindings.Count; ++x)
+            for (var x = i + 1; x < bindings.Count; ++x)
             {
                 // Pair found (input already defined)
-                if (!associatedAction.Bindings[i].Equals(associatedAction.Bindings[x]))
+                if (!bindings[i].Equals(bindings[x]))
                     continue;
 
                 // Remove the binding being edited and keep the existing binding.
@@ -544,7 +544,7 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
     /// </summary>
     private void OnButtonPressed(InputEventMouseButton @event)
     {
-        var editor = Editor;
+        var editor = BindingEditor;
 
         if (editor == null)
         {
