@@ -26,8 +26,17 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             return null;
 
         var originalOrganelles = parent.Organelles;
-        using var definitions = GetEligibleDefinitions(parent, lawk, mp).GetEnumerator();
-        if (!definitions.MoveNext())
+        var owned = new HashSet<OrganelleDefinition>();
+        for (int i = 0; i < originalOrganelles.Count; ++i)
+        {
+            owned.Add(originalOrganelles[i].Definition);
+        }
+
+        var atp = SimulationParameters.GetCompound(Compound.ATP);
+
+        // Registry order resolves ties independently of the order organelles were placed.
+        using var definitions = SimulationParameters.Instance.GetAllOrganelles().GetEnumerator();
+        if (!MoveToNextEligibleDefinition(definitions, parent, owned, atp, lawk, mp))
             return null;
 
         // The existing movement organelles keep their positions until after pruning. The ATP producers have
@@ -78,7 +87,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
 
             composition.RemoveRange(originalOrganelles.Count, composition.Count - originalOrganelles.Count);
         }
-        while (definitions.MoveNext());
+        while (MoveToNextEligibleDefinition(definitions, parent, owned, atp, lawk, mp));
 
         if (primary.Count == 0)
             return null;
@@ -94,20 +103,12 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         return mutants.Count == 0 ? null : mutants;
     }
 
-    private static IEnumerable<OrganelleDefinition> GetEligibleDefinitions(MicrobeSpecies parent, bool lawk, double mp)
+    private static bool MoveToNextEligibleDefinition(IEnumerator<OrganelleDefinition> definitions,
+        MicrobeSpecies parent, HashSet<OrganelleDefinition> owned, CompoundDefinition atp, bool lawk, double mp)
     {
-        var originalOrganelles = parent.Organelles;
-        var owned = new HashSet<OrganelleDefinition>();
-        for (int i = 0; i < originalOrganelles.Count; ++i)
+        while (definitions.MoveNext())
         {
-            owned.Add(originalOrganelles[i].Definition);
-        }
-
-        var atp = SimulationParameters.GetCompound(Compound.ATP);
-
-        // Registry order resolves ties independently of the order organelles were placed.
-        foreach (var definition in SimulationParameters.Instance.GetAllOrganelles())
-        {
+            var definition = definitions.Current;
             if (!owned.Contains(definition) || !definition.AutoEvoCanPlace || (lawk && !definition.LAWK) ||
                 definition.Unique || (parent.IsBacteria && definition.RequiresNucleus) ||
                 definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp ||
@@ -120,13 +121,11 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             foreach (var process in definition.RunnableProcesses)
             {
                 if (process.Process.Outputs.ContainsKey(atp))
-                {
-                    yield return definition;
-
-                    break;
-                }
+                    return true;
             }
         }
+
+        return false;
     }
 
     private static float CalculateBalance(MicrobeSpecies species, IReadOnlyList<OrganelleTemplate> organelles,
