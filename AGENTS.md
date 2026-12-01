@@ -111,9 +111,10 @@ Report which checks ran and which could not be run.
 | Full repository checks | `dotnet run --project Scripts -- check` |
 | Checks subset | `dotnet run --project Scripts -- check compile files localization rewrite` |
 
-`--diff-only` checks only staged, unstaged, and untracked files, so run it before finishing 
-work (if a pre-commit hook is installed it will run these checks automatically on commit); it 
-combines with a list of checks list, e.g. `check --diff-only compile files`.
+`--diff-only` checks only staged, unstaged, and untracked files, so run it before finishing
+work; it combines with a list of checks, e.g. `check --diff-only compile files`.
+An installed pre-commit hook runs only a fixed subset of checks on commit (see
+`.pre-commit-config.yaml`), so it does not replace running `--diff-only`.
 The full run takes many minutes longer; use it only when asked or when a change can break
 unchanged files. Checks do not replace relevant tests.
 
