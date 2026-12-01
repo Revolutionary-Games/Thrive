@@ -45,7 +45,9 @@ public static class AtmosphereTransmittanceLut
         BinaryPrimitives.WriteHalfLittleEndian(data.AsSpan(offset), (Half)MathF.Exp(-opticalDepth));
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct BakeRowsBody : IParallelForBody
+#pragma warning restore S3898
     {
         private readonly byte[] data;
         private readonly Vector3 rayleighScattering;

@@ -251,7 +251,9 @@ public class TaskExecutorTests
             .IsEqual(0);
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct CountingBody(int[] counts, int lowestIndex) : IParallelForBody
+#pragma warning restore S3898
     {
         public void Execute(int fromInclusive, int toExclusive)
         {
@@ -260,7 +262,9 @@ public class TaskExecutorTests
         }
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct ThrowingBody(Exception failure) : IParallelForBody
+#pragma warning restore S3898
     {
         public void Execute(int fromInclusive, int toExclusive)
         {
@@ -268,7 +272,9 @@ public class TaskExecutorTests
         }
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct NestedBody(long[] sums, int innerCount) : IParallelForBody
+#pragma warning restore S3898
     {
         public void Execute(int fromInclusive, int toExclusive)
         {
@@ -286,7 +292,9 @@ public class TaskExecutorTests
         }
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct IndexWritingBody(int[] values) : IParallelForBody
+#pragma warning restore S3898
     {
         public void Execute(int fromInclusive, int toExclusive)
         {
@@ -295,7 +303,9 @@ public class TaskExecutorTests
         }
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct RendezvousBody(CountdownEvent allStarted, int[] timedOut) : IParallelForBody
+#pragma warning restore S3898
     {
         public void Execute(int fromInclusive, int toExclusive)
         {

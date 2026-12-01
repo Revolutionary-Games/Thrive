@@ -629,7 +629,9 @@ public class DualContourer
     /// <summary>
     ///   Calculates which points are in the shape for a range of the flattened grid
     /// </summary>
+#pragma warning disable S3898 // Never compared
     private readonly struct CalculatePointsBody : IParallelForBody
+#pragma warning restore S3898
     {
         private readonly DualContourer contourer;
         private readonly bool[,,] shapePoints;
@@ -651,7 +653,9 @@ public class DualContourer
         }
     }
 
+#pragma warning disable S3898 // Never compared
     private readonly struct AdjustVerticesBody : IParallelForBody
+#pragma warning restore S3898
     {
         private readonly DualContourer contourer;
         private readonly List<Vector3> points;

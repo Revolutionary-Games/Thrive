@@ -94,7 +94,9 @@ public sealed class ParallelForWork<TBody> : ParallelForWork
 
 [StructLayout(LayoutKind.Explicit, Size = 192)]
 #pragma warning disable SA1201
+#pragma warning disable S3898 // Never compared
 public struct BatchCounters
+#pragma warning restore S3898
 #pragma warning restore SA1201
 {
     [FieldOffset(64)]

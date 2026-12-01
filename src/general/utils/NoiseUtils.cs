@@ -183,7 +183,9 @@ public static class NoiseUtils
     /// <summary>
     ///   Bakes a range of Z slices of a Perlin-Worley noise chunk, each into its own buffer
     /// </summary>
+#pragma warning disable S3898 // Never compared
     private readonly struct PerlinWorleySlicesBody : IParallelForBody
+#pragma warning restore S3898
     {
         private readonly byte[][] buffers;
         private readonly int size;
