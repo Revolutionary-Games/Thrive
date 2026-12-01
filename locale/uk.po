@@ -710,6 +710,9 @@ msgstr "Неможливо понизити потужність мозку дл
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Неможливо записати збереження"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Невдається завантажити інформацію про мод {0}"
 
@@ -4491,6 +4494,9 @@ msgstr "{0}: не вдалося інстанціювати клас моду"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: вказаний клас моду \"{1}\" не знайдено в збірці модів"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: не вдалося викликати метод ініціалізації збірки модів"
 
@@ -4499,6 +4505,9 @@ msgstr "{0}: не вдалося викликати метод ініціалі�
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Не вдалося завантажити збірку окрім: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: не вдалося викликати метод відвантаження збірки моду"
@@ -4509,14 +4518,29 @@ msgstr "{0}: не вдалося викликати метод відванта�
 msgid "MOD_AUTHOR"
 msgstr "Автор моду:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Невдалось створити мод"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Опис моду:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Довгий опис моду:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}:завантаження модової Гармонії провалено за винятком: {1}"
@@ -4530,14 +4554,29 @@ msgstr "{0}: не містить ресурсів для завантаженн�
 msgid "MOD_ICON_FILE"
 msgstr "Іконка файлу:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Інформація про URL моду:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Внутрішня (папкова) назва:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Ліцензія на моду:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Помилки завантаження модифікації"
@@ -4557,17 +4596,32 @@ msgstr "Щоб правильно завантажити чи відвантаж
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Максимальна підтримувана версія Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Мінімальна необхідна версія Thrive:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Назва моду:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ".pck файл моду:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Рекомендована версія Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Мод для відвантаження:"
@@ -4577,6 +4631,9 @@ msgstr "Мод відвантажений"
 
 msgid "MOD_VERSION"
 msgstr "Версія моду:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Автоматично"
@@ -4946,6 +5003,9 @@ msgstr "Листопад"
 
 msgid "NO_AI"
 msgstr "Без ШІ"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Немає даних для показу"

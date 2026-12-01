@@ -707,6 +707,9 @@ msgstr "无法通过减少脑力退回先前阶段"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "无法写入存档"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "无法加载{0}的Mod信息"
 
@@ -4478,6 +4481,9 @@ msgstr "{0}: 模组程序集类(Mod's Assembly Class)实例化失败"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}：模组(Mod)的程序集(Assembly)里没有找到指定的模组类 「{1}」"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}：模组(Mod)的程序集(Assembly)初始化方法调用失败"
 
@@ -4486,6 +4492,9 @@ msgstr "{0}：模组(Mod)的程序集(Assembly)初始化方法调用失败，出
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}：程序集(Assembly)加载失败，出现异常：{1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}：模组(Mod)的程序集(Assembly)卸载方法调用失败"
@@ -4496,14 +4505,29 @@ msgstr "{0}：模组(Mod)的程序集(Assembly)卸载方法调用失败，出现
 msgid "MOD_AUTHOR"
 msgstr "Mod作者："
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod创建失败"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod介绍："
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod的完整描述："
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}：模组(Mod)的Harmony载入失败，出现异常：{1}"
@@ -4517,14 +4541,29 @@ msgstr "{0}：没有可加载的资源"
 msgid "MOD_ICON_FILE"
 msgstr "图标文件："
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod信息网址："
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "内部（文件夹）名称："
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "此Mod的许可："
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod加载错误"
@@ -4544,17 +4583,32 @@ msgstr "一个或多个模组(Mod)需要重新启动游戏才能正常加载或�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "支持的最高Thrive版本："
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "最低Thrive版本："
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod名称："
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod的.pck文件："
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "推荐的Thrive版本："
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "将上传的Mod："
@@ -4564,6 +4618,9 @@ msgstr "Mod上传工具"
 
 msgid "MOD_VERSION"
 msgstr "Mod版本："
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "自动"
@@ -4932,6 +4989,9 @@ msgstr "十一月"
 
 msgid "NO_AI"
 msgstr "AI关闭"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "没有数据可显示"

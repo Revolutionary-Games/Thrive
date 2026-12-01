@@ -711,6 +711,9 @@ msgstr "Kan ikke gå tilbage til et tidligere stadie ved at reducere hjernekraft
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan ikke skrive til lagring"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan ikke hente info omkring mod for {0}"
 
@@ -4529,6 +4532,9 @@ msgstr "{0}: mod's assembly klasse fejlede instansiering"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: specificeret mod klasse \"{1}\" ikke fundet i mod's assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: mod'ens assembly initialisering metode kald fejlede"
 
@@ -4537,6 +4543,9 @@ msgstr "{0}: mod'ens assembly initialisering metode kald fejlede med en undtagel
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: assembly fejlede med en undtagelse {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: mod'ens assembly unload metode kald fejlede"
@@ -4547,14 +4556,29 @@ msgstr "{0}: mod'ens assembly unload metode kald fejlede med en undtagelse: {1}"
 msgid "MOD_AUTHOR"
 msgstr "Mod skaber:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod skabelse fejlede"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod beskrivelse:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod lang beskrivelse:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} mod'ens Harmony indhentning fejlede med en undtagelse: {1}"
@@ -4568,14 +4592,29 @@ msgstr "{0}: har ingen hentbare ressourcer"
 msgid "MOD_ICON_FILE"
 msgstr "Ikon fil:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Internt (mappe) navn:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod licens:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod indhentnings fejl"
@@ -4595,17 +4634,32 @@ msgstr "En eller flee mods kræver at spillet genstartes for at hente eller unlo
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximal understøttet Thrive version:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimum understøttet Trive version:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod navn:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck fil:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Anbefalet Thrive version:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod til upload:"
@@ -4615,6 +4669,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod version:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Auto"
@@ -5002,6 +5059,9 @@ msgstr "November"
 
 msgid "NO_AI"
 msgstr "Ingen AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Ingen data vises"

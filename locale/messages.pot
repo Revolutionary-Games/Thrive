@@ -971,6 +971,10 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
+#: ../src/modding/ModLoader.cs:231
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 #: ../src/modding/ModLoader.cs:308 ../src/modding/ModLoader.cs:356
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
@@ -6132,6 +6136,10 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:316
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 #: ../src/modding/ModLoader.cs:497
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
@@ -6142,6 +6150,10 @@ msgstr ""
 
 #: ../src/modding/ModLoader.cs:330
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:300
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 #: ../src/modding/ModLoader.cs:369
@@ -6157,6 +6169,18 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:123
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+#: ../src/modding/ModManager.tscn:458
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+#: ../src/modding/ModManager.tscn:456
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:707
 msgid "MOD_CREATION_FAILED"
 msgstr ""
@@ -6166,8 +6190,16 @@ msgstr ""
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:155
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:549 ../src/modding/NewModGUI.tscn:160
 msgid "MOD_EXTENDED_DESCRIPTION"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:172
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 msgstr ""
 
 #: ../src/modding/ModLoader.cs:511
@@ -6186,16 +6218,36 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:188
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+#: ../src/modding/ModManager.tscn:229
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:586 ../src/modding/NewModGUI.tscn:191
 msgid "MOD_INFO_URL"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:204
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 #: ../src/modding/ModManager.tscn:493 ../src/modding/NewModGUI.tscn:85
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:91
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:600 ../src/modding/NewModGUI.tscn:206
 msgid "MOD_LICENSE"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:220
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 #: ../src/general/MainMenu.tscn:942
@@ -6222,20 +6274,40 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:268
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:628 ../src/modding/NewModGUI.tscn:236
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:252
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 #: ../src/modding/ModManager.tscn:479 ../src/modding/NewModGUI.tscn:100
 msgid "MOD_NAME"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:107
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:656 ../src/modding/NewModGUI.tscn:266
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+#: ../src/modding/NewModGUI.tscn:284
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 #: ../src/modding/ModManager.tscn:614 ../src/modding/NewModGUI.tscn:221
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:236
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 #: ../src/modding/ModUploader.tscn:77
@@ -6249,6 +6321,10 @@ msgstr ""
 #: ../src/modding/ModManager.tscn:246 ../src/modding/ModManager.tscn:521
 #: ../src/modding/NewModGUI.tscn:130
 msgid "MOD_VERSION"
+msgstr ""
+
+#: ../src/modding/NewModGUI.tscn:139
+msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
 #: ../src/gui_common/menus/OptionsMenu.cs:914
@@ -6808,6 +6884,10 @@ msgstr ""
 
 #: ../src/microbe_stage/MicrobeCheatMenu.tscn:48
 msgid "NO_AI"
+msgstr ""
+
+#: ../src/modding/ModManager.tscn:464
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
 msgstr ""
 
 #: ../src/gui_common/charts/line/LineChart.cs:665

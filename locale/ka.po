@@ -713,6 +713,9 @@ msgstr "წინა დონეებზე დასაბრუნებლ�
 msgid "CANNOT_WRITE_SAVE"
 msgstr "შენახულის ჩაწერა შეუძლებელია"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "ვერ ჩავტვირთე ინფორმაცია მოდულისთვის {0}"
 
@@ -4345,6 +4348,9 @@ msgstr "{0}: მოდის assembly-ის კლასის გამოტ�
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: მითითებული მოდის კლასი \"{1}\" მოდის assembly-ში აღმოჩენილი არაა"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: მოდის assembly-ის ინიციალიზაციის მეთოდის გამოძახება ჩავარდა"
 
@@ -4353,6 +4359,9 @@ msgstr "{0}: მოდის assembly-ის ინიციალიზაც�
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Assembly-ის ჩატვირთვა ჩავარდა გამონაკლისით: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: მოდის assembly-ის გამოტვირთვის მეთოდის გამოძახება ჩავარდა"
@@ -4363,14 +4372,29 @@ msgstr "{0} მოდის assembly-ის გამოტვირთვის
 msgid "MOD_AUTHOR"
 msgstr "მოდის ავტორი:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "მოდის შექმნა ჩავარდა"
 
 msgid "MOD_DESCRIPTION"
 msgstr "მოდის აღწერა:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "მოდის გრძელი აღწერა:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: მოდის Harmony-ის ჩატვირთვა ჩავარდა გამონაკლისით: {1}"
@@ -4384,14 +4408,29 @@ msgstr "{0}: ჩატვირთვადი რესურსების �
 msgid "MOD_ICON_FILE"
 msgstr "ხატულის ფაილი:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "მოდის ინფორმაციის ბმული:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "შიდა (საქაღალდის) სახელი:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "მოდის ლიცენზია:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "მოდის ჩატვირთვის შეცდომები"
@@ -4411,17 +4450,32 @@ msgstr "ერთ ან მეტ მოდს სწორად ჩასა�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Thrive-ის მაქსიმალური მხარდაჭერილი ვერსია:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Thrive-ის მინიმალური აუცილებელი ვერსია:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "მოდის სახელი:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "მოდის .pck ფაილი:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Thrive-ის რეკომენდებული ვერსია:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "ასატვირთი მოდი:"
@@ -4431,6 +4485,9 @@ msgstr "მოდის ამტვირთავი"
 
 msgid "MOD_VERSION"
 msgstr "მოდის ვერსია:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "ავტომატური"
@@ -4788,6 +4845,9 @@ msgstr "ნოემბერი"
 
 msgid "NO_AI"
 msgstr "AI-ის გარეშე"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "საჩვენებელი მონაცემების გარეშე"
