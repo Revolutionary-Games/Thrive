@@ -35,7 +35,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         var movementDirection = moving ?
             MicrobeInternalCalculations.MaximumSpeedDirection(originalOrganelles) :
             Vector3.Zero;
-        var composition = new List<OrganelleTemplate>(originalOrganelles);
+        var composition = new List<OrganelleTemplate>(originalOrganelles.Count +
+            Constants.AUTO_EVO_MAX_MUTATION_RECURSIONS);
+        composition.AddRange(originalOrganelles);
         var workMemory = new RepairWorkMemory();
         RepairPlan primary = default;
         RepairPlan cheapest = default;
