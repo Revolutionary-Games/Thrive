@@ -1,4 +1,5 @@
-﻿using ThriveScriptsShared;
+﻿using System.Text.Json.Serialization;
+using ThriveScriptsShared;
 
 /// <summary>
 ///   All wiki pages to be recreated in the Thriveopedia, grouped by type.
@@ -67,6 +68,12 @@ public class GameWiki : IRegistryType
         public string? NoticeSceneName { get; set; }
 
         public Stage[]? RestrictedToStages { get; set; }
+
+        /// <summary>
+        ///   Optional search terms defined locally in wiki.json. Terms can use existing translation keys.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string[]? AdditionalSearchTerms { get; set; }
 
         public void Check(string name)
         {
