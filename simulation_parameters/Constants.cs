@@ -1441,6 +1441,7 @@ public static class Constants
     public const float MAX_SPECIES_OPPORTUNISM = 400.0f;
 
     public const float DEFAULT_BEHAVIOUR_VALUE = 100.0f;
+    public const float SESSILE_ACTIVITY_THRESHOLD = MAX_SPECIES_ACTIVITY / 10;
 
     /// <summary>
     ///   Minimum extra bacteria to spawn

@@ -91,6 +91,8 @@ public class SimulationCache
         this.worldSettings = worldSettings;
     }
 
+    internal WorldGenerationSettings WorldSettings => worldSettings;
+
     /// <summary>
     ///   Applies simulation replacements to indirect species reads as well as the species being scored.
     ///   Changing the replacement context invalidates cached fitness values.
