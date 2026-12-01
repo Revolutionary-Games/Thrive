@@ -301,9 +301,7 @@ public static class MicrobeInternalCalculations
     /// </param>
     /// <param name="useEstimate">
     ///   Getting the exact mass requires a membrane outline and a collision shape. Building these for every
-    ///   Auto-Evo candidate takes too long. Set this to true to estimate mass from organelle densities and hex
-    ///   counts for a one-member multicellular species. For single-celled candidates, Auto-Evo instead calls
-    ///   <see cref="CalculateSpeedForAutoEvo"/> to account for the layout of their organelles.
+    ///   Auto-Evo candidate takes too long. Set this to true to estimate mass from the organelle layout and densities.
     /// </param>
     /// <returns>
     ///   A single speed value taking into account both thrust and drag.
@@ -312,18 +310,11 @@ public static class MicrobeInternalCalculations
         float membraneRigidity, bool isBacteria, float totalSpecializationBonus, bool useEstimate = false)
     {
         var force = CalculateMovementForce(organelles, membraneType, membraneRigidity, isBacteria,
-            totalSpecializationBonus, out _);
-        if (!useEstimate)
-            return force / CalculateShapeMass(organelles, membraneType, isBacteria);
-
-        float massEstimate = 0;
-        for (int i = 0; i < organelles.Count; ++i)
-        {
-            var definition = organelles[i].Definition;
-            massEstimate += definition.Density * definition.HexCount;
-        }
-
-        return force / (massEstimate * Constants.MASS_ESTIMATE_MULTIPLIER);
+            totalSpecializationBonus, out int hexCount);
+        var mass = useEstimate ?
+            EstimateShapeMass(organelles, hexCount, isBacteria) :
+            CalculateShapeMass(organelles, membraneType, isBacteria);
+        return force / mass;
     }
 
     public static float CalculateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membraneType,
@@ -1049,14 +1040,51 @@ public static class MicrobeInternalCalculations
     }
 
     /// <summary>
-    ///   Estimates the base speed of a single-celled Auto-Evo candidate without creating its collision shape.
+    ///   Calculates a microbe species' base speed using its organelle layout and membrane properties.
     /// </summary>
-    internal static float CalculateSpeedForAutoEvo(MicrobeSpecies species)
+    internal static float CalculateSpeed(MicrobeSpecies species, bool useEstimate)
     {
-        var organelles = species.Organelles.Organelles;
-        var force = CalculateMovementForce(organelles, species.MembraneType, species.MembraneRigidity,
-            species.IsBacteria, species.CellTypeSpecializationBonus, out int hexCount);
-        return force / EstimateShapeMass(organelles, hexCount, species.IsBacteria);
+        return CalculateSpeed(species.Organelles.Organelles, species.MembraneType, species.MembraneRigidity,
+            species.IsBacteria, species.CellTypeSpecializationBonus, useEstimate);
+    }
+
+    /// <summary>
+    ///   Estimates the mass enclosed by the membrane. The same organelles can form a compact cell or a long, thin
+    ///   one. To account for their layout, trace the convex hull around the occupied hex centres, like stretching
+    ///   a rubber band around them. Expand it by the membrane margin to include the space beyond the outermost
+    ///   centres. With a collision shape one unit thick, its area times the volume-weighted average density gives
+    ///   the estimated mass.
+    /// </summary>
+    internal static float EstimateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, int hexCount, bool isBacteria)
+    {
+        if (hexCount == 0)
+            return 0;
+
+        float area;
+        float averageDensity;
+        if (hexCount == 1)
+        {
+            var density = new CellDensityAccumulator();
+            density.Add(organelles[0].Definition);
+            averageDensity = density.AverageDensity;
+            area = MEMBRANE_MARGIN_DISC_AREA;
+        }
+        else if (hexCount <= 32)
+        {
+            // For 2 to 32 hexes, scanning the columns is faster than sorting every hex centre. Up to 32 connected
+            // hexes fit in 63 column slots centred on the first organelle, so one 64-bit mask covers the whole range.
+            area = CalculateMembraneAreaByColumns(organelles, hexCount, out averageDensity);
+        }
+        else
+        {
+            area = CalculateMembraneAreaBySorting(organelles, hexCount, out averageDensity);
+        }
+
+        // The collision shape has unit thickness. Only the horizontal dimensions scale for a bacterium.
+        if (isBacteria)
+            area *= Constants.BACTERIA_CELL_SCALE * Constants.BACTERIA_CELL_SCALE;
+
+        return area * averageDensity;
     }
 
     private static float CalculateMovementForce(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membraneType,
@@ -1136,45 +1164,6 @@ public static class MicrobeInternalCalculations
         organelleThrust *= totalSpecializationBonus;
 
         return baseMovementForce + organelleThrust;
-    }
-
-    /// <summary>
-    ///   Estimates the mass enclosed by the membrane. The same organelles can form a compact cell or a long, thin
-    ///   one. To account for their layout, trace the convex hull around the occupied hex centres, like stretching
-    ///   a rubber band around them. Expand it by the membrane margin to include the space beyond the outermost
-    ///   centres. With a collision shape one unit thick, its area times the volume-weighted average density gives
-    ///   the estimated mass.
-    /// </summary>
-    private static float EstimateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, int hexCount, bool isBacteria)
-    {
-        if (hexCount == 0)
-            return 0;
-
-        float area;
-        float averageDensity;
-        if (hexCount == 1)
-        {
-            var density = new CellDensityAccumulator();
-            density.Add(organelles[0].Definition);
-            averageDensity = density.AverageDensity;
-            area = MEMBRANE_MARGIN_DISC_AREA;
-        }
-        else if (hexCount <= 32)
-        {
-            // For 2 to 32 hexes, scanning the columns is faster than sorting every hex centre. Up to 32 connected
-            // hexes fit in 63 column slots centred on the first organelle, so one 64-bit mask covers the whole range.
-            area = CalculateMembraneAreaByColumns(organelles, hexCount, out averageDensity);
-        }
-        else
-        {
-            area = CalculateMembraneAreaBySorting(organelles, hexCount, out averageDensity);
-        }
-
-        // The collision shape has unit thickness. Only the horizontal dimensions scale for a bacterium.
-        if (isBacteria)
-            area *= Constants.BACTERIA_CELL_SCALE * Constants.BACTERIA_CELL_SCALE;
-
-        return area * averageDensity;
     }
 
     /// <summary>

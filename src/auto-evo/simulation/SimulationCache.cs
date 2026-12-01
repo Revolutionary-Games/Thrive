@@ -290,7 +290,7 @@ public class SimulationCache
         float cached;
         if (species is MicrobeSpecies microbeSpecies)
         {
-            cached = MicrobeInternalCalculations.CalculateSpeedForAutoEvo(microbeSpecies);
+            cached = MicrobeInternalCalculations.CalculateSpeed(microbeSpecies, true);
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
