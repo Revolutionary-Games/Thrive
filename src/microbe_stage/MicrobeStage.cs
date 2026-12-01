@@ -2083,6 +2083,19 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
         return false;
     }
 
+    [Command("clearclouds", true, "Clears all compound clouds in the microbe stage.")]
+    private static bool ClearCloudsCommand(CommandContext context)
+    {
+        if (SceneManager.Instance.GetTree().CurrentScene is not MicrobeStage stage)
+        {
+            context.PrintErr("No active microbe stage");
+            return false;
+        }
+
+        stage.Clouds.EmptyAllClouds();
+        return true;
+    }
+
     private static float CalculateMulticellularTerrainCollisionRadius(MulticellularSpecies multicellularSpecies)
     {
         // Very similar code to the multicellular photo-taking code

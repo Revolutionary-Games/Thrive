@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 06:55+0300\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
 "PO-Revision-Date: 2026-11-20 16:04+0000\n"
 "Last-Translator: Capivaresco <deepohsix@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/pt_BR/>\n"
@@ -4362,6 +4362,13 @@ msgstr ""
 "\n"
 "Para avançar, pressione o botão [b]\"Tornar-se Multicelular\"[/b]."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Para sobreviver, um micróbio precisa de energia ([thrive:compound type=\"atp\"][/thrive:compound]). Para a sua espécie, isso significa encontrar açúcar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Siga a linha da sua célula até uma nuvem branca de [thrive:compound type=\"glucose\"][/thrive:compound] próxima e entre nela para absorvê-la."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Para sobreviver, um micróbio precisa de energia ([thrive:compound type=\"atp\"][/thrive:compound]). Para a sua espécie, isso significa encontrar açúcar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -7619,6 +7626,15 @@ msgstr ""
 "A sua célula tem uma capacidade limitada para objetos que podem ser fagocitados de uma vez. Esse limite é relativo ao seu tamanho; células menores têm menos capacidade.\n"
 "\n"
 "Quando cheio, um micróbio não pode fagocitar mais. É preciso esperar que pelo menos um objeto seja digerido."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Fagocite objetos ao passar por cima deles no modo apropriado. Ative e desative esse modo apertando [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Pare de fagocitar quando o objeto estiver sendo puxado.\n"
+"\n"
+"Siga a linha da sua célula até o objeto fagocitável mais próximo."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
