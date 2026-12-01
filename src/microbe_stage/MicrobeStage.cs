@@ -712,7 +712,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             "MicrobeStage", biome.ActiveMusicContexts);
     }
 
-    [RunOnKeyDown("g_pause")]
+    [RunOnKeyDown("g_pause", RunWhilePaused = true)]
     public void PauseKeyPressed()
     {
         // Check nothing else has keyboard focus and pause the game

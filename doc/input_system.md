@@ -78,6 +78,19 @@ By default this property is true.
 
 This property defines if the method should be called even if the Input was already marked as handled.
 
+RunWhilePaused
+--------------
+
+Input attributes ignore events and skip per-frame callbacks while the game is paused.
+Set `RunWhilePaused = true` on a binding that needs to work during a pause.
+
+```csharp
+[RunOnKeyDown("g_pause", RunWhilePaused = true)]
+```
+
+For grouped axes, set this property on `RunOnAxisGroup`. When the game resumes,
+bindings blocked by the pause discard held and buffered input.
+
 Priority
 --------
 

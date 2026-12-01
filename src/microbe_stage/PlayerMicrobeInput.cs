@@ -435,12 +435,12 @@ public partial class PlayerMicrobeInput : NodeWithInput
         return false;
     }
 
-    [RunOnKeyUp("g_pack_commands")]
+    [RunOnKeyUp("g_pack_commands", RunWhilePaused = true)]
     public void CloseSignalingCommandsMenu()
     {
         var command = stage.HUD.SelectSignalCommandIfOpen();
 
-        if (command != null && stage.HasPlayer)
+        if (command != null && !PauseManager.Instance.Paused && stage.HasPlayer)
             stage.HUD.ApplySignalCommand(command, stage.Player);
     }
 
@@ -458,7 +458,7 @@ public partial class PlayerMicrobeInput : NodeWithInput
         return false;
     }
 
-    [RunOnKeyUp("g_sprint")]
+    [RunOnKeyUp("g_sprint", RunWhilePaused = true)]
     public void EndSprint()
     {
         if (!stage.HasPlayer)
