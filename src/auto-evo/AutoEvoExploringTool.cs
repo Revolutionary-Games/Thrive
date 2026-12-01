@@ -180,6 +180,8 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
     /// </summary>
     private Patch patchDisplayed = null!;
 
+    private PatchSnapshot? displayedMicheSnapshot;
+
     private bool ready;
 
     private enum TabIndex
@@ -605,6 +607,9 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
     /// </summary>
     private void ApplyAutoEvoRun()
     {
+        // Historical snapshots can still reference species changed by this run.
+        displayedMicheSnapshot = null;
+
         var results = autoEvoRun!.Results!;
         var gameWorld = world.GameProperties.GameWorld;
 
@@ -703,9 +708,11 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
         micheDetailsPanel.WorldSettings = world.WorldSettings;
 
+        var map = world.GameProperties.GameWorld.Map;
         patchMapDrawer.ClearMap();
-        patchMapDrawer.Map = world.GameProperties.GameWorld.Map;
-        patchMapDrawer.SelectedPatch = patchMapDrawer.PlayerPatch;
+        patchMapDrawer.SelectedPatch = null;
+        patchMapDrawer.Map = map;
+        patchMapDrawer.PlayerPatch = map.CurrentPatch;
         patchDetailsPanel.SelectedPatch = patchMapDrawer.PlayerPatch;
 
         // Rebuild history list
@@ -733,8 +740,8 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         UpdateCurrentWorldStatistics();
         patchMapDrawer.UpdatePatchEvents(world.PatchHistoryList[generationDisplayed]);
 
-        if (patchMapDrawer.PlayerPatch != null)
-            PatchListMenuUpdate(patchMapDrawer.PlayerPatch);
+        // Selecting the player patch displays its snapshot for the current generation.
+        patchMapDrawer.SelectedPatch = patchMapDrawer.PlayerPatch;
 
         world.GameProperties.GameWorld.BuildEvolutionaryTree(evolutionaryTree);
 
@@ -824,9 +831,17 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         var selectedPatch = world.GameProperties.GameWorld.Map.Patches.Values
             .First(p => p.Name.ToString() == patchName);
 
-        // Get current snapshot
+        var snapshot = world.PatchHistoryList[generationDisplayed][selectedPatch.ID];
+        if (ReferenceEquals(displayedMicheSnapshot, snapshot) &&
+            patchDisplayed.TimePeriod == selectedPatch.TimePeriod &&
+            patchDisplayed.Visibility == selectedPatch.Visibility &&
+            patchDisplayed.Depth[0] == selectedPatch.Depth[0] && patchDisplayed.Depth[1] == selectedPatch.Depth[1])
+        {
+            return;
+        }
+
         var patch = new Patch(selectedPatch.Name, 0, selectedPatch.BiomeTemplate, selectedPatch.BiomeType,
-            world.PatchHistoryList[generationDisplayed][selectedPatch.ID], selectedPatch.DynamicDataSeed)
+            snapshot, selectedPatch.DynamicDataSeed)
         {
             TimePeriod = selectedPatch.TimePeriod,
             Depth = { [0] = selectedPatch.Depth[0], [1] = selectedPatch.Depth[1] },
@@ -838,6 +853,7 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
     private void PatchListMenuUpdate(Patch patch)
     {
+        displayedMicheSnapshot = null;
         patchDisplayed = patch;
         patchListMenu.Text = patch.Name.ToString();
 
@@ -858,6 +874,8 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
             micheTree.SetMiche(newMiche);
         }
+
+        displayedMicheSnapshot = patch.CurrentSnapshot;
     }
 
     private void MicheTreeNodeSelected(int micheHash)
