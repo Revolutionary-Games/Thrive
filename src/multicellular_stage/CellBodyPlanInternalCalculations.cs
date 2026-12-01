@@ -504,6 +504,22 @@ public static class CellBodyPlanInternalCalculations
                 .FormatSafe(currentAdjacency, targetAdjacency)));
     }
 
+    /// <summary>
+    ///   Calculates the colony's speed from its body plan.
+    /// </summary>
+    /// <param name="cells">
+    ///   All cells placed in the body plan, with the leader first. All of them will contribute to the calculation,
+    ///   even when several cells share a type.
+    /// </param>
+    /// <param name="useEstimate">
+    ///   Whether to estimate cell mass. Estimation is much faster, but have up to ~0.5% bias,
+    ///   so usually used in Auto-Evo.
+    /// </param>
+    /// <param name="registeredCellTypeCount">
+    ///   Number of cell types registered for the species. Cells of the same type share a mass estimate,
+    ///   so this count determines the initial cache capacity, capped at the number of placed cells.
+    ///   Pass -1 when the count is unknown to reserve one entry per placed cell when estimating mass.
+    /// </param>
     internal static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate,
         int registeredCellTypeCount)
     {
