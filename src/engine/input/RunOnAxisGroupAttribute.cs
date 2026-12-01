@@ -115,12 +115,12 @@ public class RunOnAxisGroupAttribute : InputAttribute
         axes.ForEach(p => p.FocusLost());
     }
 
-    internal override int GetMatchingKeyModifierCount(InputEventKey key, KeyModifierMask modifiers)
+    internal override int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
     {
         int modifierCount = 0;
         foreach (var axis in axes)
         {
-            modifierCount = Math.Max(modifierCount, axis.GetMatchingKeyModifierCount(key, modifiers));
+            modifierCount = Math.Max(modifierCount, axis.GetMatchingModifierCount(input, modifiers));
         }
 
         return modifierCount;
@@ -133,7 +133,7 @@ public class RunOnAxisGroupAttribute : InputAttribute
         foreach (var axis in axes)
         {
             if (modifierCount > 0 &&
-                axis.GetMatchingKeyModifierCount((InputEventKey)@event, modifiers) != modifierCount)
+                axis.GetMatchingModifierCount((InputEventWithModifiers)@event, modifiers) != modifierCount)
             {
                 continue;
             }

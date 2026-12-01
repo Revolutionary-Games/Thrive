@@ -102,9 +102,9 @@ public abstract class InputAttribute : Attribute
     }
 
     /// <summary>
-    ///   Gets the greatest number of modifiers required by any binding matching this key press.
+    ///   Gets the greatest number of modifiers required by any binding matching this key or mouse button press.
     /// </summary>
-    internal virtual int GetMatchingKeyModifierCount(InputEventKey key, KeyModifierMask modifiers)
+    internal virtual int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
     {
         return 0;
     }

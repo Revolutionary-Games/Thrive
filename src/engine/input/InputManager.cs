@@ -32,7 +32,7 @@ public partial class InputManager : Node
     private readonly List<WeakReference> temporaryItemsToDelete = new();
 
     private readonly Dictionary<StringName,
-        List<(InputEventKey Key, KeyModifierMask Modifiers, int Count)>> modifiedKeyBindings = new();
+        List<(InputEventWithModifiers Event, KeyModifierMask Modifiers, int Count)>> modifiedBindings = new();
 
     /// <summary>
     ///   A list of all loaded attributes
@@ -495,23 +495,28 @@ public partial class InputManager : Node
         return result;
     }
 
-    internal static int GetMatchingKeyModifierCount(StringName action, InputEventKey key, KeyModifierMask modifiers)
+    internal static (KeyModifierMask Modifiers, int Count) GetMatchingModifiers(StringName action,
+        InputEventWithModifiers input, KeyModifierMask modifiers)
     {
-        if (staticInstance == null || !staticInstance.modifiedKeyBindings.TryGetValue(action, out var bindings))
-            return 0;
+        if (modifiers == 0 || staticInstance == null ||
+            !staticInstance.modifiedBindings.TryGetValue(action, out var bindings))
+        {
+            return default;
+        }
 
-        int modifierCount = 0;
+        (KeyModifierMask Modifiers, int Count) match = default;
         foreach (var binding in bindings)
         {
             // A binding requiring a subset of the held modifiers still matches the press in Godot.
-            if (binding.Count > modifierCount && (modifiers & binding.Modifiers) == binding.Modifiers &&
-                (binding.Key.Device == -1 || binding.Key.Device == key.Device) && binding.Key.IsMatch(key, false))
+            if (binding.Count > match.Count && (modifiers & binding.Modifiers) == binding.Modifiers &&
+                (binding.Event.Device == -1 || binding.Event.Device == input.Device) &&
+                binding.Event.IsMatch(input, false))
             {
-                modifierCount = binding.Count;
+                match = (binding.Modifiers, binding.Count);
             }
         }
 
-        return modifierCount;
+        return match;
     }
 
     private static void PrintConsumeAttemptDelayedError(MethodBase method)
@@ -615,17 +620,17 @@ public partial class InputManager : Node
             isDown = @event.IsPressed();
         }
 
-        var key = isDown ? @event as InputEventKey : null;
-        var modifiers = key?.GetModifiersMask() ?? 0;
+        var input = isDown ? @event as InputEventWithModifiers : null;
+        var modifiers = input != null ? input.GetModifiersMask() : 0;
         int highestModifierCount = 0;
         Span<int> modifierCounts = modifiers != 0 ? stackalloc int[attributes.Count] : default;
 
-        if (key != null && !modifierCounts.IsEmpty)
+        if (input != null && !modifierCounts.IsEmpty)
         {
             int index = 0;
             foreach (var attribute in attributes.Keys)
             {
-                int count = attribute.GetMatchingKeyModifierCount(key, modifiers);
+                int count = attribute.GetMatchingModifierCount(input, modifiers);
                 modifierCounts[index++] = count;
                 highestModifierCount = Math.Max(highestModifierCount, count);
             }
@@ -682,26 +687,29 @@ public partial class InputManager : Node
 
     private void RefreshModifiedKeyBindings(object? sender, EventArgs args)
     {
-        modifiedKeyBindings.Clear();
+        modifiedBindings.Clear();
 
         foreach (var action in InputMap.GetActions())
         {
             foreach (var binding in InputMap.ActionGetEvents(action))
             {
-                if (binding is not InputEventKey key)
+                if (binding is not InputEventWithModifiers input ||
+                    binding is not (InputEventKey or InputEventMouseButton))
+                {
                     continue;
+                }
 
-                var modifiers = key.GetModifiersMask();
+                var modifiers = input.GetModifiersMask();
                 if (modifiers == 0)
                     continue;
 
-                if (!modifiedKeyBindings.TryGetValue(action, out var modifiedBindings))
+                if (!modifiedBindings.TryGetValue(action, out var actionBindings))
                 {
-                    modifiedBindings = new List<(InputEventKey Key, KeyModifierMask Modifiers, int Count)>();
-                    modifiedKeyBindings.Add(action, modifiedBindings);
+                    actionBindings = new List<(InputEventWithModifiers Event, KeyModifierMask Modifiers, int Count)>();
+                    modifiedBindings.Add(action, actionBindings);
                 }
 
-                modifiedBindings.Add((key, modifiers, BitOperations.PopCount((ulong)modifiers)));
+                actionBindings.Add((input, modifiers, BitOperations.PopCount((ulong)modifiers)));
             }
         }
     }

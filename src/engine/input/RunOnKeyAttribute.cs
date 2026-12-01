@@ -36,6 +36,8 @@ public class RunOnKeyAttribute : InputAttribute
     /// </remarks>
     private bool primed;
 
+    private KeyModifierMask heldModifiers;
+
     public RunOnKeyAttribute(string inputName)
     {
         if (inputName.StartsWith(CAPTURED_MOUSE_AS_AXIS_PREFIX))
@@ -125,15 +127,16 @@ public class RunOnKeyAttribute : InputAttribute
 
             Prime();
             HeldDown = true;
+            heldModifiers = @event is InputEventWithModifiers input ?
+                InputManager.GetMatchingModifiers(InputName, input, input.GetModifiersMask()).Modifiers :
+                0;
         }
 
-        if (@event.IsActionReleased(InputName, false))
+        if (HeldDown && (@event.IsActionReleased(InputName, false) || IsRequiredModifierReleased(@event)))
         {
-            if (HeldDown)
-            {
-                result = true;
-                HeldDown = false;
-            }
+            result = true;
+            HeldDown = false;
+            heldModifiers = 0;
         }
 
         return result;
@@ -181,11 +184,12 @@ public class RunOnKeyAttribute : InputAttribute
     {
         HeldDown = false;
         primed = false;
+        heldModifiers = 0;
     }
 
-    internal override int GetMatchingKeyModifierCount(InputEventKey key, KeyModifierMask modifiers)
+    internal override int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
     {
-        return InputManager.GetMatchingKeyModifierCount(InputName, key, modifiers);
+        return InputManager.GetMatchingModifiers(InputName, input, modifiers).Count;
     }
 
     protected void Prime()
@@ -194,5 +198,23 @@ public class RunOnKeyAttribute : InputAttribute
             return;
 
         primed = true;
+    }
+
+    private bool IsRequiredModifierReleased(InputEvent @event)
+    {
+        if (heldModifiers == 0 || @event is not InputEventKey { Pressed: false } key)
+            return false;
+
+        var code = key.Keycode != Key.None ? key.Keycode : key.PhysicalKeycode;
+        KeyModifierMask releasedModifier = code switch
+        {
+            Key.Shift => KeyModifierMask.MaskShift,
+            Key.Ctrl => KeyModifierMask.MaskCtrl,
+            Key.Alt => KeyModifierMask.MaskAlt,
+            Key.Meta => KeyModifierMask.MaskMeta,
+            _ => 0,
+        };
+
+        return (heldModifiers & releasedModifier) != 0;
     }
 }

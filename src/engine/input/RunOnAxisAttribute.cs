@@ -264,12 +264,12 @@ public class RunOnAxisAttribute : InputAttribute
         }
     }
 
-    internal override int GetMatchingKeyModifierCount(InputEventKey key, KeyModifierMask modifiers)
+    internal override int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
     {
         int modifierCount = 0;
         foreach (var entry in inputs)
         {
-            modifierCount = Math.Max(modifierCount, entry.Input.GetMatchingKeyModifierCount(key, modifiers));
+            modifierCount = Math.Max(modifierCount, entry.Input.GetMatchingModifierCount(input, modifiers));
         }
 
         return modifierCount;
@@ -282,7 +282,7 @@ public class RunOnAxisAttribute : InputAttribute
         foreach (var entry in inputs)
         {
             if (modifierCount > 0 &&
-                entry.Input.GetMatchingKeyModifierCount((InputEventKey)@event, modifiers) != modifierCount)
+                entry.Input.GetMatchingModifierCount((InputEventWithModifiers)@event, modifiers) != modifierCount)
             {
                 continue;
             }
