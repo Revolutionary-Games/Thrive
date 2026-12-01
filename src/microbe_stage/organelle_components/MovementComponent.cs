@@ -21,7 +21,6 @@ public class MovementComponent : IOrganelleComponent
     private float flagellumLength;
 
     private bool lastUsed;
-    private Vector3 force;
 
     public MovementComponent(float momentum)
     {
@@ -46,9 +45,9 @@ public class MovementComponent : IOrganelleComponent
 
         // No longer can check for animation here as the organelle graphics are created later than this is attached to
         // a cell
+        // Also, the force direction is not cached here as the organelle position can still change after this (for
+        // example, duplicated organelles are first created at the origin and only then moved to a free position)
         parentOrganelle = organelle;
-
-        force = CalculateForce(organelle.Position, organelle.Orientation, momentum);
     }
 
     public void UpdateAsync(ref OrganelleContainer organelleContainer, ref SpecializationFactor specializationFactor,
@@ -121,6 +120,8 @@ public class MovementComponent : IOrganelleComponent
         Quaternion extraColonyRotation, bool isBacteria, float totalSpecializationBonus, float energyCostMultiplier,
         float elapsed)
     {
+        var force = CalculateForce(parentOrganelle.Position, parentOrganelle.Orientation, momentum);
+
         // Real force the flagella applied to the colony (considering rotation)
         var realForce = extraColonyRotation * force;
 
