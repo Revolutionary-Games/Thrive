@@ -622,7 +622,7 @@ public partial class ModManager : Control
                 var message = template.FormatSafe(names);
 
                 // Older translations may still lack the name placeholder.
-                modCodeWarning.DialogText = message == template ? $"{message}\n\n{names}" : message;
+                modCodeWarning.DialogText = message;
 
                 if (modCodeWarning.PopupIfNotDismissed())
                 {
