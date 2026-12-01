@@ -16,59 +16,162 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk, Random random,
         BiomeConditions biomeToConsider, SimulationCache cache)
     {
-        if (baseSpecies is not MicrobeSpecies parent)
-            return null;
-
-        bool moving = parent.Behaviour.Activity >= Constants.SESSILE_ACTIVITY_THRESHOLD;
-        var parentEnergy = cache.GetEnergyBalanceForSpecies(parent, biomeToConsider);
-        float parentBalance = moving ? parentEnergy.FinalBalance : parentEnergy.FinalBalanceStationary;
-        if (parentBalance >= 0)
-            return null;
-
-        var originalOrganelles = parent.Organelles;
-        var owned = new HashSet<OrganelleDefinition>();
-        for (int i = 0; i < originalOrganelles.Count; ++i)
+        bool moving = baseSpecies.Behaviour.Activity >= Constants.SESSILE_ACTIVITY_THRESHOLD;
+        var targets = new List<RepairTarget>();
+        HashSet<OrganelleDefinition> owned;
+        if (baseSpecies is MicrobeSpecies microbe)
         {
-            owned.Add(originalOrganelles[i].Definition);
+            var energy = cache.GetEnergyBalanceForSpecies(microbe, biomeToConsider);
+            float balance = moving ? energy.FinalBalance : energy.FinalBalanceStationary;
+            if (balance >= 0)
+                return null;
+
+            targets.Add(new RepairTarget(microbe, 0, balance, moving));
+            owned = new HashSet<OrganelleDefinition>();
+            CollectDefinitions(microbe.Organelles, owned);
+        }
+        else if (baseSpecies is MulticellularSpecies multicellular)
+        {
+            var types = multicellular.ModifiableCellTypes;
+            List<RepairTarget>? movementOnlyDeficits = null;
+            for (int i = 0; i < types.Count; ++i)
+            {
+                var energy = cache.GetEnergyBalanceForCellType(types[i], multicellular, biomeToConsider);
+                float balance = moving ? energy.FinalBalance : energy.FinalBalanceStationary;
+                if (balance >= 0)
+                    continue;
+
+                var target = new RepairTarget(multicellular, i, balance, moving);
+                if (energy.FinalBalanceStationary < 0)
+                {
+                    targets.Add(target);
+                }
+                else
+                {
+                    movementOnlyDeficits ??= new List<RepairTarget>();
+                    movementOnlyDeficits.Add(target);
+                }
+            }
+
+            if (movementOnlyDeficits != null)
+                targets.AddRange(movementOnlyDeficits);
+
+            if (targets.Count == 0)
+                return null;
+
+            owned = new HashSet<OrganelleDefinition>();
+            foreach (var type in types)
+            {
+                CollectDefinitions(type.ModifiableOrganelles, owned);
+            }
+        }
+        else
+        {
+            return null;
         }
 
         var atp = SimulationParameters.GetCompound(Compound.ATP);
 
         // Registry order resolves ties independently of the order organelles were placed.
-        using var definitions = SimulationParameters.Instance.GetAllOrganelles().GetEnumerator();
-        if (!MoveToNextEligibleDefinition(definitions, parent, owned, atp, lawk, mp))
+        var definitions = new List<OrganelleDefinition>();
+        foreach (var definition in SimulationParameters.Instance.GetAllOrganelles())
+        {
+            if (!owned.Contains(definition) || (lawk && !definition.LAWK) || UnitCost(baseSpecies, definition) > mp)
+                continue;
+
+            bool canPlaceInStage = baseSpecies is MicrobeSpecies ?
+                CanPlaceInMicrobeStage(definition) :
+                CanPlaceInMulticellularStage(definition);
+            if (!canPlaceInStage)
+                continue;
+
+            foreach (var process in definition.RunnableProcesses)
+            {
+                if (process.Process.Outputs.ContainsKey(atp))
+                {
+                    definitions.Add(definition);
+                    break;
+                }
+            }
+        }
+
+        if (definitions.Count == 0)
             return null;
+
+        // Adding organelles preserves body order, positions, type membership and cavities in every candidate.
+        float[] adjacencyBonuses = [];
+        if (baseSpecies is MulticellularSpecies colony)
+        {
+            var cells = colony.ModifiableEditorCells;
+            adjacencyBonuses = new float[cells.Count];
+            for (int i = 0; i < cells.Count; ++i)
+            {
+                adjacencyBonuses[i] =
+                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cells[i].Data!, cells);
+            }
+        }
+
+        RepairWorkMemory? workMemory = null;
+        var mutants = new List<Mutant>();
+        foreach (var target in targets)
+        {
+            Repair(target, definitions, mp, biomeToConsider, cache, random, mutants, adjacencyBonuses, ref workMemory);
+        }
+
+        return mutants.Count == 0 ? null : mutants;
+    }
+
+    private static void CollectDefinitions(OrganelleLayout<OrganelleTemplate> organelles,
+        HashSet<OrganelleDefinition> owned)
+    {
+        for (int i = 0; i < organelles.Count; ++i)
+        {
+            owned.Add(organelles[i].Definition);
+        }
+    }
+
+    private static void Repair(RepairTarget target, List<OrganelleDefinition> definitions, double mp,
+        BiomeConditions biome, SimulationCache cache, Random random, List<Mutant> mutants,
+        ReadOnlySpan<float> adjacencyBonuses, ref RepairWorkMemory? workMemory)
+    {
+        var cell = target.GetCell(target.Parent);
+        var originalOrganelles = cell.ModifiableOrganelles;
+        int definitionIndex = FindNextEligibleDefinitionIndex(cell, definitions, 0);
+        if (definitionIndex == definitions.Count)
+            return;
 
         // Existing movement organelles keep their positions until after pruning. Default ATP producers have no
         // movement component, so adding them preserves the parent's direction before and after placement.
-        var movementDirection = moving ?
+        var movementDirection = target.Moving ?
             MicrobeInternalCalculations.MaximumSpeedDirection(originalOrganelles) :
             Vector3.Zero;
         var composition = new List<OrganelleTemplate>(originalOrganelles.Count +
             Constants.AUTO_EVO_MAX_MUTATION_RECURSIONS);
         composition.AddRange(originalOrganelles);
-        var workMemory = new RepairWorkMemory();
+        workMemory ??= new RepairWorkMemory();
         RepairPlan primary = default;
         RepairPlan cheapestImprovement = default;
 
         do
         {
-            var definition = definitions.Current;
+            var definition = definitions[definitionIndex];
+            double unitCost = UnitCost(target.Parent, definition);
 
             // A composition only needs definitions and upgrades. No hexes are placed until a plan is selected.
             var addition = new OrganelleTemplate(definition, default, 0);
-            for (int count = 1; count <= Constants.AUTO_EVO_MAX_MUTATION_RECURSIONS; ++count)
+            int maxCopies = definition.Unique ? 1 : Constants.AUTO_EVO_MAX_MUTATION_RECURSIONS;
+            for (int count = 1; count <= maxCopies; ++count)
             {
-                double cost = count * definition.MPCost;
+                double cost = count * unitCost;
                 if (cost > mp)
                     break;
 
                 composition.Add(addition);
                 float specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(composition,
                     workMemory.SpecializationCounts);
-                float balance = CalculateBalance(parent, composition, specialization, moving, movementDirection,
-                    biomeToConsider, cache, workMemory.Energy);
-                if (balance <= parentBalance)
+                float balance = CalculateBalance(target.Parent, cell, composition, specialization, target.Moving,
+                    movementDirection, biome, cache, workMemory.Energy, adjacencyBonuses);
+                if (balance <= target.ParentBalance)
                     continue;
 
                 var plan = new RepairPlan(definition, count, cost, balance);
@@ -83,91 +186,134 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             }
 
             composition.RemoveRange(originalOrganelles.Count, composition.Count - originalOrganelles.Count);
+            definitionIndex = FindNextEligibleDefinitionIndex(cell, definitions, definitionIndex + 1);
         }
-        while (MoveToNextEligibleDefinition(definitions, parent, owned, atp, lawk, mp));
+        while (definitionIndex < definitions.Count);
 
         if (primary.Count == 0)
-            return null;
+            return;
 
-        var mutants = new List<Mutant>(2);
-        AddMutantIfImproved(primary, parent, mp, parentBalance, moving, movementDirection, biomeToConsider, cache,
-            random, mutants, workMemory);
+        AddMutantIfImproved(primary, target, mp, movementDirection, biome, cache, random, mutants, adjacencyBonuses,
+            workMemory);
         if (cheapestImprovement.Cost < primary.Cost)
         {
-            AddMutantIfImproved(cheapestImprovement, parent, mp, parentBalance, moving, movementDirection,
-                biomeToConsider, cache, random, mutants, workMemory);
+            AddMutantIfImproved(cheapestImprovement, target, mp, movementDirection, biome, cache, random, mutants,
+                adjacencyBonuses, workMemory);
         }
-
-        return mutants.Count == 0 ? null : mutants;
     }
 
-    private static bool MoveToNextEligibleDefinition(IEnumerator<OrganelleDefinition> definitions,
-        MicrobeSpecies parent, HashSet<OrganelleDefinition> owned, CompoundDefinition atp, bool lawk, double mp)
+    private static int FindNextEligibleDefinitionIndex(ICellDefinition cell, List<OrganelleDefinition> definitions,
+        int startIndex)
     {
-        while (definitions.MoveNext())
+        for (int i = startIndex; i < definitions.Count; ++i)
         {
-            var definition = definitions.Current;
-            if (!owned.Contains(definition) || !CanPlaceInMicrobeStage(definition) || (lawk && !definition.LAWK) ||
-                definition.Unique || (parent.IsBacteria && definition.RequiresNucleus) ||
-                definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp)
+            var definition = definitions[i];
+            if ((cell.IsBacteria && definition.RequiresNucleus) ||
+                definition.IsIncompatibleWithMembrane(cell.MembraneType) ||
+                (definition.Unique && HasDefinition(cell.ModifiableOrganelles, definition)))
             {
                 continue;
             }
 
-            foreach (var process in definition.RunnableProcesses)
-            {
-                if (process.Process.Outputs.ContainsKey(atp))
-                    return true;
-            }
+            return i;
+        }
+
+        return definitions.Count;
+    }
+
+    private static bool HasDefinition(OrganelleLayout<OrganelleTemplate> organelles, OrganelleDefinition definition)
+    {
+        for (int i = 0; i < organelles.Count; ++i)
+        {
+            if (organelles[i].Definition == definition)
+                return true;
         }
 
         return false;
     }
 
-    private static float CalculateBalance(MicrobeSpecies species, IReadOnlyList<OrganelleTemplate> organelles,
-        float specialization, bool moving, Vector3 movementDirection, BiomeConditions biome, SimulationCache cache,
-        EnergyBalanceInfoSimple energy)
+    private static double UnitCost(Species parent, OrganelleDefinition definition)
     {
-        var tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(species.Tolerances, organelles,
-            specialization, biome);
+        return parent is MulticellularSpecies ?
+            definition.MPCost * Constants.MULTICELLULAR_EDITOR_COST_FACTOR :
+            definition.MPCost;
+    }
+
+    private static float CalculateBalance(Species species, ICellDefinition cell,
+        IReadOnlyList<OrganelleTemplate>? composition, float specialization, bool moving, Vector3 movementDirection,
+        BiomeConditions biome, SimulationCache cache, EnergyBalanceInfoSimple energy,
+        ReadOnlySpan<float> adjacencyBonuses)
+    {
+        var organelles = composition ?? cell.ModifiableOrganelles;
+        ToleranceResult tolerances;
+        if (species is MulticellularSpecies multicellular)
+        {
+            tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(species.Tolerances,
+                multicellular.ModifiableEditorCells, biome, false,
+                composition == null ? null : (cell, composition, specialization), adjacencyBonuses);
+        }
+        else
+        {
+            tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(species.Tolerances, organelles,
+                specialization, biome);
+        }
+
         var resolved = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
         energy.Clear();
 
         // Mutations are new non-player species, including when the parent belongs to the player.
-        ProcessSystem.ComputeEnergyBalanceSimple(organelles, biome, resolved, specialization, species.MembraneType,
+        ProcessSystem.ComputeEnergyBalanceSimple(organelles, biome, resolved, specialization, cell.MembraneType,
             movementDirection, moving, false, cache.WorldSettings, CompoundAmountType.Average, cache, energy);
         return moving ? energy.FinalBalance : energy.FinalBalanceStationary;
     }
 
-    private static void AddMutantIfImproved(RepairPlan plan, MicrobeSpecies parent, double remainingMp,
-        float parentBalance, bool moving, Vector3 movementDirection, BiomeConditions biome, SimulationCache cache,
-        Random random, List<Mutant> mutants, RepairWorkMemory workMemory)
+    private static void AddMutantIfImproved(RepairPlan plan, RepairTarget target, double remainingMp,
+        Vector3 movementDirection, BiomeConditions biome, SimulationCache cache, Random random, List<Mutant> mutants,
+        ReadOnlySpan<float> adjacencyBonuses, RepairWorkMemory workMemory)
     {
-        var candidate = parent.Clone(true);
-        bool recalculateDirectionAfterPlacement = moving && plan.Definition.HasMovementComponent;
-        float balance = parentBalance;
+        Species candidate = target.Parent is MulticellularSpecies multicellular ?
+            multicellular.Clone(true, false) :
+            ((MicrobeSpecies)target.Parent).Clone(true);
+        var cell = target.GetCell(candidate);
+        var temporaryHexes = workMemory.TemporaryHexes;
+        var temporaryStorage2 = workMemory.TemporaryStorage2;
+        var occupiedHexes = workMemory.OccupiedHexes;
+        bool recalculateDirectionAfterPlacement = target.Moving && plan.Definition.HasMovementComponent;
+        float balance = target.ParentBalance;
         for (int i = 0; i < plan.Count; ++i)
         {
-            if (!AddOrganelle(plan.Definition, Direction.Neutral, candidate, workMemory.TemporaryHexes,
-                    workMemory.TemporaryStorage2, workMemory.OccupiedHexes, random))
-            {
+            bool placed = cell is CellType type ?
+                AddOrganelle(plan.Definition, Direction.Neutral, type, temporaryHexes, temporaryStorage2, occupiedHexes,
+                    random) :
+                AddOrganelle(plan.Definition, Direction.Neutral, (MicrobeSpecies)cell, temporaryHexes,
+                    temporaryStorage2, occupiedHexes, random);
+            if (!placed)
                 break;
-            }
 
-            remainingMp -= plan.Definition.MPCost;
-            candidate.CellTypeSpecializationBonus = MicrobeInternalCalculations.CalculateSpecializationBonus(
-                candidate.Organelles, workMemory.SpecializationCounts);
+            remainingMp -= UnitCost(target.Parent, plan.Definition);
+            cell.CellTypeSpecializationBonus = MicrobeInternalCalculations.CalculateSpecializationBonus(
+                cell.ModifiableOrganelles, workMemory.SpecializationCounts);
             if (recalculateDirectionAfterPlacement)
-                movementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(candidate.Organelles);
+                movementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(cell.ModifiableOrganelles);
 
-            balance = CalculateBalance(candidate, candidate.Organelles, candidate.CellTypeSpecializationBonus,
-                moving, movementDirection, biome, cache, workMemory.Energy);
+            balance = CalculateBalance(candidate, cell, null, cell.CellTypeSpecializationBonus,
+                target.Moving, movementDirection, biome, cache, workMemory.Energy, adjacencyBonuses);
             if (balance >= 0)
                 break;
         }
 
-        if (balance > parentBalance)
+        if (balance > target.ParentBalance)
             mutants.Add(new Mutant(candidate, remainingMp));
+    }
+
+    private readonly record struct RepairTarget(Species Parent, int TypeIndex, float ParentBalance, bool Moving)
+    {
+        public ICellDefinition GetCell(Species species)
+        {
+            return species is MulticellularSpecies multicellular ?
+                multicellular.ModifiableCellTypes[TypeIndex] :
+                (MicrobeSpecies)species;
+        }
     }
 
     private readonly record struct RepairPlan(OrganelleDefinition Definition, int Count, double Cost,

@@ -6,7 +6,7 @@ using System.Linq;
 using static CommonMutationFunctions;
 
 /// <summary>
-///   Adds a random, valid organelle to a valid position. Doesn't place multicellular or later organelles.
+///   Adds a random organelle that can be placed during the multicellular stage.
 /// </summary>
 public class AddCellWithOrganelle : IMutationStrategy<Species>
 {
@@ -15,8 +15,8 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
 
     public AddCellWithOrganelle(Func<OrganelleDefinition, bool> criteria, Direction direction = Direction.Neutral)
     {
-        allOrganelles = SimulationParameters.Instance.GetAllOrganelles().Where(criteria).Where(IsOrganelleValid)
-            .ToArray();
+        allOrganelles = SimulationParameters.Instance.GetAllOrganelles().Where(criteria)
+            .Where(CanPlaceInMulticellularStage).ToArray();
 
         this.direction = direction;
     }
@@ -283,15 +283,6 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
                 mutated.Add(new Mutant(newSpecies, newMp));
             }
         }
-    }
-
-    /// <summary>
-    ///   Macroscopic and non-placeable organelles are invalid and so won't be considered.
-    /// </summary>
-    private static bool IsOrganelleValid(OrganelleDefinition organelle)
-    {
-        return organelle.AutoEvoCanPlace &&
-            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Macroscopic;
     }
 
     /// <summary>
