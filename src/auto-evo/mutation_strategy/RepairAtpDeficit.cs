@@ -151,8 +151,8 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         float balance = parentBalance;
         for (int i = 0; i < plan.Count; ++i)
         {
-            if (!AddOrganelle(plan.Definition, Direction.Neutral, candidate, workMemory.OccupiedHexes,
-                    workMemory.OrganelleHexes, workMemory.TestedPositions, random))
+            if (!AddOrganelle(plan.Definition, Direction.Neutral, candidate, workMemory.TemporaryHexes,
+                    workMemory.TemporaryStorage2, workMemory.OccupiedHexes, random))
             {
                 break;
             }
@@ -187,21 +187,33 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         }
     }
 
+    /// <summary>
+    ///   Temporary storage shared by successive composition evaluations and candidate placements within one
+    ///   <see cref="MutationsOf"/> call. Placement buffers are allocated when a plan is selected.
+    /// </summary>
     private sealed class RepairWorkMemory
     {
-        private List<Hex>? occupiedHexes;
-        private List<Hex>? organelleHexes;
-        private HashSet<Hex>? testedPositions;
+        private List<Hex>? temporaryHexes;
+        private List<Hex>? temporaryStorage2;
+        private HashSet<Hex>? occupiedHexes;
 
         public Dictionary<OrganelleDefinition, int> SpecializationCounts { get; } = new();
 
         public EnergyBalanceInfoSimple Energy { get; } = new();
 
-        // Only selected plans need placement buffers. AddOrganelle clears each buffer before using it.
-        public List<Hex> OccupiedHexes => occupiedHexes ??= new List<Hex>();
+        /// <summary>
+        ///   Rotated hex offsets of one organelle, refilled when the layout examines another organelle.
+        /// </summary>
+        public List<Hex> TemporaryHexes => temporaryHexes ??= new List<Hex>();
 
-        public List<Hex> OrganelleHexes => organelleHexes ??= new List<Hex>();
+        /// <summary>
+        ///   Second scratch list required by the layout placement API. It must be distinct from the first.
+        /// </summary>
+        public List<Hex> TemporaryStorage2 => temporaryStorage2 ??= new List<Hex>();
 
-        public HashSet<Hex> TestedPositions => testedPositions ??= new HashSet<Hex>();
+        /// <summary>
+        ///   Occupied positions in the current layout, rebuilt for each placement search.
+        /// </summary>
+        public HashSet<Hex> OccupiedHexes => occupiedHexes ??= new HashSet<Hex>();
     }
 }
