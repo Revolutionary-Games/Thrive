@@ -419,12 +419,11 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
     }
 
     /// <summary>
-    ///   Updates the background shown in the editor
+    ///   Queues an update of the background shown in the editor
     /// </summary>
     public void UpdateBackgroundImage(Patch patch)
     {
-        // TODO: make this be loaded in a background thread to avoid a lag spike
-        camera!.SetBackground(SimulationParameters.Instance.GetBackground(patch.Background));
+        camera!.QueueBackground(SimulationParameters.Instance.GetBackground(patch.Background));
     }
 
     [RunOnKeyDown("e_primary")]
@@ -488,7 +487,7 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
         return false;
     }
 
-    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false)]
+    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false, RunWhilePaused = true)]
     public bool ReleasePanCameraWithMouse()
     {
         mousePanningStart = null;
@@ -1149,7 +1148,12 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
         // Delete excess entities
         while (nextFreeHex < PlacedHexes.Count)
         {
-            PlacedHexes[PlacedHexes.Count - 1].DetachAndQueueFree();
+            var excessHex = PlacedHexes[PlacedHexes.Count - 1];
+
+            // The hex is being deleted, so its hover material doesn't need restoring any more
+            HoverOverriddenMaterials.Remove(excessHex);
+
+            excessHex.DetachAndQueueFree();
             PlacedHexes.RemoveAt(PlacedHexes.Count - 1);
         }
     }

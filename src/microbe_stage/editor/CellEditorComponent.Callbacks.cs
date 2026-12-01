@@ -14,14 +14,14 @@ public partial class CellEditorComponent
     private void OnOrganelleAdded(OrganelleTemplate organelle)
     {
         organelleDataDirty = true;
-        microbeVisualizationOrganellePositionsAreDirty = true;
+        cellPreview.MarkLayoutDirty();
     }
 
     [ArchiveAllowedMethod]
     private void OnOrganelleRemoved(OrganelleTemplate organelle)
     {
         organelleDataDirty = true;
-        microbeVisualizationOrganellePositionsAreDirty = true;
+        cellPreview.MarkLayoutDirty();
     }
 
     [ArchiveAllowedMethod]
@@ -29,6 +29,11 @@ public partial class CellEditorComponent
     {
         data.ReplacedCytoplasm = new List<OrganelleTemplate>();
         var organelle = data.PlacedHex;
+
+        // Other actions can leave this instance at a later position after the cell editor has been reinitialized.
+        // Replaying placement must use the transform recorded by this action.
+        organelle.Position = data.Location;
+        organelle.Orientation = data.Orientation;
 
         // Check if there is cytoplasm under this organelle.
         foreach (var hex in organelle.RotatedHexes)
@@ -57,11 +62,15 @@ public partial class CellEditorComponent
     [ArchiveAllowedMethod]
     private void UndoOrganellePlaceAction(OrganellePlacementActionData data)
     {
-        if (!editedMicrobeOrganelles.Remove(data.PlacedHex))
+        // Remove uses value equality, so a stale transform could even match a different organelle.
+        if (data.PlacedHex.Position != data.Location || data.PlacedHex.Orientation != data.Orientation ||
+            !editedMicrobeOrganelles.Remove(data.PlacedHex))
         {
             ThrowIfNotMulticellularOrMacroscopic();
 
-            var newlyInitializedOrganelle = editedMicrobeOrganelles.First(o => o.Position == data.PlacedHex.Position);
+            // Undoing a move may have updated a clone without updating this action's organelle reference.
+            var newlyInitializedOrganelle = editedMicrobeOrganelles.First(o =>
+                o.Position == data.Location && o.Orientation == data.Orientation);
             data.PlacedHex = newlyInitializedOrganelle;
 
             editedMicrobeOrganelles.Remove(newlyInitializedOrganelle);
@@ -82,13 +91,15 @@ public partial class CellEditorComponent
     [ArchiveAllowedMethod]
     private void DoOrganelleRemoveAction(OrganelleRemoveActionData data)
     {
-        if (!editedMicrobeOrganelles.Remove(data.RemovedHex))
+        if (data.RemovedHex.Position != data.Location || data.RemovedHex.Orientation != data.Orientation ||
+            !editedMicrobeOrganelles.Remove(data.RemovedHex))
         {
             // TODO: it seems very rarely this can be hit in "normal" microbe freebuild by spamming undo and redo with
             // new cell button sprinkled in (reproduction steps for the bug are unconfirmed)
             ThrowIfNotMulticellularOrMacroscopic();
 
-            var newlyInitializedOrganelle = editedMicrobeOrganelles.First(o => o.Position == data.RemovedHex.Position);
+            var newlyInitializedOrganelle = editedMicrobeOrganelles.First(o =>
+                o.Position == data.Location && o.Orientation == data.Orientation);
             data.RemovedHex = newlyInitializedOrganelle;
 
             editedMicrobeOrganelles.Remove(newlyInitializedOrganelle);
@@ -107,6 +118,9 @@ public partial class CellEditorComponent
     [ArchiveAllowedMethod]
     private void UndoOrganelleRemoveAction(OrganelleRemoveActionData data)
     {
+        // The referenced instance may have been moved by another action before the layout was cloned.
+        data.RemovedHex.Position = data.Location;
+        data.RemovedHex.Orientation = data.Orientation;
         editedMicrobeOrganelles.AddFast(data.RemovedHex, hexTemporaryMemory, hexTemporaryMemory2);
     }
 
@@ -123,7 +137,7 @@ public partial class CellEditorComponent
             UpdateAlreadyPlacedVisuals();
 
             // Organelle placement *might* affect auto-evo in the future, so this is here for that reason
-            autoEvoPredictionDirty = true;
+            autoEvoPrediction.MarkDirty();
 
             // Suggestion is not restarted as the overall shape / movement speed is likely not significant enough to
             // invalidate the suggestion
@@ -158,7 +172,7 @@ public partial class CellEditorComponent
     {
         // Make sure the preview visuals are up to date if we are on that tab so that undoing / redoing a move doesn't
         // just not do anything. That may have been the reason for the dynamic MP PR TODO.
-        microbeVisualizationOrganellePositionsAreDirty = true;
+        cellPreview.MarkLayoutDirty();
         UpdateCellVisualization();
     }
 
@@ -173,7 +187,7 @@ public partial class CellEditorComponent
         UpdateAlreadyPlacedVisuals();
         UpdateStats();
 
-        autoEvoPredictionDirty = true;
+        autoEvoPrediction.MarkDirty();
 
         // As this is a move, this kind of doesn't need to trigger suggestions again, so this apparently doesn't
 
@@ -257,7 +271,7 @@ public partial class CellEditorComponent
         CalculateEnergyAndCompoundBalance(editedMicrobeOrganelles.Organelles, Membrane);
         SetMembraneTooltips(Membrane);
 
-        autoEvoPredictionDirty = true;
+        autoEvoPrediction.MarkDirty();
         suggestionDirty = true;
 
         ApplyMembraneToPreview(membrane);
@@ -265,13 +279,7 @@ public partial class CellEditorComponent
 
     private void ApplyMembraneToPreview(MembraneType membrane)
     {
-        if (previewMicrobeSpecies != null)
-        {
-            previewMicrobeSpecies.MembraneType = membrane;
-
-            if (previewMicrobe.IsAliveAndNotNull())
-                previewSimulation!.ApplyMicrobeMembraneType(previewMicrobe, membrane);
-        }
+        cellPreview.ApplyMembrane(membrane);
     }
 
     [ArchiveAllowedMethod]
@@ -286,7 +294,7 @@ public partial class CellEditorComponent
         organismStatisticsPanel.UpdateSpeed(CalculateSpeed());
         organismStatisticsPanel.UpdateHitpoints(CalculateHitpoints());
 
-        autoEvoPredictionDirty = true;
+        autoEvoPrediction.MarkDirty();
         suggestionDirty = true;
 
         ApplyMembraneToPreview(Membrane);
@@ -327,7 +335,7 @@ public partial class CellEditorComponent
 
         data.UpgradedOrganelle.ModifiableUpgrades = data.NewUpgrades;
 
-        microbeVisualizationOrganellePositionsAreDirty = true;
+        cellPreview.MarkLayoutDirty();
 
         OnOrganellesChanged();
     }
@@ -339,7 +347,7 @@ public partial class CellEditorComponent
 
         data.UpgradedOrganelle.ModifiableUpgrades = data.OldUpgrades;
 
-        microbeVisualizationOrganellePositionsAreDirty = true;
+        cellPreview.MarkLayoutDirty();
 
         OnOrganellesChanged();
     }

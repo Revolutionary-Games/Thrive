@@ -48,11 +48,6 @@ public partial class ResourceEntity : RigidBody3D, IInteractableEntity
     public ArchiveObjectType ArchiveObjectType => ArchiveObjectType.Invalid;
     public bool CanBeReferencedInArchive => false;
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     public void SetResource(WorldResource resourceType)
     {
         if (ResourceType != null)

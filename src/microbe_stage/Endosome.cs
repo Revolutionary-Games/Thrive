@@ -69,11 +69,6 @@ public partial class Endosome : Node3D, IEntity
         ApplyRenderPriority();
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     protected override void Dispose(bool disposing)
     {
         if (disposing)

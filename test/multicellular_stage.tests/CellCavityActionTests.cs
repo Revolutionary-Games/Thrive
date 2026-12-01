@@ -5,16 +5,18 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using Arch.Buffer;
+using Arch.Core;
 using Arch.Core.Extensions;
 using Components;
 using GdUnit4;
 using Godot;
 using Saving.Serializers;
 using SharedBase.Archive;
+using Test.Utils;
 using static GdUnit4.Assertions;
 
 /// <summary>
-///   Checks cavity actions, cell detachment, and editor source mappings.
+///   Checks cavity actions, editor source mappings, and cavity cell behaviour in gameplay.
 /// </summary>
 [TestSuite]
 [RequireGodotRuntime]
@@ -82,17 +84,73 @@ public class CellCavityActionTests
         }
     }
 
+    [TestCase]
+    public void FullLayoutPreviewAcceptsDistinctFootprintsWithSharedOriginAndClearsReplacedCells()
+    {
+        var simulationParameters = SimulationParameters.Instance;
+        var cytoplasm = simulationParameters.GetOrganelleType("cytoplasm");
+        var membrane = simulationParameters.GetMembrane("single");
+        var firstType = new CellType(membrane) { CellTypeName = "First" };
+        firstType.ModifiableOrganelles.Add(new OrganelleTemplate(cytoplasm, new Hex(-10, 0), 0));
+        var secondType = new CellType(membrane) { CellTypeName = "Second" };
+        secondType.ModifiableOrganelles.Add(new OrganelleTemplate(cytoplasm, new Hex(10, 0), 0));
+
+        var firstFootprint = firstType.ModifiableOrganelles.SelectMany(organelle =>
+            organelle.Definition.GetRotatedHexes(organelle.Orientation)
+                .Select(hex => hex + organelle.Position)).ToHashSet();
+        var secondFootprint = secondType.ModifiableOrganelles.SelectMany(organelle =>
+            organelle.Definition.GetRotatedHexes(organelle.Orientation)
+                .Select(hex => hex + organelle.Position)).ToHashSet();
+        AssertThat(firstFootprint.Intersect(secondFootprint).Any()).IsFalse();
+
+        var origin = new Hex(0, 0);
+        var first = new HexWithData<CellTemplate>(new CellTemplate(firstType, origin, 0), origin, 0);
+        var second = new HexWithData<CellTemplate>(new CellTemplate(secondType, origin, 0), origin, 0);
+        var editor = new CellBodyPlanEditorComponent();
+        try
+        {
+            var preview = GetPrivateField<IReadOnlyList<HexWithData<CellTemplate>>>(editor, "fullLayoutPreview");
+            InvokePrivate(editor, "SetFullLayoutPreview", new List<HexWithData<CellTemplate>> { first, second });
+
+            AssertThat(first.Position).IsEqual(second.Position);
+            AssertThat(preview.Count).IsEqual(2);
+            AssertThat(ReferenceEquals(preview[0], first)).IsTrue();
+            AssertThat(ReferenceEquals(preview[1], second)).IsTrue();
+
+            InvokePrivate(editor, "SetFullLayoutPreview", new List<HexWithData<CellTemplate>> { second });
+            AssertThat(preview.Count).IsEqual(1);
+            AssertThat(ReferenceEquals(preview[0], second)).IsTrue();
+
+            InvokePrivate(editor, "SetFullLayoutPreview", new List<HexWithData<CellTemplate>>());
+            AssertThat(preview.Count).IsEqual(0);
+        }
+        finally
+        {
+            editor.Free();
+        }
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public void CavityEditsInvalidateCompletedCalculationsAndExistingPreviews(bool undo)
     {
         var (species, cell) = CreateSpecies();
         var editor = new CellBodyPlanEditorComponent();
+        var owningEditor = new MulticellularEditor();
         try
         {
+            species.ModifiableGameplayCells.AddFast(cell.Data!, [], []);
+            owningEditor.CurrentGame = GameProperties.StartNewMulticellularGame(new WorldGenerationSettings(),
+                startingSpecies: species);
+            owningEditor.TutorialState.Enabled = true;
+            var cavityTutorial = owningEditor.TutorialState.MulticellularCellCavityTutorial;
+            cavityTutorial.Show();
+            typeof(EditorComponentBase<MulticellularEditor>).GetField("editor",
+                BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(editor, owningEditor);
+
             SetPrivateField(editor, "editedMicrobeCells", species.ModifiableEditorCells);
-            var preview = GetPrivateField<IndividualHexLayout<CellTemplate>>(editor, "fullLayoutPreview");
-            preview.AddFast(cell.Clone(), [], []);
+            var preview = GetPrivateField<List<HexWithData<CellTemplate>>>(editor, "fullLayoutPreview");
+            preview.Add(cell.Clone());
             var resultType = typeof(CellBodyPlanEditorComponent).GetNestedType("LayoutCalculationResult",
                 BindingFlags.NonPublic)!;
             var result = Activator.CreateInstance(resultType, true)!;
@@ -110,10 +168,13 @@ public class CellCavityActionTests
             AssertThat(preview.Count).IsEqual(0);
             AssertThat(GetPrivateField<bool>(editor, "layoutCalculationRequested")).IsTrue();
             AssertThat(GetPrivateField<bool>(editor, "cellDataDirty")).IsTrue();
+            AssertThat(cavityTutorial.Complete).IsEqual(!undo);
+            AssertThat(cavityTutorial.ShownCurrently).IsEqual(undo);
         }
         finally
         {
             editor.Free();
+            owningEditor.Free();
         }
     }
 
@@ -181,6 +242,44 @@ public class CellCavityActionTests
         AssertThat(member.Get<Health>().Dead).IsEqual(isCavity);
         AssertThat(member.Has<MicrobeColonyMember>()).IsFalse();
         AssertThat(member.Has<AttachedToEntity>()).IsEqual(!removeAttachedComponent);
+    }
+
+    [TestCase]
+    public void GameteLaunchedFromCavityCellSpawnsOnGameplayPlane()
+    {
+        using var world = new TestWorldSimulation();
+        var spawnEnvironment = new DummyMicrobeSpawnEnvironment();
+        var (species, first) = CreateSpecies();
+        var simulationParameters = SimulationParameters.Instance;
+        var type = first.Data!.ModifiableCellType;
+        type.MembraneType = simulationParameters.GetMembrane("single");
+        type.ModifiableOrganelles.Add(new OrganelleTemplate(simulationParameters.GetOrganelleType("cytoplasm"),
+            new Hex(0, 0), 0));
+        var cavityHex = new Hex(1, 0);
+        var cavityTemplate = new CellTemplate(type, cavityHex, 0, true);
+        species.ModifiableEditorCells.AddFast(new HexWithData<CellTemplate>(cavityTemplate, cavityHex, 0), [], []);
+        species.ModifiableGameplayCells.AddFast(first.Data, [], []);
+        species.ModifiableGameplayCells.AddFast(cavityTemplate, [], []);
+        species.ReproductionMethod = MulticellularReproductionMethod.SexualIsogamy;
+        var gameteType = type.Clone(true);
+        gameteType.CellTypeName = "Gamete";
+        species.ModifiableCellTypes.Add(gameteType);
+        species.ModifiableGameteTypeA = gameteType;
+        species.OnEdited();
+
+        var leader = world.EntitySystem.Create(new WorldPosition(Vector3.Zero), new MicrobeSex { Sex = GameteType.A });
+
+        // Place the cavity ahead of the leader so it is picked as the launch position.
+        var cavityPosition = new Vector3(2, Constants.CAVITY_CELL_Y_OFFSET, -10);
+        var cavity = world.EntitySystem.Create(new WorldPosition(cavityPosition));
+        var colony = new MicrobeColony(leader, MicrobeState.Normal, leader, cavity);
+        var growth = new MulticellularGrowth(species);
+
+        growth.ShootGamete(ref colony, leader, species, world, spawnEnvironment, new DummySpawnSystem(), true);
+        world.ProcessAll(0.1f);
+
+        var gamete = new FirstEntityGrabber(new QueryDescription().WithAll<GameteCell>(), world.EntitySystem).Found;
+        AssertThat(gamete.Get<WorldPosition>().Position).IsEqual(new Vector3(cavityPosition.X, 0, cavityPosition.Z));
     }
 
     [TestCase]

@@ -122,11 +122,6 @@ public partial class PlacedSpaceStructure : Node3D, IEntityWithNameLabel
         }
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     public void ProcessSpace(float delta, ISocietyStructureDataAccess societyData)
     {
         foreach (var component in componentInstances)

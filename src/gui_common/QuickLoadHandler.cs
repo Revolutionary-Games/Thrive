@@ -16,7 +16,7 @@ public partial class QuickLoadHandler : NodeWithInput
         ProcessMode = ProcessModeEnum.Always;
     }
 
-    [RunOnKeyDown("quick_load", OnlyUnhandled = false)]
+    [RunOnKeyDown("quick_load", OnlyUnhandled = false, RunWhilePaused = true)]
     public void OnQuickLoad()
     {
         if (!InProgressLoad.IsLoading)

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-12 17:15+0200\n"
-"PO-Revision-Date: 2026-11-08 17:58+0000\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
+"PO-Revision-Date: 2026-11-20 16:04+0000\n"
 "Last-Translator: Maksymilian Adamski <gyhat.yt@gmail.com>\n"
 "Language-Team: Polish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/pl/>\n"
 "Language: pl\n"
@@ -855,6 +855,9 @@ msgstr "Typ komórki z tą nazwą już istnieje"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Opis zmian jest zbyt długi"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "Zmień Typ Osłony Komórkowej"
@@ -2196,6 +2199,15 @@ msgstr ""
 "By kontynuować, wybierz część z lewego panelu. Następnie naciśnij lewy przycisk myszy obok heksa by ją umieścić. Możesz obracać części używając [thrive:input]e_rotate_left[/thrive:input] oraz [thrive:input]e_rotate_right[/thrive:input]."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"To jest edytor komórki gdzie możesz ewoluować swój gatunek poprzez wydawanie [b]punktów mutacji[/b] (PM) [thrive:icon]MP[/thrive:icon]. W każdym pokoleniu zawsze masz [b]100[/b] [/b][/b][thrive:icon]MP[/thrive:icon], więc nie przejmuj się oszczędzaniem!\n"
+"\n"
+"Heks w centrum twego ekranu to twoja [b]komórka[/b], która składa się z jednej części cytozolu.\n"
+"\n"
+"By kontynuować, wybierz część z lewego panelu. Następnie naciśnij lewy przycisk myszy obok heksa by ją umieścić. Możesz obracać części używając [thrive:input]e_rotate_left[/thrive:input] oraz [thrive:input]e_rotate_right[/thrive:input]."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "To jest edytor komórki gdzie możesz ewoluować swój gatunek poprzez wydawanie [b]punktów mutacji[/b] (PM) [thrive:icon]MP[/thrive:icon]. W każdym pokoleniu zawsze masz [b]100[/b] [/b][/b][thrive:icon]MP[/thrive:icon], więc nie przejmuj się oszczędzaniem!\n"
@@ -2233,6 +2245,15 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"To jest edytor komórki gdzie możesz ewoluować swój gatunek poprzez wydawanie [b]punktów mutacji[/b] (PM) [thrive:icon]MP[/thrive:icon]. W każdym pokoleniu zawsze masz [b]100[/b] [/b][/b][thrive:icon]MP[/thrive:icon], więc nie przejmuj się oszczędzaniem!\n"
+"\n"
+"Heks w centrum twego ekranu to twoja [b]komórka[/b], która składa się z jednej części cytozolu.\n"
+"\n"
+"By kontynuować, wybierz część z lewego panelu. Następnie naciśnij lewy przycisk myszy obok heksa by ją umieścić. Możesz obracać części używając [thrive:input]e_rotate_left[/thrive:input] oraz [thrive:input]e_rotate_right[/thrive:input]."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "To jest edytor komórki gdzie możesz ewoluować swój gatunek poprzez wydawanie [b]punktów mutacji[/b] (PM) [thrive:icon]MP[/thrive:icon]. W każdym pokoleniu zawsze masz [b]100[/b] [/b][/b][thrive:icon]MP[/thrive:icon], więc nie przejmuj się oszczędzaniem!\n"
 "\n"
@@ -3052,18 +3073,22 @@ msgstr "{0} (x{1})"
 msgid "HYDROGENASE"
 msgstr "Hydrogenaza"
 
+#, fuzzy
 msgid "HYDROGENASE_DESCRIPTION"
 msgstr "Fermentuje [thrive:compound type=\\\"glucose\\\"]Glukozę (C₆H₁₂O₆)[/thrive:compound] i wytwarza energię oraz produkty uboczne takie jak wodór. Bardziej skuteczna przy niższych stężeniach [thrive:compound type=\\\"oxygen\\\"]Tlenu (O₂)[/thrive:compound] niż metabolosomy. Jest głównym źródłem energii dla wielu organizmów w środowiskach beztlenowych."
 
+#, fuzzy
 msgid "HYDROGENASE_PROCESSES_DESCRIPTION"
 msgstr "Przekształca [thrive:compound type=\\\"glucose\\\"]Glukozę (C₆H₁₂O₆)[/thrive:compound] w [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
 msgid "HYDROGENOSOME"
 msgstr "Hydrogenosom"
 
+#, fuzzy
 msgid "HYDROGENOSOME_DESCRIPTION"
 msgstr "Fermentuje [thrive:compound type=\\\"glucose\\\"]Glukozę (C₆H₁₂O₆)[/thrive:compound] i wytwarza energię oraz produkty uboczne takie jak wodór. Hydrogenosom jest organellą obłonioną, wypełnioną białkami i enzymami. Jest prokariontem który został przyswojony do użytku przez swojego eukariotycznego gospodarza. Skuteczniejszy od hydrogenazy, a przy niskich stężeniach [thrive:compound type=\\\"oxygen\\\"]Tlenu (O₂)[/thrive:compound] skuteczniejszy niż mitochondrium. Wiele organizmów w środowiskach beztlenowych wykorzystuje stosy hydrogenosomów jako główne źródło energii."
 
+#, fuzzy
 msgid "HYDROGENOSOME_PROCESSES_DESCRIPTION"
 msgstr "Przekształca [thrive:compound type=\\\"glucose\\\"]Glukozę (C₆H₁₂O₆)[/thrive:compound] w [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
@@ -4263,6 +4288,15 @@ msgstr ""
 "Odblokowałeś możliwość przejścia do [b]wielokomórkowości[/b]. Następnego kroku w twojej wędrówce.\n"
 "\n"
 "Aby kontynuować, naciśnij przycisk [b]\"Zostań organizmem wielokomórkowym\"[/b]."
+
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Zbieraj [thrive:compound type=\"glucose\"]Glukozę[/thrive:compound] (białe chmury) przepływając przez nie.\n"
+"\n"
+"Twoja komórka potrzebuje [thrive:compound type=\"glucose\"]Glukozy[/thrive:compound] aby wytwarzać [thrive:compound type=\"atp\"][/thrive:compound] (energię) niezbędną do przetrwania.\n"
+"\n"
+"Podążaj za linią wychodzącą z twojej komórki do pobliskiej [thrive:compound type=\"glucose\"]Glukozy[/thrive:compound]."
 
 #, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
@@ -5605,6 +5639,10 @@ msgstr "Przy:"
 
 msgid "PROCESS_INACTIVE"
 msgstr "NIEAKTYWNY"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Wyjaśnienie Panelu Procesów Organizmu"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Wyjaśnienie Panelu Procesów Organizmu"
@@ -7239,6 +7277,7 @@ msgstr "Przekształca [thrive:compound type=\"atp\"][/thrive:compound] w [thrive
 msgid "TOXISOME"
 msgstr "Toksysom"
 
+#, fuzzy
 msgid "TOXISOME_DESCRIPTION"
 msgstr "Zmodyfikowany metabolosom odpowiedzialny za syntezę prymitywnej formy czynnika toksycznego [thrive:compound type=\\\"oxytoxy\\\"]Oksytoksyny[/thrive:compound]. W menu modyfikacji można przełączać typ i efekty wytwarzanych toksyn, których produkcja może wymagać [thrive:compound type=\\\"oxygen\\\"]tlenu[/thrive:compound]."
 
@@ -7470,6 +7509,15 @@ msgstr ""
 "Twoja komórka ma limitowaną pojemność dla obiektów które mogą być wchłonięte jednocześnie. Ten limit jest bazowany na wielkości; mniejsze komórki mają mniej pojemności.\n"
 "\n"
 "Gdy pełna, komórka nie może wchłaniać więcej rzeczy. By kontynuować fagocytozę, poczekaj aż jeden lub więcej wchłoniętych obiektów zostanie w pełni strawione."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Wchałniaj obiekty poprzez poruszanie się nad nimi w trybie pochłaniania. Włącz ten tryb naciskając [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Przestań wchłaniać kiedy obiekt zaczyna być wciągany.\n"
+"\n"
+"Linia wskazuje coś, co jesteś [i]wystarczająco duży[/i], aby wchłonąć, ale możesz nie być w stanie tego [i]złapać[/i]."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
@@ -8109,6 +8157,7 @@ msgstr "Azotaza"
 msgid "WIKI_AWARE_STAGE_UI"
 msgstr "Wkrótce."
 
+#, fuzzy
 msgid "WIKI_AXON_EFFECTS"
 msgstr ""
 "Dla każdej komórki organizmu wielokomórkowego zawierającej [b]akson[/b] moc mózgu tego organizmu wzrasta proporcjonalnie do objętości tej komórki. Komórki z [b]aksonami[/b] są klasyfikowane jako komórki z tkanką nerwową.\n"
@@ -8127,6 +8176,7 @@ msgstr "Brak modyfikacji."
 msgid "WIKI_AXON_PROCESSES"
 msgstr "Brak procesów."
 
+#, fuzzy
 msgid "WIKI_AXON_REQUIREMENTS"
 msgstr "Dostępne wyłącznie od [color=#3796e1][url=thriveopedia:macroscopic_stage]Etapu Makroskopijnego[/url][/color]."
 
@@ -8134,6 +8184,7 @@ msgstr "Dostępne wyłącznie od [color=#3796e1][url=thriveopedia:macroscopic_st
 msgid "WIKI_AXON_SCIENTIFIC_BACKGROUND"
 msgstr "Wkrótce"
 
+#, fuzzy
 msgid "WIKI_AXON_STRATEGY"
 msgstr "Dodawanie [b]aksonów[/b] jest niezbędne do osiągnięcia przyszłych etapów. Zalecamy dodanie jednego [b]aksonu[/b] do kilku typów komórek w organizmie wielokomórkowym, ale dodawanie więcej niż jednego jest zbędne. Obecnie kolejne [b]aksony[/b] nie dają żadnej dodatkowej korzyści."
 
@@ -8335,6 +8386,7 @@ msgstr ""
 msgid "WIKI_CHEMOSYNTHESIZING_PROTEINS_UPGRADES"
 msgstr "Brak ulepszeń."
 
+#, fuzzy
 msgid "WIKI_CHLOROPLAST_EFFECTS"
 msgstr "Zwiększa [b]Odporność[/b] na [thrive:compound type=\"sunlight\"][/thrive:compound] o 8% oraz zwiększa [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 3,5%."
 
@@ -8613,6 +8665,7 @@ msgstr ""
 msgid "WIKI_CREATURE_EDITOR_COMMA_TECH_EDITOR"
 msgstr "Edytor Stworzeń, Edytor Technologii"
 
+#, fuzzy
 msgid "WIKI_CYTOPLASM_EFFECTS"
 msgstr "Inna organella może zastąpić [b]Cytoplazmę[/b] bez dodatkowych kosztów (oprócz kosztu postawienia organelli)."
 
@@ -9119,6 +9172,7 @@ msgstr "Mechaniki"
 msgid "WIKI_MECHANICS_ROOT_INTRO"
 msgstr "Wiele organizmów produkuje polisacharydowe szlamopodobne substancje, śluz jest jednym z takich polisacharydów. Podczas gdy mnóstwo gatunków wykorzystuje szlam do celów lokomocji, niektóre typy bakterii strzelają tymi substancjami za sobą pod wysokim ciśnieniem. Te śluzowe wyrzutnie działają jak silniki rakietowe, pchając komórki do przodu z niesamowitą prędkością. Szlam jest również używany przeciw nadciągającym drapieżnikom, więżąc je w substancji którą jedynie posiadające jety organizmy mogą nawigować."
 
+#, fuzzy
 msgid "WIKI_MELANOSOME_EFFECTS"
 msgstr "Zwiększa [b]Odporność[/b] na [thrive:compound type=\"sunlight\"][/thrive:compound] o 2%."
 
@@ -9945,6 +9999,7 @@ msgstr ""
 msgid "WIKI_THE_PATCH_MAP_THE_PATCH_MAP"
 msgstr ""
 
+#, fuzzy
 msgid "WIKI_THYLAKOIDS_EFFECTS"
 msgstr "Zwiększa [thrive:compound type=\"sunlight\"][/thrive:compound] o 3% oraz zwiększa [thrive:compound type=\"oxygen\"][/thrive:compound] o 1,5%."
 

@@ -19,5 +19,7 @@ public interface IOrganelleComponentFactory
     ///   Checks that values are valid. Throws InvalidRegistryData if not good.
     /// </summary>
     /// <param name="name">Name of the current object for easier reporting.</param>
-    public void Check(string name);
+    public void Check(string name)
+    {
+    }
 }

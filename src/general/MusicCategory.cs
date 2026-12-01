@@ -69,10 +69,6 @@ public class MusicCategory : IRegistryType
             list.Check();
         }
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }
 
 /// <summary>

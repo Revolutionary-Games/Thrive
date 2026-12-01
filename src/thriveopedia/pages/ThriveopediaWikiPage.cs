@@ -84,6 +84,14 @@ public partial class ThriveopediaWikiPage : ThriveopediaPage, IThriveopediaPage
                     builder.AppendLine(Localization.Translate(item.DisplayedValue));
                 }
 
+                if (PageContent.AdditionalSearchTerms != null)
+                {
+                    foreach (var term in PageContent.AdditionalSearchTerms)
+                    {
+                        builder.AppendLine(Localization.Translate(term));
+                    }
+                }
+
                 cacheTranslatedAdditionalSearchContent = builder.ToString();
             }
 
