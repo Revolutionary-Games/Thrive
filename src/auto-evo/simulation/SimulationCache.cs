@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Components;
 using Godot;
 using Systems;
 
@@ -1035,8 +1036,8 @@ public class SimulationCache
             {
                 // Make sure that pili are positioned at the front of the cell for offensive action,
                 // and the back of the cell for defensive action
-                var piliValue = CalculateAngleMultiplier(organelle.Position, true);
-                var defensivePiliValue = CalculateAngleMultiplier(organelle.Position, false);
+                var piliValue = CalculateAngleMultiplier(organelle, true);
+                var defensivePiliValue = CalculateAngleMultiplier(organelle, false);
                 if (organelle.Upgrades.HasInjectisomeUpgrade())
                 {
                     injectisomeCount += piliValue;
@@ -1061,7 +1062,7 @@ public class SimulationCache
 
                 // Make sure that slime jets are positioned at the back of the cell, because otherwise they will
                 // push the cell backwards (into the predator or away from the prey) or to the side
-                slimeJetsMultiplier *= CalculateAngleMultiplier(organelle.Position, false);
+                slimeJetsMultiplier *= CalculateAngleMultiplier(organelle, false);
                 continue;
             }
 
@@ -1252,8 +1253,8 @@ public class SimulationCache
                 {
                     // Make sure that pili are positioned at the front of the cell for offensive action,
                     // and the back of the cell for defensive action
-                    var piliValue = CalculateAngleMultiplier(organelle.Position, true);
-                    var defensivePiliValue = CalculateAngleMultiplier(organelle.Position, false);
+                    var piliValue = CalculateAngleMultiplier(organelle, true);
+                    var defensivePiliValue = CalculateAngleMultiplier(organelle, false);
                     if (organelle.Upgrades.HasInjectisomeUpgrade())
                     {
                         cellTypeInjectisomeCount += piliValue;
@@ -1278,7 +1279,7 @@ public class SimulationCache
 
                     // Make sure that slime jets are positioned at the back of the cell, because otherwise they will
                     // push the cell backwards (into the predator or away from the prey) or to the side
-                    cellTypeSlimeJetsMultiplier *= CalculateAngleMultiplier(organelle.Position, false);
+                    cellTypeSlimeJetsMultiplier *= CalculateAngleMultiplier(organelle, false);
                     continue;
                 }
 
@@ -2392,15 +2393,15 @@ public class SimulationCache
     /// <summary>
     ///   Calculates cos of the angle between the organelle and vertical axis
     /// </summary>
-    private float CalculateAngleMultiplier(Hex pos, bool front)
+    private float CalculateAngleMultiplier(IReadOnlyOrganelleTemplate organelle, bool front)
     {
-        // Slime jets are biased to go backwards at position (0,0)
-        if (pos.R == 0 && pos.Q == 0)
-            return 1;
+        // The direction the organelle points outwards from the cell, this also handles organelles at the cell origin
+        // by using their rotation
+        var outwardDirection = -CellPropertiesHelpers
+            .CalculateExternalOrganelleDirectionToMiddle(organelle.Position, organelle.Orientation).Normalized();
 
-        Vector3 organellePosition = Hex.AxialToCartesian(pos);
         Vector3 downVector = front ? new Vector3(0, 0, -1) : new Vector3(0, 0, 1);
-        float angleCos = organellePosition.Normalized().Dot(downVector);
+        float angleCos = outwardDirection.Dot(downVector);
 
         // If degrees are higher than 40, then return 0
         return angleCos >= 0.75 ? angleCos : 0;

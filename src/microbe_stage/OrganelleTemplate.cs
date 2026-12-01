@@ -10,7 +10,13 @@ using SharedBase.Archive;
 public class OrganelleTemplate : IReadOnlyOrganelleTemplate, IPositionedOrganelle, IActionHex, IPlayerReadableName,
     ICloneable, IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 2;
+    public const ushort SERIALIZATION_VERSION = 3;
+
+    /// <summary>
+    ///   Rotation that matches how external organelles at the cell origin were oriented before their rotation was
+    ///   taken into account. Used when loading older saves.
+    /// </summary>
+    public const int ORIGIN_EXTERNAL_LEGACY_ORIENTATION = 3;
 
     private bool isEndosymbiont;
 
@@ -77,6 +83,12 @@ public class OrganelleTemplate : IReadOnlyOrganelleTemplate, IPositionedOrganell
         // Especially the chemoreceptor upgrades can be troublesome!
         instance.ModifiableUpgrades = reader.ReadObjectOrNull<OrganelleUpgrades>();
         instance.IsEndosymbiont = version > 1 && reader.ReadBool();
+
+        // Older versions ignored the rotation of external organelles at the cell origin and always placed them at
+        // the back of the cell (pointing backwards), so rotate such organelles to keep them working like they did
+        if (version < 3 && instance.Definition.PositionedExternally && instance.Position == new Hex(0, 0))
+            instance.Orientation = ORIGIN_EXTERNAL_LEGACY_ORIENTATION;
+
         return instance;
     }
 

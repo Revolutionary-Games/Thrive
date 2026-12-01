@@ -11,7 +11,7 @@ using Systems;
 /// </summary>
 public class PlacedOrganelle : IPositionedOrganelle, ICloneable, IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 2;
+    public const ushort SERIALIZATION_VERSION = 3;
 
     private readonly List<Compound> tempCompoundsToProcess = new();
 
@@ -172,6 +172,10 @@ public class PlacedOrganelle : IPositionedOrganelle, ICloneable, IArchivable
 
         if (version > 1)
             instance.IsEndosymbiont = reader.ReadBool();
+
+        // See the comment in OrganelleTemplate.ReadFromArchive
+        if (version < 3 && instance.Definition.PositionedExternally && instance.Position == new Hex(0, 0))
+            instance.Orientation = OrganelleTemplate.ORIGIN_EXTERNAL_LEGACY_ORIENTATION;
 
         return instance;
     }

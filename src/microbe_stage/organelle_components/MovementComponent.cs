@@ -48,7 +48,7 @@ public class MovementComponent : IOrganelleComponent
         // a cell
         parentOrganelle = organelle;
 
-        force = CalculateForce(organelle.Position, momentum);
+        force = CalculateForce(organelle.Position, organelle.Orientation, momentum);
     }
 
     public void UpdateAsync(ref OrganelleContainer organelleContainer, ref SpecializationFactor specializationFactor,
@@ -89,17 +89,12 @@ public class MovementComponent : IOrganelleComponent
 
     /// <summary>
     ///   Calculate the momentum of the movement organelle based on angle towards middle of cell.
-    ///   If the flagella is placed in the microbe's center, hence delta equals 0, consider defaultPos as the
-    ///   organelle's "false" position.
+    ///   If the flagella is placed in the microbe's center, the editor rotation of it determines the direction.
     /// </summary>
-    private static Vector3 CalculateForce(Hex pos, float momentum)
+    private static Vector3 CalculateForce(Hex pos, int orientation, float momentum)
     {
-        Vector3 organellePosition = Hex.AxialToCartesian(pos);
-        Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
-        var delta = middle - organellePosition;
-        if (delta == Vector3.Zero)
-            delta = CellPropertiesHelpers.DefaultVisualPos;
-        return delta.Normalized() * momentum;
+        return CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(pos, orientation).Normalized() *
+            momentum;
     }
 
     private void SetSpeedFactor(float speed)

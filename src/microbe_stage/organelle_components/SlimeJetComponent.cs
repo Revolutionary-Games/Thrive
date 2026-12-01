@@ -16,7 +16,8 @@ public class SlimeJetComponent : IOrganelleComponent
 
     private PlacedOrganelle parentOrganelle = null!;
 
-    private Vector3 organellePosition;
+    private Hex organellePosition;
+    private int organelleOrientation;
     private Vector3 queuedForce = Vector3.Zero;
 
     public bool UsesSyncProcess => animationDirty;
@@ -44,7 +45,8 @@ public class SlimeJetComponent : IOrganelleComponent
         // See comment in MovementComponent.OnAttachToCell
         parentOrganelle = organelle;
 
-        organellePosition = Hex.AxialToCartesian(organelle.Position);
+        organellePosition = organelle.Position;
+        organelleOrientation = organelle.Orientation;
 
         // If it is not mucocyst, then leave IsMucocyst false
         if (organelle.Upgrades?.UnlockedFeatures.Contains(MUCOCYST_UPGRADE_NAME) != true)
@@ -104,11 +106,8 @@ public class SlimeJetComponent : IOrganelleComponent
 
     public Vector3 GetDirection()
     {
-        Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
-        var delta = middle - organellePosition;
-        if (delta == Vector3.Zero)
-            delta = CellPropertiesHelpers.DefaultVisualPos;
-        return delta.Normalized();
+        return CellPropertiesHelpers
+            .CalculateExternalOrganelleDirectionToMiddle(organellePosition, organelleOrientation).Normalized();
     }
 
     /// <summary>

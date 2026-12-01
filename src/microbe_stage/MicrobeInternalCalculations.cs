@@ -78,13 +78,8 @@ public static class MicrobeInternalCalculations
 
     public static Vector3 GetOrganelleDirection(IReadOnlyOrganelleTemplate organelle)
     {
-        Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
-        var delta = middle - Hex.AxialToCartesian(organelle.Position);
-
-        if (delta == Vector3.Zero)
-            delta = CellPropertiesHelpers.DefaultVisualPos;
-
-        return delta.Normalized();
+        return CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(organelle.Position,
+            organelle.Orientation).Normalized();
     }
 
     public static Vector3 CalculateCenterOfMass<T>(IReadOnlyList<T> organelles, Hex positionOffset = default)
