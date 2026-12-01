@@ -172,7 +172,7 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
         }
     }
 
-    public float CameraHeight { get; private set; } = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
+    public float CameraHeight { get; protected set; } = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
 
     public IEnumerable<(Hex Hex, int Orientation)>? MouseHoverPositions
     {
