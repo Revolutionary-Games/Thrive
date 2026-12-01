@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Godot;
 using GodotPckTool;
+using PckConstants = GodotPckTool.Constants;
 
 /// <summary>
 ///   An extended version of <see cref="ModInfo"/> that contains non-mod author controlled data
@@ -48,8 +49,19 @@ public class FullModDetails : IEquatable<FullModDetails>
             return true;
         }
 
-        // We inspect just the names, not data contents
-        return pack.Contents.Keys.Any(IsPotentiallyExecutableResource);
+        // Sparse packs store their contents separately from the directory. (And are not supported currently)
+        if ((pack.Flags & PckConstants.PckFileSparseBundle) != 0)
+            return true;
+
+        try
+        {
+            return pack.Contents.Values.Any(entry => IsPotentiallyExecutableResource(pack, entry));
+        }
+        catch (Exception e)
+        {
+            GD.PrintErr("Cannot inspect mod pack for code: ", path, " (", e.Message, ")");
+            return true;
+        }
     }
 
     public bool Equals(FullModDetails? other)
@@ -79,11 +91,27 @@ public class FullModDetails : IEquatable<FullModDetails>
         return InternalName.GetHashCode();
     }
 
-    private static bool IsPotentiallyExecutableResource(string path)
+    private static bool IsPotentiallyExecutableResource(PckFile pack, ContainedFile entry)
     {
-        var extension = Path.GetExtension(path).ToLowerInvariant();
+        if ((entry.Flags & PckConstants.PckFileDeleted) != 0)
+            return false;
 
-        // Text and binary Godot scenes/resources can embed GDScript as a sub-resource.
-        return extension is ".gd" or ".gdc" or ".gdextension" or ".tscn" or ".scn" or ".tres" or ".res";
+        if ((entry.Flags & PckConstants.PckFileEncrypted) != 0)
+            return true;
+
+        var extension = Path.GetExtension(entry.Path).ToLowerInvariant();
+
+        if (extension is ".gd" or ".gdc" or ".gdextension" or ".tscn" or ".scn" or ".tres" or ".res")
+            return true;
+
+        const int headerSize = 4;
+
+        if (entry.Size < headerSize)
+            return false;
+
+        // Specialised resources such as themes can also use Godot's binary resource format and embed scripts.
+        // Check the uncompressed and compressed signatures without loading the resource.
+        var header = pack.ReadContainedFileContents(entry.Offset, headerSize).AsSpan();
+        return header.SequenceEqual("RSRC"u8) || header.SequenceEqual("RSCC"u8);
     }
 }
