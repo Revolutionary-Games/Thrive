@@ -36,8 +36,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             MicrobeInternalCalculations.MaximumSpeedDirection(originalOrganelles) :
             Vector3.Zero;
         var composition = new List<OrganelleTemplate>(originalOrganelles);
-        var specializationCounts = new Dictionary<OrganelleDefinition, int>();
-        var energy = new EnergyBalanceInfoSimple();
+        var workMemory = new RepairWorkMemory();
         RepairPlan primary = default;
         RepairPlan cheapest = default;
 
@@ -55,9 +54,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
 
                 composition.Add(addition);
                 float specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(composition,
-                    specializationCounts);
+                    workMemory.SpecializationCounts);
                 float balance = CalculateBalance(parent, composition, specialization, moving, movementDirection,
-                    biomeToConsider, cache, energy);
+                    biomeToConsider, cache, workMemory.Energy);
                 if (balance <= parentBalance)
                     continue;
 
@@ -83,9 +82,12 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             return null;
 
         var mutants = new List<Mutant>(2);
-        ApplyRepair(primary, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants);
+        ApplyRepair(primary, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants, workMemory);
         if (cheapest.Cost < primary.Cost)
-            ApplyRepair(cheapest, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants);
+        {
+            ApplyRepair(cheapest, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants,
+                workMemory);
+        }
 
         return mutants.Count == 0 ? null : mutants;
     }
@@ -141,31 +143,27 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     }
 
     private static void ApplyRepair(RepairPlan plan, MicrobeSpecies parent, double remainingMp, float parentBalance,
-        bool moving, BiomeConditions biome, SimulationCache cache, Random random, List<Mutant> mutants)
+        bool moving, BiomeConditions biome, SimulationCache cache, Random random, List<Mutant> mutants,
+        RepairWorkMemory workMemory)
     {
         var candidate = parent.Clone(true);
-        var occupiedHexes = new List<Hex>();
-        var organelleHexes = new List<Hex>();
-        var testedPositions = new HashSet<Hex>();
-        var specializationCounts = new Dictionary<OrganelleDefinition, int>();
-        var energy = new EnergyBalanceInfoSimple();
         float balance = parentBalance;
         for (int i = 0; i < plan.Count; ++i)
         {
-            if (!AddOrganelle(plan.Definition, Direction.Neutral, candidate, occupiedHexes, organelleHexes,
-                    testedPositions, random))
+            if (!AddOrganelle(plan.Definition, Direction.Neutral, candidate, workMemory.OccupiedHexes,
+                    workMemory.OrganelleHexes, workMemory.TestedPositions, random))
             {
                 break;
             }
 
             remainingMp -= plan.Definition.MPCost;
-            candidate.CellTypeSpecializationBonus =
-                MicrobeInternalCalculations.CalculateSpecializationBonus(candidate.Organelles, specializationCounts);
+            candidate.CellTypeSpecializationBonus = MicrobeInternalCalculations.CalculateSpecializationBonus(
+                candidate.Organelles, workMemory.SpecializationCounts);
             var movementDirection = moving ?
                 MicrobeInternalCalculations.MaximumSpeedDirection(candidate.Organelles) :
                 Vector3.Zero;
             balance = CalculateBalance(candidate, candidate.Organelles, candidate.CellTypeSpecializationBonus,
-                moving, movementDirection, biome, cache, energy);
+                moving, movementDirection, biome, cache, workMemory.Energy);
             if (balance >= 0)
                 break;
         }
@@ -186,5 +184,23 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
 
             return Balance > other.Balance || (Balance == other.Balance && Cost < other.Cost);
         }
+    }
+
+    private sealed class RepairWorkMemory
+    {
+        private List<Hex>? occupiedHexes;
+        private List<Hex>? organelleHexes;
+        private HashSet<Hex>? testedPositions;
+
+        public Dictionary<OrganelleDefinition, int> SpecializationCounts { get; } = new();
+
+        public EnergyBalanceInfoSimple Energy { get; } = new();
+
+        // Only selected plans need placement buffers. AddOrganelle clears each buffer before using it.
+        public List<Hex> OccupiedHexes => occupiedHexes ??= new List<Hex>();
+
+        public List<Hex> OrganelleHexes => organelleHexes ??= new List<Hex>();
+
+        public HashSet<Hex> TestedPositions => testedPositions ??= new HashSet<Hex>();
     }
 }
