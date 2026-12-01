@@ -376,7 +376,7 @@ public partial class OptionsMenu : ControlWithInput
     private Slider mouseEdgePanSensitivity = null!;
 
     [Export]
-    private InputGroupList inputGroupList = null!;
+    private InputBindingEditor inputBindingEditor = null!;
 
     [Export]
     private ControllerDeadzoneConfiguration deadzoneConfigurationPopup = null!;
@@ -522,8 +522,6 @@ public partial class OptionsMenu : ControlWithInput
             GD.Print("Immediately loading options menu items as it is visible in _Ready");
             InitializeOptionsSelections();
         }
-
-        inputGroupList.OnControlsChanged += OnControlsChanged;
 
         deadzoneConfigurationPopup.OnDeadzonesConfirmed += OnDeadzoneConfigurationChanged;
 
@@ -3131,12 +3129,12 @@ public partial class OptionsMenu : ControlWithInput
         UpdateResetSaveButtonState();
     }
 
-    private void OnControlsChanged(InputDataList data)
+    private void OnControlsChanged()
     {
         if (isProgrammaticControlUpdateInProgress)
             return;
 
-        Settings.Instance.CurrentControls.Value = data;
+        Settings.Instance.CurrentControls.Value = inputBindingEditor.GetCurrentlyPendingControls();
         Settings.Instance.ApplyInputSettings();
         UpdateResetSaveButtonState();
     }
@@ -3260,12 +3258,12 @@ public partial class OptionsMenu : ControlWithInput
 
     private void BuildInputRebindControls()
     {
-        inputGroupList.InitGroupList();
+        inputBindingEditor.InitGroups();
     }
 
     private void ClearInputRebindingControls()
     {
-        inputGroupList.ClearGroupList();
+        inputBindingEditor.ClearGroups();
     }
 
     private void OnOpenScreenshotFolder()

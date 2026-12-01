@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://8ej2keixk0wj"]
 
-[ext_resource type="Script" uid="uid://cmvw2uhs1vgm7" path="res://src/engine/input/key_mapping/InputEventItem.cs" id="1"]
+[ext_resource type="Script" uid="uid://cmvw2uhs1vgm7" path="res://src/engine/input/key_mapping/InputBindingControl.cs" id="1"]
 [ext_resource type="Theme" uid="uid://b4cx0o110g4b6" path="res://src/gui_common/thrive_theme.tres" id="2"]
 [ext_resource type="LabelSettings" uid="uid://bgokf8pxiak4n" path="res://src/gui_common/fonts/Title-SemiBold-Tiny.tres" id="3_s47vc"]
 
-[node name="InputEventItem" type="MarginContainer" unique_id=628545154 node_paths=PackedStringArray("button", "xButton")]
+[node name="InputBindingControl" type="MarginContainer" unique_id=628545154 node_paths=PackedStringArray("button", "xButton")]
 theme = ExtResource("2")
 script = ExtResource("1")
 graphicalLabelSettings = ExtResource("3_s47vc")
