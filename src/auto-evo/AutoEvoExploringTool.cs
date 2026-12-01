@@ -320,6 +320,29 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         return null;
     }
 
+    private static Dictionary<OrganelleDefinition, int> IndexOrganelleDefinitions(
+        IEnumerable<OrganelleDefinition> definitions)
+    {
+        var indices = new Dictionary<OrganelleDefinition, int>(ReferenceEqualityComparer.Instance);
+
+        foreach (var definition in definitions)
+            indices.Add(definition, indices.Count);
+
+        return indices;
+    }
+
+    private static void CountOrganelles(OrganelleLayout<OrganelleTemplate> layout,
+        Dictionary<OrganelleDefinition, int> definitionIndices, Span<int> counts)
+    {
+        counts.Clear();
+
+        for (int i = 0; i < layout.Count; ++i)
+        {
+            if (definitionIndices.TryGetValue(layout[i].Definition, out var index))
+                ++counts[index];
+        }
+    }
+
     private void InitNewWorld()
     {
         InitNewWorld(SimulationParameters.Instance.AutoEvoConfiguration);
@@ -1337,13 +1360,7 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
             MicrobeSpeciesAverageHexSize = microbeSpecies.Average(s => s.BaseHexSize);
 
-            foreach (var organelle in SimulationParameters.Instance.GetAllOrganelles())
-            {
-                MicrobeSpeciesOrganelleStatistics[organelle] = (
-                    microbeSpecies.Average(s =>
-                        s.Organelles.Any(o => ReferenceEquals(o.Definition, organelle)) ? 1 : 0),
-                    microbeSpecies.Average(s => s.Organelles.Count(o => ReferenceEquals(o.Definition, organelle))));
-            }
+            UpdateOrganelleStatistics(microbeSpecies);
 
             foreach (var upgradeName in MicrobeSpeciesUpgradesStatistics.Keys)
             {
@@ -1398,6 +1415,37 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
             foreach (var enzyme in SimulationParameters.Instance.GetAllEnzymes())
             {
                 MicrobeSpeciesEnzymesStatistics.TryAdd(enzyme, (0, 0));
+            }
+        }
+
+        private void UpdateOrganelleStatistics(List<MicrobeSpecies> microbeSpecies)
+        {
+            var indices = IndexOrganelleDefinitions(SimulationParameters.Instance.GetAllOrganelles());
+            Span<int> counts = indices.Count <= Constants.MAX_STACKALLOC / sizeof(int) ?
+                stackalloc int[indices.Count] :
+                new int[indices.Count];
+            var totals = new (int SpeciesCount, long OrganelleCount)[indices.Count];
+
+            foreach (var species in microbeSpecies)
+            {
+                CountOrganelles(species.Organelles, indices, counts);
+
+                for (int i = 0; i < counts.Length; ++i)
+                {
+                    if (counts[i] > 0)
+                    {
+                        ++totals[i].SpeciesCount;
+                        totals[i].OrganelleCount += counts[i];
+                    }
+                }
+            }
+
+            foreach (var (definition, index) in indices)
+            {
+                var total = totals[index];
+                MicrobeSpeciesOrganelleStatistics[definition] = (
+                    (double)total.SpeciesCount / microbeSpecies.Count,
+                    (double)total.OrganelleCount / microbeSpecies.Count);
             }
         }
     }
