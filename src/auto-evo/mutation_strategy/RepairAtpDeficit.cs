@@ -19,6 +19,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         bool moving = baseSpecies.Behaviour.Activity >= Constants.SESSILE_ACTIVITY_THRESHOLD;
         var targets = new List<RepairTarget>();
         HashSet<OrganelleDefinition> owned;
+        float[] adjacencyBonuses = [];
         if (baseSpecies is MicrobeSpecies microbe)
         {
             var energy = cache.GetEnergyBalanceForSpecies(microbe, biomeToConsider);
@@ -33,10 +34,26 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         else if (baseSpecies is MulticellularSpecies multicellular)
         {
             var types = multicellular.ModifiableCellTypes;
+            if (types.Count == 0)
+                return null;
+
+            // Adding organelles preserves body order, positions, type membership and cavities in every candidate.
+            var cells = multicellular.ModifiableEditorCells;
+            adjacencyBonuses = new float[cells.Count];
+            for (int i = 0; i < cells.Count; ++i)
+            {
+                adjacencyBonuses[i] =
+                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cells[i].Data!, cells);
+            }
+
+            var parentTolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(
+                multicellular.Tolerances, cells, biomeToConsider, false, null, adjacencyBonuses);
+            var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(parentTolerances);
             List<RepairTarget>? movementOnlyDeficits = null;
             for (int i = 0; i < types.Count; ++i)
             {
-                var energy = cache.GetEnergyBalanceForCellType(types[i], multicellular, biomeToConsider);
+                var energy = cache.GetEnergyBalanceForCellType(types[i], multicellular, biomeToConsider,
+                    resolvedTolerances);
                 float balance = moving ? energy.FinalBalance : energy.FinalBalanceStationary;
                 if (balance >= 0)
                     continue;
@@ -97,19 +114,6 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
 
         if (definitions.Count == 0)
             return null;
-
-        // Adding organelles preserves body order, positions, type membership and cavities in every candidate.
-        float[] adjacencyBonuses = [];
-        if (baseSpecies is MulticellularSpecies colony)
-        {
-            var cells = colony.ModifiableEditorCells;
-            adjacencyBonuses = new float[cells.Count];
-            for (int i = 0; i < cells.Count; ++i)
-            {
-                adjacencyBonuses[i] =
-                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cells[i].Data!, cells);
-            }
-        }
 
         RepairWorkMemory? workMemory = null;
         var mutants = new List<Mutant>();
