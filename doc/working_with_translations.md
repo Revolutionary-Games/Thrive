@@ -287,7 +287,10 @@ dotnet run --project Scripts -- translation-progress
 ```
 
 This updates `simulation_parameters/common/translations_info.json`,
-which should be included in your pull request.
+which should be included in your pull request. As the file contains
+how much of each language is translated, run the command again after
+you have finished translating (see the next section), so that the
+submitted file reflects your final translations.
 
 **Like the previous step, you can also ask a programmer to do this for
 you in your pull request.**
