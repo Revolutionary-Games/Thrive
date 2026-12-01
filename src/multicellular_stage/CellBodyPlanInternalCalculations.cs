@@ -37,7 +37,7 @@ public static class CellBodyPlanInternalCalculations
     /// </summary>
     public static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate = false)
     {
-        return CalculateSpeed(cells, useEstimate, null);
+        return CalculateSpeed(cells, useEstimate, -1);
     }
 
     /// <summary>
@@ -505,7 +505,7 @@ public static class CellBodyPlanInternalCalculations
     }
 
     internal static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate,
-        int? registeredCellTypeCount)
+        int registeredCellTypeCount)
     {
         var leader = cells[0].Data!;
 
@@ -528,11 +528,10 @@ public static class CellBodyPlanInternalCalculations
 
         // Cells of the same type share the same mass estimate. For each type we encounter,
         // store the first cell's index alongside its estimated mass.
-        int reportedTypes = registeredCellTypeCount.GetValueOrDefault(int.MaxValue);
-        if (reportedTypes < 0)
-            reportedTypes = int.MaxValue;
+        if (registeredCellTypeCount < 0)
+            registeredCellTypeCount = int.MaxValue;
 
-        int capacity = useEstimate ? Math.Min(cells.Count, reportedTypes) : 0;
+        int capacity = useEstimate ? Math.Min(cells.Count, registeredCellTypeCount) : 0;
         Span<(int Member, float Mass)> masses = capacity <= 64 ?
             stackalloc (int, float)[capacity] :
             new (int, float)[capacity];
