@@ -436,6 +436,16 @@ public partial class ModManager : Control
         return result;
     }
 
+    private static string FormatCodeWarningModName(FullModDetails mod)
+    {
+        var name = string.IsNullOrWhiteSpace(mod.Info.Name) || mod.Info.Name == mod.InternalName ?
+            mod.InternalName :
+            $"{mod.Info.Name} ({mod.InternalName})";
+
+        // Mod-supplied names are displayed by a BBCode label.
+        return name.Replace("[", "[lb]", StringComparison.Ordinal);
+    }
+
     /// <summary>
     ///   Refreshes things that need refreshing when this is opened
     /// </summary>
@@ -601,11 +611,25 @@ public partial class ModManager : Control
 
     private void RequestEnableMods(IReadOnlyList<FullModDetails> mods)
     {
-        if (!Settings.Instance.IsNoticePermanentlyDismissed(DismissibleNotice.ModContainsCode) &&
-            mods.Any(m => m.MayContainCode()) && modCodeWarning.PopupIfNotDismissed())
+        if (!Settings.Instance.IsNoticePermanentlyDismissed(DismissibleNotice.ModContainsCode))
         {
-            pendingModsToEnable = mods;
-            return;
+            var flaggedMods = mods.Where(m => m.MayContainCode()).Select(FormatCodeWarningModName).ToList();
+
+            if (flaggedMods.Count > 0)
+            {
+                var names = string.Join("\n", flaggedMods);
+                var template = Localization.Translate("MOD_CONTAINS_CODE_WARNING");
+                var message = template.FormatSafe(names);
+
+                // Older translations may still lack the name placeholder.
+                modCodeWarning.DialogText = message == template ? $"{message}\n\n{names}" : message;
+
+                if (modCodeWarning.PopupIfNotDismissed())
+                {
+                    pendingModsToEnable = mods;
+                    return;
+                }
+            }
         }
 
         EnableMods(mods);
