@@ -26,13 +26,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             return null;
 
         var originalOrganelles = parent.Organelles;
-        var owned = new HashSet<OrganelleDefinition>();
-        for (int i = 0; i < originalOrganelles.Count; ++i)
-        {
-            owned.Add(originalOrganelles[i].Definition);
-        }
-
-        var atp = SimulationParameters.GetCompound(Compound.ATP);
+        using var definitions = GetEligibleDefinitions(parent, lawk, mp).GetEnumerator();
+        if (!definitions.MoveNext())
+            return null;
 
         // The existing movement organelles keep their positions until after pruning. The ATP producers have
         // no movement component, so the parent's direction also applies to their unplaced compositions.
@@ -45,30 +41,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         RepairPlan primary = default;
         RepairPlan cheapest = default;
 
-        // Registry order resolves ties independently of the order organelles were placed.
-        foreach (var definition in SimulationParameters.Instance.GetAllOrganelles())
+        do
         {
-            if (!owned.Contains(definition) || !definition.AutoEvoCanPlace || (lawk && !definition.LAWK) ||
-                definition.Unique || (parent.IsBacteria && definition.RequiresNucleus) ||
-                definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp ||
-                definition.EditorButtonGroup is OrganelleDefinition.OrganelleGroup.Multicellular
-                    or OrganelleDefinition.OrganelleGroup.Macroscopic)
-            {
-                continue;
-            }
-
-            bool producesAtp = false;
-            foreach (var process in definition.RunnableProcesses)
-            {
-                if (process.Process.Outputs.ContainsKey(atp))
-                {
-                    producesAtp = true;
-                    break;
-                }
-            }
-
-            if (!producesAtp)
-                continue;
+            var definition = definitions.Current;
 
             // A composition only needs definitions and upgrades. No hexes are placed until a plan is selected.
             var addition = new OrganelleTemplate(definition, default, 0);
@@ -102,6 +77,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
 
             composition.RemoveRange(originalOrganelles.Count, composition.Count - originalOrganelles.Count);
         }
+        while (definitions.MoveNext());
 
         if (primary.Count == 0)
             return null;
@@ -112,6 +88,41 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             ApplyRepair(cheapest, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants);
 
         return mutants.Count == 0 ? null : mutants;
+    }
+
+    private static IEnumerable<OrganelleDefinition> GetEligibleDefinitions(MicrobeSpecies parent, bool lawk, double mp)
+    {
+        var originalOrganelles = parent.Organelles;
+        var owned = new HashSet<OrganelleDefinition>();
+        for (int i = 0; i < originalOrganelles.Count; ++i)
+        {
+            owned.Add(originalOrganelles[i].Definition);
+        }
+
+        var atp = SimulationParameters.GetCompound(Compound.ATP);
+
+        // Registry order resolves ties independently of the order organelles were placed.
+        foreach (var definition in SimulationParameters.Instance.GetAllOrganelles())
+        {
+            if (!owned.Contains(definition) || !definition.AutoEvoCanPlace || (lawk && !definition.LAWK) ||
+                definition.Unique || (parent.IsBacteria && definition.RequiresNucleus) ||
+                definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp ||
+                definition.EditorButtonGroup is OrganelleDefinition.OrganelleGroup.Multicellular
+                    or OrganelleDefinition.OrganelleGroup.Macroscopic)
+            {
+                continue;
+            }
+
+            foreach (var process in definition.RunnableProcesses)
+            {
+                if (process.Process.Outputs.ContainsKey(atp))
+                {
+                    yield return definition;
+
+                    break;
+                }
+            }
+        }
     }
 
     private static float CalculateBalance(MicrobeSpecies species, IReadOnlyList<OrganelleTemplate> organelles,
