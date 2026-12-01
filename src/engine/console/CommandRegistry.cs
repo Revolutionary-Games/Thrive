@@ -388,6 +388,7 @@ public class CommandRegistry : IDisposable
         {
             var paramsInfo = string.Join(", ", command.MethodInfo
                 .GetParameters()
+                .Where((p, index) => index != 0 || p.ParameterType != typeof(CommandContext))
                 .Select(p => p.ParameterType.Name));
             context.Print($" - {command.CommandName}({paramsInfo}): {command.HelpText}");
         }
