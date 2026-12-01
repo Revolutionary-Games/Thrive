@@ -1439,7 +1439,9 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
 
     private void OnZoomChanged(float zoom)
     {
-        CameraHeight = zoom;
+        // The camera is shared between hex editor tabs. Only the active tab should remember its changes.
+        if (Visible)
+            CameraHeight = zoom;
     }
 
     // TODO: make this method trigger automatically on Symmetry assignment
