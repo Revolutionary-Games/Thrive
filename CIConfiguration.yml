@@ -6,13 +6,13 @@ jobs:
     image: thrive/godot-ci:v37
     cache:
       loadFrom:
-        - v20-{Branch}-build
-        - v20-master-build
-      writeTo: v20-{Branch}-build
+        - v21-{Branch}-build
+        - v21-master-build
+      writeTo: v21-{Branch}-build
       shared:
         .git/lfs: v9-lfs
         .import: v19-import
-        builds: v10-builds
+        builds: v11-builds
         native_libs: v3-native
       system:
         /root/.nuget: v9-nuget
@@ -40,9 +40,9 @@ jobs:
     image: thrive/godot-ci:v37
     cache:
       loadFrom:
-        - v14-{Branch}-jetbrains
-        - v14-master-jetbrains
-      writeTo: v14-{Branch}-jetbrains
+        - v15-{Branch}-jetbrains
+        - v15-master-jetbrains
+      writeTo: v15-{Branch}-jetbrains
       shared:
         .git/lfs: v9-jet-lfs
       system:

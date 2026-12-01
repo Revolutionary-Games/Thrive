@@ -1,4 +1,8 @@
 ﻿using System;
+using System.IO;
+using System.Linq;
+using Godot;
+using GodotPckTool;
 
 /// <summary>
 ///   An extended version of <see cref="ModInfo"/> that contains non-mod author controlled data
@@ -13,6 +17,7 @@ public class FullModDetails : IEquatable<FullModDetails>
     }
 
     public string InternalName { get; }
+
     public string Folder { get; set; }
 
     public ModInfo Info { get; set; }
@@ -21,6 +26,31 @@ public class FullModDetails : IEquatable<FullModDetails>
     ///   Mod is from the workshop / downloaded
     /// </summary>
     public bool Workshop { get; set; }
+
+    /// <summary>
+    ///   Checks for assemblies, scripts, or resources that can embed scripts without mounting the mod's pack.
+    /// </summary>
+    public bool MayContainCode()
+    {
+        if (!string.IsNullOrEmpty(Info.ModAssembly))
+            return true;
+
+        if (string.IsNullOrEmpty(Info.PckToLoad))
+            return false;
+
+        var path = ProjectSettings.GlobalizePath(Path.Combine(Folder, Info.PckToLoad));
+        using var pack = new PckFile(path);
+
+        // If the pack cannot be inspected, we cannot rule out scripts.
+        if (!pack.Load(throwOnError: false))
+        {
+            GD.PrintErr("Cannot inspect mod pack for code: ", path);
+            return true;
+        }
+
+        // We inspect just the names, not data contents
+        return pack.Contents.Keys.Any(IsPotentiallyExecutableResource);
+    }
 
     public bool Equals(FullModDetails? other)
     {
@@ -47,5 +77,13 @@ public class FullModDetails : IEquatable<FullModDetails>
     public override int GetHashCode()
     {
         return InternalName.GetHashCode();
+    }
+
+    private static bool IsPotentiallyExecutableResource(string path)
+    {
+        var extension = Path.GetExtension(path).ToLowerInvariant();
+
+        // Text and binary Godot scenes/resources can embed GDScript as a sub-resource.
+        return extension is ".gd" or ".gdc" or ".gdextension" or ".tscn" or ".scn" or ".tres" or ".res";
     }
 }
