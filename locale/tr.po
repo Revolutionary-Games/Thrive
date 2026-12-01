@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 09:12+0200\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
 "PO-Revision-Date: 2026-11-21 18:32+0000\n"
 "Last-Translator: punctdan <yunusemredilek@hotmail.com>\n"
 "Language-Team: Turkish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/tr/>\n"
@@ -4267,6 +4267,13 @@ msgstr ""
 "\n"
 "Devam etmek için [b]\"Çok Hücreli Ol\"[/b] butonuna basın."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Bir mikrop hayatta kalmak için enerjiye ([thrive:compound type=\"atp\"]ATP[/thrive:compound]) ihtiyaç duyar. Türünüz için bu, [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] bulmak demektir.\n"
+"\n"
+"Yakınlardaki bir beyaz bulut şeklindeki [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] kaynağına doğru uzanan bu çizgiyi takip edin ve kaynağı emmek için onun üzerine doğru hareket edin."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Bir mikrop hayatta kalmak için enerjiye ([thrive:compound type=\"atp\"]ATP[/thrive:compound]) ihtiyaç duyar. Türünüz için bu, [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] bulmak demektir.\n"
@@ -5569,6 +5576,10 @@ msgstr "@"
 
 msgid "PROCESS_INACTIVE"
 msgstr "İNAKTİF"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Organizma İşlem Paneli Açıklaması"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Organizma İşlem Paneli Açıklaması"
@@ -7404,6 +7415,15 @@ msgstr ""
 "Hücreniz, aynı anda yutulabilecek nesneler için sınırlı bir kapasiteye sahiptir. Bu sınır, hücrenizin büyüklüğüne dayanır; daha küçük hücreler daha az kapasiteye sahiptir.\n"
 "\n"
 "Bir hücre dolduğunda, başka bir şey yutamaz. Yutmaya devam etmek için içeri alınmış bir ya da daha fazla nesnenin tamamen sindirilmesini bekleyin."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Yutma modunda, nesnelerin üzerlerine gelerek onları yutun. Yutma moduna geçmek için [thrive:input]g_toggle_engulf[/thrive:input] tuşuna basın.\n"
+"\n"
+"Nesne tamamen içeri alındığında yutmayı durdurun.\n"
+"\n"
+"Bu çizgi, yutmak için [i]yeterince büyük olduğunuz[/i] bir nesneye işaret eder. Ancak, o nesneyi gerçekten [i]yakalayamayabilirsiniz[/i]."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

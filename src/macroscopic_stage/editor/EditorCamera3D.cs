@@ -248,7 +248,7 @@ public partial class EditorCamera3D : Camera3D
         return false;
     }
 
-    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false)]
+    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false, RunWhilePaused = true)]
     public bool ReleaseRotateOrPanCameraWithMouse()
     {
         mousePanningStart = null;

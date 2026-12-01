@@ -250,6 +250,8 @@ public partial class InputManager : Node
         if (Engine.IsEditorHint())
             return;
 
+        PauseManager.Instance.Resumed += ResetPausedInputs;
+
         Input.Singleton.Connect(Input.SignalName.JoyConnectionChanged,
             new Callable(this, nameof(OnConnectedControllersChanged)));
 
@@ -286,12 +288,15 @@ public partial class InputManager : Node
     {
         base._ExitTree();
 
+        if (!Engine.IsEditorHint())
+            PauseManager.Instance.Resumed -= ResetPausedInputs;
+
         if (staticInstance == this)
             staticInstance = null;
     }
 
     /// <summary>
-    ///   Calls all OnProcess methods of all input attributes
+    ///   Calls OnProcess on input attributes that are active in the current pause state
     /// </summary>
     /// <param name="delta">The time since the last _Process call</param>
     public override void _Process(double delta)
@@ -319,8 +324,13 @@ public partial class InputManager : Node
             ClearExpiredReferences();
         }
 
-        foreach (var attribute in staticInstance.attributes)
-            attribute.Key.OnProcess(delta);
+        var paused = PauseManager.Instance.Paused;
+
+        foreach (var attribute in attributes.Keys)
+        {
+            if (attribute.RunWhilePaused || !paused)
+                attribute.OnProcess(delta);
+        }
     }
 
     public override void _Notification(int what)
@@ -537,6 +547,9 @@ public partial class InputManager : Node
 
     private void OnInput(bool unhandledInput, InputEvent @event)
     {
+        var pauseManager = PauseManager.Instance;
+        bool wasPaused = pauseManager.Paused;
+
         UpdateUsedInputMethodType(@event);
 
         bool isDown = false;
@@ -578,19 +591,21 @@ public partial class InputManager : Node
 
         foreach (var entry in attributes)
         {
-            // Skip attributes that have no active listener objects (if this is a key down)
+            var attribute = entry.Key;
+
+            // An earlier handler may change the pause state while dispatching this event
+            if (!attribute.RunWhilePaused && (wasPaused || pauseManager.Paused))
+                continue;
+
+            // Skip instance methods that have no active listener objects (if this is a key down)
             // TODO: only CallMethod currently removes the invalid references from the list so the object might be dead
             // already and we don't know that yet
             // TODO: for efficiency causing a removed listener to trigger the key up once before being unregistered
             // would be optimal
-            if (isDown && entry.Value.Count < 1)
+            if (isDown && entry.Value.Count < 1 && attribute.Method?.IsStatic != true)
                 continue;
 
-            var attribute = entry.Key;
-
-            // Inputs are passed to the attribute when they should be acted on *or* if the action is a key up action
-            // as up actions must be always processed to avoid attributes getting stuck in down state if they don't
-            // see the key release due to being consumed by something else
+            // Active attributes also receive consumed releases so a key can't get stuck in the down state
             if (unhandledInput || !attribute.OnlyUnhandled || !isDown)
             {
                 if (attribute.OnInput(@event))
@@ -608,6 +623,16 @@ public partial class InputManager : Node
         // Define input as consumed to Godot if something reacted to it
         if (handled)
             GetViewport().SetInputAsHandled();
+    }
+
+    private void ResetPausedInputs()
+    {
+        // Discard held and buffered input for attributes that could not see releases while paused
+        foreach (var attribute in attributes.Keys)
+        {
+            if (!attribute.RunWhilePaused)
+                attribute.FocusLost();
+        }
     }
 
     private void UpdateUsedInputMethodType(InputEvent @event)

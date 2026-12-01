@@ -14,8 +14,4 @@ public class FactoryComponentFactory : IStructureComponentFactory
     {
         return new FactoryComponent(owningStructure);
     }
-
-    public void Check(string name)
-    {
-    }
 }

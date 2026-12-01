@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 09:12+0200\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
 "PO-Revision-Date: 2026-11-27 01:36+0000\n"
 "Last-Translator: kuku <15721507614@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/zh_Hans/>\n"
@@ -4279,6 +4279,13 @@ msgstr ""
 "\n"
 "按下[b]「成为多细胞」[/b]按钮以继续。"
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"微生物需要能量（[thrive:compound type=\"atp\"][/thrive:compound]）才能生存，对您的物种而言，您需要寻找糖分（[thrive:compound type=\"glucose\"][/thrive:compound]）。\n"
+"\n"
+"请跟随显示的线条，移动到附近白色的 [thrive:compound type=\"glucose\"][/thrive:compound] 中吸收它们。"
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "微生物需要能量（[thrive:compound type=\"atp\"][/thrive:compound]）才能生存，对您的物种而言，您需要寻找糖分（[thrive:compound type=\"glucose\"][/thrive:compound]）。\n"
@@ -5581,6 +5588,10 @@ msgstr "于"
 
 msgid "PROCESS_INACTIVE"
 msgstr "未激活的"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "生物代谢过程面板说明"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "生物代谢过程面板说明"
@@ -7419,6 +7430,15 @@ msgstr ""
 "您的细胞对一次可吞噬的物体的能力是有限的。这个限制基于大小；较小的细胞的容量较小。\n"
 "\n"
 "当充满时，细胞不能吞噬更多的东西。要继续吞噬，要等到一个或多个摄入的物体被完全消化。"
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"在吞噬模式下，通过移动到物体，盖住它们，来吞噬它们。按下[thrive:input]g_toggle_engulf[/thrive:input]从而切换吞噬模式。\n"
+"\n"
+"物体被吞进后，即可停止吞噬。\n"
+"\n"
+"感受器的指示线会指向一些因您[i]足够大[/i]而能够吞噬的东西，不过前提是您真的[i]抓得住[/i]它。"
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

@@ -158,7 +158,7 @@ public partial class StrategicCamera : Camera3D
         }
     }
 
-    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false)]
+    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false, RunWhilePaused = true)]
     public bool ReleasePanCameraWithMouse()
     {
         mousePanningStart = null;

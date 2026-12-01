@@ -600,7 +600,7 @@ public partial class MetaballBodyEditorComponent :
         return true;
     }
 
-    [RunOnKeyUp("e_primary", Priority = 3)]
+    [RunOnKeyUp("e_primary", Priority = 3, RunWhilePaused = true)]
     public bool TryStopUsingTransformTools()
     {
         if (selectedTransformTool == TransformTool.None)
@@ -619,6 +619,13 @@ public partial class MetaballBodyEditorComponent :
         }
 
         moveTool.StopDragging();
+
+        if (PauseManager.Instance.Paused)
+        {
+            moveTool.InitializeDisplay(metaballSelectedForMoving.ModifiableParent!.Position,
+                metaballSelectedForMoving.Position);
+            return false;
+        }
 
         var newPos = moveTool.GetDraggingPosition();
 

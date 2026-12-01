@@ -77,11 +77,6 @@ public partial class Equipment : RigidBody3D, IInteractableEntity
         return false;
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     public void WriteToArchive(ISArchiveWriter writer)
     {
         throw new NotImplementedException();

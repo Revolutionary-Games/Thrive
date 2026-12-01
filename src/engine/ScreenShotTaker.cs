@@ -42,7 +42,7 @@ public partial class ScreenShotTaker : NodeWithInput
             instance = null;
     }
 
-    [RunOnKeyDown("screenshot", OnlyUnhandled = false)]
+    [RunOnKeyDown("screenshot", OnlyUnhandled = false, RunWhilePaused = true)]
     public void TakeScreenshotPressed()
     {
         GD.Print("Taking a screenshot");

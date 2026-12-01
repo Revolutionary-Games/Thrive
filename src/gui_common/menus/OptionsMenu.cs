@@ -653,7 +653,7 @@ public partial class OptionsMenu : ControlWithInput
         isProgrammaticControlUpdateInProgress = false;
     }
 
-    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY)]
+    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY, RunWhilePaused = true)]
     public bool OnEscapePressed()
     {
         // Only handle keypress when visible
