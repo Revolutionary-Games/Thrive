@@ -223,7 +223,7 @@ editor_description = "PLACEHOLDER"
 layout_mode = 2
 text = "My cool mod"
 
-[node name="Incompatible" type="Label" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected"]
+[node name="Incompatible" type="Label" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected" unique_id=1886706732]
 visible = false
 layout_mode = 2
 text = "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
@@ -346,12 +346,13 @@ alignment = 2
 
 [node name="Label2" type="Label" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/DescriptionLine/HBoxContainer" unique_id=1014383535]
 editor_description = "PLACEHOLDER"
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(150, 65)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mod description goes here that can get a bit long sometimes so this needs a bit of space here to allow it to fit here"
+vertical_alignment = 1
 autowrap_mode = 3
-max_lines_visible = 3
+max_lines_visible = 2
 
 [node name="ButtonsLine" type="HBoxContainer" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected" unique_id=340776135]
 layout_mode = 2
@@ -448,7 +449,7 @@ DialogText = "UNAPPLIED_MOD_CHANGES_DESCRIPTION"
 ConfirmText = "DISCARD_CHANGES"
 WindowTitle = "UNAPPLIED_MOD_CHANGES"
 
-[node name="ModCodeWarning" parent="." instance=ExtResource("14")]
+[node name="ModCodeWarning" parent="." unique_id=988933059 instance=ExtResource("14")]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 0
 NoticeType = 4
@@ -457,7 +458,7 @@ DialogText = "MOD_CONTAINS_CODE_WARNING"
 ConfirmText = "CONTINUE"
 WindowTitle = "MOD_CONTAINS_CODE_TITLE"
 
-[node name="NoCompatibleModsError" parent="." instance=ExtResource("3")]
+[node name="NoCompatibleModsError" parent="." unique_id=936262858 instance=ExtResource("3")]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 0
 HideCancelButton = true
