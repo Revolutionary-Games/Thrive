@@ -120,13 +120,13 @@ public static class VersionUtils
     }
 
     /// <summary>
-    ///   Normalizes version so that the revision number is 0 if there weren't enough numbers
+    ///   Normalizes a version by treating omitted build and revision numbers as zero.
     /// </summary>
     public static Version NormalizeVersion(Version version)
     {
         if (version.Revision == -1)
         {
-            return new Version(version.Major, version.Minor, version.Build, 0);
+            return new Version(version.Major, version.Minor, Math.Max(version.Build, 0), 0);
         }
 
         return version;
