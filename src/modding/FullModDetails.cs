@@ -42,7 +42,7 @@ public class FullModDetails : IEquatable<FullModDetails>
         using var pack = new PckFile(path);
 
         // If the pack cannot be inspected, we cannot rule out scripts.
-        if (!pack.Load(throwOnError: false))
+        if (!pack.Load(false))
         {
             GD.PrintErr("Cannot inspect mod pack for code: ", path);
             return true;
