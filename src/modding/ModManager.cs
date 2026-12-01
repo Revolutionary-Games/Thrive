@@ -37,6 +37,9 @@ public partial class ModManager : Control
     private Button openModUrlButton = null!;
 
     [Export]
+    private Button enableAllModsButton = null!;
+
+    [Export]
     private Button disableAllModsButton = null!;
 
     [Export]
@@ -61,10 +64,19 @@ public partial class ModManager : Control
     private Label selectedModDescription = null!;
 
     [Export]
+    private Label incompatibleModLabel = null!;
+
+    [Export]
     private Button applyChangesButton = null!;
 
     [Export]
     private CustomWindow unAppliedChangesWarning = null!;
+
+    [Export]
+    private PermanentlyDismissibleDialog modCodeWarning = null!;
+
+    [Export]
+    private CustomWindow noCompatibleModsError = null!;
 
     [Export]
     private CustomWindow modFullInfoPopup = null!;
@@ -140,6 +152,7 @@ public partial class ModManager : Control
 #pragma warning restore CA2213
 
     private FullModDetails? selectedMod;
+    private IReadOnlyList<FullModDetails>? pendingModsToEnable;
 
     /// <summary>
     ///   Used to automatically refresh this object when it becomes visible after being invisible
@@ -428,33 +441,18 @@ public partial class ModManager : Control
     /// </summary>
     private void OnOpened()
     {
-        // TODO: OnOpened being required to be called probably means that you can't directly run the mod manager
-        // scene from Godot editor, probably needs to change to the approach to be to automatically call this each
-        // time this becomes visible like the save manager
-        enabledMods = new List<FullModDetails>();
-        notEnabledMods = new List<FullModDetails>();
+        enabledMods = null;
+        notEnabledMods = null;
+        pendingModsToEnable = null;
 
         RefreshAvailableMods();
-        RefreshEnabledMods();
-
-        availableModsContainer.DeselectAll();
-        enabledModsContainer.DeselectAll();
-
-        UpdateOverallModButtons();
     }
 
     private void RefreshAvailableMods()
     {
-        if (notEnabledMods == null || enabledMods == null)
-            throw new InvalidOperationException("The mod manager was not opened yet");
-
-        if (availableModsContainer.IsAnythingSelected())
-        {
-            selectedMod = null;
-            UpdateSelectedModInfo();
-        }
-
-        availableModsContainer.Clear();
+        var knownMods = validMods.ToHashSet();
+        var savedEnabledNames = Settings.Instance.EnabledMods.Value;
+        var enabledNames = enabledMods?.Select(m => m.InternalName) ?? savedEnabledNames;
 
         // TODO: only reload new or gone mods and not the entire list
         // TODO: maybe this should be done in a background thread (or maybe icon loading is the slower part)
@@ -476,54 +474,43 @@ public partial class ModManager : Control
         // Clear the mods the mod loader will use to make sure it doesn't use outdated workshop mod list
         ModLoader.Instance.OnNewWorkshopModsInstalled();
 
-        notEnabledMods = validMods.Where(m => !IsModEnabled(m)).Concat(notEnabledMods.Where(validMods.Contains))
-            .Distinct()
+        if (enabledMods != null)
+        {
+            // Keep pending changes on refresh. Only newly discovered mods use the persisted enabled state.
+            enabledNames = enabledNames.Concat(validMods.Where(m => !knownMods.Contains(m) &&
+                savedEnabledNames.Contains(m.InternalName)).Select(m => m.InternalName));
+        }
+
+        var modsByName = validMods.ToDictionary(m => m.InternalName);
+        enabledMods = enabledNames.Distinct()
+            .Where(modsByName.ContainsKey)
+            .Select(name => modsByName[name])
+            .Where(m => savedEnabledNames.Contains(m.InternalName) ||
+                m.Info.IsCompatibleWithThriveVersion(Constants.Version))
             .ToList();
+        notEnabledMods = validMods.Except(enabledMods).ToList();
+
+        enabledModsContainer.Clear();
+        availableModsContainer.Clear();
+
+        foreach (var mod in enabledMods)
+        {
+            enabledModsContainer.AddItem(mod.InternalName, LoadModIcon(mod));
+        }
 
         foreach (var mod in notEnabledMods)
         {
             availableModsContainer.AddItem(mod.InternalName, LoadModIcon(mod));
         }
 
-        // If we found new mod folders that happen to be enabled already, add the mods to that list
-        var foundStillEnabledMods = validMods.Where(IsModEnabled);
-
-        foreach (var newMod in
-                 foundStillEnabledMods.Where(m => !enabledMods.Contains(m) && !notEnabledMods.Contains(m)))
-        {
-            enabledMods.Add(newMod);
-
-            enabledModsContainer.AddItem(newMod.InternalName, LoadModIcon(newMod));
-        }
-
-        UpdateOverallModButtons();
-    }
-
-    private void RefreshEnabledMods()
-    {
-        if (enabledModsContainer.IsAnythingSelected())
-        {
-            selectedMod = null;
-            UpdateSelectedModInfo();
-        }
-
-        enabledModsContainer.Clear();
-
-        enabledMods = validMods.Where(IsModEnabled).ToList();
-
-        foreach (var mod in enabledMods)
-        {
-            enabledModsContainer.AddItem(mod.InternalName, LoadModIcon(mod));
-        }
-    }
-
-    private bool IsModEnabled(FullModDetails mod)
-    {
-        return Settings.Instance.EnabledMods.Value.Contains(mod.InternalName) || enabledMods!.Contains(mod);
+        OnModChangedLists();
     }
 
     private void UpdateSelectedModInfo()
     {
+        incompatibleModLabel.Visible = selectedMod != null &&
+            !selectedMod.Info.IsCompatibleWithThriveVersion(Constants.Version);
+
         if (selectedMod != null)
         {
             selectedModName.Text = selectedMod.Info.Name;
@@ -540,7 +527,7 @@ public partial class ModManager : Control
             if (notEnabledMods!.Contains(selectedMod))
             {
                 leftArrow.Disabled = true;
-                rightArrow.Disabled = false;
+                rightArrow.Disabled = incompatibleModLabel.Visible;
             }
             else
             {
@@ -590,23 +577,66 @@ public partial class ModManager : Control
             return;
         }
 
-        if (ModIncludesCode(selectedMod.Info))
+        if (notEnabledMods!.Contains(selectedMod) && selectedMod.Info.IsCompatibleWithThriveVersion(Constants.Version))
+            RequestEnableMods([selectedMod]);
+    }
+
+    private void EnableAllPressed()
+    {
+        if (notEnabledMods == null || notEnabledMods.Count == 0)
+            return;
+
+        var compatibleMods = notEnabledMods.Where(m => m.Info.IsCompatibleWithThriveVersion(Constants.Version))
+            .ToList();
+
+        if (compatibleMods.Count == 0)
         {
-            // TODO: show a warning popup that can be permanently dismissed
+            GUICommon.Instance.PlayButtonPressSound();
+            noCompatibleModsError.PopupCenteredShrink();
+            return;
         }
 
-        Texture2D? icon = null;
+        RequestEnableMods(compatibleMods);
+    }
 
-        foreach (var index in availableModsContainer.GetSelectedItems())
+    private void RequestEnableMods(IReadOnlyList<FullModDetails> mods)
+    {
+        if (!Settings.Instance.IsNoticePermanentlyDismissed(DismissibleNotice.ModContainsCode) &&
+            mods.Any(m => m.MayContainCode()) && modCodeWarning.PopupIfNotDismissed())
         {
-            icon = availableModsContainer.GetItemIcon(index);
+            pendingModsToEnable = mods;
+            return;
+        }
+
+        EnableMods(mods);
+    }
+
+    private void ConfirmEnableMods()
+    {
+        if (pendingModsToEnable == null)
+            return;
+
+        EnableMods(pendingModsToEnable);
+        pendingModsToEnable = null;
+    }
+
+    private void CancelEnableMods()
+    {
+        pendingModsToEnable = null;
+    }
+
+    private void EnableMods(IReadOnlyList<FullModDetails> mods)
+    {
+        foreach (var mod in mods)
+        {
+            var index = notEnabledMods!.IndexOf(mod);
+            var icon = availableModsContainer.GetItemIcon(index);
+
             availableModsContainer.RemoveItem(index);
+            notEnabledMods.RemoveAt(index);
+            enabledModsContainer.AddItem(mod.InternalName, icon);
+            enabledMods!.Add(mod);
         }
-
-        enabledModsContainer.AddItem(selectedMod.InternalName, icon);
-
-        notEnabledMods!.Remove(selectedMod);
-        enabledMods!.Add(selectedMod);
 
         OnModChangedLists();
     }
@@ -684,6 +714,7 @@ public partial class ModManager : Control
                 .SetEquals(enabledMods!.Select(m => m.InternalName));
 
         disableAllModsButton.Disabled = enabledMods!.Count < 1;
+        enableAllModsButton.Disabled = notEnabledMods!.Count < 1;
     }
 
     private void ApplyChanges()
@@ -770,15 +801,6 @@ public partial class ModManager : Control
         {
             GD.PrintErr("Failed to open mod URL: ", selectedMod.Info.InfoUrl);
         }
-    }
-
-    private bool ModIncludesCode(ModInfo info)
-    {
-        // TODO: somehow needs to check the .pck file to see if it has gdscript in it
-        // TODO: check whether scene or resource files can have embedded gdscript in them
-
-        // For now just detect if a C# assembly is defined
-        return !string.IsNullOrEmpty(info.ModAssembly);
     }
 
     private void OpenModInfoPopup()

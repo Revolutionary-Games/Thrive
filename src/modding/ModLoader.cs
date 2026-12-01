@@ -212,13 +212,35 @@ public partial class ModLoader : Node
             return;
         }
 
-        UnhandledExceptionLogger.ReportModsEnabled();
-        SafeModeStartupHandler.ReportModLoadingStart();
+        bool loadingStarted = false;
 
         foreach (var load in newMods.Except(loadedMods).ToList())
         {
+            var mod = FindMod(load);
+
+            if (mod == null)
+            {
+                GD.PrintErr("Can't load mod due to failed info reading: ", load);
+                modErrors.Add(Localization.Translate("CANT_LOAD_MOD_INFO").FormatSafe(load));
+                continue;
+            }
+
+            if (!mod.Info.IsCompatibleWithThriveVersion(Constants.Version))
+            {
+                GD.PrintErr("Mod ", load, " is incompatible with Thrive ", Constants.Version);
+                modErrors.Add(Localization.Translate("CANT_LOAD_INCOMPATIBLE_MOD").FormatSafe(load));
+                continue;
+            }
+
+            if (!loadingStarted)
+            {
+                UnhandledExceptionLogger.ReportModsEnabled();
+                SafeModeStartupHandler.ReportModLoadingStart();
+                loadingStarted = true;
+            }
+
             GD.Print("Loading mod: ", load);
-            LoadMod(load);
+            LoadMod(mod);
             loadedMods.Add(load);
         }
 
@@ -298,17 +320,9 @@ public partial class ModLoader : Node
         return null;
     }
 
-    private void LoadMod(string name)
+    private void LoadMod(FullModDetails info)
     {
-        var info = FindMod(name);
-
-        if (info == null)
-        {
-            GD.PrintErr("Can't load mod due to failed info reading: ", name);
-            modErrors.Add(Localization.Translate("CANT_LOAD_MOD_INFO").FormatSafe(name));
-            return;
-        }
-
+        var name = info.InternalName;
         bool loadedSomething = false;
 
         if (!string.IsNullOrEmpty(info.Info.PckToLoad))
