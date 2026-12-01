@@ -26,10 +26,6 @@ public class GameWiki : IRegistryType
 
     public List<Page> DevelopmentPages { get; set; } = null!;
 
-    public void ApplyTranslations()
-    {
-    }
-
     public void Check(string name)
     {
         OrganellesRoot.Check(name);

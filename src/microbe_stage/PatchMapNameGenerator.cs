@@ -6,6 +6,9 @@ using Newtonsoft.Json;
 using ThriveScriptsShared;
 using Xoshiro.PRNG32;
 
+/// <summary>
+///   Generates patch names from language-independent data
+/// </summary>
 public class PatchMapNameGenerator : IRegistryType
 {
     [JsonRequired]
@@ -89,10 +92,5 @@ public class PatchMapNameGenerator : IRegistryType
         {
             throw new InvalidRegistryDataException(name, GetType().Name, "No suffixes specified");
         }
-    }
-
-    public void ApplyTranslations()
-    {
-        // Our data is currently not language specific
     }
 }

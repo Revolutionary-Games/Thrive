@@ -20,11 +20,8 @@ public interface IAliveTracked
     [JsonIgnore]
     public AliveMarker AliveMarker { get; }
 
-    public void OnDestroyed();
-
-    // TODO: have this implementation here (and also for AliveMarker) once Godot updates their dotnet runtime version
-    // requirement, currently this doesn't compile if this default implementation is uncommented
-    /*{
+    public void OnDestroyed()
+    {
         AliveMarker.Alive = false;
-    }*/
+    }
 }

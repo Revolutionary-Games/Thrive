@@ -146,8 +146,4 @@ public class SlimeJetComponentFactory : IOrganelleComponentFactory
     {
         return new SlimeJetComponent();
     }
-
-    public void Check(string name)
-    {
-    }
 }

@@ -1047,66 +1047,23 @@ public class OrganelleDefinition : RegistryType, IPlayerReadableName
         {
             count = 0;
 
-            if (Storage != null)
-            {
-                Storage.Check(name);
-                allFactories.Add(Storage);
-                ++count;
-            }
+            CheckFactory(Storage);
+            CheckFactory(AgentVacuole);
+            CheckFactory(Movement);
+            CheckFactory(SlimeJet);
+            CheckFactory(Chemoreceptor);
+            CheckFactory(Cilia);
+            CheckFactory(Lysosome);
+            CheckFactory(Bioluminescence);
+            CheckFactory(Actomyosin);
 
-            if (AgentVacuole != null)
+            void CheckFactory(IOrganelleComponentFactory? factory)
             {
-                AgentVacuole.Check(name);
-                allFactories.Add(AgentVacuole);
-                ++count;
-            }
+                if (factory == null)
+                    return;
 
-            if (Movement != null)
-            {
-                Movement.Check(name);
-                allFactories.Add(Movement);
-                ++count;
-            }
-
-            if (SlimeJet != null)
-            {
-                SlimeJet.Check(name);
-                allFactories.Add(SlimeJet);
-                ++count;
-            }
-
-            if (Chemoreceptor != null)
-            {
-                Chemoreceptor.Check(name);
-                allFactories.Add(Chemoreceptor);
-                ++count;
-            }
-
-            if (Cilia != null)
-            {
-                Cilia.Check(name);
-                allFactories.Add(Cilia);
-                ++count;
-            }
-
-            if (Lysosome != null)
-            {
-                Lysosome.Check(name);
-                allFactories.Add(Lysosome);
-                ++count;
-            }
-
-            if (Bioluminescence != null)
-            {
-                Bioluminescence.Check(name);
-                allFactories.Add(Bioluminescence);
-                ++count;
-            }
-
-            if (Actomyosin != null)
-            {
-                Actomyosin.Check(name);
-                allFactories.Add(Actomyosin);
+                factory.Check(name);
+                allFactories.Add(factory);
                 ++count;
             }
         }

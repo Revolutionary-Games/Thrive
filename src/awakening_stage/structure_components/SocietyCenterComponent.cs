@@ -37,8 +37,4 @@ public class SocietyCenterComponentFactory : IStructureComponentFactory
     {
         return new SocietyCenterComponent(owningStructure);
     }
-
-    public void Check(string name)
-    {
-    }
 }
