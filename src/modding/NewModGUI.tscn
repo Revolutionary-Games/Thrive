@@ -88,6 +88,7 @@ label_settings = ExtResource("3_paixo")
 [node name="InternalName" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=890624943]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_INTERNAL_NAME_TOOLTIP"
 text = "Folder name here..."
 max_length = 100
 
@@ -103,6 +104,7 @@ label_settings = ExtResource("3_paixo")
 [node name="Name" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1335358439]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_NAME_TOOLTIP"
 text = "Name goes here..."
 max_length = 120
 
@@ -118,6 +120,7 @@ label_settings = ExtResource("3_paixo")
 [node name="Author" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1301408286]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_AUTHOR_TOOLTIP"
 text = "Author goes here..."
 max_length = 120
 
@@ -133,6 +136,7 @@ label_settings = ExtResource("3_paixo")
 [node name="Version" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=842285624]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_VERSION_TOOLTIP"
 text = "1.0"
 max_length = 50
 
@@ -148,6 +152,7 @@ label_settings = ExtResource("3_paixo")
 [node name="Description" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1435922418]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_DESCRIPTION_TOOLTIP"
 text = "Mod description"
 max_length = 150
 
@@ -164,6 +169,7 @@ label_settings = ExtResource("3_paixo")
 editor_description = "PLACEHOLDER"
 custom_minimum_size = Vector2(0, 125)
 layout_mode = 2
+tooltip_text = "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 text = "Longer mod description"
 draw_tabs = true
 
@@ -179,6 +185,7 @@ label_settings = ExtResource("3_paixo")
 [node name="IconFile" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1576735486]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_ICON_FILE_TOOLTIP"
 text = "mod_icon.png"
 max_length = 200
 
@@ -194,6 +201,7 @@ label_settings = ExtResource("3_paixo")
 [node name="InfoURL" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1034531107]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_INFO_URL_TOOLTIP"
 text = "some URL"
 max_length = 200
 
@@ -209,6 +217,7 @@ label_settings = ExtResource("3_paixo")
 [node name="License" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1544414861]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_LICENSE_TOOLTIP"
 text = "MIT"
 max_length = 50
 
@@ -224,6 +233,7 @@ label_settings = ExtResource("3_paixo")
 [node name="RecommendedThrive" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1456668909]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 text = "0.5.6"
 max_length = 40
 
@@ -239,6 +249,7 @@ label_settings = ExtResource("3_paixo")
 [node name="MinimumThrive" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1816674135]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_MINIMUM_THRIVE_TOOLTIP"
 text = "0.5.6-alpha"
 max_length = 40
 
@@ -254,6 +265,7 @@ label_settings = ExtResource("3_paixo")
 [node name="MaximumThrive" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1739612573]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_MAXIMUM_THRIVE_TOOLTIP"
 text = "0.5.6"
 max_length = 40
 
@@ -269,6 +281,7 @@ label_settings = ExtResource("3_paixo")
 [node name="PckName" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1043486192]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_PCK_NAME_TOOLTIP"
 text = "ModName.pck"
 max_length = 200
 
@@ -284,6 +297,7 @@ label_settings = ExtResource("3_paixo")
 [node name="ModAssembly" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=1489140130]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_ASSEMBLY_TOOLTIP"
 text = "Mod.dll"
 max_length = 200
 
@@ -299,6 +313,7 @@ label_settings = ExtResource("3_paixo")
 [node name="AssemblyModClass" type="LineEdit" parent="CustomWindow/ScrollContainer/MarginContainer/VBoxContainer/Form" unique_id=231822544]
 editor_description = "PLACEHOLDER"
 layout_mode = 2
+tooltip_text = "MOD_ASSEMBLY_CLASS_TOOLTIP"
 text = "ModClass"
 max_length = 200
 
