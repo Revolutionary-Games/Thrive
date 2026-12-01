@@ -239,6 +239,55 @@ public class TaskExecutorTests
             AssertThat(count).IsEqual(1);
     }
 
+    [TestCase]
+    public void ParallelFor_CallerBlocksWhileWorkerRunsLongBatch()
+    {
+        var workerStarted = new ManualResetEventSlim();
+        var releaseWorker = new ManualResetEventSlim();
+        Exception? failure = null;
+        var caller = new Thread(() =>
+        {
+            try
+            {
+                TaskExecutor.Instance.ParallelFor(0, 2, new HeldWorkerBody(Environment.CurrentManagedThreadId,
+                    workerStarted, releaseWorker));
+            }
+            catch (Exception e)
+            {
+                failure = e;
+            }
+        }) { IsBackground = true };
+
+        caller.Start();
+        try
+        {
+            AssertThat(workerStarted.Wait(TimeSpan.FromSeconds(10))).IsTrue();
+
+            // A polling caller can be seen as waiting momentarily, so require it to stay blocked for a while
+            int blockedSamples = 0;
+            AssertThat(SpinWait.SpinUntil(() =>
+            {
+                bool blocked = (caller.ThreadState & ThreadState.WaitSleepJoin) != 0;
+                blockedSamples = blocked ? blockedSamples + 1 : 0;
+                Thread.Sleep(1);
+                return blockedSamples >= 100;
+            }, TimeSpan.FromSeconds(5))).OverrideFailureMessage("Caller didn't block while waiting").IsTrue();
+
+            AssertThat(caller.IsAlive).IsTrue();
+        }
+        finally
+        {
+            releaseWorker.Set();
+            AssertThat(caller.Join(TimeSpan.FromSeconds(10))).IsTrue();
+
+            // Dispose only after the loop has ended so that its batches can't be using these anymore
+            workerStarted.Dispose();
+            releaseWorker.Dispose();
+        }
+
+        AssertThat(failure).IsNull();
+    }
+
     private static void AssertAllWorkerThreadsParticipate()
     {
         int threads = TaskExecutor.Instance.ParallelTasks + 1;
@@ -316,6 +365,29 @@ public class TaskExecutorTests
                 if (!allStarted.Wait(TimeSpan.FromSeconds(10)))
                     Interlocked.Increment(ref timedOut[0]);
             }
+        }
+    }
+
+#pragma warning disable S3898 // Never compared
+    private readonly struct HeldWorkerBody(int callerThread, ManualResetEventSlim workerStarted,
+        ManualResetEventSlim releaseWorker) : IParallelForBody
+#pragma warning restore S3898
+    {
+        public void Execute(int fromInclusive, int toExclusive)
+        {
+            if (Environment.CurrentManagedThreadId == callerThread)
+            {
+                // Leave the other batch for a worker
+                if (!workerStarted.Wait(TimeSpan.FromSeconds(10)))
+                    throw new TimeoutException("No worker joined the loop");
+
+                return;
+            }
+
+            workerStarted.Set();
+
+            if (!releaseWorker.Wait(TimeSpan.FromSeconds(20)))
+                throw new TimeoutException("Worker was not released");
         }
     }
 }

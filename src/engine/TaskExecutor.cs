@@ -303,8 +303,8 @@ public class TaskExecutor
     /// <remarks>
     ///   <para>
     ///     The range is split into contiguous batches that participating threads claim one at a time until none are
-    ///     left. Unlike <see cref="RunTasks"/>, this doesn't need a task or closure per batch. Only one small object
-    ///     is allocated per call (and none when the loop runs only on the calling thread).
+    ///     left. Unlike <see cref="RunTasks"/>, this doesn't need a task or closure per batch. Only two small objects
+    ///     are allocated per call (and none when the loop runs only on the calling thread).
     ///   </para>
     ///   <para>
     ///     If the body throws, batches not yet started are skipped and the first exception is thrown wrapped in an

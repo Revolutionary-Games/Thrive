@@ -23,6 +23,8 @@ public sealed class ParallelForWork<TBody> : ParallelForWork
     private readonly int batchSize;
     private readonly int batchCount;
 
+    private readonly object completionSync = new();
+
     private TBody body;
 
     private BatchCounters counters;
@@ -69,7 +71,16 @@ public sealed class ParallelForWork<TBody> : ParallelForWork
             }
 
             // Full fence: makes the batch's results visible to the thread waiting for completion
-            Interlocked.Increment(ref counters.CompletedBatches);
+            int completed = Interlocked.Increment(ref counters.CompletedBatches);
+
+            if (completed == batchCount)
+            {
+                // The waiting thread checks the count while holding this lock, so this can't be missed by it
+                lock (completionSync)
+                {
+                    Monitor.PulseAll(completionSync);
+                }
+            }
         }
     }
 
@@ -79,13 +90,25 @@ public sealed class ParallelForWork<TBody> : ParallelForWork
     /// </summary>
     public void WaitForAllBatches()
     {
-        // Batches are expected to be short, so this spins and yields instead of blocking. Sleeping is disabled
-        // as a minimum sleep of a millisecond is a long time for loops that run each frame.
+        // Short batches usually finish while spinning, which avoids the cost of putting this thread to sleep
         var spinner = default(SpinWait);
 
         while (Volatile.Read(ref counters.CompletedBatches) < batchCount)
         {
-            spinner.SpinOnce(-1);
+            if (!spinner.NextSpinWillYield)
+            {
+                spinner.SpinOnce(-1);
+                continue;
+            }
+
+            // Long batches are still running, so block to not compete for CPU time with the threads running them
+            lock (completionSync)
+            {
+                while (Volatile.Read(ref counters.CompletedBatches) < batchCount)
+                {
+                    Monitor.Wait(completionSync);
+                }
+            }
         }
 
         body = default;
