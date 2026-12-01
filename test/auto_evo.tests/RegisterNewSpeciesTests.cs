@@ -492,7 +492,7 @@ public class RegisterNewSpeciesTests
         public bool Repeatable => false;
 
         public List<CommonMutationFunctions.Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-            Random random, BiomeConditions biomeToConsider)
+            Random random, BiomeConditions biomeToConsider, SimulationCache cache)
         {
             if (((MicrobeSpecies)baseSpecies).MembraneRigidity > 0)
                 return null;

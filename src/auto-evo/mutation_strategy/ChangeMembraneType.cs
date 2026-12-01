@@ -16,7 +16,7 @@ public class ChangeMembraneType : IMutationStrategy<Species>
     public bool Repeatable => false;
 
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-        Random random, BiomeConditions biomeToConsider)
+        Random random, BiomeConditions biomeToConsider, SimulationCache cache)
     {
         if (baseSpecies is not MicrobeSpecies baseMicrobeSpecies)
             return null;

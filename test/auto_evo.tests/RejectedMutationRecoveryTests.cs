@@ -249,7 +249,7 @@ public class RejectedMutationRecoveryTests
         public bool Repeatable => false;
 
         public List<CommonMutationFunctions.Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-            Random random, BiomeConditions biomeToConsider)
+            Random random, BiomeConditions biomeToConsider, SimulationCache cache)
         {
             if (supplied || !ReferenceEquals(baseSpecies, parent))
                 return null;

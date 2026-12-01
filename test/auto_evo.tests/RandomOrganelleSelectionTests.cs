@@ -15,6 +15,8 @@ public class RandomOrganelleSelectionTests
 {
     private readonly OrganelleDefinition cytoplasm = SimulationParameters.Instance.GetOrganelleType("cytoplasm");
 
+    private readonly SimulationCache cache = SimulationCacheTestFixtures.CreateCache();
+
     private readonly BiomeConditions biome = SimulationParameters.Instance.GetBiome("aavolcanic_vent").Conditions;
 
     /// <summary>
@@ -28,9 +30,9 @@ public class RandomOrganelleSelectionTests
         var random = new RecordingRandom();
 
         AssertThat(strategy.MutationsOf(CreateMicrobe(), 0, false,
-            random, biome)).IsNull();
+            random, biome, cache)).IsNull();
         AssertThat(strategy.MutationsOf(new MulticellularSpecies(2, "Test", "Multicellular"),
-            1000, false, random, biome)).IsNull();
+            1000, false, random, biome, cache)).IsNull();
         AssertThat(random.Calls.Count).IsEqual(0);
 
         var nucleus = SimulationParameters.Instance.GetOrganelleType("nucleus");
@@ -38,7 +40,7 @@ public class RandomOrganelleSelectionTests
         AssertThat(parent.Organelles.Any(o => ReferenceEquals(o.Definition, nucleus))).IsFalse();
         AssertThat(nucleus.MPCost > Constants.ORGANELLE_CHEAPEST_COST).IsTrue();
         var mutants = new AddOrganelleAnywhere(o => ReferenceEquals(o, nucleus))
-            .MutationsOf(parent, Constants.ORGANELLE_CHEAPEST_COST, false, random, biome);
+            .MutationsOf(parent, Constants.ORGANELLE_CHEAPEST_COST, false, random, biome, cache);
         AssertThat(mutants?.Count ?? 0).IsEqual(0);
     }
 
@@ -54,7 +56,7 @@ public class RandomOrganelleSelectionTests
             for (int second = 0; second < 2; ++second)
             {
                 var mutants = strategy.MutationsOf(CreateMicrobe(), 1000, false,
-                    new SelectionRandom([first, second]), biome);
+                    new SelectionRandom([first, second]), biome, cache);
                 AssertThat(mutants).IsNotNull();
                 AssertThat(mutants!.Count).IsEqual(3);
                 var names = mutants.Select(m => ((MicrobeSpecies)m.Species).Organelles[1].Definition.InternalName)
@@ -86,7 +88,7 @@ public class RandomOrganelleSelectionTests
             foreach (int seed in new[] { 1, 71, 431 })
             {
                 var mutants = strategy.MutationsOf(original, budget, false,
-                    new XoShiRo256starstar(seed), biome);
+                    new XoShiRo256starstar(seed), biome, cache);
                 AssertThat(mutants).IsNotNull();
                 AssertThat(mutants!.Count).IsEqual(Math.Min(count, Constants.AUTO_EVO_ORGANELLE_ADD_ATTEMPTS));
                 var added = new HashSet<OrganelleDefinition>();
@@ -118,7 +120,7 @@ public class RandomOrganelleSelectionTests
 
             foreach (int seed in new[] { 1, 71, 431 })
             {
-                var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome);
+                var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome, cache);
                 AssertThat(mutants).IsNotNull();
                 AssertThat(mutants!.Count).IsEqual(Math.Min(count, Constants.AUTO_EVO_ORGANELLE_ADD_ATTEMPTS));
                 var added = mutants.Select(m => ((MulticellularSpecies)m.Species)
