@@ -17,7 +17,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         BiomeConditions biomeToConsider, SimulationCache cache)
     {
         bool moving = baseSpecies.Behaviour.Activity >= Constants.SESSILE_ACTIVITY_THRESHOLD;
-        var targets = new List<RepairTarget>();
+        List<RepairTarget>? targets = null;
         HashSet<OrganelleDefinition> owned;
         float[] adjacencyBonuses = [];
         if (baseSpecies is MicrobeSpecies microbe)
@@ -27,7 +27,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             if (balance >= 0)
                 return null;
 
-            targets.Add(new RepairTarget(microbe, 0, balance, moving));
+            targets = [new RepairTarget(microbe, 0, balance, moving)];
             owned = new HashSet<OrganelleDefinition>();
             CollectDefinitions(microbe.Organelles, owned);
         }
@@ -61,6 +61,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
                 var target = new RepairTarget(multicellular, i, balance, moving);
                 if (energy.FinalBalanceStationary < 0)
                 {
+                    targets ??= new List<RepairTarget>();
                     targets.Add(target);
                 }
                 else
@@ -70,11 +71,17 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
                 }
             }
 
-            if (movementOnlyDeficits != null)
-                targets.AddRange(movementOnlyDeficits);
+            if (targets == null)
+            {
+                if (movementOnlyDeficits == null)
+                    return null;
 
-            if (targets.Count == 0)
-                return null;
+                targets = movementOnlyDeficits;
+            }
+            else if (movementOnlyDeficits != null)
+            {
+                targets.AddRange(movementOnlyDeficits);
+            }
 
             owned = new HashSet<OrganelleDefinition>();
             foreach (var type in types)
