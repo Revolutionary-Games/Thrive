@@ -79,6 +79,11 @@ public partial class AutoEvoExploringTool
         header.AddRange(allOrganelles.Select(o => o.UntranslatedName));
         file.StoreCsvLine(header.ToArray());
 
+        var definitionIndices = IndexOrganelleDefinitions(allOrganelles);
+        Span<int> organelleCounts = definitionIndices.Count <= Constants.MAX_STACKALLOC / sizeof(int) ?
+            stackalloc int[definitionIndices.Count] :
+            new int[definitionIndices.Count];
+
         // Generate data
         var maxSpeciesId = evolutionaryTree.CurrentWorldSpecies.Count;
 
@@ -127,9 +132,9 @@ public partial class AutoEvoExploringTool
                         microbeSpecies.Tolerances.UVResistance.ToString(CultureInfo.InvariantCulture),
                     });
 
-                    data.AddRange(allOrganelles
-                        .Select(d =>
-                            microbeSpecies.Organelles.Count(t => ReferenceEquals(t.Definition, d)).ToString()));
+                    CountOrganelles(microbeSpecies.Organelles, definitionIndices, organelleCounts);
+                    foreach (var count in organelleCounts)
+                        data.Add(count.ToString());
                 }
                 else
                 {
