@@ -107,10 +107,15 @@ Report which checks ran and which could not be run.
 | Compile the solution | `dotnet build` |
 | Code-only xUnit tests | `dotnet run --project Scripts -- test --godot false` |
 | Godot tests | `dotnet run --project Scripts -- test --godot true` |
+| Checks on pending changes, recommended for verifying work | `dotnet run --project Scripts -- check --diff-only` |
 | Full repository checks | `dotnet run --project Scripts -- check` |
-| Quick checks, recommended most of the time | `dotnet run --project Scripts -- check compile files localization rewrite` |
+| Checks subset | `dotnet run --project Scripts -- check compile files localization rewrite` |
 
-Quick checks cover a subset of the full checks and do not replace relevant tests.
+`--diff-only` checks only staged, unstaged, and untracked files, so run it before finishing 
+work (if a pre-commit hook is installed it will run these checks automatically on commit); it 
+combines with a list of checks list, e.g. `check --diff-only compile files`.
+The full run takes many minutes longer; use it only when asked or when a change can break
+unchanged files. Checks do not replace relevant tests.
 
 Checks and tests can modify files: `rewrite` can change C# source, Godot test setup can
 update generated files, and Godot startup can generate missing `.uid` files.
