@@ -76,19 +76,22 @@ public class OrganelleTemplate : IReadOnlyOrganelleTemplate, IPositionedOrganell
 
         // Read the fields needed to construct the template first. The remaining fields can contain references back
         // to the template's containing layout/species, so the template must be registered before reading them.
-        var instance = new OrganelleTemplate(reader.ReadObject<OrganelleDefinition>(), reader.ReadHex(),
-            reader.ReadInt32());
+        var definition = reader.ReadObject<OrganelleDefinition>();
+        var position = reader.ReadHex();
+        int orientation = reader.ReadInt32();
+
+        // Older versions ignored the rotation of external organelles at the cell origin and always placed them at
+        // the back of the cell (pointing backwards), so rotate such organelles to keep them working like they did.
+        // This is done before registering the instance as the orientation affects the hash code.
+        if (version < 3 && definition.PositionedExternally && position == new Hex(0, 0))
+            orientation = ORIGIN_EXTERNAL_LEGACY_ORIENTATION;
+
+        var instance = new OrganelleTemplate(definition, position, orientation);
         reader.ReportObjectConstructorDone(instance, referenceId);
 
         // Especially the chemoreceptor upgrades can be troublesome!
         instance.ModifiableUpgrades = reader.ReadObjectOrNull<OrganelleUpgrades>();
         instance.IsEndosymbiont = version > 1 && reader.ReadBool();
-
-        // Older versions ignored the rotation of external organelles at the cell origin and always placed them at
-        // the back of the cell (pointing backwards), so rotate such organelles to keep them working like they did
-        if (version < 3 && instance.Definition.PositionedExternally && instance.Position == new Hex(0, 0))
-            instance.Orientation = ORIGIN_EXTERNAL_LEGACY_ORIENTATION;
-
         return instance;
     }
 

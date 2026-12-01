@@ -158,9 +158,17 @@ public class PlacedOrganelle : IPositionedOrganelle, ICloneable, IArchivable
         if (version is > SERIALIZATION_VERSION or <= 0)
             throw new InvalidArchiveVersionException(version, SERIALIZATION_VERSION);
 
-        var instance = new PlacedOrganelle(reader.ReadObject<OrganelleDefinition>(), reader.ReadHex(),
-            reader.ReadInt32(), reader.ReadObject<Dictionary<Compound, float>>(),
-            reader.ReadObjectOrNull<OrganelleUpgrades>())
+        var definition = reader.ReadObject<OrganelleDefinition>();
+        var position = reader.ReadHex();
+        int orientation = reader.ReadInt32();
+
+        // See the comment in OrganelleTemplate.ReadFromArchive. This needs to be applied before the constructor as
+        // the organelle components cache data based on the orientation.
+        if (version < 3 && definition.PositionedExternally && position == new Hex(0, 0))
+            orientation = OrganelleTemplate.ORIGIN_EXTERNAL_LEGACY_ORIENTATION;
+
+        var instance = new PlacedOrganelle(definition, position, orientation,
+            reader.ReadObject<Dictionary<Compound, float>>(), reader.ReadObjectOrNull<OrganelleUpgrades>())
         {
             WasSplit = reader.ReadBool(),
             IsDuplicate = reader.ReadBool(),
@@ -172,10 +180,6 @@ public class PlacedOrganelle : IPositionedOrganelle, ICloneable, IArchivable
 
         if (version > 1)
             instance.IsEndosymbiont = reader.ReadBool();
-
-        // See the comment in OrganelleTemplate.ReadFromArchive
-        if (version < 3 && instance.Definition.PositionedExternally && instance.Position == new Hex(0, 0))
-            instance.Orientation = OrganelleTemplate.ORIGIN_EXTERNAL_LEGACY_ORIENTATION;
 
         return instance;
     }
