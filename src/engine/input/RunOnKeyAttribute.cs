@@ -97,7 +97,8 @@ public class RunOnKeyAttribute : InputAttribute
     {
         bool result = false;
 
-        // Exact match is not used as doing things like holding down shift makes all inputs no longer work
+        // The manager gives chords priority (key with a modifier).
+        // Loose matching still allows ordinary controls while holding modifiers.
         if (@event.IsActionPressed(InputName, false, false))
         {
             if (TrackInputMethod)
@@ -180,6 +181,11 @@ public class RunOnKeyAttribute : InputAttribute
     {
         HeldDown = false;
         primed = false;
+    }
+
+    internal override int GetMatchingKeyModifierCount(InputEventKey key, KeyModifierMask modifiers)
+    {
+        return InputManager.GetMatchingKeyModifierCount(InputName, key, modifiers);
     }
 
     protected void Prime()
