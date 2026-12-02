@@ -214,24 +214,21 @@ please ask.
 
 Godot does not reimport an asset just because its `.import` file
 changed, so without a cache update the CI keeps using the old imported
-version. For import setting changes, increment the version in the
-shared `.import` cache line, for example change:
+version. The imported assets are stored in the `.godot/imported`
+folder, which uses a shared cache on CI. So for import setting
+changes, increment the version of that shared cache. The line
+appears in multiple jobs (`build` and `format_test`) and all of them
+must be updated to the same new version, for example change:
 
 ```yaml
-        .import: v19-import
+        .godot/imported: v20-import
 ```
 
 to:
 
 ```yaml
-        .import: v20-import
+        .godot/imported: v21-import
 ```
-
-Also increment the job cache version of the `build` and `format_test`
-jobs, as those jobs import the Godot assets. For each job, update both
-`loadFrom` entries and the `writeTo` entry to the same new version, for
-example `v21-{Branch}-build`, `v21-master-build`, and
-`v21-{Branch}-build` all become `v22-...`.
 
 ## Getting help
 
