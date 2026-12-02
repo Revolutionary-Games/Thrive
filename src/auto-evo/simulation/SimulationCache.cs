@@ -954,6 +954,8 @@ public class SimulationCache
 
     private static float GetEnzymesScore(MicrobeSpecies predator, string dissolverEnzyme, float specializationBonus)
     {
+        // This is not cached as it is not useful at the present time (as this is only called from places that cache
+        // stuff)
         var organelles = predator.Organelles.Organelles;
         var score = new EnzymeScoreAccumulator(dissolverEnzyme);
         var count = organelles.Count;
@@ -966,6 +968,8 @@ public class SimulationCache
     private static float GetEnzymesScore(IReadOnlyCellTypeDefinition cellType, string dissolverEnzyme,
         float specializationBonus)
     {
+        // This is not cached as it is not useful at the present time (as this is only called from places that cache
+        // stuff)
         var score = new EnzymeScoreAccumulator(dissolverEnzyme);
         foreach (var organelle in cellType.Organelles)
             score.Add(organelle.GetActiveTargetEnzyme(dissolverEnzyme));
@@ -2436,26 +2440,48 @@ public class SimulationCache
         float EnzymesScore);
 
     /// <summary>
-    ///   Accumulates the digestion score for one cell. Callers already cache the predation calculation.
+    ///   Accumulates the digestion score for one cell.
     /// </summary>
     private record struct EnzymeScoreAccumulator
     {
+#if DEBUG
+        private readonly string dissolverEnzyme;
+#endif
+
         private bool isMembraneDigestible;
         private float score;
 
         public EnzymeScoreAccumulator(string dissolverEnzyme)
         {
+#if DEBUG
+            this.dissolverEnzyme = dissolverEnzyme;
+#endif
+
             // Lipase provides base digestion even without any organelles.
             isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
             score = isMembraneDigestible ? Constants.AUTO_EVO_BASE_DIGESTION_SCORE : 0.0f;
         }
 
+        /// <summary>
+        ///   Adds the digestion score contributed by one organelle.
+        /// </summary>
+        /// <param name="enzyme">
+        ///   The active enzyme must match the dissolver enzyme name supplied to the constructor.
+        ///   Pass null if the organelle has no matching active enzyme.
+        /// </param>
         public void Add(Enzyme? enzyme)
         {
             if (enzyme == null)
                 return;
 
-            // Organelle data validates that enzyme amounts are positive.
+#if DEBUG
+            if (enzyme.InternalName != dissolverEnzyme)
+            {
+                throw new ArgumentException($"Expected '{dissolverEnzyme}' but received '{enzyme.InternalName}'",
+                    nameof(enzyme));
+            }
+#endif
+
             isMembraneDigestible = true;
 
             // A missing score would silently disable the enzyme in auto-evo.
@@ -2463,7 +2489,7 @@ public class SimulationCache
                 ref CollectionsMarshal.GetValueRefOrNullRef(Constants.AutoEvoLysosomeEnzymesScores,
                     enzyme.InternalName);
             if (Unsafe.IsNullRef(ref individualScore))
-                throw new InvalidOperationException("Missing enzyme score for: " + enzyme.InternalName);
+                throw new InvalidOperationException($"Missing {nameof(enzyme)} score for: {enzyme.InternalName}");
 
             score += individualScore;
         }
