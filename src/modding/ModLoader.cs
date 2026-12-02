@@ -18,6 +18,13 @@ public partial class ModLoader : Node
 
     private readonly List<string> loadedMods = new();
 
+    /// <summary>
+    ///   Mods that failed to load, but whose code assembly was still loaded (and can't be unloaded). These are not
+    ///   in <see cref="loadedMods"/> so that loading them is retried, but they still need to be processed when they
+    ///   are disabled.
+    /// </summary>
+    private readonly HashSet<string> partiallyLoadedMods = new();
+
     private readonly Dictionary<string, Assembly> sharedAssembliesForMods = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly Dictionary<string, IMod> loadedModAssemblies = new();
@@ -202,6 +209,13 @@ public partial class ModLoader : Node
             loadedMods.Remove(unload);
         }
 
+        foreach (var unload in partiallyLoadedMods.Where(m => !newMods.Contains(m)).ToList())
+        {
+            GD.Print("Unloading partially loaded mod: ", unload);
+            UnLoadMod(unload);
+            partiallyLoadedMods.Remove(unload);
+        }
+
         if (newMods.Count < 1)
             return;
 
@@ -243,8 +257,15 @@ public partial class ModLoader : Node
 
             // Failed mods are not recorded as loaded so that loading them is attempted again (for example after
             // fixing a file name)
-            if (LoadMod(mod))
+            if (LoadMod(mod, out bool assemblyLoaded))
+            {
                 loadedMods.Add(load);
+                partiallyLoadedMods.Remove(load);
+            }
+            else if (assemblyLoaded)
+            {
+                partiallyLoadedMods.Add(load);
+            }
         }
 
         GD.Print("Mod loading finished");
@@ -266,7 +287,7 @@ public partial class ModLoader : Node
 
     public bool HasEnabledMods()
     {
-        return loadedMods.Count > 0;
+        return loadedMods.Count > 0 || partiallyLoadedMods.Count > 0;
     }
 
     public bool HasAvailableMods()
@@ -327,14 +348,18 @@ public partial class ModLoader : Node
     ///   Loads a single mod
     /// </summary>
     /// <param name="info">The mod to load</param>
+    /// <param name="assemblyLoaded">
+    ///   Set to true if the mod's code assembly was loaded, even if creating the mod instance from it failed
+    /// </param>
     /// <returns>
     ///   True if something from the mod was loaded (or the mod has nothing to load), false if everything that the
     ///   mod specified failed to load
     /// </returns>
-    private bool LoadMod(FullModDetails info)
+    private bool LoadMod(FullModDetails info, out bool assemblyLoaded)
     {
         var name = info.InternalName;
         bool loadedSomething = false;
+        assemblyLoaded = false;
         bool hasLoadableContent = false;
 
         if (!string.IsNullOrEmpty(info.Info.PckToLoad))
@@ -349,7 +374,7 @@ public partial class ModLoader : Node
         {
             hasLoadableContent = true;
 
-            if (LoadModAssembly(name, info))
+            if (LoadModAssembly(name, info, out assemblyLoaded))
                 loadedSomething = true;
         }
 
@@ -363,7 +388,7 @@ public partial class ModLoader : Node
         }
 
         // Only mods that actually loaded something can require a restart to unload
-        if (loadedSomething)
+        if (loadedSomething || assemblyLoaded)
             CheckAndMarkIfModRequiresRestart(info);
 
         return loadedSomething;
@@ -372,9 +397,14 @@ public partial class ModLoader : Node
     /// <summary>
     ///   Loads the code assembly of a mod and creates the mod instance from it
     /// </summary>
+    /// <param name="name">Name of the mod</param>
+    /// <param name="info">The mod to load the assembly of</param>
+    /// <param name="assemblyLoaded">Set to true if the assembly itself was loaded</param>
     /// <returns>True if the assembly was loaded and the mod class was created</returns>
-    private bool LoadModAssembly(string name, FullModDetails info)
+    private bool LoadModAssembly(string name, FullModDetails info, out bool assemblyLoaded)
     {
+        assemblyLoaded = false;
+
         if (!CheckModFileNameCase(name, info.Folder, info.Info.ModAssembly!))
             return false;
 
@@ -389,6 +419,8 @@ public partial class ModLoader : Node
             modErrors.Add(Localization.Translate("MOD_ASSEMBLY_LOAD_EXCEPTION").FormatSafe(name, e));
             return false;
         }
+
+        assemblyLoaded = true;
 
         return CreateModInstance(name, info, modAssembly);
     }
