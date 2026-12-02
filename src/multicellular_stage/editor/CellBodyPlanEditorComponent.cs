@@ -12,7 +12,7 @@ public partial class CellBodyPlanEditorComponent :
     HexEditorComponentBase<MulticellularEditor, CombinedEditorAction, EditorAction, HexWithData<CellTemplate>,
         MulticellularSpecies>, IArchiveUpdatable
 {
-    public const ushort SERIALIZATION_VERSION = 12;
+    public const ushort SERIALIZATION_VERSION = 13;
 
     private static Vector3 microbeModelOffset = new(0, -0.1f, 0);
 
@@ -268,6 +268,9 @@ public partial class CellBodyPlanEditorComponent :
     private bool refreshTolerancesWarnings = true;
 
     private SelectionMenuTab selectedSelectionMenuTab = SelectionMenuTab.Structure;
+
+    // CameraHeight stores the zoom for the current view. This stores the zoom for the other view.
+    private float inactiveViewCameraHeight = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
 
     private bool forceUpdateCellGraphics;
 
@@ -764,6 +767,7 @@ public partial class CellBodyPlanEditorComponent :
         }
 
         writer.WriteObjectOrNull(manualLayoutSourcesToSave);
+        writer.Write(inactiveViewCameraHeight);
     }
 
     public override void ReadPropertiesFromArchive(ISArchiveReader reader, ushort version)
@@ -869,6 +873,9 @@ public partial class CellBodyPlanEditorComponent :
 
         if (version > 11)
             savedManualLayoutSources = reader.ReadObjectOrNull<List<CellTemplate>>();
+
+        // Older saves stored one zoom for both views.
+        inactiveViewCameraHeight = version >= 13 ? reader.ReadFloat() : CameraHeight;
     }
 
     public override void OnEditorSpeciesSetup(Species species)
@@ -2904,6 +2911,13 @@ public partial class CellBodyPlanEditorComponent :
 
         if (!BlockTabSwitchIfInProgressAction(CanCancelAction))
         {
+            // Only Layout shows the full organism. The other tabs share the compact structure view.
+            if ((selection == SelectionMenuTab.Layout) != (selectedSelectionMenuTab == SelectionMenuTab.Layout))
+            {
+                (CameraHeight, inactiveViewCameraHeight) = (inactiveViewCameraHeight, CameraHeight);
+                UpdateCamera();
+            }
+
             selectedSelectionMenuTab = selection;
             Editor.TutorialState.SendEvent(TutorialEventType.MulticellularBodyPlanEditorTabChanged,
                 new StringEventArgs(tab), this);
