@@ -327,12 +327,15 @@ public partial class ModLoader : Node
 
         if (!string.IsNullOrEmpty(info.Info.PckToLoad))
         {
-            LoadPckFile(Path.Combine(info.Folder, info.Info.PckToLoad!));
+            LoadPckFile(name, info.Folder, info.Info.PckToLoad!);
             loadedSomething = true;
         }
 
         if (!string.IsNullOrEmpty(info.Info.ModAssembly))
         {
+            if (!CheckModFileNameCase(name, info.Folder, info.Info.ModAssembly!))
+                return;
+
             Assembly modAssembly;
             try
             {
@@ -533,8 +536,10 @@ public partial class ModLoader : Node
         return true;
     }
 
-    private void LoadPckFile(string path)
+    private void LoadPckFile(string modName, string modFolder, string relativePath)
     {
+        var path = Path.Combine(modFolder, relativePath);
+
         GD.Print("Loading mod .pck file: ", path);
 
         if (!FileAccess.FileExists(path))
@@ -545,11 +550,36 @@ public partial class ModLoader : Node
             return;
         }
 
+        if (!CheckModFileNameCase(modName, modFolder, relativePath))
+            return;
+
         if (!ProjectSettings.LoadResourcePack(path))
         {
             GD.PrintErr(".pck loading failed");
             modErrors.Add(Localization.Translate("PCK_LOAD_FAILED").FormatSafe(Path.GetFileName(path)));
         }
+    }
+
+    /// <summary>
+    ///   Checks that a file specified by a mod matches the real file name exactly (including case) and reports an
+    ///   error if not
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This is needed to not allow mods that only work on case-insensitive file systems (like on Windows) but
+    ///     fail on other platforms.
+    ///   </para>
+    /// </remarks>
+    /// <returns>True if the file name is fine</returns>
+    private bool CheckModFileNameCase(string modName, string modFolder, string relativePath)
+    {
+        if (FileUtils.FileExistsWithExactCase(ProjectSettings.GlobalizePath(modFolder), relativePath))
+            return true;
+
+        GD.PrintErr("Mod (", modName, ") file \"", relativePath,
+            "\" doesn't exist with exactly the specified name (file names must match case exactly)");
+        modErrors.Add(Localization.Translate("MOD_FILE_NAME_CASE_MISMATCH").FormatSafe(modName, relativePath));
+        return false;
     }
 
     private Assembly LoadCodeAssembly(string path)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:33+0200\n"
+"POT-Creation-Date: 2026-12-02 15:25+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -306,7 +306,7 @@ msgstr ""
 msgid "APPLY"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:418
+#: ../src/modding/ModManager.tscn:430
 msgid "APPLY_CHANGES"
 msgstr ""
 
@@ -351,11 +351,11 @@ msgstr ""
 msgid "ASCENSION_STAGE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:273
+#: ../src/modding/ModManager.cs:294
 msgid "ASSEMBLY_CLASS_REQUIRED"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:284
+#: ../src/modding/ModManager.cs:305
 msgid "ASSEMBLY_REQUIRED_WITH_MOD_CLASS"
 msgstr ""
 
@@ -541,7 +541,7 @@ msgstr ""
 msgid "AUTO_MOVE_FORWARDS"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:955
+#: ../src/gui_common/menus/OptionsMenu.cs:953
 #: ../src/gui_common/menus/OptionsMenu.tscn:559
 msgid "AUTO_RESOLUTION"
 msgstr ""
@@ -551,7 +551,7 @@ msgstr ""
 msgid "AVAILABLE_CONSTRUCTION_PROJECTS"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:113
+#: ../src/modding/ModManager.tscn:118
 msgid "AVAILABLE_MODS"
 msgstr ""
 
@@ -602,7 +602,7 @@ msgstr ""
 #: ../src/gui_common/menus/OptionsMenu.tscn:3430
 #: ../src/gui_common/menus/PlanetCustomizerTool.tscn:160
 #: ../src/microbe_stage/gui/ExtinctionBox.tscn:70
-#: ../src/modding/ModManager.tscn:82 ../src/saving/NewSaveMenu.tscn:98
+#: ../src/modding/ModManager.tscn:87 ../src/saving/NewSaveMenu.tscn:98
 #: ../src/saving/SaveManagerGUI.tscn:90
 msgid "BACK"
 msgstr ""
@@ -846,7 +846,7 @@ msgstr ""
 msgid "BROWSE"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:373
+#: ../src/modding/ModManager.tscn:385
 msgid "BROWSE_WORKSHOP"
 msgstr ""
 
@@ -916,7 +916,7 @@ msgstr ""
 #: ../src/gui_common/menus/OptionsMenu.tscn:3532
 #: ../src/microbe_stage/editor/EndosymbiosisProgressDisplay.tscn:71
 #: ../src/microbe_stage/gui/PatchDetailsPanel.tscn:636
-#: ../src/modding/NewModGUI.tscn:323
+#: ../src/modding/NewModGUI.tscn:338
 #: ../src/multicellular_stage/editor/CellTypePickerPopup.tscn:35
 #: ../src/space_stage/gui/SpaceConstructionPopup.tscn:49
 #: ../src/thriveopedia/fossilisation/FossilisationDialog.tscn:134
@@ -975,7 +975,7 @@ msgstr ""
 msgid "CANT_LOAD_INCOMPATIBLE_MOD"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:308 ../src/modding/ModLoader.cs:356
+#: ../src/modding/ModLoader.cs:224 ../src/modding/ModLoader.cs:373
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -1016,7 +1016,7 @@ msgstr ""
 msgid "CAUTIOUS"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1059
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1066
 msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
 msgstr ""
 
@@ -1046,12 +1046,12 @@ msgstr ""
 msgid "CELLULOSE_MEMBRANE_DESCRIPTION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1410
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1417
 msgid "CELL_BODY_AUTOMATIC_LAYOUT_CANNOT_MOVE_CELL"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1436
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1447
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1443
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1454
 msgid "CELL_BODY_LAYOUT_ROTATION_MAIN_VIEW_ONLY"
 msgstr ""
 
@@ -1059,7 +1059,7 @@ msgstr ""
 msgid "CELL_BODY_LAYOUT_SHIFT_NOTE"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1085
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1092
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR"
 msgstr ""
 
@@ -1108,7 +1108,7 @@ msgstr ""
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1068
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1075
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
@@ -1378,7 +1378,7 @@ msgstr ""
 #: ../src/microbe_stage/editor/EditorAutoEvoPredictionPanel.tscn:235
 #: ../src/microbe_stage/editor/EndosymbiosisPopup.tscn:123
 #: ../src/microbe_stage/editor/MicrobeEditorReportComponent.tscn:609
-#: ../src/microbe_stage/ProcessPanel.tscn:123 ../src/modding/ModManager.tscn:698
+#: ../src/microbe_stage/ProcessPanel.tscn:123 ../src/modding/ModManager.tscn:731
 #: ../src/thriveopedia/Thriveopedia.tscn:322
 #: ../src/tutorial/microbe_editor/MicrobeEditorTutorialGUI.tscn:224
 #: ../src/tutorial/microbe_editor/MicrobeEditorTutorialGUI.tscn:320
@@ -1781,6 +1781,7 @@ msgid "CONTENT_UPLOADED_FROM"
 msgstr ""
 
 #: ../src/microbe_stage/gui/ExtinctionBox.tscn:131
+#: ../src/modding/ModManager.tscn:457
 msgid "CONTINUE"
 msgstr ""
 
@@ -2103,7 +2104,7 @@ msgstr ""
 msgid "CRAFTING_TITLE"
 msgstr ""
 
-#: ../src/modding/NewModGUI.tscn:318
+#: ../src/modding/NewModGUI.tscn:333
 msgid "CREATE"
 msgstr ""
 
@@ -2342,7 +2343,7 @@ msgstr ""
 msgid "DECREASE_ITEM_SIZE"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:1695
+#: ../src/gui_common/menus/OptionsMenu.cs:1693
 msgid "DEFAULT_AUDIO_OUTPUT_DEVICE"
 msgstr ""
 
@@ -2532,7 +2533,7 @@ msgstr ""
 msgid "DISABLED"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:180
+#: ../src/modding/ModManager.tscn:185
 msgid "DISABLE_ALL"
 msgstr ""
 
@@ -2540,7 +2541,7 @@ msgstr ""
 msgid "DISCARD_AND_CONTINUE"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:437
+#: ../src/modding/ModManager.tscn:449
 msgid "DISCARD_CHANGES"
 msgstr ""
 
@@ -2616,19 +2617,19 @@ msgstr ""
 msgid "DISPLAY_BACKGROUND_PARTICLES"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:975
+#: ../src/gui_common/menus/OptionsMenu.cs:973
 msgid "DISPLAY_DRIVER_DIRECT3D"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:978
+#: ../src/gui_common/menus/OptionsMenu.cs:976
 msgid "DISPLAY_DRIVER_METAL"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:972
+#: ../src/gui_common/menus/OptionsMenu.cs:970
 msgid "DISPLAY_DRIVER_OPENGL"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:969
+#: ../src/gui_common/menus/OptionsMenu.cs:967
 msgid "DISPLAY_DRIVER_VULKAN"
 msgstr ""
 
@@ -2648,7 +2649,7 @@ msgstr ""
 msgid "DISSOLVED_COMPOUND_FOOD_SOURCE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:919
+#: ../src/modding/ModManager.cs:973
 msgid "DOES_NOT_USE_FEATURE"
 msgstr ""
 
@@ -2883,11 +2884,11 @@ msgstr ""
 msgid "EMITTERS_COUNT"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:167
+#: ../src/modding/ModManager.tscn:172
 msgid "ENABLED_MODS"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:412
+#: ../src/modding/ModManager.tscn:424
 msgid "ENABLE_ALL_COMPATIBLE"
 msgstr ""
 
@@ -3060,14 +3061,15 @@ msgstr ""
 
 #: ../src/gui_common/menus/OptionsMenu.tscn:3537
 #: ../src/gui_common/menus/OptionsMenu.tscn:3544
+#: ../src/modding/ModManager.tscn:471
 msgid "ERROR"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:855
+#: ../src/modding/ModManager.cs:909
 msgid "ERROR_CREATING_FOLDER"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:865
+#: ../src/modding/ModManager.cs:919
 msgid "ERROR_CREATING_INFO_FILE"
 msgstr ""
 
@@ -3088,11 +3090,11 @@ msgid "ERROR_LOADING"
 msgstr ""
 
 #: ../src/microbe_stage/MicrobeStage.cs:768
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1150
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1157
 msgid "ERROR_REQUIRED_AT_LEAST_TWO_CELLS_FOR_SEXUAL_REPRODUCTION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1171
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1178
 msgid "ERROR_REQUIRED_AT_LEAST_X_CELLS_FOR_MASS_BUDDING"
 msgstr ""
 
@@ -3373,8 +3375,8 @@ msgstr ""
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1053
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1074
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1060
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1081
 msgid "FIRST_CELL_CANNOT_BE_CAVITY"
 msgstr ""
 
@@ -3571,7 +3573,7 @@ msgstr ""
 msgid "FULLSCREEN"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:446
+#: ../src/modding/ModManager.tscn:479
 msgid "FULL_MOD_INFO"
 msgstr ""
 
@@ -4612,7 +4614,7 @@ msgstr ""
 msgid "INVALID_DATA_TO_PLOT"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:247
+#: ../src/modding/ModManager.cs:268
 msgid "INVALID_ICON_PATH"
 msgstr ""
 
@@ -4633,7 +4635,7 @@ msgstr ""
 msgid "INVALID_URL_FORMAT"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:261
+#: ../src/modding/ModManager.cs:282
 msgid "INVALID_URL_SCHEME"
 msgstr ""
 
@@ -4697,7 +4699,7 @@ msgstr ""
 msgid "ITCH_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganelleTemplate.cs:51
+#: ../src/microbe_stage/OrganelleTemplate.cs:57
 #: ../src/multicellular_stage/CellTemplate.cs:37
 msgid "ITEM_AT_2D_COORDINATES"
 msgstr ""
@@ -4738,7 +4740,7 @@ msgstr ""
 msgid "KEY_BACKTAB"
 msgstr ""
 
-#: ../src/engine/input/key_mapping/InputGroupList.cs:153
+#: ../src/engine/input/key_mapping/InputBindingEditor.cs:135
 msgid "KEY_BINDING_CHANGE_CONFLICT"
 msgstr ""
 
@@ -4938,15 +4940,15 @@ msgstr ""
 msgid "LANGUAGE"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:1747
+#: ../src/gui_common/menus/OptionsMenu.cs:1745
 msgid "LANGUAGE_TRANSLATION_PROGRESS"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:1743
+#: ../src/gui_common/menus/OptionsMenu.cs:1741
 msgid "LANGUAGE_TRANSLATION_PROGRESS_LOW"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:1739
+#: ../src/gui_common/menus/OptionsMenu.cs:1737
 msgid "LANGUAGE_TRANSLATION_PROGRESS_REALLY_LOW"
 msgstr ""
 
@@ -5109,7 +5111,7 @@ msgstr ""
 msgid "LEAD_THEORISTS"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:158
+#: ../src/modding/ModManager.tscn:163
 msgid "LEFT_ARROW"
 msgstr ""
 
@@ -5432,23 +5434,23 @@ msgstr ""
 msgid "MACROSCOPIC_CONDITIONS_TITLE"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:600
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:503
 msgid "MACROSCOPIC_CONDITION_AVERAGE_ADJACENCY"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:542
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:445
 msgid "MACROSCOPIC_CONDITION_CELL_COUNT"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:567
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:470
 msgid "MACROSCOPIC_CONDITION_CELL_TYPE_COUNT"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:547
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:450
 msgid "MACROSCOPIC_CONDITION_REPRODUCTION_METHOD"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:587
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:490
 msgid "MACROSCOPIC_CONDITION_SPECIALIZATION"
 msgstr ""
 
@@ -5501,7 +5503,7 @@ msgstr ""
 msgid "MASS_BUDDING_CELL_COUNT"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:545
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:548
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:829
 msgid "MASS_BUDDING_MINIMUM_SIZE_EXPLANATION"
 msgstr ""
@@ -5663,8 +5665,8 @@ msgid "METRICS_CONTENT"
 msgstr ""
 
 #: ../src/engine/DebugOverlays.PerformanceMetrics.cs:168
-#: ../src/gui_common/menus/OptionsMenu.cs:1823
-#: ../src/gui_common/menus/OptionsMenu.cs:2810
+#: ../src/gui_common/menus/OptionsMenu.cs:1821
+#: ../src/gui_common/menus/OptionsMenu.cs:2808
 #: ../src/saving/SaveManagerGUI.cs:117
 msgid "MIB_VALUE"
 msgstr ""
@@ -6027,7 +6029,7 @@ msgstr ""
 msgid "MINIMUM_AMOUNT_TO_FIND"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:311
+#: ../src/modding/ModManager.tscn:322
 msgid "MINIMUM_VERSION"
 msgstr ""
 
@@ -6120,19 +6122,19 @@ msgstr ""
 msgid "MODS_INSTALLED_BUT_NOT_ENABLED"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:670 ../src/modding/NewModGUI.tscn:281
+#: ../src/modding/ModManager.tscn:703 ../src/modding/NewModGUI.tscn:294
 msgid "MOD_ASSEMBLY"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:684 ../src/modding/NewModGUI.tscn:296
+#: ../src/modding/ModManager.tscn:717 ../src/modding/NewModGUI.tscn:310
 msgid "MOD_ASSEMBLY_CLASS"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:490
+#: ../src/modding/ModLoader.cs:507
 msgid "MOD_ASSEMBLY_CLASS_CREATION_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:478
+#: ../src/modding/ModLoader.cs:495
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
@@ -6140,15 +6142,15 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:497
+#: ../src/modding/ModLoader.cs:514
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:516
+#: ../src/modding/ModLoader.cs:533
 msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:330
+#: ../src/modding/ModLoader.cs:347
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr ""
 
@@ -6156,16 +6158,16 @@ msgstr ""
 msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:369
+#: ../src/modding/ModLoader.cs:386
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:380
+#: ../src/modding/ModLoader.cs:397
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:226 ../src/modding/ModManager.tscn:507
-#: ../src/modding/NewModGUI.tscn:115
+#: ../src/modding/ModManager.tscn:237 ../src/modding/ModManager.tscn:540
+#: ../src/modding/NewModGUI.tscn:117
 msgid "MOD_AUTHOR"
 msgstr ""
 
@@ -6177,16 +6179,16 @@ msgstr ""
 msgid "MOD_CONTAINS_CODE_TITLE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:620
+#: ../src/modding/ModManager.cs:629
 msgid "MOD_CONTAINS_CODE_WARNING"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:707
+#: ../src/modding/ModManager.tscn:740
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:329 ../src/modding/ModManager.tscn:535
-#: ../src/modding/NewModGUI.tscn:145
+#: ../src/modding/ModManager.tscn:340 ../src/modding/ModManager.tscn:568
+#: ../src/modding/NewModGUI.tscn:149
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
@@ -6194,7 +6196,7 @@ msgstr ""
 msgid "MOD_DESCRIPTION_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:549 ../src/modding/NewModGUI.tscn:160
+#: ../src/modding/ModManager.tscn:582 ../src/modding/NewModGUI.tscn:165
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr ""
 
@@ -6202,19 +6204,23 @@ msgstr ""
 msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:511
+#: ../src/modding/ModLoader.cs:581
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
+
+#: ../src/modding/ModLoader.cs:528
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:375
+#: ../src/modding/ModLoader.cs:392
 msgid "MOD_HARMONY_UNLOAD_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:345
+#: ../src/modding/ModLoader.cs:362
 msgid "MOD_HAS_NO_LOADABLE_RESOURCES"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:572 ../src/modding/NewModGUI.tscn:176
+#: ../src/modding/ModManager.tscn:605 ../src/modding/NewModGUI.tscn:182
 msgid "MOD_ICON_FILE"
 msgstr ""
 
@@ -6226,7 +6232,7 @@ msgstr ""
 msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:586 ../src/modding/NewModGUI.tscn:191
+#: ../src/modding/ModManager.tscn:619 ../src/modding/NewModGUI.tscn:198
 msgid "MOD_INFO_URL"
 msgstr ""
 
@@ -6234,7 +6240,7 @@ msgstr ""
 msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:493 ../src/modding/NewModGUI.tscn:85
+#: ../src/modding/ModManager.tscn:526 ../src/modding/NewModGUI.tscn:85
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
@@ -6242,7 +6248,7 @@ msgstr ""
 msgid "MOD_INTERNAL_NAME_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:600 ../src/modding/NewModGUI.tscn:206
+#: ../src/modding/ModManager.tscn:633 ../src/modding/NewModGUI.tscn:214
 msgid "MOD_LICENSE"
 msgstr ""
 
@@ -6258,19 +6264,19 @@ msgstr ""
 msgid "MOD_LOAD_ERRORS_OCCURRED"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:722
+#: ../src/modding/ModManager.tscn:755
 msgid "MOD_LOAD_OR_UNLOAD_ERRORS_OCCURRED"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:395
+#: ../src/modding/ModManager.tscn:407
 msgid "MOD_LOAD_UNLOAD_CAVEATS"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:729
+#: ../src/modding/ModManager.tscn:762
 msgid "MOD_LOAD_UNLOAD_RESTART"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:642 ../src/modding/NewModGUI.tscn:251
+#: ../src/modding/ModManager.tscn:675 ../src/modding/NewModGUI.tscn:262
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
@@ -6278,7 +6284,7 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:628 ../src/modding/NewModGUI.tscn:236
+#: ../src/modding/ModManager.tscn:661 ../src/modding/NewModGUI.tscn:246
 msgid "MOD_MINIMUM_THRIVE"
 msgstr ""
 
@@ -6286,7 +6292,7 @@ msgstr ""
 msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:479 ../src/modding/NewModGUI.tscn:100
+#: ../src/modding/ModManager.tscn:512 ../src/modding/NewModGUI.tscn:101
 msgid "MOD_NAME"
 msgstr ""
 
@@ -6294,7 +6300,7 @@ msgstr ""
 msgid "MOD_NAME_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:656 ../src/modding/NewModGUI.tscn:266
+#: ../src/modding/ModManager.tscn:689 ../src/modding/NewModGUI.tscn:278
 msgid "MOD_PCK_NAME"
 msgstr ""
 
@@ -6302,7 +6308,7 @@ msgstr ""
 msgid "MOD_PCK_NAME_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:614 ../src/modding/NewModGUI.tscn:221
+#: ../src/modding/ModManager.tscn:647 ../src/modding/NewModGUI.tscn:230
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr ""
 
@@ -6318,8 +6324,8 @@ msgstr ""
 msgid "MOD_UPLOADER"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:246 ../src/modding/ModManager.tscn:521
-#: ../src/modding/NewModGUI.tscn:130
+#: ../src/modding/ModManager.tscn:257 ../src/modding/ModManager.tscn:554
+#: ../src/modding/NewModGUI.tscn:133
 msgid "MOD_VERSION"
 msgstr ""
 
@@ -6327,15 +6333,15 @@ msgstr ""
 msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:914
+#: ../src/gui_common/menus/OptionsMenu.cs:912
 msgid "MONITOR_AUTO"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:918
+#: ../src/gui_common/menus/OptionsMenu.cs:916
 msgid "MONITOR_IDENTIFIER"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:353
+#: ../src/modding/ModManager.tscn:365
 msgid "MORE_INFO"
 msgstr ""
 
@@ -6622,7 +6628,7 @@ msgstr ""
 msgid "NEGATIVE_ATP_BALANCE_TEXT"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:386
+#: ../src/modding/ModManager.tscn:398
 msgid "NEW"
 msgstr ""
 
@@ -6886,7 +6892,7 @@ msgstr ""
 msgid "NO_AI"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:464
+#: ../src/modding/ModManager.tscn:470
 msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
 msgstr ""
 
@@ -6935,7 +6941,7 @@ msgstr ""
 msgid "NO_SCREENSHOT_DIRECTORY"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:553
+#: ../src/modding/ModManager.cs:558
 msgid "NO_SELECTED_MOD"
 msgstr ""
 
@@ -7045,7 +7051,7 @@ msgstr ""
 msgid "OPEN_EVOLUTIONARY_TREE"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:136
+#: ../src/modding/ModManager.tscn:141
 msgid "OPEN_FOLDER"
 msgstr ""
 
@@ -7074,7 +7080,7 @@ msgstr ""
 msgid "OPEN_LOGS_FOLDER"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:359
+#: ../src/modding/ModManager.tscn:371
 msgid "OPEN_MOD_URL"
 msgstr ""
 
@@ -7452,11 +7458,11 @@ msgstr ""
 msgid "PAUSE_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:537
+#: ../src/modding/ModLoader.cs:559
 msgid "PCK_LOAD_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:529
+#: ../src/modding/ModLoader.cs:548
 msgid "PCK_LOAD_FAILED_DOES_NOT_EXIST"
 msgstr ""
 
@@ -7483,8 +7489,8 @@ msgstr ""
 #: ../src/general/world_effects/GlucoseReductionEffect.cs:125
 #: ../src/general/WorldGenerationSettings.cs:399
 #: ../src/gui_common/CompoundAmount.cs:316
-#: ../src/gui_common/menus/OptionsMenu.cs:998
-#: ../src/gui_common/menus/OptionsMenu.cs:2176
+#: ../src/gui_common/menus/OptionsMenu.cs:996
+#: ../src/gui_common/menus/OptionsMenu.cs:2174
 #: ../src/gui_common/menus/PlanetStatistics.cs:113
 #: ../src/gui_common/tooltip/ToolTipManager.cs:790
 #: ../src/gui_common/tooltip/ToolTipManager.cs:799
@@ -7514,8 +7520,8 @@ msgstr ""
 #: ../src/microbe_stage/OrganismStatisticsPanel.cs:515
 #: ../src/microbe_stage/OrganismStatisticsPanel.cs:635
 #: ../src/microbe_stage/OrganismStatisticsPanel.cs:639
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1810
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1817
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1824
 #: ../src/society_stage/gui/ResearchScreen.cs:34
 msgid "PERCENTAGE_VALUE"
 msgstr ""
@@ -7655,7 +7661,7 @@ msgstr ""
 #: ../src/macroscopic_stage/editor/MetaballBodyEditorComponent.cs:1361
 #: ../src/microbe_stage/editor/CellEditorComponent.cs:2853
 #: ../src/microbe_stage/editor/CellEditorComponent.cs:2859
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:2762
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:2769
 msgid "PLAYER_NAME_REQUIREMENTS"
 msgstr ""
 
@@ -7799,7 +7805,7 @@ msgstr ""
 msgid "PRESSURE_UNIT_KPA"
 msgstr ""
 
-#: ../src/engine/input/key_mapping/InputEventItem.cs:612
+#: ../src/engine/input/key_mapping/InputBindingControl.cs:576
 msgid "PRESS_KEY_DOT_DOT_DOT"
 msgstr ""
 
@@ -7976,7 +7982,7 @@ msgstr ""
 msgid "REAPPLY_AUTOMATIC_LAYOUT_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:282
+#: ../src/modding/ModManager.tscn:293
 msgid "RECOMMENDED_THRIVE_VERSION"
 msgstr ""
 
@@ -7992,7 +7998,7 @@ msgstr ""
 msgid "REDO_THE_LAST_ACTION"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:130 ../src/saving/SaveManagerGUI.tscn:58
+#: ../src/modding/ModManager.tscn:135 ../src/saving/SaveManagerGUI.tscn:58
 msgid "REFRESH"
 msgstr ""
 
@@ -8190,7 +8196,7 @@ msgstr ""
 msgid "RESPONSIVE"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:730
+#: ../src/modding/ModManager.tscn:763
 msgid "RESTART_REQUIRED"
 msgstr ""
 
@@ -8236,7 +8242,7 @@ msgstr ""
 msgid "REVOLUTIONARY_GAMES_SOCIAL_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:149
+#: ../src/modding/ModManager.tscn:154
 msgid "RIGHT_ARROW"
 msgstr ""
 
@@ -8538,7 +8544,7 @@ msgstr ""
 msgid "SELECTED_COLON"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:204
+#: ../src/modding/ModManager.tscn:209
 msgid "SELECTED_MOD"
 msgstr ""
 
@@ -8626,12 +8632,12 @@ msgstr ""
 msgid "SEXUAL_REPRODUCTION_ANISOGAMY_METHOD_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:539
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:542
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:906
 msgid "SEXUAL_REPRODUCTION_BENEFITS_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:531
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:534
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:913
 msgid "SEXUAL_REPRODUCTION_BENEFITS_EXPLANATION_ACTIVE"
 msgstr ""
@@ -9567,11 +9573,11 @@ msgstr ""
 msgid "THE_WORLD_TITLE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:801
+#: ../src/modding/ModManager.cs:855
 msgid "THIS_IS_LOCAL_MOD"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:800
+#: ../src/modding/ModManager.cs:854
 msgid "THIS_IS_WORKSHOP_MOD"
 msgstr ""
 
@@ -10234,11 +10240,11 @@ msgstr ""
 msgid "ULTIMATE_COLONY_PROGRESS"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:438
+#: ../src/modding/ModManager.tscn:450
 msgid "UNAPPLIED_MOD_CHANGES"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:436
+#: ../src/modding/ModManager.tscn:448
 msgid "UNAPPLIED_MOD_CHANGES_DESCRIPTION"
 msgstr ""
 
@@ -10254,7 +10260,7 @@ msgstr ""
 msgid "UNBIND_HELP_TEXT"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:1837
+#: ../src/gui_common/menus/OptionsMenu.cs:1835
 msgid "UNCERTAIN_VERSION_WARNING"
 msgstr ""
 
@@ -10321,7 +10327,7 @@ msgstr ""
 msgid "UNKNOWN"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:982
+#: ../src/gui_common/menus/OptionsMenu.cs:980
 msgid "UNKNOWN_DISPLAY_DRIVER"
 msgstr ""
 
@@ -10342,7 +10348,7 @@ msgstr ""
 msgid "UNKNOWN_SHORT"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:1852
+#: ../src/gui_common/menus/OptionsMenu.cs:1850
 msgid "UNKNOWN_VERSION"
 msgstr ""
 
@@ -10479,7 +10485,7 @@ msgstr ""
 msgid "UPGRADE_SLIME_JET_MUCOCYST_DESCRIPTION"
 msgstr ""
 
-#: ../src/modding/ModManager.tscn:379 ../src/modding/ModUploader.tscn:47
+#: ../src/modding/ModManager.tscn:391 ../src/modding/ModUploader.tscn:47
 msgid "UPLOAD"
 msgstr ""
 
@@ -10523,7 +10529,7 @@ msgstr ""
 msgid "USED_RENDERER_NAME"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:918
+#: ../src/modding/ModManager.cs:972
 msgid "USES_FEATURE"
 msgstr ""
 
@@ -10653,7 +10659,7 @@ msgstr ""
 msgid "VIDEO_MEMORY"
 msgstr ""
 
-#: ../src/gui_common/menus/OptionsMenu.cs:992
+#: ../src/gui_common/menus/OptionsMenu.cs:990
 #: ../src/gui_common/menus/OptionsMenu.tscn:1185
 msgid "VIDEO_MEMORY_MIB"
 msgstr ""
