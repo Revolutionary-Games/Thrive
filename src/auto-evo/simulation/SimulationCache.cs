@@ -1214,24 +1214,9 @@ public class SimulationCache
         for (var i = 0; i < cellTypes.Count; ++i)
         {
             var cellType = cellTypes[i];
-            var cells = species.EditorCells;
-            var cellTypeUsed = false;
-
-            foreach (var cellData in cells)
-            {
-                var cell = cellData.Data;
-                if (cell != null && ReferenceEquals(cell.CellType, cellType))
-                {
-                    cellTypeUsed = true;
-                    break;
-                }
-            }
-
-            if (!cellTypeUsed)
+            var group = groups.GetCells(cellType);
+            if (group == null)
                 continue;
-
-            // The same placed cells were grouped using reference equality.
-            var group = groups.GetCells(cellType)!;
 
             var cellTypeToxinAmount = 0.0f;
             var cellTypeToxinOrganellesCount = 0;
@@ -1350,41 +1335,37 @@ public class SimulationCache
             var cellTypeToxinPresence = new ToxinPresence(cellTypeHasOxytoxy, cellTypeHasCytotoxin,
                 cellTypeHasMacrolide, cellTypeHasChannelInhibitor, cellTypeHasOxygenMetabolismInhibitor);
 
-            foreach (var hex in cells)
+            foreach (var cell in group)
             {
-                var cell = hex.Data;
-                if (cell != null && ReferenceEquals(cell.CellType, cellType))
+                totalToxinOrganellesCount += cellTypeToxinOrganellesCount;
+                totalToxicity += cellTypeToxicity;
+                pilusCount += cellTypePilusCount;
+                injectisomeCount += cellTypeInjectisomeCount;
+                defensivePilusCount += cellTypeDefensivePilusCount;
+                defensiveInjectisomeCount += cellTypeDefensiveInjectisomeCount;
+                mucocystsCount += cellTypeMucocystsCount;
+
+                // application of specializationBonus to appropriate scores
+                var specializationBonus = cellType.CellTypeSpecializationBonus *
+                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromSameType(cell, group);
+
+                if (cellTypeToxinTypesCount > 0)
                 {
-                    totalToxinOrganellesCount += cellTypeToxinOrganellesCount;
-                    totalToxicity += cellTypeToxicity;
-                    pilusCount += cellTypePilusCount;
-                    injectisomeCount += cellTypeInjectisomeCount;
-                    defensivePilusCount += cellTypeDefensivePilusCount;
-                    defensiveInjectisomeCount += cellTypeDefensiveInjectisomeCount;
-                    mucocystsCount += cellTypeMucocystsCount;
+                    var cellToxinScore = cellTypeToxinAmount * specializationBonus *
+                        Constants.AUTO_EVO_TOXIN_PREDATION_SCORE / cellTypeToxinTypesCount;
 
-                    // application of specializationBonus to appropriate scores
-                    var specializationBonus = cellType.CellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromSameType(cell, group);
-
-                    if (cellTypeToxinTypesCount > 0)
-                    {
-                        var cellToxinScore = cellTypeToxinAmount * specializationBonus *
-                            Constants.AUTO_EVO_TOXIN_PREDATION_SCORE / cellTypeToxinTypesCount;
-
-                        // Each cell cycles through its own toxin types using its own average toxicity.
-                        var cellToxinScores = CalculateToxinToolScores(cellTypeAverageToxicity, cellToxinScore,
-                            in cellTypeToxinPresence);
-                        oxytoxyScore += cellToxinScores.Oxytoxy;
-                        cytotoxinScore += cellToxinScores.Cytotoxin;
-                        macrolideScore += cellToxinScores.Macrolide;
-                        channelInhibitorScore += cellToxinScores.ChannelInhibitor;
-                        oxygenMetabolismInhibitorScore += cellToxinScores.OxygenMetabolismInhibitor;
-                    }
-
-                    slimeJetsCount += cellTypeSlimeJetsCount * specializationBonus * cellTypeSlimeJetsMultiplier;
-                    pullingCiliasCount += cellTypePullingCiliasCount * specializationBonus;
+                    // Each cell cycles through its own toxin types using its own average toxicity.
+                    var cellToxinScores = CalculateToxinToolScores(cellTypeAverageToxicity, cellToxinScore,
+                        in cellTypeToxinPresence);
+                    oxytoxyScore += cellToxinScores.Oxytoxy;
+                    cytotoxinScore += cellToxinScores.Cytotoxin;
+                    macrolideScore += cellToxinScores.Macrolide;
+                    channelInhibitorScore += cellToxinScores.ChannelInhibitor;
+                    oxygenMetabolismInhibitorScore += cellToxinScores.OxygenMetabolismInhibitor;
                 }
+
+                slimeJetsCount += cellTypeSlimeJetsCount * specializationBonus * cellTypeSlimeJetsMultiplier;
+                pullingCiliasCount += cellTypePullingCiliasCount * specializationBonus;
             }
         }
 
