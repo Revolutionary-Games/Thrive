@@ -98,8 +98,18 @@ Every `InputAttribute` has the `Priority` property.
 
 By default this property is 0.
 
-This property defines which method gets called if two methods have the same Action attached to them.
-The method with the lower priority only gets called if there is no instance attached to the method with the higher priority or no instance returned true.
+Within each input phase, the input manager tries matching keyboard and mouse button
+bindings that require more modifiers first. For example, Shift+F3 takes precedence over
+F3 while Shift is held.
+An extra held modifier still allows a simpler binding to match when nothing more specific
+consumes the press.
+
+Releasing a required modifier ends a held chord. To activate the simpler binding,
+release and press its key or mouse button again.
+
+For equally specific bindings, the input manager tries methods with higher `Priority`
+values first. It continues to the next method if the current one has no active receiver
+or leaves the press unconsumed.
 
 Examples
 --------

@@ -33,8 +33,7 @@ public abstract class InputAttribute : Attribute
 
     /// <summary>
     ///   Defines the priority of the input.
-    ///   Priority defines which method gets to consume an input if two method match the input. Higher priority value
-    ///   means the input gets processed sooner (inputs are processed in descending order).
+    ///   For equally specific bindings, a higher priority value means the input gets processed sooner.
     /// </summary>
     public int Priority { get; set; }
 
@@ -100,6 +99,22 @@ public abstract class InputAttribute : Attribute
             throw new ArgumentException("Trying to re-initialize attribute with different method");
 
         Method = method;
+    }
+
+    /// <summary>
+    ///   Gets the greatest number of modifiers required by any binding matching this key or mouse button press.
+    /// </summary>
+    internal virtual int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
+    {
+        return 0;
+    }
+
+    /// <summary>
+    ///   Processes the input. Composite attributes use the modifier count to select matching members.
+    /// </summary>
+    internal virtual bool OnInput(InputEvent input, KeyModifierMask modifiers, int modifierCount)
+    {
+        return OnInput(input);
     }
 
     /// <summary>
