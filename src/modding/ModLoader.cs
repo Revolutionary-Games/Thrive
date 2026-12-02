@@ -240,8 +240,11 @@ public partial class ModLoader : Node
             }
 
             GD.Print("Loading mod: ", load);
-            LoadMod(mod);
-            loadedMods.Add(load);
+
+            // Failed mods are not recorded as loaded so that loading them is attempted again (for example after
+            // fixing a file name)
+            if (LoadMod(mod))
+                loadedMods.Add(load);
         }
 
         GD.Print("Mod loading finished");
@@ -320,53 +323,74 @@ public partial class ModLoader : Node
         return null;
     }
 
-    private void LoadMod(FullModDetails info)
+    /// <summary>
+    ///   Loads a single mod
+    /// </summary>
+    /// <param name="info">The mod to load</param>
+    /// <returns>
+    ///   True if something from the mod was loaded (or the mod has nothing to load), false if everything that the
+    ///   mod specified failed to load
+    /// </returns>
+    private bool LoadMod(FullModDetails info)
     {
         var name = info.InternalName;
         bool loadedSomething = false;
+        bool hasLoadableContent = false;
 
         if (!string.IsNullOrEmpty(info.Info.PckToLoad))
         {
-            LoadPckFile(name, info.Folder, info.Info.PckToLoad!);
-            loadedSomething = true;
+            hasLoadableContent = true;
+
+            if (LoadPckFile(name, info.Folder, info.Info.PckToLoad!))
+                loadedSomething = true;
         }
 
         if (!string.IsNullOrEmpty(info.Info.ModAssembly))
         {
-            if (!CheckModFileNameCase(name, info.Folder, info.Info.ModAssembly!))
-            {
-                // A .pck may have been loaded already, which might need a restart to unload
-                if (loadedSomething)
-                    CheckAndMarkIfModRequiresRestart(info);
+            hasLoadableContent = true;
 
-                return;
-            }
-
-            Assembly modAssembly;
-            try
-            {
-                modAssembly = LoadCodeAssembly(Path.Combine(info.Folder, info.Info.ModAssembly!));
-            }
-            catch (Exception e)
-            {
-                GD.PrintErr("Could not load mod assembly due to exception: ", e);
-                modErrors.Add(Localization.Translate("MOD_ASSEMBLY_LOAD_EXCEPTION").FormatSafe(name, e));
-                return;
-            }
-
-            if (!CreateModInstance(name, info, modAssembly))
-                return;
-
-            loadedSomething = true;
+            if (LoadModAssembly(name, info))
+                loadedSomething = true;
         }
 
-        CheckAndMarkIfModRequiresRestart(info);
-
-        if (!loadedSomething)
+        if (!hasLoadableContent)
         {
             GD.Print("A mod contained no loadable resources");
             modErrors.Add(Localization.Translate("MOD_HAS_NO_LOADABLE_RESOURCES").FormatSafe(name));
+
+            CheckAndMarkIfModRequiresRestart(info);
+            return true;
         }
+
+        // Only mods that actually loaded something can require a restart to unload
+        if (loadedSomething)
+            CheckAndMarkIfModRequiresRestart(info);
+
+        return loadedSomething;
+    }
+
+    /// <summary>
+    ///   Loads the code assembly of a mod and creates the mod instance from it
+    /// </summary>
+    /// <returns>True if the assembly was loaded and the mod class was created</returns>
+    private bool LoadModAssembly(string name, FullModDetails info)
+    {
+        if (!CheckModFileNameCase(name, info.Folder, info.Info.ModAssembly!))
+            return false;
+
+        Assembly modAssembly;
+        try
+        {
+            modAssembly = LoadCodeAssembly(Path.Combine(info.Folder, info.Info.ModAssembly!));
+        }
+        catch (Exception e)
+        {
+            GD.PrintErr("Could not load mod assembly due to exception: ", e);
+            modErrors.Add(Localization.Translate("MOD_ASSEMBLY_LOAD_EXCEPTION").FormatSafe(name, e));
+            return false;
+        }
+
+        return CreateModInstance(name, info, modAssembly);
     }
 
     private void UnLoadMod(string name)
@@ -542,7 +566,11 @@ public partial class ModLoader : Node
         return true;
     }
 
-    private void LoadPckFile(string modName, string modFolder, string relativePath)
+    /// <summary>
+    ///   Loads a .pck file of a mod
+    /// </summary>
+    /// <returns>True on success</returns>
+    private bool LoadPckFile(string modName, string modFolder, string relativePath)
     {
         var path = Path.Combine(modFolder, relativePath);
 
@@ -553,17 +581,20 @@ public partial class ModLoader : Node
             GD.PrintErr(".pck loading failed due to the .pck file not existing: ", path);
             modErrors.Add(Localization.Translate("PCK_LOAD_FAILED_DOES_NOT_EXIST")
                 .FormatSafe(Path.GetFileName(path)));
-            return;
+            return false;
         }
 
         if (!CheckModFileNameCase(modName, modFolder, relativePath))
-            return;
+            return false;
 
         if (!ProjectSettings.LoadResourcePack(path))
         {
             GD.PrintErr(".pck loading failed");
             modErrors.Add(Localization.Translate("PCK_LOAD_FAILED").FormatSafe(Path.GetFileName(path)));
+            return false;
         }
+
+        return true;
     }
 
     /// <summary>

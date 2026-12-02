@@ -30,6 +30,11 @@ public static class FileUtils
         if (string.IsNullOrEmpty(relativePath) || relativePath.EndsWith('/'))
             return false;
 
+        // Rooted paths would make Path.Combine discard the base folder, so the checked file would not be the one
+        // that is actually used
+        if (relativePath.StartsWith('/') || Path.IsPathRooted(relativePath))
+            return false;
+
         var parts = relativePath.Split('/', StringSplitOptions.RemoveEmptyEntries).Where(p => p != ".").ToArray();
 
         if (parts.Length < 1)
