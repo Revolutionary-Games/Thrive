@@ -320,6 +320,25 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         return null;
     }
 
+    internal static void CheckOrganelleStatisticsStackBudget(int definitionCount)
+    {
+        // If new organelle definitions exceed this budget, reassess the three buffers' combined stack usage
+        // before increasing the local budget or changing how they are stored.
+        // At the time I write the code, the organelle count is 32,
+        // and exception will only be thrown when it became 65 or more,
+        // So this exception is likely never going to be thrown.
+        const int stackBudget = Constants.MAX_STACKALLOC;
+        const int bytesPerDefinition = 2 * sizeof(int) + sizeof(long);
+
+        var requiredBytes = (long)definitionCount * bytesPerDefinition;
+        if (requiredBytes > stackBudget)
+        {
+            throw new InvalidOperationException(
+                $"Organelle statistics for {definitionCount} definitions require {requiredBytes} bytes, " +
+                $"exceeding the stack budget of {stackBudget} bytes.");
+        }
+    }
+
     private static Dictionary<OrganelleDefinition, int> IndexOrganelleDefinitions(
         IEnumerable<OrganelleDefinition> definitions)
     {
@@ -1421,31 +1440,35 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         private void UpdateOrganelleStatistics(List<MicrobeSpecies> microbeSpecies)
         {
             var indices = IndexOrganelleDefinitions(SimulationParameters.Instance.GetAllOrganelles());
-            Span<int> counts = indices.Count <= Constants.MAX_STACKALLOC / sizeof(int) ?
-                stackalloc int[indices.Count] :
-                new int[indices.Count];
-            var totals = new (int SpeciesCount, long OrganelleCount)[indices.Count];
+            var definitionCount = indices.Count;
+            CheckOrganelleStatisticsStackBudget(definitionCount);
+
+            Span<int> counts = stackalloc int[definitionCount];
+            Span<int> speciesCounts = stackalloc int[definitionCount];
+            Span<long> organelleCounts = stackalloc long[definitionCount];
+
+            speciesCounts.Clear();
+            organelleCounts.Clear();
 
             foreach (var species in microbeSpecies)
             {
                 CountOrganelles(species.Organelles, indices, counts);
 
-                for (int i = 0; i < counts.Length; ++i)
+                for (int i = 0; i < definitionCount; ++i)
                 {
-                    if (counts[i] > 0)
-                    {
-                        ++totals[i].SpeciesCount;
-                        totals[i].OrganelleCount += counts[i];
-                    }
+                    if (counts[i] <= 0)
+                        continue;
+
+                    ++speciesCounts[i];
+                    organelleCounts[i] += counts[i];
                 }
             }
 
             foreach (var (definition, index) in indices)
             {
-                var total = totals[index];
                 MicrobeSpeciesOrganelleStatistics[definition] = (
-                    (double)total.SpeciesCount / microbeSpecies.Count,
-                    (double)total.OrganelleCount / microbeSpecies.Count);
+                    (double)speciesCounts[index] / microbeSpecies.Count,
+                    (double)organelleCounts[index] / microbeSpecies.Count);
             }
         }
     }
