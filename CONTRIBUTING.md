@@ -208,9 +208,30 @@ an existing asset, if you just added a new one, you don't need to do
 this), or adding new C# dependencies, you should update the cache
 versions for CI. To do this you need to increment the relevant numbers
 by 1 in `CIConfiguration.yml`. When updating the caches you must also
-remember to update the `writeTo` cache. Otherwise caching will not
+remember to update the `writeTo` cache. Otherwise, caching will not
 work correctly. If you are unsure which cache names to increment,
 please ask.
+
+Godot does not reimport an asset just because its `.import` file
+changed, so without a cache update the CI keeps using the old imported
+version. For import setting changes, increment the version in the
+shared `.import` cache line, for example change:
+
+```yaml
+        .import: v19-import
+```
+
+to:
+
+```yaml
+        .import: v20-import
+```
+
+Also increment the job cache version of the `build` and `format_test`
+jobs, as those jobs import the Godot assets. For each job, update both
+`loadFrom` entries and the `writeTo` entry to the same new version, for
+example `v21-{Branch}-build`, `v21-master-build`, and
+`v21-{Branch}-build` all become `v22-...`.
 
 ## Getting help
 
