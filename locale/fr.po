@@ -717,6 +717,9 @@ msgstr "Ne peut pas réduire la puissance cérébrale pour retourner aux phases 
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Impossible d'écrire la sauvegarde"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Impossible de charger plus d'informations pour le mod « {0} »"
 
@@ -4675,6 +4678,9 @@ msgstr "{0} : l'appel de la méthode de déchargement de l'assembly du mod a éc
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0} : la classe de mod spécifiée \"{1}\" n'a pas été trouvée dans l'assembly du mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0} : l'appel à la méthode d'initialisation de l'assembly du mod a échoué"
 
@@ -4683,6 +4689,9 @@ msgstr "{0} : l'appel à la méthode d'initialisation de l'assembleur du mod a �
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0} : échec de chargement de l'assemblage avec une exception :{1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0} : l'appel de la méthode de déchargement de l'assembly du mod a échoué"
@@ -4694,14 +4703,29 @@ msgstr "{0} : l'appel de la méthode de déchargement pour l'assemblage des mo
 msgid "MOD_AUTHOR"
 msgstr "Créateur du mod :"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Création du mod échouée"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Description du mod :"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Description longue du mod :"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} : le chargement du Harmony du mod a échoué avec une exception : {1}"
@@ -4716,14 +4740,29 @@ msgstr "Impossible de charger des ressources de {0}"
 msgid "MOD_ICON_FILE"
 msgstr "Fichier d'icône :"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Lien d'information du mod :"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nom interne (dossier) :"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licence du mod :"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Erreurs liées au chargement de mod"
@@ -4744,17 +4783,32 @@ msgstr "Un ou plusieurs mods requièrent un redémarrage du jeu pour se charger 
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Version maximale de Thrive supportée :"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Version minimale de Thrive requise :"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nom du mod :"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Fichier .pck du mod :"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Version de Thrive recommandée :"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod à mettre en ligne :"
@@ -4764,6 +4818,9 @@ msgstr "Téléverseur de mod"
 
 msgid "MOD_VERSION"
 msgstr "Version du mod :"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Automatique"
@@ -5169,6 +5226,9 @@ msgstr "Novembre"
 
 msgid "NO_AI"
 msgstr "Pas d'IA"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Aucune donnée à afficher"

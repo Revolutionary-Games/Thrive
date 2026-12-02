@@ -772,6 +772,9 @@ msgstr "뇌의 힘을 줄여 이전 단계로 돌아가는 것은 불가함"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "삼킬 수 없음"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "모드 {0}의 정보 불러오기 실패"
 
@@ -4893,6 +4896,9 @@ msgstr "자동 진화 실행 실패"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4900,6 +4906,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4911,6 +4920,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "자동 진화 실행 실패"
@@ -4919,9 +4937,15 @@ msgstr "자동 진화 실행 실패"
 msgid "MOD_DESCRIPTION"
 msgstr "설명:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4937,13 +4961,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4967,17 +5006,32 @@ msgstr "유효하지 않은 저장을 불러오시겠습니까?"
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 #, fuzzy
 msgid "MOD_NAME"
 msgstr "이름:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "모드 .pck 파일:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4989,6 +5043,9 @@ msgstr ""
 #, fuzzy
 msgid "MOD_VERSION"
 msgstr "버전:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr ""
@@ -5373,6 +5430,9 @@ msgid "NOVEMBER"
 msgstr "이동"
 
 msgid "NO_AI"
+msgstr ""
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
 msgstr ""
 
 msgid "NO_DATA_TO_SHOW"

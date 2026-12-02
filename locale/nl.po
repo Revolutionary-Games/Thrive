@@ -715,6 +715,9 @@ msgstr "Kan Niet Breinkracht Reduceren Om Terug Naar Eerdere Fasen Te Gaan"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan Opslagbestand niet Schrijven"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan mod informatie voor {0} niet laden"
 
@@ -4724,6 +4727,9 @@ msgstr "{0}: het aanroepen van de ontlaadfunctie van de assembly van de mod is m
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: gespecificeerde modklasse \"{1}\" niet gevonden in de assembly van de mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: het aanroepen van de initializatiefunctie van de assembly van de mod is mislukt"
 
@@ -4732,6 +4738,9 @@ msgstr "{0}: het aanroepen van de initializatiefunctie van de assembly van de mo
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: het laden van de assembly is mislukt met uitzondering: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: het aanroepen van de ontlaadfunctie van de assembly van de mod is mislukt"
@@ -4742,14 +4751,29 @@ msgstr "{0}: het aanroepen van de ontlaadfunctie van de assembly van de mod is m
 msgid "MOD_AUTHOR"
 msgstr "Auteur van de Mod:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Aanmaken Mod Mislukt"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Modbeschrijving:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Lange modbeschrijving:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: mod's Harmony kon niet geladen worden met uitzondering: {1}"
@@ -4763,14 +4787,29 @@ msgstr "{0}: heeft geen laadbare bronnen"
 msgid "MOD_ICON_FILE"
 msgstr "Icoonbestand:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod Info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interne (Map) Naam:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licentie van de Mod:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Foutmeldingen bij het laden van de mod"
@@ -4790,17 +4829,32 @@ msgstr "Een of meerdere mods hebben een herstart van het spel nodig om correct t
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximum Ondersteunde Thrive Versie:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimaal Benodigde Thrive Versie:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Modnaam:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Bestand:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Aangeraden Thrive Versie:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod om te Uploaden:"
@@ -4810,6 +4864,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod Versie:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5213,6 +5270,9 @@ msgstr "November"
 
 msgid "NO_AI"
 msgstr "Geen AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Geen Data om Weer te Geven"

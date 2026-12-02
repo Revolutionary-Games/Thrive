@@ -75,12 +75,8 @@ public partial class PermanentlyDismissibleDialog : CustomConfirmationDialog
     {
         if (!Settings.Instance.IsNoticePermanentlyDismissed(NoticeType))
         {
+            checkbox.ButtonPressed = AutomaticallyCheckDismissPermanently;
             PopupCenteredShrink();
-
-            if (AutomaticallyCheckDismissPermanently)
-            {
-                checkbox.ButtonPressed = true;
-            }
 
             return true;
         }

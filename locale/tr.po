@@ -707,6 +707,9 @@ msgstr "Zihin Gücünü Azaltarak Geriye Gitmek Mümkün Değil"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kayıt Yazılamadı"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "{0} için mod bilgisi yüklenemedi"
 
@@ -4466,6 +4469,9 @@ msgstr "{0}: Assembly modu sınıfı örnekleme başarısız"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Assembly modunda belirtilen mod sınıfı \"{1}\" bulunamadı"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Assembly modu başlatma yöntem çağrısı başarısız"
 
@@ -4474,6 +4480,9 @@ msgstr "{0}: Assembly modu başlatma yöntem çağrısı başarısız, olağand�
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Assembly yükleme işlemi başarısız, olağandışı bir durum oluştu: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: Assembly modu kaldırma yöntem çağrısı başarısız"
@@ -4484,14 +4493,29 @@ msgstr "{0}: Assembly modu kaldırma yöntem çağrısı başarısız, olağand�
 msgid "MOD_AUTHOR"
 msgstr "Mod Sahibi:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod Oluşturma Başarısız"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod Açıklaması:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod Geniş Açıklaması:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: mod Harmony yüklemesi başarısız, olağandışı bir durum oluştu: {1}"
@@ -4505,14 +4529,29 @@ msgstr "{0}: yüklenebilir kaynak yok"
 msgid "MOD_ICON_FILE"
 msgstr "Simge Dosyası:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod Bilgi URL'si:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "İç (Klasör) Ad:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod Lisansı:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod Yükleme Hataları"
@@ -4532,17 +4571,32 @@ msgstr "Bir ya da daha fazla modun düzgün olarak yüklenmesi ya da kaldırılm
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Desteklenen Maksimum Thrive Sürümü:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Gerekli Minimum Thrive Sürümü:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod Adı:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Dosyası:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Önerilen Thrive Sürümü:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Yüklenecek Mod:"
@@ -4552,6 +4606,9 @@ msgstr "Modu Yükleyen"
 
 msgid "MOD_VERSION"
 msgstr "Mod Sürümü:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Otomatik"
@@ -4920,6 +4977,9 @@ msgstr "Kasım"
 
 msgid "NO_AI"
 msgstr "AI Yok"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Gösterilecek Veri Yok"

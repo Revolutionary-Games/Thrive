@@ -774,6 +774,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Ei saa kirjutada Salvesta"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Modifikatsiooniteavet ei saa laadida {0} jaoks"
 
@@ -5005,6 +5008,9 @@ msgstr "{0}: modi kooste mahalaadimismeetodi kutse nurjus"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: määratud modiklassi \"{1}\" ei leitud modi koostusest"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: modi montaaži lähtestamise meetodi kutse nurjus"
 
@@ -5013,6 +5019,9 @@ msgstr "{0}: modi montaaži lähtestamise meetodi kutse ebaõnnestus, välja arv
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: koostu laadimine ebaõnnestus erandiga: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: modi kooste mahalaadimismeetodi kutse nurjus"
@@ -5023,14 +5032,29 @@ msgstr "{0}: modi montaaži mahalaadimismeetodi kutse ebaõnnestus, välja arvat
 msgid "MOD_AUTHOR"
 msgstr "Modi autor:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Modifikatsiooni loomine ebaõnnestus"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Modifikatsiooni kirjeldus:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Modi pikk kirjeldus:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -5046,14 +5070,29 @@ msgstr "{0}: laaditavaid ressursse pole"
 msgid "MOD_ICON_FILE"
 msgstr "Ikooni fail:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Modifikatsiooni teabe URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Sisemine (kausta) nimi:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Modifikatsiooni litsents:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Modifikaadi laadimise vead"
@@ -5073,17 +5112,32 @@ msgstr "Üks või mitu modifikatsiooni nõuab mängu taaskäivitamist, et korral
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maksimaalne toetatud Thrive'i versioon:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimaalne nõutav eduversioon:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Modifikatsiooni nimi:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck fail:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Soovitatav Thrive'i versioon:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Modifikatsioon üleslaadimiseks:"
@@ -5093,6 +5147,9 @@ msgstr "Modifikatsiooni üleslaadija"
 
 msgid "MOD_VERSION"
 msgstr "Modifikatsiooni versioon:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5522,6 +5579,9 @@ msgstr "november"
 
 msgid "NO_AI"
 msgstr "AI puudub"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Kuvatavaid andmeid pole"

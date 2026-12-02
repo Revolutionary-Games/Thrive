@@ -735,6 +735,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "לא יכול לשכתב מחדש שמירה"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "לא יכול לטעון מידע על המוד מ{0}"
 
@@ -4845,6 +4848,9 @@ msgstr "{0}: קריאת פריקה הרכבה של מוד זה נכשלה"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: מחלקת מוד ספיציפית \"{1}\" לא מצאה את קליטת המוד"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: קריאת שיטת אתחול הרכבת מוד זה נכשלה"
 
@@ -4853,6 +4859,9 @@ msgstr "{0}: קריאת שיטת האתחול של הרכבה של המוד נכ
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: טעינת הרכיב נכשלה עם חריגה: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: קריאת פריקה הרכבה של מוד זה נכשלה"
@@ -4863,14 +4872,29 @@ msgstr "{0}: קריאת פריקת הרכבה מוד זה נכשלה פרט ל: 
 msgid "MOD_AUTHOR"
 msgstr "יוצר המוד:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "יצירת מוד נכשלה"
 
 msgid "MOD_DESCRIPTION"
 msgstr "תיאור המוד:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "תיאור ארוך של המוד:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: טעינת Harmony מוד נכשל בפרט ל: {1}"
@@ -4884,14 +4908,29 @@ msgstr "{0}: אין רכיבים שניתנים לטעינה"
 msgid "MOD_ICON_FILE"
 msgstr "סמל הקובץ:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "כתובת אתר של מידע על המוד:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "שם (תיקייה) פנימי:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "רישיון המוד:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "שגיאה בעליית המוד"
@@ -4911,17 +4950,32 @@ msgstr "מוד אחד או יותר דורש מהמשחק אתחול מחדש ב
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "גרסת Thrive המקסימלית שתומך:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "מינימום גרסת Thrive דרושה:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "שם המוד:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "קובץ .pck של מוד:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "גרסת Thrive מומלצת:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "מוד להעלאה:"
@@ -4931,6 +4985,9 @@ msgstr "מעלה מוד"
 
 msgid "MOD_VERSION"
 msgstr "גרסת המוד:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5333,6 +5390,9 @@ msgstr "נובמבר"
 
 msgid "NO_AI"
 msgstr "מצב בודד"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "אין מידע להציג"

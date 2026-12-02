@@ -703,6 +703,9 @@ msgstr "Nelze snížit mozkovou kapacitu, abyste se vrátili zpět do fáze"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Nelze Zapsat zálohu"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Nelze načíst informace o módu pro {0}"
 
@@ -4645,6 +4648,9 @@ msgstr "{0}: zavolání unload metody sestavení modu selhalo"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: specifikovaná třída modu \"{1}\" nebyla nalezena v sestavení modu"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: selhalo zavolání inicializace sestavení modu"
 
@@ -4653,6 +4659,9 @@ msgstr "{0}: zavolání inicializující metody sestavení modu selhalo s výjim
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: načítání sestavy selhalo s výjimkou: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: zavolání unload metody sestavení modu selhalo"
@@ -4663,14 +4672,29 @@ msgstr "{0}: zavolání unload metody sestavení modu selhalo s výjimkou: {1}"
 msgid "MOD_AUTHOR"
 msgstr "Autor modu:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Vytvoření módu se nezdařilo"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Popis módu:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Dlouhý popis módu:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: načítání Harmony modu selhalo s výjimkou: {1}"
@@ -4684,14 +4708,29 @@ msgstr "{0}: nemá žádné načitatelné prostředky"
 msgid "MOD_ICON_FILE"
 msgstr "Soubor s ikonou:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interní název (složky):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licence módu:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Chyby načítání módu"
@@ -4711,17 +4750,32 @@ msgstr "Jeden nebo více módů vyžaduje restart pro správné načtení nebo v
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximální podporovaná verze Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Požadované minimum verze Thrive:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Název módu:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck soubor:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Doporučená verze Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod k nahrání:"
@@ -4731,6 +4785,9 @@ msgstr "Nahrávač módů"
 
 msgid "MOD_VERSION"
 msgstr "Verze modu:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Automaticky"
@@ -5146,6 +5203,9 @@ msgstr "Listopad"
 
 msgid "NO_AI"
 msgstr "Žádné AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Žádná data k zobrazení"

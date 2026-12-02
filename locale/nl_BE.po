@@ -735,6 +735,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan niet verzwelgen"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan mod info niet laden voor {0}"
 
@@ -4865,6 +4868,9 @@ msgstr "{0}: oproep van de ontlaadfunctie van de mods assembly mislukte"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Gespecificeerde mod klasse \"{1}\" niet gevonden in de mods assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Oproep van de initialisatiefunctie van de mods assembly mislukte"
 
@@ -4873,6 +4879,9 @@ msgstr "{0}: Oproep van de initialisatiefunctie van de mods assembly mislukte me
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: laden van assembly mislukte met een uitzondering: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: oproep van de ontlaadfunctie van de mods assembly mislukte"
@@ -4883,14 +4892,29 @@ msgstr "{0}: oproep van de ontlaadfunctie van de mods assembly mislukte met een 
 msgid "MOD_AUTHOR"
 msgstr "Auteur van de mod:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod creatie gefaald"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod Omschrijving:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod lange omschrijving:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: mods Harmony laden mislukte met een uitzondering: {1}"
@@ -4904,14 +4928,29 @@ msgstr "{0}: heeft geen laadbare bronnen"
 msgid "MOD_ICON_FILE"
 msgstr "Icoon Bestand:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interne (folder) Naam:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod Licentie:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Errors tijdens het laden van mods"
@@ -4931,17 +4970,32 @@ msgstr "1 of meerdere mods vereisen een game restart om fantsoenlijk te laden of
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximaal ondersteunde Thrive versie:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimaal vereiste Thrive versie:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod Naam:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck bestand:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Aangeraden Thrive versie:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod om te uploaden:"
@@ -4951,6 +5005,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod Versie:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5344,6 +5401,9 @@ msgstr "November"
 
 msgid "NO_AI"
 msgstr "Geen AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Geen data om te tonen"

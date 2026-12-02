@@ -714,6 +714,9 @@ msgstr "無法透過降低腦力退回先前階段"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "無法寫入存檔"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "無法載入 {0} 的模組資訊"
 
@@ -4550,6 +4553,9 @@ msgstr "{0}：模組程式集類別實例化失敗"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}：在模組程式集中找不到指定的模組類 「{1}」"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}：模組程式集初始化方法呼叫失敗"
 
@@ -4558,6 +4564,9 @@ msgstr "{0}：模組程式集初始化方法呼叫失敗，出現異常：{1}"
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}：程式集載入失敗，出現異常：{1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}：模組程式集卸載方法呼叫失敗"
@@ -4568,14 +4577,29 @@ msgstr "{0}：模組程式集卸載方法呼叫失敗，出現異常：{1}"
 msgid "MOD_AUTHOR"
 msgstr "模組作者："
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "模組創建失敗"
 
 msgid "MOD_DESCRIPTION"
 msgstr "模組描述："
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "模組詳細說明："
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}：模組的 Harmony 載入失敗，出現異常：{1}"
@@ -4589,14 +4613,29 @@ msgstr "{0}：沒有可載入的資源"
 msgid "MOD_ICON_FILE"
 msgstr "圖示檔案："
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "模組資訊網址："
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "內部（資料夾）名稱："
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "模組授權條款："
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "模組載入錯誤"
@@ -4616,17 +4655,32 @@ msgstr "一個或多個模組需要重新啟動遊戲才能正確載入或卸載
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "支援的最高 Thrive 版本："
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "要求的最低 Thrive 版本："
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "模組名稱："
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "模組 .pck 檔案："
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "推薦的 Thrive 版本："
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "將上傳的模組："
@@ -4636,6 +4690,9 @@ msgstr "模組上傳工具"
 
 msgid "MOD_VERSION"
 msgstr "模組版本："
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "自動"
@@ -5023,6 +5080,9 @@ msgstr "十一月"
 
 msgid "NO_AI"
 msgstr "無 AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "無資料可顯示"

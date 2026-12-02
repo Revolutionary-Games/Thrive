@@ -709,6 +709,9 @@ msgstr "Nie Można Zmniejszyć Siły Mózgu By Cofnąć Się W Fazach"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Nie Można Napisać Zapisu"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Nie można wczytać informacji o modzie {0}"
 
@@ -4503,6 +4506,9 @@ msgstr "{0}: tworzenie instancji klasy moda z pliku Assembly zakończyło się n
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: klasa mody \"{1}\" nie została odnaleziona w jego pliku Assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: wywołanie inicjalizacji pliku Assembly moda zakończyło się niepowodzeniem"
 
@@ -4511,6 +4517,9 @@ msgstr "{0}: wywołanie inizjalizacji pliku Assembly moda zakończyło się kryt
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: wczytywanie pliku Assembly zawiodło z powodu wyjątku: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: metoda opróżnienia pamieci po plikach Assembly moda zwróciła błąd"
@@ -4521,14 +4530,29 @@ msgstr "{0}: metoda opróżnienia pamieci po plikach Assembly moda zwróciła kr
 msgid "MOD_AUTHOR"
 msgstr "Autor Moda:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Tworzenie Moda Nie Powiodło Się"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Opis:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Długi opis Moda:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: wczytywanie moda przez Harmony zakończyło się błędem krytycznym: {1}"
@@ -4542,14 +4566,29 @@ msgstr "{0}: nie posiada wczytywalnych zasobów"
 msgid "MOD_ICON_FILE"
 msgstr "Ikona:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL informacji o modzie:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nazwa wewnętrzna (pliku):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licencja Moda:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Błędy przy ładowaniu modów"
@@ -4569,17 +4608,32 @@ msgstr "Jeden lub więcej modów wymaga ponownego uruchomienia gry by się zała
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Najnowsza wspierana wersja \"Thrive\":"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Najstarsza wymagana wersja \"Thrive\":"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nazwa:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Plik .pck Moda:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Zalecana wersja \"Thrive\":"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod Do Udostępnienia:"
@@ -4589,6 +4643,9 @@ msgstr "Przekazywacz Modów"
 
 msgid "MOD_VERSION"
 msgstr "Wersja:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Auto"
@@ -4965,6 +5022,9 @@ msgstr "Listopad"
 
 msgid "NO_AI"
 msgstr "Brak SI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Brak danych do pokazania"

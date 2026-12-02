@@ -727,6 +727,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Nie je možné načítať informácie o móde pre {0}"
 
@@ -4577,6 +4580,9 @@ msgstr "Vytvorenie modu zlyhalo"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4584,6 +4590,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4595,6 +4604,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr "Autor módu:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "Vytvorenie modu zlyhalo"
@@ -4602,9 +4620,15 @@ msgstr "Vytvorenie modu zlyhalo"
 msgid "MOD_DESCRIPTION"
 msgstr "Popis módu:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Dlhý popis módu:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr ""
@@ -4618,15 +4642,30 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr "Súbor s ikonou:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_INFO_URL"
 msgstr "Mod Info URL:"
 
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
+
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interný názov (priečinku):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licencia módu:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Chyba načítania režimu"
@@ -4646,18 +4685,33 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximálna podporovaná verzia Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimálna požadovaná verzia Thrive:"
 
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_NAME"
 msgstr "Názov módu:"
+
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Súbor:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Odporúčaná verzia Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_TO_UPLOAD"
@@ -4669,6 +4723,9 @@ msgstr "Nahrávač módov"
 
 msgid "MOD_VERSION"
 msgstr "Verzia modu:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5042,6 +5099,9 @@ msgstr "November"
 #, fuzzy
 msgid "NO_AI"
 msgstr "Žiadne AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Žiadne údaje na zobrazenie"
