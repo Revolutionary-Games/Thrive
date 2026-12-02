@@ -250,6 +250,51 @@ last item, example:
 **If you are not confident in doing it, you can always ask for a programmer to do it for you 
 in your pull request.**
 
+#### Add your .po file to the Godot project
+
+For the new language to appear in the game (for example in the
+language selector in the options menu), the new .po file needs to be
+added to the list of translations in `project.godot`.
+
+The Godot editor doesn't currently work well for editing very long
+lists, so this is best done by opening `project.godot` in a text
+editor. Find the line in the `[internationalization]` section that
+starts with:
+
+```
+locale/translations=PackedStringArray(
+```
+
+Then add your new file in the alphabetically correct position in the
+list, with the same format as the other entries. For example adding
+`ka` between `ja` and `ko` would look like this (only part of the line
+is shown here):
+
+```
+"res://locale/ja.po", "res://locale/ka.po", "res://locale/ko.po",
+```
+
+Note that the whole list is on a single line, so don't add any line
+breaks to it.
+
+After that the translation progress file needs to be updated to
+include the new language, otherwise the game will report an error on
+startup about missing translation progress for the new locale. To do
+that run the following command in the Thrive folder:
+
+```sh
+dotnet run --project Scripts -- translation-progress
+```
+
+This updates `simulation_parameters/common/translations_info.json`,
+which should be included in your pull request. As the file contains
+how much of each language is translated, run the command again after
+you have finished translating (see the next section), so that the
+submitted file reflects your final translations.
+
+**Like the previous step, you can also ask a programmer to do this for
+you in your pull request.**
+
 ### Translate the text
 
 Now that you have the .po file used for the new localization created, you can translate
