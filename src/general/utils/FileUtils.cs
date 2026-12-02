@@ -26,7 +26,8 @@ public static class FileUtils
     /// <returns>True if the file exists and every path component has exactly the specified case</returns>
     public static bool FileExistsWithExactCase(string baseFolder, string relativePath)
     {
-        if (string.IsNullOrEmpty(relativePath))
+        // A trailing separator means a folder, which must not be accepted as a file
+        if (string.IsNullOrEmpty(relativePath) || relativePath.EndsWith('/'))
             return false;
 
         var parts = relativePath.Split('/', StringSplitOptions.RemoveEmptyEntries).Where(p => p != ".").ToArray();

@@ -42,6 +42,7 @@ public sealed class FileUtilsTests : IDisposable
     [InlineData("Missing.pck")]
     [InlineData("SubFolder")]
     [InlineData("SubFolder/")]
+    [InlineData("MyMod.pck/")]
     [InlineData("SubFolder/../MyMod.pck")]
     public void FileUtils_InvalidOrMissingPathsAreRejected(string path)
     {

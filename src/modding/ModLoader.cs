@@ -334,7 +334,13 @@ public partial class ModLoader : Node
         if (!string.IsNullOrEmpty(info.Info.ModAssembly))
         {
             if (!CheckModFileNameCase(name, info.Folder, info.Info.ModAssembly!))
+            {
+                // A .pck may have been loaded already, which might need a restart to unload
+                if (loadedSomething)
+                    CheckAndMarkIfModRequiresRestart(info);
+
                 return;
+            }
 
             Assembly modAssembly;
             try
