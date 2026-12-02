@@ -1207,6 +1207,10 @@ public class SimulationCache
         var pullingCiliasCount = 0.0f;
 
         var cellTypes = species.CellTypes;
+        using var groups = PredationCellGroups.Rent();
+        if (cellTypes.Count > 0)
+            groups.Populate(species.EditorCells);
+
         for (var i = 0; i < cellTypes.Count; ++i)
         {
             var cellType = cellTypes[i];
@@ -1225,6 +1229,9 @@ public class SimulationCache
 
             if (!cellTypeUsed)
                 continue;
+
+            // The same placed cells were grouped using reference equality.
+            var group = groups.GetCells(cellType)!;
 
             var cellTypeToxinAmount = 0.0f;
             var cellTypeToxinOrganellesCount = 0;
@@ -1358,7 +1365,7 @@ public class SimulationCache
 
                     // application of specializationBonus to appropriate scores
                     var specializationBonus = cellType.CellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromSameType(cell, group);
 
                     if (cellTypeToxinTypesCount > 0)
                     {
@@ -2554,4 +2561,63 @@ public class SimulationCache
         bool HasSignallingAgent,
         float OxygenUsingOrganellesCount,
         float EnzymesScore);
+
+    /// <summary>
+    ///   Groups placed cells by type reference in layout order for one predation score calculation.
+    /// </summary>
+    private sealed class PredationCellGroups : IDisposable
+    {
+        [ThreadStatic]
+        private static PredationCellGroups? available;
+
+        private readonly Dictionary<IReadOnlyCellTypeDefinition, List<IReadOnlyCellTemplate>> byType =
+            new(ReferenceEqualityComparer.Instance);
+
+        private readonly List<List<IReadOnlyCellTemplate>> reusableLists = new();
+
+        public static PredationCellGroups Rent()
+        {
+            var result = available;
+
+            // Nested calculations on this thread need their own groups while this one is in use
+            available = null;
+            return result ?? new PredationCellGroups();
+        }
+
+        public void Populate(IReadOnlyIndividualLayout<IReadOnlyCellTemplate> layout)
+        {
+            foreach (var hex in layout)
+            {
+                var cell = hex.Data;
+                if (cell == null)
+                    continue;
+
+                if (!byType.TryGetValue(cell.CellType, out var group))
+                {
+                    var slot = byType.Count;
+                    if (slot == reusableLists.Count)
+                        reusableLists.Add(new List<IReadOnlyCellTemplate>());
+
+                    group = reusableLists[slot];
+                    byType.Add(cell.CellType, group);
+                }
+
+                group.Add(cell);
+            }
+        }
+
+        public List<IReadOnlyCellTemplate>? GetCells(IReadOnlyCellTypeDefinition cellType)
+        {
+            return byType.GetValueOrDefault(cellType);
+        }
+
+        public void Dispose()
+        {
+            for (var i = 0; i < byType.Count; ++i)
+                reusableLists[i].Clear();
+
+            byType.Clear();
+            available ??= this;
+        }
+    }
 }
