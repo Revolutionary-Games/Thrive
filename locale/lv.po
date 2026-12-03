@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 03:44+0300\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: 2026-02-18 15:13+0000\n"
 "Last-Translator: Deleted User <noreply+90@weblate.org>\n"
 "Language-Team: Latvian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/lv/>\n"
@@ -757,6 +757,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Nevar absorbēt"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -1283,25 +1286,6 @@ msgstr "Savienojumu mākonis"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Savienojumu mākonis"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_NONE"
-msgstr "Savienojumu mākonis"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr "Savienojumu mākonis"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr "Savienojumu mākonis"
-
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr "Apskatiet detalizētu informāciju aiz pareģošanas"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -4728,6 +4712,23 @@ msgstr ""
 "\n"
 "Citoplazma: uzglabā savienojumus un veic glikolīzi (ražo ATP nelielos daudzumos)"
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Prokariotu struktūras\n"
+"\n"
+"Metabolosomas: ražo ATP no glikozes\n"
+"\n"
+"Hemosintezējošas olbaltumvielas: No sērūdeņraža saražo uz pusi mazāk glikozes nekā hemoplasts, bet arī veic glikolīzi, aizņem 1 daļu\n"
+"\n"
+"Tilakoīdi: ražo 3 reizes mazāk glikozes nekā parasts hloroplasts, bet arī veic glikolīzi un aizņem 1 daļu\n"
+"\n"
+"Rusticianīns : pārvērš dzelzi ATP\n"
+"\n"
+"Nitrogenāze: no atmosfēras slāpekli un ATP ražo amonjaku\n"
+"\n"
+"Citoplazma: uzglabā savienojumus un veic glikolīzi (ražo ATP nelielos daudzumos)"
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4931,6 +4932,9 @@ msgstr "populācija:"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4938,6 +4942,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4949,14 +4956,32 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
 msgid "MOD_DESCRIPTION"
 msgstr "Modifikācijas Apraksts:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Modifikācijas Garais Apraksts:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr ""
@@ -4970,13 +4995,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4997,16 +5037,31 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Modifikācijas Nosaukums:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -5017,6 +5072,9 @@ msgstr ""
 
 msgid "MOD_VERSION"
 msgstr "Modifikācijas Versija:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr ""
@@ -5409,6 +5467,9 @@ msgid "NOVEMBER"
 msgstr "Novembris"
 
 msgid "NO_AI"
+msgstr ""
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
 msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
@@ -6654,6 +6715,14 @@ msgstr "Saistviela"
 
 msgid "SCALING_ON_INVERSE"
 msgstr ""
+
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Uzņemt ekrānuzņēmumu"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Saglabāšana neizdevās"
 
 #, fuzzy
 msgid "SCREEN_EFFECT"
@@ -8173,6 +8242,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"Jūs esat iegājuši atsaistīšanas režīmā. Šajā režīmā jūs varat uzklikšķināt uz kolonijas locekļiem, lai tos atsaistītu.\n"
+"\n"
+"Lai pamestu koloniju vispārīgi, jūs varat uzklikšķināt uz savas šūnas vai uzspiest atsaistīt visu pogu."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "Jūs esat iegājuši atsaistīšanas režīmā. Šajā režīmā jūs varat uzklikšķināt uz kolonijas locekļiem, lai tos atsaistītu.\n"
 "\n"

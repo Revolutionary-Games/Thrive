@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 03:44+0300\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: 2026-11-18 16:11+0000\n"
 "Last-Translator: SylvaGX <tomascsilvapro@gmail.com>\n"
 "Language-Team: Portuguese (Portugal) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/pt_PT/>\n"
@@ -707,6 +707,9 @@ msgstr "Não é possível reduzir a potência cerebral para voltar atrás"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Não é possível gravar"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Não foi possível carregar as informações do mod {0}"
 
@@ -1217,25 +1220,6 @@ msgstr "Alto"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Baixo"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_NONE"
-msgstr "Baixo"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr "Baixo"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr "Baixo"
-
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr "Muito baixo"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Muito alto"
@@ -4457,6 +4441,15 @@ msgstr ""
 "Segue a linha da tua célula até a glicose."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Acumula glicose (nuvens brancas) movendo-te na direção delas.\n"
+"\n"
+"A tua célula precisa de glicose para produzir energia e sobreviver.\n"
+"\n"
+"Segue a linha da tua célula até a glicose."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Acumula glicose (nuvens brancas) movendo-te na direção delas.\n"
@@ -4677,6 +4670,9 @@ msgstr "{0}: falha ao chamar o método de descarregamento do assembly do mod"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: classe do mod especificada \"{1}\" não encontrada no assembly do mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: falha ao chamar o método de inicialização do assembly do mod"
 
@@ -4685,6 +4681,9 @@ msgstr "{0}: a chamada do método de inicialização do assembly do mod falhou c
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: o carregamento do assembly falhou com uma exceção: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: falha ao chamar o método de descarregamento do assembly do mod"
@@ -4695,14 +4694,32 @@ msgstr "{0}: a chamada do método de descarregamento do assembly do mod falhou c
 msgid "MOD_AUTHOR"
 msgstr "Autor:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Falha na Criação do Mod"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Descrição do Mod:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Descrição longa do mod:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4718,14 +4735,29 @@ msgstr "{0}: não tem recursos carregáveis"
 msgid "MOD_ICON_FILE"
 msgstr "Ícone do Ficheiro:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL da Informação do Mod:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nome Interno (da Pasta):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licença do Mod:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Erro ao carregar Mods"
@@ -4745,17 +4777,32 @@ msgstr "Um ou mais mods requerem a reinicialização do jogo para carregar ou de
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Versão Máxima Suportada do Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Versão Mínima Necessária do Thrive:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nome do Mod:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Ficheiro .pck do Mod:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Versão Recomendada do Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod a Carregar:"
@@ -4765,6 +4812,9 @@ msgstr "Carregador de Mods"
 
 msgid "MOD_VERSION"
 msgstr "Versão do Mod:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5166,6 +5216,9 @@ msgstr "Novembro"
 
 msgid "NO_AI"
 msgstr "Sem IA"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Sem Dados a Mostrar"
@@ -6388,6 +6441,14 @@ msgstr "Escalado"
 
 msgid "SCALING_ON_INVERSE"
 msgstr "Escalado Inversamente"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Capturar ecrã"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Falha ao guardar"
 
 msgid "SCREEN_EFFECT"
 msgstr "Efeito de ecrã"
@@ -7888,6 +7949,13 @@ msgstr ""
 "A tua célula tem uma capacidade limitada para os objetos que podem ser engolidos de uma só vez. Este limite baseia-se no tamanho; as células mais pequenas têm menos capacidade.\n"
 "\n"
 "Quando está cheia, uma célula não pode engolir mais objetos. Para continuar a engolir, espera até que um ou mais objetos ingeridos estejam completamente digeridos."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Entraste no modo de desvinculação. Neste modo podes clicar num membro da colónia para o desvincular.\n"
+"\n"
+"Para abandonar a colónia totalmente podes clicar na tua própria célula ou pressionar o botão Desvincular tudo."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"

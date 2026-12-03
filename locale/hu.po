@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 03:44+0300\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: 2026-08-22 04:42+0000\n"
 "Last-Translator: zynskeywolf <istvanszabo314@protonmail.com>\n"
 "Language-Team: Hungarian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/hu/>\n"
@@ -721,6 +721,9 @@ msgstr "Az agykapacitást nem lehet csökkenteni, hogy visszatérj korábbi fáz
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Mentés nem lehetséges"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Nem sikerült betölteni a(z) {0} mod adatait"
 
@@ -1238,25 +1241,6 @@ msgstr "Vegyület egyensúlyok"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Vegyületfelhők"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_NONE"
-msgstr "Vegyületfelhők"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr "Vegyületfelhők"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr "Vegyületfelhők"
-
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr "Összes megtartása"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -4680,6 +4664,13 @@ msgstr ""
 "Kövesd a vonalat, hogy találj egy kis glükózt."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Gyűjts glükózt úgy, hogy áthaladsz a fehér felhőkön.\n"
+"A sejtednek szüksége van glükózra, hogy energiát tudjon előállítani és túl tudjon így élni.\n"
+"Kövesd a vonalat, hogy találj egy kis glükózt."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Gyűjts glükózt úgy, hogy áthaladsz a fehér felhőkön.\n"
@@ -4903,6 +4894,9 @@ msgstr "Mod létrehozása sikertelen"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4910,6 +4904,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4921,14 +4918,32 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr "A mod készítője:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod létrehozása sikertelen"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod leírása:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod hosszú leírása:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4946,14 +4961,29 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr "Ikon fájl:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod Infó URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Mappa neve:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod licensze:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod betöltési hibák"
@@ -4974,17 +5004,32 @@ msgstr "Egy vagy több mod miatt a játék újraindítása szükséges, hogy meg
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximum támogatott Thrive verzió:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimum szükséges Thrive verzió:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod neve:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck fájl:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Ajánlott Thrive verzió:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Feltöltendő mod:"
@@ -4994,6 +5039,9 @@ msgstr "Mod feltöltő"
 
 msgid "MOD_VERSION"
 msgstr "Mod verzió:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5413,6 +5461,9 @@ msgstr "November"
 
 msgid "NO_AI"
 msgstr "Nincs MI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Nincs adat"
@@ -6653,6 +6704,14 @@ msgstr "Jelző szövet"
 
 msgid "SCALING_ON_INVERSE"
 msgstr ""
+
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Képernyőkép készítése"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Mentés sikertelen"
 
 #, fuzzy
 msgid "SCREEN_EFFECT"
@@ -8147,6 +8206,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"A sejted irányításához használd azokat a gombokat, amik a sejted közelében vannak (a képernyő közepén), plusz az egeret, hogy irányítsd a sejted irányát.\n"
+"\n"
+"Nyomd meg a képen látható gombokat egyesével egy pár másodpercig a folytatáshoz."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "A sejted irányításához használd azokat a gombokat, amik a sejted közelében vannak (a képernyő közepén), plusz az egeret, hogy irányítsd a sejted irányát.\n"
 "\n"

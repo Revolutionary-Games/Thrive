@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 03:44+0300\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: 2026-11-21 18:32+0000\n"
 "Last-Translator: punctdan <yunusemredilek@hotmail.com>\n"
 "Language-Team: Turkish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/tr/>\n"
@@ -707,6 +707,9 @@ msgstr "Zihin Gücünü Azaltarak Geriye Gitmek Mümkün Değil"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kayıt Yazılamadı"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "{0} için mod bilgisi yüklenemedi"
 
@@ -1216,25 +1219,6 @@ msgstr "Yüksek"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Düşük"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_NONE"
-msgstr "Düşük"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr "Düşük"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr "Düşük"
-
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr "Çok düşük"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Çok yüksek"
@@ -4286,6 +4270,13 @@ msgstr ""
 "\n"
 "Devam etmek için [b]\"Çok Hücreli Ol\"[/b] butonuna basın."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Bir mikrop hayatta kalmak için enerjiye ([thrive:compound type=\"atp\"]ATP[/thrive:compound]) ihtiyaç duyar. Türünüz için bu, [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] bulmak demektir.\n"
+"\n"
+"Yakınlardaki bir beyaz bulut şeklindeki [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] kaynağına doğru uzanan bu çizgiyi takip edin ve kaynağı emmek için onun üzerine doğru hareket edin."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Bir mikrop hayatta kalmak için enerjiye ([thrive:compound type=\"atp\"]ATP[/thrive:compound]) ihtiyaç duyar. Türünüz için bu, [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] bulmak demektir.\n"
@@ -4478,6 +4469,9 @@ msgstr "{0}: Assembly modu sınıfı örnekleme başarısız"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Assembly modunda belirtilen mod sınıfı \"{1}\" bulunamadı"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Assembly modu başlatma yöntem çağrısı başarısız"
 
@@ -4486,6 +4480,9 @@ msgstr "{0}: Assembly modu başlatma yöntem çağrısı başarısız, olağand�
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Assembly yükleme işlemi başarısız, olağandışı bir durum oluştu: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: Assembly modu kaldırma yöntem çağrısı başarısız"
@@ -4496,14 +4493,32 @@ msgstr "{0}: Assembly modu kaldırma yöntem çağrısı başarısız, olağand�
 msgid "MOD_AUTHOR"
 msgstr "Mod Sahibi:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod Oluşturma Başarısız"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod Açıklaması:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod Geniş Açıklaması:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: mod Harmony yüklemesi başarısız, olağandışı bir durum oluştu: {1}"
@@ -4517,14 +4532,29 @@ msgstr "{0}: yüklenebilir kaynak yok"
 msgid "MOD_ICON_FILE"
 msgstr "Simge Dosyası:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod Bilgi URL'si:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "İç (Klasör) Ad:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod Lisansı:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod Yükleme Hataları"
@@ -4544,17 +4574,32 @@ msgstr "Bir ya da daha fazla modun düzgün olarak yüklenmesi ya da kaldırılm
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Desteklenen Maksimum Thrive Sürümü:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Gerekli Minimum Thrive Sürümü:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod Adı:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Dosyası:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Önerilen Thrive Sürümü:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Yüklenecek Mod:"
@@ -4564,6 +4609,9 @@ msgstr "Modu Yükleyen"
 
 msgid "MOD_VERSION"
 msgstr "Mod Sürümü:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Otomatik"
@@ -4932,6 +4980,9 @@ msgstr "Kasım"
 
 msgid "NO_AI"
 msgstr "AI Yok"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Gösterilecek Veri Yok"
@@ -6060,6 +6111,14 @@ msgstr "Arttırılmış"
 
 msgid "SCALING_ON_INVERSE"
 msgstr "Tersine Arttırılmış"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Ekran görüntüsü al"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Kaydetme başarısız"
 
 msgid "SCREEN_EFFECT"
 msgstr "Ekran Efekti"
@@ -7428,6 +7487,15 @@ msgstr ""
 "\n"
 "Bir hücre dolduğunda, başka bir şey yutamaz. Yutmaya devam etmek için içeri alınmış bir ya da daha fazla nesnenin tamamen sindirilmesini bekleyin."
 
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Yutma modunda, nesnelerin üzerlerine gelerek onları yutun. Yutma moduna geçmek için [thrive:input]g_toggle_engulf[/thrive:input] tuşuna basın.\n"
+"\n"
+"Nesne tamamen içeri alındığında yutmayı durdurun.\n"
+"\n"
+"Bu çizgi, yutmak için [i]yeterince büyük olduğunuz[/i] bir nesneye işaret eder. Ancak, o nesneyi gerçekten [i]yakalayamayabilirsiniz[/i]."
+
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
 "Yutma modunda, nesnelerin üzerlerine gelerek onları yutun. Yutma moduna geçmek için [thrive:input]g_toggle_engulf[/thrive:input] tuşuna basın.\n"
@@ -8294,7 +8362,7 @@ msgid "WIKI_CHEMOSYNTHESIZING_PROTEINS_UPGRADES"
 msgstr "Yükseltme yok."
 
 msgid "WIKI_CHLOROPLAST_EFFECTS"
-msgstr "[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] %8 arttırır ve [thrive:compound type=\"oxygen\"]Oksijen[/thrive:compound] [b]Direncini[/b] %3.5 arttırır."
+msgstr "[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] %25 arttırır ve [thrive:compound type=\"oxygen\"]Oksijen[/thrive:compound] [b]Direncini[/b] %3.5 arttırır."
 
 msgid "WIKI_CHLOROPLAST_INTRO"
 msgstr ""
@@ -8568,7 +8636,10 @@ msgid "WIKI_CREATURE_EDITOR_COMMA_TECH_EDITOR"
 msgstr "Canlı Editörü, Teknoloji Editörü"
 
 msgid "WIKI_CYTOPLASM_EFFECTS"
-msgstr "Herhangi bir organel, ek bir mutasyon puanına mal olmadan [b]Sitoplazmanın[/b] yerine geçebilir (organelin kendi maliyeti buna dahil değildir)."
+msgstr ""
+"[thrive:compound type=\"sunlight\"]Güneş ışığını[/thrive:compound] %2.5 arttırır.\n"
+"\n"
+"Herhangi bir organel, ek bir mutasyon puanına mal olmadan [b]Sitoplazmanın[/b] yerine geçebilir (organelin kendi maliyeti buna dahil değildir)."
 
 msgid "WIKI_CYTOPLASM_INTRO"
 msgstr ""
@@ -9216,7 +9287,7 @@ msgstr ""
 "Aşağıdaki sayfalar, birçok mekaniği açıklamaktadır. Oyunla ilgili ipuçları ve yardım için bu sayfalarda rahatça gezinebilirsiniz."
 
 msgid "WIKI_MELANOSOME_EFFECTS"
-msgstr "[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] %2 arttırır."
+msgstr "[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] %35 arttırır."
 
 msgid "WIKI_MELANOSOME_INTRO"
 msgstr "[b]Melanozomlar[/b], [b]Radyosentez[/b] yapan [color=#3796e1][url=thriveopedia:OrganellesRoot]organellerdir[/url][/color]. Bu işlem, radyasyondaki enerjiyi melaninleri kullanıp emerek alır."
@@ -10037,7 +10108,7 @@ msgstr ""
 "\n"
 "[b]Balçık Fışkırtıcıları[/b] olmayan ve ortaya çıkan [thrive:compound type=\"mucilage\"]Müsilajın[/thrive:compound] olduğu alana giren herhangi bir hücre yavaşlar.\n"
 "\n"
-"[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] %1 arttırır."
+"[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] %6 arttırır."
 
 msgid "WIKI_SLIME_JET_INTRO"
 msgstr ""
@@ -10274,7 +10345,7 @@ msgid "WIKI_THE_PATCH_MAP_THE_PATCH_MAP"
 msgstr "[b]Arazi Haritası[/b] gezegeninizin bir gösterimidir. Bu harita, [b]Arazilerden[/b] ve [b]Bölgelerden[/b] oluşur (aşağıda açıklanmaktadır). Her bölge, birçok bağlantılı (ya da komşu) araziyi kapsar ve diğer bölgelere bağlıdır."
 
 msgid "WIKI_THYLAKOIDS_EFFECTS"
-msgstr "[thrive:compound type=\"sunlight\"]Güneş Işığını[/thrive:compound] %3 arttırır ve [thrive:compound type=\"oxygen\"]Oksijeni[/thrive:compound] %1.5 arttırır."
+msgstr "[thrive:compound type=\"sunlight\"]Güneş Işığını[/thrive:compound] %5 arttırır ve [thrive:compound type=\"oxygen\"]Oksijeni[/thrive:compound] %1.5 arttırır."
 
 msgid "WIKI_THYLAKOIDS_INTRO"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 03:44+0300\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: 2026-11-20 16:04+0000\n"
 "Last-Translator: ILIA RIABOV <ilyarya131@gmail.com>\n"
 "Language-Team: Russian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ru/>\n"
@@ -708,6 +708,9 @@ msgstr "Невозможно снизить развитость мозга дл
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Сохранение не удаётся записать"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Не удается загрузить информацию о моде {0}"
 
@@ -1224,25 +1227,6 @@ msgstr "Высокий"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Низкий"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_NONE"
-msgstr "Низкий"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr "Низкий"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr "Низкий"
-
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr "Очень низкий"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Очень высокий"
@@ -4307,6 +4291,13 @@ msgstr ""
 "\n"
 "Чтобы продолжить, нажмите на кнопку [b]\"Стать многоклеточным\"[/b]."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Для выживания, микробу необходима Энергия ([thrive:compound type=\"atp\"][/thrive:compound]). Для вашего вида единственный на данный момент способ произвести энергию -- Найти Сахар ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Следуйте по Линии, исходящей из Вашей клетки, к ближайшему белому облаку, в коем находится [thrive:compound type=\"glucose\"][/thrive:compound]. Для поглощения Вещества вам нужно зайти в Облако Вещества."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Для выживания, микробу необходима Энергия ([thrive:compound type=\"atp\"][/thrive:compound]). Для вашего вида единственный на данный момент способ произвести энергию -- Найти Сахар ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -4500,6 +4491,9 @@ msgstr "{0}: не удалось выполнить вызов метода вы
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: указанный класс \"{1}\" не найден в сборке мода"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: не удалось инициализировать сборку мода"
 
@@ -4508,6 +4502,9 @@ msgstr "{0}: не удалось выполнить вызов метода ин
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: не удалось загрузить сборку с исключением: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: не удалось выполнить вызов метода выгрузки сборки мода"
@@ -4518,14 +4515,32 @@ msgstr "{0}: не удалось выполнить вызов метода вы
 msgid "MOD_AUTHOR"
 msgstr "Автор мода:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Не удалось создать мод"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Описание мода:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Полное описание мода:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: загрузка мода через Harmony провалилась с исключением: {1}"
@@ -4539,14 +4554,29 @@ msgstr "{0}: не имеет загружаемых ресурсов"
 msgid "MOD_ICON_FILE"
 msgstr "Иконка файла:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL-адрес информации о моде:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Внутреннее имя (Папки):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Лицензия мода:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Ошибки при загрузке модов"
@@ -4566,17 +4596,32 @@ msgstr "Для правильной загрузки или выгрузки о�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Максимально поддерживаемая версия Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Минимальная требуемая версия Thrive:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Имя мода:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Файл мода .pck:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Рекомендованная версия Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Мод для загрузки:"
@@ -4586,6 +4631,9 @@ msgstr "Загрузчик модов"
 
 msgid "MOD_VERSION"
 msgstr "Версия мода:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Авто"
@@ -4954,6 +5002,9 @@ msgstr "Ноябрь"
 
 msgid "NO_AI"
 msgstr "Выключить ИИ"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Нет данных для отображения"
@@ -6092,6 +6143,14 @@ msgstr "Увеличивать"
 
 msgid "SCALING_ON_INVERSE"
 msgstr "Уменьшать"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Сделать снимок экрана"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Сохранение не удалось"
 
 msgid "SCREEN_EFFECT"
 msgstr "Эффекты экрана"
@@ -7493,6 +7552,15 @@ msgstr ""
 "\n"
 "Полная клетка не может поглотить что-либо ещё. Чтобы продолжить поглощать, подождите пока что-то из уже поглощённого будет полностью переварено."
 
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Захватывайте объекты, перемещаясь над ними в режиме захвата. Переключать режим захвата можно нажатием [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Прекратите поглощение, как только объект будет втянут внутрь.\n"
+"\n"
+"Линия указывает на что-то, чего вы [i]достаточно больше[/i], чтобы поглотить, но, возможно, у вас не получится [i]поймать[/i] его."
+
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
 "Захватывайте объекты, перемещаясь над ними в режиме захвата. Переключать режим захвата можно нажатием [thrive:input]g_toggle_engulf[/thrive:input].\n"
@@ -8362,6 +8430,7 @@ msgstr ""
 msgid "WIKI_CHEMOSYNTHESIZING_PROTEINS_UPGRADES"
 msgstr "Нет улучшений."
 
+#, fuzzy
 msgid "WIKI_CHLOROPLAST_EFFECTS"
 msgstr "Увеличивает [thrive:compound type=\"sunlight\"][/thrive:compound] [b]Сопротивление[/b] на 8% и увеличивает [thrive:compound type=\"oxygen\"][/thrive:compound] [b]Сопротивление[/b] на 3.5%."
 
@@ -8633,6 +8702,7 @@ msgstr ""
 msgid "WIKI_CREATURE_EDITOR_COMMA_TECH_EDITOR"
 msgstr "Редактор существ, Редактор Технологий"
 
+#, fuzzy
 msgid "WIKI_CYTOPLASM_EFFECTS"
 msgstr "Любая органелла может заменить [b]цитоплазму[/b] без затраты дополнительных очков мутаций (Исключение - цена самой органеллы)."
 
@@ -9284,6 +9354,7 @@ msgstr ""
 "\n"
 "На следующих страницах описаны различные игровые механики. Не стесняйтесь просматривать страницы, чтобы получить советы и помощь в игре."
 
+#, fuzzy
 msgid "WIKI_MELANOSOME_EFFECTS"
 msgstr "Увеличивает [thrive:compound type=\"sunlight\"][/thrive:compound] [b] Сопротивление[/b] на 2%."
 
@@ -10092,6 +10163,7 @@ msgstr ""
 msgid "WIKI_SIGNALING_AGENT_UPGRADES"
 msgstr "Нет улучшений."
 
+#, fuzzy
 msgid "WIKI_SLIME_JET_EFFECTS"
 msgstr ""
 "Позволяет клетке избавляться от [thrive:compound type=\"mucilage\"][/thrive:compound] чтобы продвинуться вперёд. Выбрасывание[thrive:compound type=\"mucilage\"][/thrive:compound] обеспечивает высокую скорость на короткое время. Всплеск может длиться дольше в зависимости от количества доступной [thrive:compound type=\"mucilage\"][/thrive:compound].\n"
@@ -10332,6 +10404,7 @@ msgstr ""
 msgid "WIKI_THE_PATCH_MAP_THE_PATCH_MAP"
 msgstr "[b]Карта Биомов[/b] - представление вашей планеты. Она состоит из [b]Биомов[/b] и [b]Регионов[/b] (Пояснение ниже). Каждый регион содержит несколько связанных (и прилежащих) биомов и соединения с другими регионами."
 
+#, fuzzy
 msgid "WIKI_THYLAKOIDS_EFFECTS"
 msgstr "Увеличивает [thrive:compound type=\"sunlight\"][/thrive:compound] на 3% и увеличивает [thrive:compound type=\"oxygen\"][/thrive:compound] на 1.5%."
 

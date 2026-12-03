@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 03:44+0300\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: 2026-11-20 13:38+0000\n"
 "Last-Translator: Søren Hansen <pjuske4life@gmail.com>\n"
 "Language-Team: Danish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/da/>\n"
@@ -711,6 +711,9 @@ msgstr "Kan ikke gå tilbage til et tidligere stadie ved at reducere hjernekraft
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan ikke skrive til lagring"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan ikke hente info omkring mod for {0}"
 
@@ -1228,25 +1231,6 @@ msgstr "Høj"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Lav"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_NONE"
-msgstr "Lav"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr "Lav"
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr "Lav"
-
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
-
-#, fuzzy
-msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr "Meget lav"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Meget høj"
@@ -4347,6 +4331,13 @@ msgstr ""
 "\n"
 "For at fortsætte, tryk på [b]\"Bliv flercellet\"[/b] knappen."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"For at overleve har en mikrobe brug for energi ([thrive:compound type=\"atp\"][/thrive:compound]). For din art betyder det at finde sukker ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Følg linjen fra din celle til den nærliggende hvide sky [thrive:compound type=\"glucose\"][/thrive:compound] og bevæge dig over skyen for at absorbere det."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "For at overleve har en mikrobe brug for energi ([thrive:compound type=\"atp\"][/thrive:compound]). For din art betyder det at finde sukker ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -4541,6 +4532,9 @@ msgstr "{0}: mod's assembly klasse fejlede instansiering"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: specificeret mod klasse \"{1}\" ikke fundet i mod's assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: mod'ens assembly initialisering metode kald fejlede"
 
@@ -4549,6 +4543,9 @@ msgstr "{0}: mod'ens assembly initialisering metode kald fejlede med en undtagel
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: assembly fejlede med en undtagelse {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: mod'ens assembly unload metode kald fejlede"
@@ -4559,14 +4556,32 @@ msgstr "{0}: mod'ens assembly unload metode kald fejlede med en undtagelse: {1}"
 msgid "MOD_AUTHOR"
 msgstr "Mod skaber:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod skabelse fejlede"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod beskrivelse:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod lang beskrivelse:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} mod'ens Harmony indhentning fejlede med en undtagelse: {1}"
@@ -4580,14 +4595,29 @@ msgstr "{0}: har ingen hentbare ressourcer"
 msgid "MOD_ICON_FILE"
 msgstr "Ikon fil:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Internt (mappe) navn:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod licens:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod indhentnings fejl"
@@ -4607,17 +4637,32 @@ msgstr "En eller flee mods kræver at spillet genstartes for at hente eller unlo
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximal understøttet Thrive version:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimum understøttet Trive version:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod navn:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck fil:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Anbefalet Thrive version:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod til upload:"
@@ -4627,6 +4672,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod version:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Auto"
@@ -5014,6 +5062,9 @@ msgstr "November"
 
 msgid "NO_AI"
 msgstr "Ingen AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Ingen data vises"
@@ -6173,6 +6224,14 @@ msgstr "Skaleret"
 
 msgid "SCALING_ON_INVERSE"
 msgstr "Inverst skaleret"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Tag et skærmbillede"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Lagring fejlede"
 
 msgid "SCREEN_EFFECT"
 msgstr "Skærmeffekt"
@@ -7587,6 +7646,15 @@ msgstr ""
 "Din celle har en begrænset kapacitet for hvor mange objekter der kan opsluges på en gang, Denne grænse er baseret på størrelse; mindre celler har en lavere kapacitet. \n"
 "\n"
 "Når den er fuld kan en celle ikke opsluge flere ting. For at fortsætte med at opsluge må du vente til en eller flere indtagede objekter er fuldt fordøjet."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Opslug genstande ved at bevæge dig over dem mens opslugtilstand er aktiveret. Slå opslugtilstand til/fra ved at trykke på [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Stop med at opsluge når genstanden bliver hevet ind.\n"
+"\n"
+"Linjen peger på noget du er [i]stor nok[/i] til at opsluge, men du er muligvis ikke i stand til rent faktisk at [i]fange[/i] den."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
