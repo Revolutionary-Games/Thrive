@@ -10,6 +10,21 @@ using Tutorial;
 /// </summary>
 public partial class MicrobeTutorialGUI : Control, ITutorialGUI
 {
+    // Needed for translation extraction.
+    // ReSharper disable ArrangeObjectCreationWhenTypeEvident
+    private static readonly LocalizedString GlucoseCollectingText = new LocalizedString("MICROBE_STAGE_COLLECT_TEXT");
+
+    private static readonly LocalizedString GlucoseSearchText =
+        new LocalizedString("MICROBE_STAGE_COLLECT_SEARCH_TEXT");
+
+    private static readonly LocalizedString EngulfmentText =
+        new LocalizedString("TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT");
+
+    private static readonly LocalizedString EngulfmentSearchText =
+        new LocalizedString("TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT");
+
+    // ReSharper restore ArrangeObjectCreationWhenTypeEvident
+
 #pragma warning disable CA2213
     [Export]
     private TutorialDialog microbeWelcomeMessage = null!;
@@ -39,7 +54,7 @@ public partial class MicrobeTutorialGUI : Control, ITutorialGUI
     private CustomWindow microbeMovementPopup = null!;
 
     [Export]
-    private CustomWindow glucoseTutorial = null!;
+    private TutorialDialog glucoseTutorial = null!;
 
     [Export]
     private CustomWindow stayingAlive = null!;
@@ -57,7 +72,7 @@ public partial class MicrobeTutorialGUI : Control, ITutorialGUI
     private CustomWindow checkTheHelpMenu = null!;
 
     [Export]
-    private CustomWindow engulfmentExplanation = null!;
+    private TutorialDialog engulfmentExplanation = null!;
 
     [Export]
     private CustomWindow engulfedExplanation = null!;
@@ -165,25 +180,6 @@ public partial class MicrobeTutorialGUI : Control, ITutorialGUI
             else
             {
                 microbeMovementPopup.Hide();
-            }
-        }
-    }
-
-    public bool GlucoseTutorialVisible
-    {
-        get => glucoseTutorial.Visible;
-        set
-        {
-            if (value == glucoseTutorial.Visible)
-                return;
-
-            if (value)
-            {
-                glucoseTutorial.Show();
-            }
-            else
-            {
-                glucoseTutorial.Hide();
             }
         }
     }
@@ -357,18 +353,6 @@ public partial class MicrobeTutorialGUI : Control, ITutorialGUI
         }
     }
 
-    public bool EngulfmentExplanationVisible
-    {
-        get => engulfmentExplanation.Visible;
-        set
-        {
-            if (value == engulfmentExplanation.Visible)
-                return;
-
-            engulfmentExplanation.Visible = value;
-        }
-    }
-
     public bool EngulfedExplanationVisible
     {
         get => engulfedExplanation.Visible;
@@ -534,6 +518,18 @@ public partial class MicrobeTutorialGUI : Control, ITutorialGUI
         TutorialHelper.ProcessTutorialGUI(this, (float)delta);
     }
 
+    public void UpdateGlucoseTutorial(bool visible, bool hasTarget)
+    {
+        var description = hasTarget ? GlucoseCollectingText : GlucoseSearchText;
+        UpdateTargetTutorial(glucoseTutorial, visible, description);
+    }
+
+    public void UpdateEngulfmentTutorial(bool visible, bool hasTarget)
+    {
+        var description = hasTarget ? EngulfmentText : EngulfmentSearchText;
+        UpdateTargetTutorial(engulfmentExplanation, visible, description);
+    }
+
     public void OnClickedCloseAll()
     {
         TutorialHelper.HandleCloseAllForGUI(this);
@@ -572,6 +568,15 @@ public partial class MicrobeTutorialGUI : Control, ITutorialGUI
             _ => throw new ArgumentOutOfRangeException(nameof(gameLifeOrigin), gameLifeOrigin,
                 "Unhandled life origin for tutorial message"),
         };
+    }
+
+    private static void UpdateTargetTutorial(TutorialDialog tutorial, bool visible, LocalizedString description)
+    {
+        if (visible && tutorial.Description != description.TranslationKey)
+            tutorial.Description = description.TranslationKey;
+
+        if (tutorial.Visible != visible)
+            tutorial.Visible = visible;
     }
 
     private void CheckHelpMenuPressed()

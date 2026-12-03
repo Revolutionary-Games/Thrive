@@ -50,7 +50,7 @@ public partial class PlayerMacroscopicInput : NodeWithInput
         return false;
     }
 
-    [RunOnKeyUp("g_free_cursor")]
+    [RunOnKeyUp("g_free_cursor", RunWhilePaused = true)]
     public void StopShowingCursor()
     {
         mouseUnCapturePressed = false;

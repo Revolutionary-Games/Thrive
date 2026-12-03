@@ -131,8 +131,4 @@ public class StageResourcesList : IRegistryType
             // TODO: textures (need to again load through another list to ensure equal instances for preloading)
         }
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

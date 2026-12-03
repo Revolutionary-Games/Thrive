@@ -10,7 +10,7 @@
   <!-- Ignore projects using their own build files -->
   <PropertyGroup>
     <DefaultItemExcludes>
-      $(DefaultItemExcludes);Arch\**\*;Arch.Extended\**\*
+      $(DefaultItemExcludes);Arch\**\*;Arch.Extended\**\*;GodotPckTool\**\*
     </DefaultItemExcludes>
   </PropertyGroup>
 

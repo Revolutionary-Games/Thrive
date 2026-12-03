@@ -99,13 +99,13 @@ public partial class DebugOverlays : Control
         }
     }
 
-    [RunOnKeyDown("toggle_metrics", OnlyUnhandled = false)]
+    [RunOnKeyDown("toggle_metrics", OnlyUnhandled = false, RunWhilePaused = true)]
     public void OnPerformanceMetricsToggled()
     {
         performanceMetricsCheckBox.ButtonPressed = !performanceMetricsCheckBox.ButtonPressed;
     }
 
-    [RunOnKeyDown("toggle_debug_panel", OnlyUnhandled = false)]
+    [RunOnKeyDown("toggle_debug_panel", OnlyUnhandled = false, RunWhilePaused = true)]
     public void OnDebugPanelToggled()
     {
         if (!debugPanelDialog.Visible)
@@ -118,13 +118,13 @@ public partial class DebugOverlays : Control
         }
     }
 
-    [RunOnKeyDown("toggle_debug_console", OnlyUnhandled = false)]
+    [RunOnKeyDown("toggle_debug_console", OnlyUnhandled = false, RunWhilePaused = true)]
     public void OnDebugConsoleToggled()
     {
         debugConsole.IsConsoleOpen = !debugConsole.IsConsoleOpen;
     }
 
-    [RunOnKeyDown("toggle_FPS", OnlyUnhandled = false)]
+    [RunOnKeyDown("toggle_FPS", OnlyUnhandled = false, RunWhilePaused = true)]
     public void OnFpsToggled()
     {
         fpsCheckBox.ButtonPressed = !fpsCheckBox.ButtonPressed;

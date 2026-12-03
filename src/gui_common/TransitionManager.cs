@@ -96,7 +96,7 @@ public partial class TransitionManager : ControlWithInput
         return cutscene;
     }
 
-    [RunOnKeyDown("ui_cancel", OnlyUnhandled = false)]
+    [RunOnKeyDown("ui_cancel", OnlyUnhandled = false, RunWhilePaused = true)]
     public bool CancelTransitionPressed()
     {
         if (!HasQueuedTransitions)

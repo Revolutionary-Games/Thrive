@@ -86,7 +86,7 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
             "Saving for this late stage is not implemented, remove this exception once added");
     }
 
-    [RunOnKeyDown("g_pause")]
+    [RunOnKeyDown("g_pause", RunWhilePaused = true)]
     public void PauseKeyPressed()
     {
         // Check nothing else has keyboard focus and pause the game

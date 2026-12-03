@@ -46,7 +46,7 @@ public class GlucoseCollecting : TutorialPhase
 
     public override void ApplyGUIState(MicrobeTutorialGUI gui)
     {
-        gui.GlucoseTutorialVisible = ShownCurrently;
+        gui.UpdateGlucoseTutorial(ShownCurrently, glucosePosition.HasValue);
     }
 
     public override void Hide()

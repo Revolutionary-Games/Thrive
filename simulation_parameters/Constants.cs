@@ -307,12 +307,6 @@ public static class Constants
     public const int BASE_MOVEMENT_EXTRA_HEX_END = 40;
 
     /// <summary>
-    ///   This is used to make mass estimates for Microbe(/CellBodyPlan)InternalCalculations (used for auto-evo)
-    ///   closer to the numbers for generated "shape masses" (used for the editors)
-    /// </summary>
-    public const float MASS_ESTIMATE_MULTIPLIER = 1.4f;
-
-    /// <summary>
     ///   This is used to slightly debuff colony movement
     /// </summary>
     public const float CELL_COLONY_MOVEMENT_FORCE_MULTIPLIER = 0.98f;
@@ -1970,6 +1964,14 @@ public static class Constants
     public const int MAX_PATH_LENGTH = 1024;
 
     public const string SCREENSHOT_FOLDER = "user://screenshots";
+
+    /// <summary>
+    ///   How long to wait after the latest screenshot before showing the screenshot saved notification. This delay
+    ///   exists so that the notification text doesn't end up in screenshots taken in quick succession.
+    /// </summary>
+    public const float SCREENSHOT_NOTIFICATION_DELAY = 0.3f;
+
+    public const float SCREENSHOT_NOTIFICATION_VISIBLE_TIME = 1.2f;
 
     public const string LOGS_FOLDER = "user://" + ThriveLauncherSharedConstants.LOGS_FOLDER_NAME;
 

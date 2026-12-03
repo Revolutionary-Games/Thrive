@@ -10,5 +10,5 @@ public interface IConstructable : IAcceptsResourceDeposit, IProgressReportableAc
 
     public bool HasRequiredResourcesToConstruct { get; }
 
-    // TODO: default implementation of DepositActionAllowed once we use dotnet runtime to disallow when completed
+    bool IAcceptsResourceDeposit.DepositActionAllowed => !Completed && !HasRequiredResourcesToConstruct;
 }
