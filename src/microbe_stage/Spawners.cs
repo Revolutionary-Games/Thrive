@@ -980,7 +980,7 @@ public static class SpawnHelpers
             var workData1 = new List<Hex>();
             var workData2 = new List<Hex>();
 
-            container.CreateOrganelleLayout(usedCellDefinition, workData1, workData2);
+            container.CreateOrganelleLayout(usedCellDefinition, totalSpecializationBonus, workData1, workData2);
             container.RecalculateOrganelleBioProcesses(ref bioProcesses);
 
             organelleCount = container.Organelles!.Count;
