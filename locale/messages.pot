@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-02 13:06+0200\n"
+"POT-Creation-Date: 2026-12-02 15:25+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -351,11 +351,11 @@ msgstr ""
 msgid "ASCENSION_STAGE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:286
+#: ../src/modding/ModManager.cs:294
 msgid "ASSEMBLY_CLASS_REQUIRED"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:297
+#: ../src/modding/ModManager.cs:305
 msgid "ASSEMBLY_REQUIRED_WITH_MOD_CLASS"
 msgstr ""
 
@@ -975,7 +975,7 @@ msgstr ""
 msgid "CANT_LOAD_INCOMPATIBLE_MOD"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:224 ../src/modding/ModLoader.cs:370
+#: ../src/modding/ModLoader.cs:224 ../src/modding/ModLoader.cs:373
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -2649,7 +2649,7 @@ msgstr ""
 msgid "DISSOLVED_COMPOUND_FOOD_SOURCE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:965
+#: ../src/modding/ModManager.cs:973
 msgid "DOES_NOT_USE_FEATURE"
 msgstr ""
 
@@ -3065,11 +3065,11 @@ msgstr ""
 msgid "ERROR"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:901
+#: ../src/modding/ModManager.cs:909
 msgid "ERROR_CREATING_FOLDER"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:911
+#: ../src/modding/ModManager.cs:919
 msgid "ERROR_CREATING_INFO_FILE"
 msgstr ""
 
@@ -4614,7 +4614,7 @@ msgstr ""
 msgid "INVALID_DATA_TO_PLOT"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:260
+#: ../src/modding/ModManager.cs:268
 msgid "INVALID_ICON_PATH"
 msgstr ""
 
@@ -4635,7 +4635,7 @@ msgstr ""
 msgid "INVALID_URL_FORMAT"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:274
+#: ../src/modding/ModManager.cs:282
 msgid "INVALID_URL_SCHEME"
 msgstr ""
 
@@ -6130,11 +6130,11 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:504
+#: ../src/modding/ModLoader.cs:507
 msgid "MOD_ASSEMBLY_CLASS_CREATION_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:492
+#: ../src/modding/ModLoader.cs:495
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
@@ -6142,15 +6142,15 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:511
+#: ../src/modding/ModLoader.cs:514
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:530
+#: ../src/modding/ModLoader.cs:533
 msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:344
+#: ../src/modding/ModLoader.cs:347
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr ""
 
@@ -6158,11 +6158,11 @@ msgstr ""
 msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:383
+#: ../src/modding/ModLoader.cs:386
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:394
+#: ../src/modding/ModLoader.cs:397
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
@@ -6179,7 +6179,7 @@ msgstr ""
 msgid "MOD_CONTAINS_CODE_TITLE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:621
+#: ../src/modding/ModManager.cs:629
 msgid "MOD_CONTAINS_CODE_WARNING"
 msgstr ""
 
@@ -6204,15 +6204,19 @@ msgstr ""
 msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:525
+#: ../src/modding/ModLoader.cs:581
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
+
+#: ../src/modding/ModLoader.cs:528
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:389
+#: ../src/modding/ModLoader.cs:392
 msgid "MOD_HARMONY_UNLOAD_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:359
+#: ../src/modding/ModLoader.cs:362
 msgid "MOD_HAS_NO_LOADABLE_RESOURCES"
 msgstr ""
 
@@ -6937,7 +6941,7 @@ msgstr ""
 msgid "NO_SCREENSHOT_DIRECTORY"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:550
+#: ../src/modding/ModManager.cs:558
 msgid "NO_SELECTED_MOD"
 msgstr ""
 
@@ -7454,11 +7458,11 @@ msgstr ""
 msgid "PAUSE_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:551
+#: ../src/modding/ModLoader.cs:559
 msgid "PCK_LOAD_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:543
+#: ../src/modding/ModLoader.cs:548
 msgid "PCK_LOAD_FAILED_DOES_NOT_EXIST"
 msgstr ""
 
@@ -9577,11 +9581,11 @@ msgstr ""
 msgid "THE_WORLD_TITLE"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:847
+#: ../src/modding/ModManager.cs:855
 msgid "THIS_IS_LOCAL_MOD"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:846
+#: ../src/modding/ModManager.cs:854
 msgid "THIS_IS_WORKSHOP_MOD"
 msgstr ""
 
@@ -10533,7 +10537,7 @@ msgstr ""
 msgid "USED_RENDERER_NAME"
 msgstr ""
 
-#: ../src/modding/ModManager.cs:964
+#: ../src/modding/ModManager.cs:972
 msgid "USES_FEATURE"
 msgstr ""
 
