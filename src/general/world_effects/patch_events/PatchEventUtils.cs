@@ -16,7 +16,7 @@ public static class PatchEventUtils
     public static void ApplyChunksConfiguration(Patch patch, Biome templateBiome,
         Dictionary<Compound, string[]> chunkGroup, Dictionary<BiomeType, float>? densityMultipliers,
         Compound compound, XoShiRo256starstar random, bool addChunks, float minMultiplier = 1.0f,
-        float maxMultiplier = 1.0f)
+        float maxMultiplier = 1.0f, float compoundSettingsMultiplier = 1.0f)
     {
         if (!chunkGroup.TryGetValue(compound, out var chunkConfigurations))
             return;
@@ -27,6 +27,8 @@ public static class PatchEventUtils
             var multiplier = densityMultipliers?.TryGetValue(patch.BiomeType, out var baseMultiplier) ?? false ?
                 baseMultiplier * random.Next(0.8f, 1.2f) :
                 random.Next(minMultiplier, maxMultiplier);
+
+            multiplier *= compoundSettingsMultiplier;
 
             chunkConfiguration.Density *= multiplier;
             if (chunkConfiguration.Compounds != null && chunkConfiguration.Compounds.ContainsKey(Compound.Iron))

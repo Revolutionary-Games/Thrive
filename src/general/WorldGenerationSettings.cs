@@ -8,7 +8,7 @@ using Xoshiro.PRNG64;
 /// </summary>
 public class WorldGenerationSettings : IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 2;
+    public const ushort SERIALIZATION_VERSION = 3;
 
     public WorldGenerationSettings()
     {
@@ -165,20 +165,39 @@ public class WorldGenerationSettings : IArchivable
     /// </remarks>
     public enum CompoundLevel
     {
+        [Description("COMPOUND_LEVEL_NONE")]
+        None = 0,
+
         [Description("COMPOUND_LEVEL_VERY_LOW")]
-        VeryLow = 0,
+        VeryLow = 1,
 
         [Description("COMPOUND_LEVEL_LOW")]
-        Low = 1,
+        Low = 2,
 
         [Description("COMPOUND_LEVEL_AVERAGE")]
-        Average = 2,
+        Average = 3,
 
         [Description("COMPOUND_LEVEL_HIGH")]
-        High = 3,
+        High = 4,
 
         [Description("COMPOUND_LEVEL_VERY_HIGH")]
-        VeryHigh = 4,
+        VeryHigh = 5,
+    }
+
+    /// <summary>
+    ///   How much compound level options affect events' compound production. E.g. if a compound level option is set to
+    ///   zero, <see cref="CompoundOptionsEffectOnEvents.Full"/> would mean that events wouldn't produce this compound.
+    /// </summary>
+    public enum CompoundOptionsEffectOnEvents
+    {
+        [Description("COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE")]
+        None = 0,
+
+        [Description("COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM")]
+        Medium = 1,
+
+        [Description("COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL")]
+        Full = 2,
     }
 
     /// <summary>
@@ -249,6 +268,8 @@ public class WorldGenerationSettings : IArchivable
     public CompoundLevel PhosphatesLevel { get; set; } = CompoundLevel.Average;
 
     public CompoundLevel RadiationLevel { get; set; } = CompoundLevel.Average;
+
+    public CompoundOptionsEffectOnEvents CompoundLevelEffect { get; set; } = CompoundOptionsEffectOnEvents.Full;
 
     // The following are helper proxies to the values from the difficulty
     public float MPMultiplier => Difficulty.MPMultiplier;
@@ -346,6 +367,24 @@ public class WorldGenerationSettings : IArchivable
             instance.AlwaysResetEnvironment = reader.ReadBool();
         }
 
+        if (version < 3)
+        {
+            // Preserves old behaviour
+            instance.CompoundLevelEffect = CompoundOptionsEffectOnEvents.None;
+
+            // To compensate for the new NONE option
+            ++instance.HydrogenSulfideLevel;
+            ++instance.GlucoseLevel;
+            ++instance.IronLevel;
+            ++instance.AmmoniaLevel;
+            ++instance.PhosphatesLevel;
+            ++instance.RadiationLevel;
+        }
+        else
+        {
+            instance.CompoundLevelEffect = (CompoundOptionsEffectOnEvents)reader.ReadInt32();
+        }
+
         return instance;
     }
 
@@ -380,6 +419,8 @@ public class WorldGenerationSettings : IArchivable
         writer.Write(EasterEggs);
 
         writer.Write(AlwaysResetEnvironment);
+
+        writer.Write((int)CompoundLevelEffect);
     }
 
     /// <summary>
