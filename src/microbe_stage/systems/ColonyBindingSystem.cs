@@ -55,8 +55,8 @@ public partial class ColonyBindingSystem : BaseSystem<World, float>
     }
 
     [Query]
-    [All<WorldPosition, CellProperties, MicrobePhysicsExtraData, OrganelleContainer,
-        MicrobeSpeciesMember, CollisionManagement, SoundEffectPlayer, CompoundStorage>]
+    [All<CellProperties, MicrobePhysicsExtraData, OrganelleContainer, MicrobeSpeciesMember, CollisionManagement,
+        SoundEffectPlayer, CompoundStorage>]
     [None<AttachedToEntity>]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void Update([Data] in float delta, ref MicrobeControl control, ref Health health,
@@ -70,10 +70,6 @@ public partial class ColonyBindingSystem : BaseSystem<World, float>
         {
             // Just stop movement while doing unbinding (other systems and microbe input handle the rest)
             control.MovementDirection = Vector3.Zero;
-
-            ref var position = ref entity.Get<WorldPosition>();
-
-            control.LookAtPoint = position.Position + position.Rotation * Vector3.Forward;
         }
         else if (control.State == MicrobeState.Binding)
         {

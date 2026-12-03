@@ -18,7 +18,7 @@ using Xoshiro.PRNG64;
 /// </remarks>
 public class GameWorld : IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 3;
+    public const ushort SERIALIZATION_VERSION = 4;
 
     /// <summary>
     ///   Stores some instances to be used between many different auto-evo runs
@@ -46,6 +46,8 @@ public class GameWorld : IArchivable
     private Dictionary<uint, Species> worldSpecies = new();
 
     private Dictionary<double, List<GameEventDescription>> eventsLog = new();
+
+    private Dictionary<Compound, float> eventCompoundModifiers = new();
 
     /// <summary>
     ///   This world's auto-evo run
@@ -104,6 +106,14 @@ public class GameWorld : IArchivable
             // Register glucose reduction
             TimedEffects.RegisterEffect("reduce_glucose", new GlucoseReductionEffect(this));
         }
+
+        ApplyCompoundLevelToEvents(Compound.Hydrogensulfide, settings.HydrogenSulfideLevel,
+            settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Glucose, settings.GlucoseLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Iron, settings.IronLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Ammonia, settings.AmmoniaLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Phosphates, settings.PhosphatesLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Radiation, settings.RadiationLevel, settings.CompoundLevelEffect);
 
         LightCycle.ApplyWorldSettings(settings);
 
@@ -331,6 +341,11 @@ public class GameWorld : IArchivable
                 false);
         }
 
+        if (version >= 4)
+        {
+            instance.eventCompoundModifiers = reader.ReadObject<Dictionary<Compound, float>>();
+        }
+
         return instance;
     }
 
@@ -355,6 +370,8 @@ public class GameWorld : IArchivable
         writer.Write(TotalPassedTime);
 
         writer.WriteObjectOrNull(CurrentExternalEffects);
+
+        writer.WriteObject(eventCompoundModifiers);
     }
 
     /// <summary>
@@ -1094,6 +1111,17 @@ public class GameWorld : IArchivable
         }
     }
 
+    /// <summary>
+    ///   Returns the modifier that should be applied to events' compound production
+    /// </summary>
+    public float GetEventCompoundProductionCoefficient(Compound compound)
+    {
+        if (eventCompoundModifiers.TryGetValue(compound, out var coefficient))
+            return coefficient;
+
+        return 1.0f;
+    }
+
     private void CreateRunIfMissing()
     {
         if (autoEvo != null)
@@ -1162,5 +1190,30 @@ public class GameWorld : IArchivable
         }
 
         list.Add(metaball);
+    }
+
+    private void ApplyCompoundLevelToEvents(Compound compound, WorldGenerationSettings.CompoundLevel level,
+        WorldGenerationSettings.CompoundOptionsEffectOnEvents effect)
+    {
+        float modifier = level switch
+        {
+            WorldGenerationSettings.CompoundLevel.None => 0.0f,
+            WorldGenerationSettings.CompoundLevel.VeryLow => 0.25f,
+            WorldGenerationSettings.CompoundLevel.Low => 0.5f,
+            WorldGenerationSettings.CompoundLevel.Average => 1.0f,
+            WorldGenerationSettings.CompoundLevel.High => 1.5f,
+            WorldGenerationSettings.CompoundLevel.VeryHigh => 3.0f,
+            _ => throw new ArgumentOutOfRangeException($"Unexpected compound level option: {level}"),
+        };
+
+        modifier = 1.0f + (modifier - 1.0f) * effect switch
+        {
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.None => 0.0f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.Medium => 0.5f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.Full => 1.0f,
+            _ => throw new ArgumentOutOfRangeException($"Unexpected compound level effect option: {effect}"),
+        };
+
+        eventCompoundModifiers.Add(compound, modifier);
     }
 }
