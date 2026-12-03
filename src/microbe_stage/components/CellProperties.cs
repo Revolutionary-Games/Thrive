@@ -95,6 +95,23 @@ public struct CellProperties : IArchivableComponent
 
 public static class CellPropertiesHelpers
 {
+    /// <summary>
+    ///   Exact direction to the middle for external organelles at the cell origin for each editor rotation. This is
+    ///   <c>MathUtils.CreateRotationForOrganelle(rotation) * Vector3.Back</c> but without floating point error from
+    ///   the quaternion rotation. That error would otherwise leave a tiny sideways component (for example, rotation 3
+    ///   would not point exactly forward), which makes flagella use ATP when moving sideways while giving basically
+    ///   no thrust, and makes opposing flagella not cancel out exactly.
+    /// </summary>
+    private static readonly Vector3[] OriginExternalOrganelleDirections =
+    [
+        new(0, 0, 1),
+        new(-MathUtils.SQRT_3 * 0.5f, 0, 0.5f),
+        new(-MathUtils.SQRT_3 * 0.5f, 0, -0.5f),
+        new(0, 0, -1),
+        new(MathUtils.SQRT_3 * 0.5f, 0, -0.5f),
+        new(MathUtils.SQRT_3 * 0.5f, 0, 0.5f),
+    ];
+
     public delegate void ModifyDividedCellCallback(ref Entity entity, CommandBuffer commandBuffer);
 
     public static CellProperties ReadFromArchive(ISArchiveReader reader, ushort version)
@@ -435,7 +452,8 @@ public static class CellPropertiesHelpers
     ///     For organelles at the cell origin, the direction cannot be calculated from the position. In that case the
     ///     editor rotation of the organelle is used so that the organelle points the same way in the game as it
     ///     does in the editor. Organelle models (with no rotation) point outwards towards Godot forward (negative
-    ///     Z), so the direction to the middle is the rotated backwards direction.
+    ///     Z), so the direction to the middle is the rotated backwards direction. That is precalculated in
+    ///     <see cref="OriginExternalOrganelleDirections"/> to avoid floating point inaccuracies.
     ///   </para>
     /// </remarks>
     /// <param name="hexPosition">Organelle position in the cell layout</param>
@@ -447,7 +465,11 @@ public static class CellPropertiesHelpers
         var delta = middle - Hex.AxialToCartesian(hexPosition);
 
         if (delta == Vector3.Zero)
-            return MathUtils.CreateRotationForOrganelle(orientation) * Vector3.Back;
+        {
+            // Lookup table is used instead of rotating a vector to get exact axis-aligned directions
+            return OriginExternalOrganelleDirections[
+                orientation.PositiveModulo(OriginExternalOrganelleDirections.Length)];
+        }
 
         return delta;
     }

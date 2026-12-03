@@ -43,6 +43,30 @@ public class ExternalOrganelleDirectionTests
         AssertVectorsEqual(Vector3.Forward, direction);
     }
 
+    [Fact]
+    public void ExternalOrganelle_AtOriginAxisAlignedRotationsAreExact()
+    {
+        // Any sideways component here makes flagella use ATP for no thrust when moving sideways
+        // (so must match exactly)
+        Assert.Equal(Vector3.Back,
+            CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(new Hex(0, 0), 0));
+        Assert.Equal(Vector3.Forward,
+            CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(new Hex(0, 0), 3));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void ExternalOrganelle_AtOriginOpposingRotationsCancelExactly(int orientation)
+    {
+        var direction = CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(new Hex(0, 0), orientation);
+        var opposite =
+            CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(new Hex(0, 0), orientation + 3);
+
+        Assert.Equal(Vector3.Zero, direction + opposite);
+    }
+
     [Theory]
     [InlineData(1, 0)]
     [InlineData(0, 1)]
