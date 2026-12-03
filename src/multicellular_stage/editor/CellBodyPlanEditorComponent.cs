@@ -2433,14 +2433,16 @@ public partial class CellBodyPlanEditorComponent :
 
         tempCompoundSources.Clear();
 
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
         foreach (var hex in cells)
         {
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(hex.Data!.ModifiableOrganelles, tempMemory3);
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(hex.Data, cells);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
+            var totalSpecialization =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(hex.Data, specialization, cells,
+                    sizePenalty);
 
             ProcessSystem.ComputeEnergyBalanceFull(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
@@ -2478,7 +2480,7 @@ public partial class CellBodyPlanEditorComponent :
 
         // TODO: find out why this method used to take the cells parameter but now causes a warning so it is removed
         // HandleProcessList( cells, energyBalance, conditionsData);
-        HandleProcessList(energyBalanceInfo, conditionsData);
+        HandleProcessList(energyBalanceInfo, conditionsData, sizePenalty);
     }
 
     private Dictionary<Compound, CompoundBalance> CalculateCompoundBalanceWithMethod(BalanceDisplayType calculationType,
@@ -2488,15 +2490,18 @@ public partial class CellBodyPlanEditorComponent :
         in ResolvedMicrobeTolerances tolerances)
     {
         Dictionary<Compound, CompoundBalance> compoundBalanceData = new();
+
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
         foreach (var cell in cells)
         {
             var organelles = GetEditedCellDataIfEdited(cell.Data!.ModifiableCellType).ModifiableOrganelles;
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, tempMemory3);
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell.Data, cells);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
+            var totalSpecialization =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell.Data, specialization, cells,
+                    sizePenalty);
 
             AddCellTypeCompoundBalance(compoundBalanceData, organelles, calculationType,
                 amountType, biome, energyBalance, tolerances, totalSpecialization);

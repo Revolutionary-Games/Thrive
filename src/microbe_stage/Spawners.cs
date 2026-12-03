@@ -817,8 +817,8 @@ public static class SpawnHelpers
                 }
                 else
                 {
-                    totalSpecializationBonus = resolvedCellType.CellTypeSpecializationBonus *
-                        multicellularSpecies.GetAdjacencySpecializationBonus(multicellularData.CellBodyPlanIndex);
+                    totalSpecializationBonus = multicellularSpecies.GetTotalSpecializationBonus(
+                        multicellularData.CellBodyPlanIndex, resolvedCellType);
                 }
 
                 recorder.Set(entity, new SpecializationFactor
@@ -899,8 +899,17 @@ public static class SpawnHelpers
                 membraneType = properties.MembraneType;
                 recorder.Set(entity, properties);
 
-                totalSpecializationBonus = resolvedCellType.CellTypeSpecializationBonus *
-                    multicellularSpecies.GetAdjacencySpecializationBonus(multicellularData.CellBodyPlanIndex);
+                if (multicellularGrowth.IsASpore)
+                {
+                    // Spores are exempt from the organism size penalty as they are just a single cell
+                    totalSpecializationBonus = resolvedCellType.CellTypeSpecializationBonus *
+                        multicellularSpecies.GetAdjacencySpecializationBonus(multicellularData.CellBodyPlanIndex);
+                }
+                else
+                {
+                    totalSpecializationBonus = multicellularSpecies.GetTotalSpecializationBonus(
+                        multicellularData.CellBodyPlanIndex, resolvedCellType);
+                }
 
                 recorder.Set(entity, new SpecializationFactor
                 {

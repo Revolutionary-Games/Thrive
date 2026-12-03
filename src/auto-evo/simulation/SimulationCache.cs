@@ -208,6 +208,8 @@ public class SimulationCache
             // so we need to add up from a temporary balance per cell.
             var cellBalance = new EnergyBalanceInfoSimple();
 
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+
             var cellTypes = multicellularSpecies.CellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
@@ -230,9 +232,9 @@ public class SimulationCache
 
                     cellBalance.Clear();
 
-                    var totalSpecializationBonus = cellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell,
-                            multicellularSpecies.EditorCells);
+                    var totalSpecializationBonus =
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellTypeSpecializationBonus, multicellularSpecies.EditorCells, sizePenalty);
 
                     // Auto-evo uses the average values of compound during the course of a simulated day
                     ProcessSystem.ComputeEnergyBalanceSimple(cellType.Organelles, biomeConditions,
@@ -774,6 +776,7 @@ public class SimulationCache
             List<TweakedProcess>? cellProcesses = null;
             var cellOrganelles = new List<IReadOnlyOrganelleTemplate>();
             var cells = multicellularSpecies.EditorCells;
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
 
             foreach (var hex in cells)
             {
@@ -782,8 +785,9 @@ public class SimulationCache
                 cellOrganelles.Clear();
                 cellOrganelles.AddRange(cell.CellType.Organelles);
                 ProcessSystem.ComputeActiveProcessList(cellOrganelles, ref cellProcesses);
-                var specialization = cell.CellType.CellTypeSpecializationBonus *
-                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                var specialization =
+                    CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                        cell.CellType.CellTypeSpecializationBonus, cells, sizePenalty);
                 ApplySpecializationToProcessRates(cellProcesses, specialization);
                 ProcessSystem.MergeProcessLists(cached, cellProcesses);
             }
@@ -800,6 +804,8 @@ public class SimulationCache
     public float GetEnzymesScore(MulticellularSpecies multicellularSpecies, string dissolverEnzyme, float preyHexSize,
         float enzymesScore)
     {
+        var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+
         var cellTypes = multicellularSpecies.CellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
@@ -820,8 +826,8 @@ public class SimulationCache
                 if (cell != null && ReferenceEquals(cell.CellType, cellType))
                 {
                     var cellEnzymesScore = GetEnzymesScore(cellType, dissolverEnzyme,
-                        cellTypeSpecializationBonus * CellBodyPlanInternalCalculations
-                            .GetAdjacencySpecializationBonusFromBodyPlan(cell, cells));
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellTypeSpecializationBonus, cells, sizePenalty));
                     if (cellEnzymesScore > enzymesScore)
                         enzymesScore = cellEnzymesScore;
                 }
@@ -1207,6 +1213,8 @@ public class SimulationCache
         var mucocystsCount = 0;
         var pullingCiliasCount = 0.0f;
 
+        var sizePenalty = species.CalculateSizePenaltyMultiplier();
+
         var cellTypes = species.CellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
@@ -1358,8 +1366,9 @@ public class SimulationCache
                     mucocystsCount += cellTypeMucocystsCount;
 
                     // application of specializationBonus to appropriate scores
-                    var specializationBonus = cellType.CellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                    var specializationBonus =
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellType.CellTypeSpecializationBonus, cells, sizePenalty);
 
                     if (cellTypeToxinTypesCount > 0)
                     {
@@ -2314,6 +2323,7 @@ public class SimulationCache
             var totalPhysicalResistance = 0.0f;
             var cells = multicellularPredator.EditorCells;
             var totalCellCount = cells.Count;
+            var sizePenalty = multicellularPredator.CalculateSizePenaltyMultiplier();
 
             var cellTypes = multicellularPredator.CellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
@@ -2335,8 +2345,8 @@ public class SimulationCache
                             cellTypeHexSize >= preyData.SmallestHexSize * Constants.ENGULF_SIZE_RATIO_REQ)
                         {
                             var cellEnzymesScore = GetEnzymesScore(cellType, preyData.DissolverEnzyme,
-                                cellTypeSpecializationBonus * CellBodyPlanInternalCalculations
-                                    .GetAdjacencySpecializationBonusFromBodyPlan(cell, cells));
+                                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                                    cellTypeSpecializationBonus, cells, sizePenalty));
                             enzymesScore = Math.Max(cellEnzymesScore, enzymesScore);
                         }
                     }

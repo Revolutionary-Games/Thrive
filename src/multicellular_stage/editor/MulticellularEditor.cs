@@ -916,6 +916,8 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         var tolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
             MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(editedSpecies, CurrentPatch.Biome));
 
+        var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier();
+
         foreach (var cellType in editedSpecies.ModifiableCellTypes)
         {
             // We could calculate the max specialization, but for simplicity we just find the first one
@@ -934,11 +936,9 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
                 MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles.Organelles,
                     tempMemory1);
 
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(placedCell.Data!,
-                    editedSpecies.EditorCells);
+            var totalSpecialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(
+                placedCell.Data!, specialization, editedSpecies.EditorCells, sizePenalty);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
             ProcessSystem.ComputeEnergyBalanceSimple(cellType.ModifiableOrganelles.Organelles, CurrentPatch.Biome,
                 in tolerances, totalSpecialization, cellType.MembraneType, Vector3.Zero, false, true,
                 CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, null, cellEnergyBalance);

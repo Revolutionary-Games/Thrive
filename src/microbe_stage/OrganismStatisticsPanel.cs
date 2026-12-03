@@ -143,6 +143,15 @@ public partial class OrganismStatisticsPanel : PanelContainer
     private Control specializationPosition = null!;
 
     [Export]
+    private Control sizePenaltyContainer = null!;
+
+    [Export]
+    private Label sizePenaltyValueLabel = null!;
+
+    [Export]
+    private Label sizePenaltyTitleLabel = null!;
+
+    [Export]
     private ScrollContainer mainScrollContainer = null!;
 
     [Export]
@@ -253,6 +262,33 @@ public partial class OrganismStatisticsPanel : PanelContainer
 
         specializationValueLabel.TooltipText = tooltip;
         specializationTitleLabel.TooltipText = tooltip;
+    }
+
+    /// <summary>
+    ///   Updates the organism-wide size penalty display
+    /// </summary>
+    /// <param name="sizePenaltyMultiplier">
+    ///   The penalty multiplier, see <see cref="CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(int)"/>
+    /// </param>
+    /// <param name="totalHexCount">The total hex count of the organism the penalty is from</param>
+    public void UpdateSizePenalty(float sizePenaltyMultiplier, int totalHexCount)
+    {
+        var penalty = Math.Round((1 - sizePenaltyMultiplier) * 100, 1);
+
+        // In the multicellular editor this is always shown, elsewhere this is hidden until the penalty applies to
+        // not overwhelm new players with extra information
+        sizePenaltyContainer.Visible = IsMulticellularEditor || penalty > 0;
+
+        var penaltyStr = Localization.Translate("PERCENTAGE_VALUE")
+            .FormatSafe(penalty.ToString(CultureInfo.CurrentCulture));
+
+        sizePenaltyValueLabel.Text = penalty > 0 ? "-" + penaltyStr : penaltyStr;
+
+        var tooltip = Localization.Translate("ORGANISM_SIZE_PENALTY_TOOLTIP").FormatSafe(penaltyStr, totalHexCount,
+            Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES);
+
+        sizePenaltyValueLabel.TooltipText = tooltip;
+        sizePenaltyTitleLabel.TooltipText = tooltip;
     }
 
     public void SendObjectsToTutorials(TutorialState tutorial, MicrobeEditorTutorialGUI gui)

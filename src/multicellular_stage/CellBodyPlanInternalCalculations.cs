@@ -12,13 +12,15 @@ public static class CellBodyPlanInternalCalculations
 
         var capacities = new Dictionary<Compound, float>();
 
+        var sizePenalty = CalculateSizePenaltyMultiplier(cells);
+
         // TODO: Check if it's possible to do those calculations per cell type and multiply by the types' cell counts
         foreach (var hex in cells)
         {
             var cell = hex.Data!;
 
-            var totalSpecializationBonus = cell.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+            var totalSpecializationBonus =
+                GetTotalSpecializationFromBodyPlan(cell, cell.CellTypeSpecializationBonus, cells, sizePenalty);
 
             var totalNominalCap = MicrobeInternalCalculations.GetTotalNominalCapacity(cell.ModifiableOrganelles,
                 totalSpecializationBonus, breakdown);
@@ -86,11 +88,14 @@ public static class CellBodyPlanInternalCalculations
     {
         float totalRotationSpeed = 0;
 
+        var sizePenalty = CalculateSizePenaltyMultiplier(cells);
+
         // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
         if (cells.Count == 1)
         {
             var leader = cells[0].Data!;
-            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus;
+            var leaderTotalSpecializationBonus =
+                GetTotalSpecializationFromBodyPlan(leader.Data, leader.CellTypeSpecializationBonus, cells, sizePenalty);
 
             return MicrobeInternalCalculations.CalculateRotationSpeed(leader.ModifiableOrganelles,
                 leaderTotalSpecializationBonus);
@@ -108,8 +113,9 @@ public static class CellBodyPlanInternalCalculations
             var colonyMember = cells[i];
 
             var colonyMemberData = colonyMember.Data!;
-            var memberTotalSpecializationBonus = colonyMemberData.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(colonyMemberData.Data, cells);
+            var memberTotalSpecializationBonus =
+                GetTotalSpecializationFromBodyPlan(colonyMemberData.Data, colonyMemberData.CellTypeSpecializationBonus,
+                    cells, sizePenalty);
 
             var cellAxonCount = GetAxonCount(colonyMemberData);
             axonPower += cellAxonCount * memberTotalSpecializationBonus;
@@ -130,8 +136,9 @@ public static class CellBodyPlanInternalCalculations
             var colonyMember = cells[i];
             var colonyMemberData = colonyMember.Data!;
 
-            var memberTotalSpecializationBonus = colonyMemberData.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(colonyMemberData.Data, cells);
+            var memberTotalSpecializationBonus =
+                GetTotalSpecializationFromBodyPlan(colonyMemberData.Data, colonyMemberData.CellTypeSpecializationBonus,
+                    cells, sizePenalty);
 
             // NOTE: to get this more in line with the gameplay side we just multiply the positions by 10 as an
             // average cell size. This should make the display roughly correlate with the gameplay, though the exact
@@ -388,6 +395,8 @@ public static class CellBodyPlanInternalCalculations
         MulticellularReproductionMethod reproductionMethod)
     {
         // NOTE: this code must be kept in sync with CalculateMacroscopicConditions
+        // The organism size penalty is intentionally not applied to the specialization here as becoming bigger is
+        // needed for macroscopic, so it shouldn't make reaching the requirements harder
         if (bodyPlan.Count < Constants.COLONY_SIZE_REQUIRED_FOR_MACROSCOPIC)
             return false;
 
@@ -439,6 +448,7 @@ public static class CellBodyPlanInternalCalculations
         conditionResults.Clear();
 
         // NOTE: the check conditions have to be kept in sync with CalculateIsReadyForMacroscopic
+        // (that also explains why the size penalty isn't used here)
 
         bool cellCountPass = cells.Count >= Constants.COLONY_SIZE_REQUIRED_FOR_MACROSCOPIC;
         conditionResults.Add((cellCountPass,
@@ -525,11 +535,13 @@ public static class CellBodyPlanInternalCalculations
     {
         var leader = cells[0].Data!;
 
+        var sizePenalty = CalculateSizePenaltyMultiplier(cells);
+
         // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
         if (cells.Count == 1)
         {
-            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(leader.Data, cells);
+            var leaderTotalSpecializationBonus =
+                GetTotalSpecializationFromBodyPlan(leader.Data, leader.CellTypeSpecializationBonus, cells, sizePenalty);
 
             return MicrobeInternalCalculations.CalculateSpeed(leader.ModifiableOrganelles, leader.MembraneType,
                 leader.MembraneRigidity, leader.IsBacteria, leaderTotalSpecializationBonus, useEstimate);
@@ -566,8 +578,8 @@ public static class CellBodyPlanInternalCalculations
             var cellActomyosinCount = 0;
 
             // Calculate cell specialization bonus
-            var totalSpecializationBonus = cell.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+            var totalSpecializationBonus =
+                GetTotalSpecializationFromBodyPlan(cell, cell.CellTypeSpecializationBonus, cells, sizePenalty);
 
             int typeIndex = 0;
             if (useEstimate)
