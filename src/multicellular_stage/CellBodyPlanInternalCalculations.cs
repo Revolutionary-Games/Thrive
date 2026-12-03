@@ -222,6 +222,87 @@ public static class CellBodyPlanInternalCalculations
         return MathUtils.InterpolateSmoothStep(10.0f, 20.0f, (count - 30.0f) / 10.0f);
     }
 
+    /// <summary>
+    ///   Calculates the organism-wide size penalty multiplier. This is applied by multiplying it into the total
+    ///   specialization bonus of each cell in the body plan, so this works like a negative specialization bonus.
+    /// </summary>
+    /// <param name="totalHexCount">Total number of hexes in all the cells of the full body plan</param>
+    /// <returns>Multiplier between 1 (no penalty) and a small positive value (very big penalty)</returns>
+    public static float CalculateSizePenaltyMultiplier(int totalHexCount)
+    {
+        var extraHexes = totalHexCount - Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES;
+
+        if (extraHexes <= 0)
+            return 1;
+
+        // Linear penalty per hex that is made to grow exponentially the more extra hexes there are
+        var penaltyStrength = extraHexes * Constants.ORGANISM_SIZE_PENALTY_PER_HEX *
+            MathF.Exp(extraHexes / Constants.ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE);
+
+        // Then convert to a multiplier in a way that can never reach 0 or go negative. With small penalties this is
+        // very close to 1 - penaltyStrength.
+        return Math.Max(MathF.Exp(-penaltyStrength), Constants.ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER);
+    }
+
+    public static float CalculateSizePenaltyMultiplier(IReadOnlyList<HexWithData<CellTemplate>> bodyPlan)
+    {
+        return CalculateSizePenaltyMultiplier(CalculateTotalHexCount(bodyPlan));
+    }
+
+    /// <summary>
+    ///   Counts the total number of hexes (i.e. organelle sizes) of all cells in the body plan
+    /// </summary>
+    public static int CalculateTotalHexCount(IReadOnlyList<HexWithData<CellTemplate>> bodyPlan)
+    {
+        int total = 0;
+
+        var count = bodyPlan.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            var organelles = bodyPlan[i].Data!.ModifiableOrganelles.Organelles;
+
+            var organelleCount = organelles.Count;
+            for (int j = 0; j < organelleCount; ++j)
+            {
+                total += organelles[j].Definition.HexCount;
+            }
+        }
+
+        return total;
+    }
+
+    /// <summary>
+    ///   Calculates the total specialization of a cell that is part of a full body plan. This combines the cell type
+    ///   specialization bonus, the adjacency bonus and the organism size penalty.
+    /// </summary>
+    /// <param name="cellInBodyPlan">The cell to calculate the bonus for</param>
+    /// <param name="cellTypeSpecialization">
+    ///   Specialization bonus of the cell's type, usually the type's
+    ///   <see cref="IReadOnlyCellTypeDefinition.CellTypeSpecializationBonus"/>
+    /// </param>
+    /// <param name="bodyPlan">The full body plan the cell is in</param>
+    /// <param name="sizePenalty">
+    ///   Size penalty of the organism, calculated once per body plan with
+    ///   <see cref="CalculateSizePenaltyMultiplier(IReadOnlyList{HexWithData{CellTemplate}})"/>
+    /// </param>
+    /// <returns>The total specialization multiplier</returns>
+    public static float GetTotalSpecializationFromBodyPlan(IReadOnlyCellTemplate? cellInBodyPlan,
+        float cellTypeSpecialization, IReadOnlyList<HexWithData<CellTemplate>> bodyPlan, float sizePenalty)
+    {
+        return cellTypeSpecialization * GetAdjacencySpecializationBonusFromBodyPlan(cellInBodyPlan, bodyPlan) *
+            sizePenalty;
+    }
+
+    /// <summary>
+    ///   Read-only body plan variant of the other <c>GetTotalSpecializationFromBodyPlan</c> overload
+    /// </summary>
+    public static float GetTotalSpecializationFromBodyPlan(IReadOnlyCellTemplate? cellInBodyPlan,
+        float cellTypeSpecialization, IReadOnlyIndividualLayout<IReadOnlyCellTemplate> bodyPlan, float sizePenalty)
+    {
+        return cellTypeSpecialization * GetAdjacencySpecializationBonusFromBodyPlan(cellInBodyPlan, bodyPlan) *
+            sizePenalty;
+    }
+
     public static float GetAdjacencySpecializationBonusFromBodyPlan(IReadOnlyCellTemplate? cellInBodyPlan,
         IReadOnlyIndividualLayout<IReadOnlyCellTemplate> bodyPlan)
     {
