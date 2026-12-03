@@ -369,6 +369,16 @@ public static class CommonMutationFunctions
     }
 
     /// <summary>
+    ///   Checks whether Auto-Evo can place this organelle during the microbe stage.
+    /// </summary>
+    internal static bool CanPlaceInMicrobeStage(OrganelleDefinition organelle)
+    {
+        return organelle.AutoEvoCanPlace &&
+            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Multicellular &&
+            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Macroscopic;
+    }
+
+    /// <summary>
     ///   Fills the output with distinct indices from [0, candidateCount), in random selection order.
     /// </summary>
     /// <param name="candidateCount">The number of available candidates. Must be non-negative.</param>
