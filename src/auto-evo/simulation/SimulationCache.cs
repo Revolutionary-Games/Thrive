@@ -263,7 +263,11 @@ public class SimulationCache
         // TODO: check if caching instances of these objects would be better than always recreating
         var cached = new EnergyBalanceInfoSimple();
 
+        // Adjacency is ignored as this is per type, but the organism size penalty applies to all cells (except the
+        // reproductive types) so that is included
         var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
+        if (!species.IsReproductiveCellType(celltype))
+            totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier();
 
         // Auto-evo uses the average values of compound during the course of a simulated day
         ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
