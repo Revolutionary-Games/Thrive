@@ -39,8 +39,8 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         if (!MoveToNextEligibleDefinition(definitions, parent, owned, atp, lawk, mp))
             return null;
 
-        // The existing movement organelles keep their positions until after pruning. The ATP producers have
-        // no movement component, so the parent's direction also applies to their unplaced compositions.
+        // Existing movement organelles keep their positions until after pruning. Default ATP producers have no
+        // movement component, so adding them preserves the parent's direction before and after placement.
         var movementDirection = moving ?
             MicrobeInternalCalculations.MaximumSpeedDirection(originalOrganelles) :
             Vector3.Zero;
@@ -93,11 +93,12 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             return null;
 
         var mutants = new List<Mutant>(2);
-        ApplyRepair(primary, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants, workMemory);
+        ApplyRepair(primary, parent, mp, parentBalance, moving, movementDirection, biomeToConsider, cache, random,
+            mutants, workMemory);
         if (cheapest.Cost < primary.Cost)
         {
-            ApplyRepair(cheapest, parent, mp, parentBalance, moving, biomeToConsider, cache, random, mutants,
-                workMemory);
+            ApplyRepair(cheapest, parent, mp, parentBalance, moving, movementDirection, biomeToConsider, cache, random,
+                mutants, workMemory);
         }
 
         return mutants.Count == 0 ? null : mutants;
@@ -144,10 +145,11 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     }
 
     private static void ApplyRepair(RepairPlan plan, MicrobeSpecies parent, double remainingMp, float parentBalance,
-        bool moving, BiomeConditions biome, SimulationCache cache, Random random, List<Mutant> mutants,
-        RepairWorkMemory workMemory)
+        bool moving, Vector3 movementDirection, BiomeConditions biome, SimulationCache cache, Random random,
+        List<Mutant> mutants, RepairWorkMemory workMemory)
     {
         var candidate = parent.Clone(true);
+        bool recalculateDirectionAfterPlacement = moving && plan.Definition.HasMovementComponent;
         float balance = parentBalance;
         for (int i = 0; i < plan.Count; ++i)
         {
@@ -160,9 +162,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             remainingMp -= plan.Definition.MPCost;
             candidate.CellTypeSpecializationBonus = MicrobeInternalCalculations.CalculateSpecializationBonus(
                 candidate.Organelles, workMemory.SpecializationCounts);
-            var movementDirection = moving ?
-                MicrobeInternalCalculations.MaximumSpeedDirection(candidate.Organelles) :
-                Vector3.Zero;
+            if (recalculateDirectionAfterPlacement)
+                movementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(candidate.Organelles);
+
             balance = CalculateBalance(candidate, candidate.Organelles, candidate.CellTypeSpecializationBonus,
                 moving, movementDirection, biome, cache, workMemory.Energy);
             if (balance >= 0)
