@@ -99,7 +99,7 @@ public partial class PlanetSettings : VBoxContainer
             PhosphatesLevel = (WorldGenerationSettings.CompoundLevel)phosphatesLevelButton.Selected,
             RadiationLevel = (WorldGenerationSettings.CompoundLevel)radiationLevelButton.Selected,
             CompoundLevelEffect
-                = (WorldGenerationSettings.CompoundLevelEffectOnEvents)compoundLevelEffectOnEventsButton.Selected,
+                = (WorldGenerationSettings.CompoundOptionsEffectOnEvents)compoundLevelEffectOnEventsButton.Selected,
             Origin = (WorldGenerationSettings.LifeOrigin)lifeOriginButton.Selected,
             DayNightCycleEnabled = dayNightCycleButton.ButtonPressed,
             DayLength = (int)dayLength.Value,
@@ -168,7 +168,7 @@ public partial class PlanetSettings : VBoxContainer
         radiationLevelButton.Selected = (int)value;
     }
 
-    public void SetCompoundLevelEffectOnEvents(WorldGenerationSettings.CompoundLevelEffectOnEvents value)
+    public void SetCompoundLevelEffectOnEvents(WorldGenerationSettings.CompoundOptionsEffectOnEvents value)
     {
         compoundLevelEffectOnEventsButton.Selected = (int)value;
     }

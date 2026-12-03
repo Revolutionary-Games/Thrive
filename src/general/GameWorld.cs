@@ -1193,7 +1193,7 @@ public class GameWorld : IArchivable
     }
 
     private void ApplyCompoundLevelToEvents(Compound compound, WorldGenerationSettings.CompoundLevel level,
-        WorldGenerationSettings.CompoundLevelEffectOnEvents effect)
+        WorldGenerationSettings.CompoundOptionsEffectOnEvents effect)
     {
         float modifier = level switch
         {
@@ -1208,9 +1208,9 @@ public class GameWorld : IArchivable
 
         modifier = 1.0f + (modifier - 1.0f) * effect switch
         {
-            WorldGenerationSettings.CompoundLevelEffectOnEvents.None => 0.0f,
-            WorldGenerationSettings.CompoundLevelEffectOnEvents.Medium => 0.5f,
-            WorldGenerationSettings.CompoundLevelEffectOnEvents.Full => 1.0f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.None => 0.0f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.Medium => 0.5f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.Full => 1.0f,
             _ => throw new ArgumentOutOfRangeException($"Unexpected compound level effect option: {effect}"),
         };
 

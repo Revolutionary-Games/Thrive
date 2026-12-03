@@ -184,7 +184,11 @@ public class WorldGenerationSettings : IArchivable
         VeryHigh = 5,
     }
 
-    public enum CompoundLevelEffectOnEvents
+    /// <summary>
+    ///   How much compound level options affect events' compound production. E.g. if a compound level option is set to
+    ///   zero, <see cref="CompoundOptionsEffectOnEvents.Full"/> would mean that events wouldn't produce this compound.
+    /// </summary>
+    public enum CompoundOptionsEffectOnEvents
     {
         [Description("COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE")]
         None = 0,
@@ -265,7 +269,7 @@ public class WorldGenerationSettings : IArchivable
 
     public CompoundLevel RadiationLevel { get; set; } = CompoundLevel.Average;
 
-    public CompoundLevelEffectOnEvents CompoundLevelEffect { get; set; } = CompoundLevelEffectOnEvents.Full;
+    public CompoundOptionsEffectOnEvents CompoundLevelEffect { get; set; } = CompoundOptionsEffectOnEvents.Full;
 
     // The following are helper proxies to the values from the difficulty
     public float MPMultiplier => Difficulty.MPMultiplier;
@@ -366,7 +370,7 @@ public class WorldGenerationSettings : IArchivable
         if (version < 3)
         {
             // Preserves old behaviour
-            instance.CompoundLevelEffect = CompoundLevelEffectOnEvents.None;
+            instance.CompoundLevelEffect = CompoundOptionsEffectOnEvents.None;
 
             // To compensate for the new NONE option
             ++instance.HydrogenSulfideLevel;
@@ -378,7 +382,7 @@ public class WorldGenerationSettings : IArchivable
         }
         else
         {
-            instance.CompoundLevelEffect = (CompoundLevelEffectOnEvents)reader.ReadInt32();
+            instance.CompoundLevelEffect = (CompoundOptionsEffectOnEvents)reader.ReadInt32();
         }
 
         return instance;
