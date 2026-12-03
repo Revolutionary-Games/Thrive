@@ -242,7 +242,9 @@ public static class MicrobeEnvironmentalToleranceCalculations
     {
         result.Clear();
 
-        // Apply the same averaging as the real ApplyCellEffectsOnTolerances method
+        // Apply the same averaging as the real ApplyCellEffectsOnTolerances method. Note that these summaries show
+        // the raw organelle effects without any specialization effects (cell type bonus, adjacency or the organism
+        // size penalty) applied.
         double inverseCellCount = 1.0 / cells.Count;
 
         // TODO: should we sum things by cell or show by organelle?
