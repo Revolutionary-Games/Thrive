@@ -231,8 +231,7 @@ public static class CellBodyPlanInternalCalculations
             if (ReferenceEquals(cellInBodyPlan!.CellType, cell.Data!.CellType)
                 && cell.Position.DistanceTo(cellInBodyPlan.Position) <= 1)
             {
-                bonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS *
-                    (cell.Data.IsCavity ? Constants.CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER : 1);
+                bonus += GetAdjacentCellBonus(cell.Data.IsCavity);
             }
         }
 
@@ -257,8 +256,7 @@ public static class CellBodyPlanInternalCalculations
             if (ReferenceEquals(cellInBodyPlan!.CellType, cell.Data!.CellType)
                 && cell.Position.DistanceTo(cellInBodyPlan.Position) <= 1)
             {
-                bonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS *
-                    (cell.Data.IsCavity ? Constants.CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER : 1);
+                bonus += GetAdjacentCellBonus(cell.Data.IsCavity);
             }
         }
 
@@ -665,5 +663,27 @@ public static class CellBodyPlanInternalCalculations
         addedSpeed *= axonMovementMultiplier;
 
         return (speed + addedSpeed) / totalMass;
+    }
+
+    /// <summary>
+    ///   Calculates the adjacency bonus using cells of the target's type already collected in body plan order.
+    /// </summary>
+    internal static float GetAdjacencySpecializationBonusFromSameType(IReadOnlyCellTemplate target,
+        List<IReadOnlyCellTemplate> cells)
+    {
+        var bonus = 0.0f;
+        foreach (var neighbour in cells)
+        {
+            if (!ReferenceEquals(neighbour, target) && neighbour.Position.DistanceTo(target.Position) <= 1)
+                bonus += GetAdjacentCellBonus(neighbour.IsCavity);
+        }
+
+        return 1 + bonus;
+    }
+
+    private static float GetAdjacentCellBonus(bool isCavity)
+    {
+        return Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS *
+            (isCavity ? Constants.CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER : 1);
     }
 }
