@@ -55,8 +55,8 @@ public partial class ColonyBindingSystem : BaseSystem<World, float>
     }
 
     [Query]
-    [All<WorldPosition, CellProperties, MicrobePhysicsExtraData, OrganelleContainer,
-        MicrobeSpeciesMember, CollisionManagement, SoundEffectPlayer, CompoundStorage>]
+    [All<CellProperties, MicrobePhysicsExtraData, OrganelleContainer, MicrobeSpeciesMember, CollisionManagement,
+        SoundEffectPlayer, CompoundStorage>]
     [None<AttachedToEntity>]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void Update([Data] in float delta, ref MicrobeControl control, ref Health health,
