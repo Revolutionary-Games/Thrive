@@ -693,8 +693,7 @@ public partial class InputManager : Node
         {
             foreach (var binding in InputMap.ActionGetEvents(action))
             {
-                if (binding is not InputEventWithModifiers input ||
-                    binding is not (InputEventKey or InputEventMouseButton))
+                if (binding is not (InputEventWithModifiers input and (InputEventKey or InputEventMouseButton)))
                 {
                     continue;
                 }
