@@ -906,6 +906,17 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     }
 
     /// <summary>
+    ///   Checks if a cell type is one of the reproductive types (spore or gamete) of this species. Those are not part
+    ///   of the body plan and are exempt from the organism size penalty.
+    /// </summary>
+    public bool IsReproductiveCellType(IReadOnlyCellTypeDefinition cellType)
+    {
+        // TODO: should this allow checking by name as well?
+        return ReferenceEquals(cellType, ModifiableSporeCellType) || ReferenceEquals(cellType, ModifiableGameteTypeA) ||
+            ReferenceEquals(cellType, ModifiableGameteTypeB);
+    }
+
+    /// <summary>
     ///   Calculates the total specialization of a cell in the full body plan of this species, including the cell
     ///   type's bonus, the adjacency bonus and the organism size penalty
     /// </summary>
