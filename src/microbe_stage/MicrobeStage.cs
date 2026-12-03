@@ -712,7 +712,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             "MicrobeStage", biome.ActiveMusicContexts);
     }
 
-    [RunOnKeyDown("g_pause")]
+    [RunOnKeyDown("g_pause", RunWhilePaused = true)]
     public void PauseKeyPressed()
     {
         // Check nothing else has keyboard focus and pause the game
@@ -2081,6 +2081,19 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
         context.PrintErr("No active stage that can move to the editor");
         return false;
+    }
+
+    [Command("clearclouds", true, "Clears all compound clouds in the microbe stage.")]
+    private static bool ClearCloudsCommand(CommandContext context)
+    {
+        if (SceneManager.Instance.GetTree().CurrentScene is not MicrobeStage stage)
+        {
+            context.PrintErr("No active microbe stage");
+            return false;
+        }
+
+        stage.Clouds.EmptyAllClouds();
+        return true;
     }
 
     private static float CalculateMulticellularTerrainCollisionRadius(MulticellularSpecies multicellularSpecies)

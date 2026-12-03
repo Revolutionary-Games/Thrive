@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-10 11:25+0200\n"
-"PO-Revision-Date: 2026-05-01 09:17+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
+"PO-Revision-Date: 2026-11-20 14:14+0000\n"
+"Last-Translator: Henri Hyyryläinen <henri.hyyrylainen@gmail.com>\n"
 "Language-Team: Finnish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
@@ -40,16 +40,8 @@ msgstr "Keskeytä"
 msgid "ABORTED_DOT"
 msgstr "Peruutettu."
 
-#, fuzzy
 msgid "ABSORBERS_COUNT"
-msgstr ""
-"Kaukaisella planeetalla maailmankausien vulkaaninen aktiivisuus ja meteoriittien iskeymät ovat johtaneet uuden ilmiön kehittymisen maailmankaikkeudessa.\n"
-"\n"
-"Elämä.\n"
-"\n"
-"Yksinkertaiset mikrobit lymyilevät syvällä meren uumenissa. Olet viimeinen universaali esivanhempi (LUCA) tällä planeetalla.\n"
-"\n"
-"Selviytyäkseksi tässä armottomassa ympäristössä, sinun täytyy etsiä ja kerätä yhdisteitä. Niiden avulla voit kehittyä sukupolvien saatossa ja kilpailla muiden lajien kanssa."
+msgstr "Imijät:"
 
 msgid "ABYSSOPELAGIC"
 msgstr "Abyssaalivyöhyke"
@@ -60,13 +52,16 @@ msgstr "Hyväksy"
 msgid "ACHIEVEMENTS"
 msgstr "Saavutukset"
 
-#, fuzzy
 msgid "ACHIEVEMENTS_LOAD_FAILED"
-msgstr "Saavutukset {0} / {1}"
+msgstr "Saavutusten tietojen lataus epäonnistui"
 
-#, fuzzy
 msgid "ACHIEVEMENTS_LOAD_FAILED_DESCRIPTION"
-msgstr "Pistä muita soluja tällä."
+msgstr ""
+"Saavutusten tiedosto saattaa olla korruptoitunut.\n"
+"Tämä data voidaan tyhjentää, mutta tämä hukkaa kaiken saavutusten edistyksen, poistamalla:\n"
+"{0}\n"
+"Haluatko jatkaa pelaamista ilman saavutuksia?\n"
+"Peruutus-nappi sulkee pelin."
 
 msgid "ACHIEVEMENTS_TOTAL"
 msgstr "Saavutukset {0} / {1}"
@@ -80,9 +75,8 @@ msgstr "Lukittu"
 msgid "ACTION_AWAKEN"
 msgstr "Herää ({0:F1} / {1:F1})"
 
-#, fuzzy
 msgid "ACTION_AWAKEN_TOOLTIP"
-msgstr "Herää"
+msgstr "Siirry Heräämis-vaiheeseen. Mahdollista, kun sinulla on tarpeeksi ajattelukykyä (kudostyyppiä, jossa on viejähaarakkeita)."
 
 msgid "ACTION_BLOCKED_WHILE_ANOTHER_IN_PROGRESS"
 msgstr "Toiminto estetty sillä toinen toiminto on kesken"
@@ -114,11 +108,10 @@ msgstr ""
 "Lakoniset mikrobit pysyttelevät mieluummin paikoillaan odottaen ympäristön muutoksia reagoidakseen niihin."
 
 msgid "ACTOMYOSIN"
-msgstr ""
+msgstr "Aktomyosiini"
 
-#, fuzzy
 msgid "ACTOMYOSIN_DESCRIPTION"
-msgstr "Kuvaus puuttuu"
+msgstr ""
 
 #, fuzzy
 msgid "ACTOMYOSIN_PROCESSES_DESCRIPTION"
@@ -394,6 +387,14 @@ msgstr ""
 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Tallenna automaattisesti"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "VAHVISTA"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "Tämä paneeli kertoo mistä luvuista auto-evo simuloi ennusteensa. Lajin selviytymiseen vaikuttaa sen onnistuminen energian haalimisessa ja muut tarpeet. Auto-evo käyttää yksinkertaistettua mallia laskeakseen lajin menestymisen perustaen sen lajin hankkimaan energiaan. Jokaisen ravintotyypin kohdalla voi nähdä kuinka paljon siitä saa energiaa. Lajin sopivuus kertoo kuinka hyvin lajin jäsenet pystyvät käyttämään kyseisiä ravinnon lähteitä."
 
 msgid "AUTO_EVO"
 msgstr "Auto-evo"
@@ -732,6 +733,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Ei voi niellä"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Tietoja ei voida ladata modista {0}"
 
@@ -762,6 +766,9 @@ msgstr "erittäin vähän"
 
 msgid "CAUTIOUS"
 msgstr "Varovainen"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Solu"
@@ -834,6 +841,10 @@ msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
 #, fuzzy
+msgid "CELL_SIZE"
+msgstr "Solut"
+
+#, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr "Laita peli tauolle"
 
@@ -859,6 +870,9 @@ msgstr "Valittu tiedostonimi ({0}) on jo olemassa. Kirjoitetaanko yli?"
 #, fuzzy
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Kuvaus:"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1075,6 +1089,14 @@ msgstr "Pyöriminen:"
 #, fuzzy
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Tämä paneeli kertoo mistä luvuista auto-evo simuloi ennusteensa. Lajin selviytymiseen vaikuttaa sen onnistuminen energian haalimisessa ja muut tarpeet. Auto-evo käyttää yksinkertaistettua mallia laskeakseen lajin menestymisen perustaen sen lajin hankkimaan energiaan. Jokaisen ravintotyypin kohdalla voi nähdä kuinka paljon siitä saa energiaa. Lajin sopivuus kertoo kuinka hyvin lajin jäsenet pystyvät käyttämään kyseisiä ravinnon lähteitä."
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Pyöriminen:"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Pyöriminen:"
 
 msgid "COLOUR"
 msgstr "Väri"
@@ -2157,7 +2179,7 @@ msgid "EASTEREGG_MESSAGE_13"
 msgstr "Vinkki: Alueet ovat enemmänkin kuin vain taustoja, yhdisteet ilmestyvät eri alueille joskus eri määrinä."
 
 msgid "EASTEREGG_MESSAGE_14"
-msgstr "Vinkki: mitä enemmän siimoja sinulla on, sitä nopeammin liikut, vroom vroom, mutta se kuluttaa enemmän ATP:tä"
+msgstr "Vinkki: mitä enemmän siimoja sinulla on, sitä nopeammin liikut, vroom vroom, mutta se kuluttaa enemmän ATP:tä."
 
 msgid "EASTEREGG_MESSAGE_15"
 msgstr "Vinkki: voit niellä paloja, rautaisia ja muun tyyppisiä."
@@ -2313,6 +2335,15 @@ msgstr ""
 "Valitse soluelinosa vasemmasta paneelista jatkaaksesi. Sitten klikkaa vasemmalla hiiren painikkeella hexaa, johon haluat osan sijoittaa. Voit kiertää osia painamalla A tai D."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Tämä on solueditori, jossa voit jalostaa lajiasi käyttämällä mutaatiopisteitä (MP). Jokaisella sukupolvella sinulla on 100MP:tä käytettävänä, eivätkä ne siirry seuraavalle sukupolvelle - älä siis turhaan säästä niitä!\n"
+"\n"
+"Hexa(goni) ruudun keskellä kuvastaa soluasi, joka muodostuu toistaiseksi yhdestä solulima-osasta.\n"
+"\n"
+"Valitse soluelinosa vasemmasta paneelista jatkaaksesi. Sitten klikkaa vasemmalla hiiren painikkeella hexaa, johon haluat osan sijoittaa. Voit kiertää osia painamalla A tai D."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Tämä on solueditori, jossa voit jalostaa lajiasi käyttämällä mutaatiopisteitä (MP). Jokaisella sukupolvella sinulla on 100MP:tä käytettävänä, eivätkä ne siirry seuraavalle sukupolvelle - älä siis turhaan säästä niitä!\n"
@@ -2350,6 +2381,15 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"Tämä on solueditori, jossa voit jalostaa lajiasi käyttämällä mutaatiopisteitä (MP). Jokaisella sukupolvella sinulla on 100MP:tä käytettävänä, eivätkä ne siirry seuraavalle sukupolvelle - älä siis turhaan säästä niitä!\n"
+"\n"
+"Hexa(goni) ruudun keskellä kuvastaa soluasi, joka muodostuu toistaiseksi yhdestä solulima-osasta.\n"
+"\n"
+"Valitse soluelinosa vasemmasta paneelista jatkaaksesi. Sitten klikkaa vasemmalla hiiren painikkeella hexaa, johon haluat osan sijoittaa. Voit kiertää osia painamalla A tai D."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Tämä on solueditori, jossa voit jalostaa lajiasi käyttämällä mutaatiopisteitä (MP). Jokaisella sukupolvella sinulla on 100MP:tä käytettävänä, eivätkä ne siirry seuraavalle sukupolvelle - älä siis turhaan säästä niitä!\n"
 "\n"
@@ -4274,10 +4314,10 @@ msgid "MANUALLY_SET_TIME"
 msgstr ""
 
 msgid "MAP"
-msgstr "kartta"
+msgstr "Kartta"
 
 msgid "MARCH"
-msgstr "Maaliskuu"
+msgstr "maaliskuu"
 
 msgid "MARINE_SNOW"
 msgstr "Leijuvat hiukkaset"
@@ -4665,6 +4705,15 @@ msgstr ""
 "Seuraa viivaa, joka kulkee solustasi lähimpään glukoosipilveen."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Kerää glukooria (valkeat yhdistepilvet) liikkumalla niihin.\n"
+"\n"
+"Solusi tarvitsee glukoosia tuottaakseen energiaa pysyäkseen hengissä.\n"
+"\n"
+"Seuraa viivaa, joka kulkee solustasi lähimpään glukoosipilveen."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Kerää glukooria (valkeat yhdistepilvet) liikkumalla niihin.\n"
@@ -4912,6 +4961,9 @@ msgstr "Auto-evon suorittaminen epäonnistui"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4919,6 +4971,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4930,6 +4985,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr "Modin Tekijä:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "Auto-evon suorittaminen epäonnistui"
@@ -4938,9 +5002,15 @@ msgstr "Auto-evon suorittaminen epäonnistui"
 msgid "MOD_DESCRIPTION"
 msgstr "Kuvaus:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Jäykempi solukalvo kestää enemmän vahinkoa, mutta vaikeuttaa solun liikkumista."
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4956,15 +5026,30 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr "Kuvakkeen Tiedosto:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Modin Tietojen URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Sisäinen nimi (Kansio):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_LICENSE"
 msgstr "Lisenssit"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Modien latausvirheet"
@@ -4987,19 +5072,34 @@ msgstr "Lataa rikkinäinen tallennus?"
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Suurin Tuettu Thrive Versio:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Pienin Vaadittu Thrive-versio:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_NAME"
 msgstr "Nimi:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_PCK_NAME"
 msgstr "Alueen nimi"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Suositeltu Thriven Versio:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Lähetettävä Modi:"
@@ -5010,6 +5110,9 @@ msgstr "Modin Lähettäjä"
 #, fuzzy
 msgid "MOD_VERSION"
 msgstr "Versio:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5404,6 +5507,9 @@ msgstr "marraskuu"
 msgid "NO_AI"
 msgstr "Ei tekoälyä"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Ei dataa näytettäväksi"
 
@@ -5630,6 +5736,10 @@ msgstr "Soluelin"
 
 #, fuzzy
 msgid "ORGANELLE_AXON_DESCRIPTION"
+msgstr "Pistä muita soluja tällä."
+
+#, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
 msgstr "Pistä muita soluja tällä."
 
 #, fuzzy
@@ -6152,6 +6262,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Solun prosessit"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Solun prosessit"
 
 #, fuzzy
@@ -6827,6 +6941,34 @@ msgstr "Tämä paneeli kertoo mistä luvuista auto-evo simuloi ennusteensa. Laji
 
 msgid "SFX_VOLUME"
 msgstr "Efektien voimakkuus"
+
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Anisotrooppinen suodatus:"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Lisää uusi syöte"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Lisää uusi syöte"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Automaattinen ({0}x{1})"
 
 msgid "SHIFT"
 msgstr "Vaihto"
@@ -7831,6 +7973,10 @@ msgstr "Näytä / piilota ympäristö ja yhdisteet"
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr "{0} (x{1})"
+
 msgid "TOOLS"
 msgstr "Työkalut"
 
@@ -8025,16 +8171,15 @@ msgstr ""
 "\n"
 "Valitse soluelinosa vasemmasta paneelista jatkaaksesi. Sitten klikkaa vasemmalla hiiren painikkeella hexaa, johon haluat osan sijoittaa. Voit kiertää osia painamalla A tai D."
 
-#, fuzzy
 msgid "TUTORIAL_MICROBE_EDITOR_ENDING_TEXT"
 msgstr ""
-"Olet nyt käynyt solun rakentamisen perusteet. Viimeistelläksesi voit vielä nimetä lajisi klikkaamalla lajin nimeä alhaalla vasemmalla, ja muokkaamalla nimeä.\n"
+"Sopeutuminen on hankalaa. Monia [thrive:compound type=\"atp\"]ATP:n[/thrive:compound] lähteitä on olemassa, mutta ne eivät ole kaikki käytettävissä joka paikassa. Voit käyttää välilehtiä ja paneeleja täällä tehdäksesi mahdollisimman informoituja päätöksiä, tai voit kokeilla jotain ja nähdä miten se toimii!\n"
 "\n"
-"Tutki vapaasti muita sivuja MP-palkin alla nähdäksesi miten muuten voit vielä muovata lajisi mutaatiota.\n"
+"Muista: [u]jos et tuota tarpeeksi [thrive:compound type=\"atp\"]ATP:tä[/thrive:compound], et selviä[/u].\n"
 "\n"
-"Selvitäksesi tässä raa'assa maailmassa, on sinun löydettävä varma energian lähde, sillä luonnossa esiintyvä glukoosi vähentyy nopeasti.\n"
+"Elämäntyyli, joka pohjautuu [thrive:compound type=\"glucose\"]glukoosiin[/thrive:compound] ja sen muuntamiseen [thrive:compound type=\"atp\"]ATP:ksi[/thrive:compound], toimii toistaiseksi, mutta luonnollisesti esiintyvä glukoosi vähenee joka sukupolvi.\n"
 "\n"
-"Lykkyä tykö!"
+"Viimesilauksena, voit nimetä lajisi uudelleen painamalla nimeä vasemmassa alareunassa ja muokkaamalla sitä tekstiä."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_EDITOR_FLAGELLUM"
@@ -8177,6 +8322,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"Valitsit erkaantumismoodin. Tässä moodissa voit klikata solukkosi jäseniä erottautuaksesi niistä.\n"
+"\n"
+"Jättääksesi solukon kokonaan, klikkaa omaa soluasi ja klikkaa erota-kaikki (unbind all) painiketta."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "Valitsit erkaantumismoodin. Tässä moodissa voit klikata solukkosi jäseniä erottautuaksesi niistä.\n"
 "\n"
@@ -8392,7 +8544,7 @@ msgid "UNKNOWN_SHORT"
 msgstr "?"
 
 msgid "UNKNOWN_VERSION"
-msgstr "Tuntematon versio:"
+msgstr "Tuntematon versio"
 
 #, fuzzy
 msgid "UNKNOWN_WORKSHOP_ID"
@@ -8505,7 +8657,7 @@ msgid "UPGRADE_SLIME_JET_MUCOCYST"
 msgstr "{0} MP"
 
 msgid "UPGRADE_SLIME_JET_MUCOCYST_DESCRIPTION"
-msgstr "Muuntaa [thrive:compound type=\"glucose\"]glukoosia[/thrive:compound] [thrive:compound type=\"atp\"][/thrive:compound]:ksi."
+msgstr ""
 
 #, fuzzy
 msgid "UPLOAD"

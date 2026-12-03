@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-10 11:25+0200\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
 "PO-Revision-Date: 2026-05-13 03:55+0000\n"
 "Last-Translator: Nozt <alib.athq@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/id/>\n"
@@ -410,6 +410,14 @@ msgstr "Harga Osmoregulasi"
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Save otomatis ketika bermain"
 
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "KONFIRMASI"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "{0} populasi berubah {1} karena: {2}"
+
 msgid "AUTO_EVO"
 msgstr "Auto-Evo"
 
@@ -744,6 +752,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Tidak bisa menelan"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -772,6 +783,9 @@ msgid "CATEGORY_VERY_LITTLE"
 msgstr ""
 
 msgid "CAUTIOUS"
+msgstr ""
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
 msgstr ""
 
 #, fuzzy
@@ -846,6 +860,10 @@ msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
 #, fuzzy
+msgid "CELL_SIZE"
+msgstr "Sel-sel"
+
+#, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr "Lanjutkan"
 
@@ -871,6 +889,9 @@ msgstr "Nama file yang dipilih {0} sudah ada. Timpa?"
 #, fuzzy
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Deskripsi:"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1089,6 +1110,14 @@ msgstr "{0} populasi berubah {1} karena: {2}"
 
 #, fuzzy
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
+msgstr "{0} populasi berubah {1} karena: {2}"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "{0} populasi berubah {1} karena: {2}"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
 msgstr "{0} populasi berubah {1} karena: {2}"
 
 msgid "COLOUR"
@@ -2270,6 +2299,16 @@ msgstr ""
 "Untuk pindah ke tab editor selanjutnya, tekan tombol lanjut di sebelah kanan bawah."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Selamat Datang ke Editor Mikroba.\n"
+"Disini kamu bisa meninjau apa saja yang telah terjadi sejak pertama kali memulai permainan atau terakhir kali kamu di editor. Dan kemudian membuat perubahan pada spesiesmu.\n"
+"\n"
+"Di tab ini kamu bisa melihat laporan tentang spesies yang ada, dimana dan berapa populasi mereka. Kamu juga bisa melihat perubahan lingkungan di atas.\n"
+"\n"
+"Untuk pindah ke tab editor selanjutnya, tekan tombol lanjut di sebelah kanan bawah."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Selamat Datang ke Editor Mikroba.\n"
@@ -2311,6 +2350,16 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"Selamat Datang ke Editor Mikroba.\n"
+"Disini kamu bisa meninjau apa saja yang telah terjadi sejak pertama kali memulai permainan atau terakhir kali kamu di editor. Dan kemudian membuat perubahan pada spesiesmu.\n"
+"\n"
+"Di tab ini kamu bisa melihat laporan tentang spesies yang ada, dimana dan berapa populasi mereka. Kamu juga bisa melihat perubahan lingkungan di atas.\n"
+"\n"
+"Untuk pindah ke tab editor selanjutnya, tekan tombol lanjut di sebelah kanan bawah."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Selamat Datang ke Editor Mikroba.\n"
 "Disini kamu bisa meninjau apa saja yang telah terjadi sejak pertama kali memulai permainan atau terakhir kali kamu di editor. Dan kemudian membuat perubahan pada spesiesmu.\n"
@@ -4620,6 +4669,13 @@ msgstr ""
 "Ikuti garis yang membujur dari selmu ke glukosa terdekat."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Kumpulkan glukosa (awan putih) dengan bergerak ke atas mereka.\n"
+"Selmu membutuhkan glukosa agar dapat memproduksi energi untuk bertahan hidup.\n"
+"Ikuti garis yang membujur dari selmu ke glukosa terdekat."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Kumpulkan glukosa (awan putih) dengan bergerak ke atas mereka.\n"
@@ -4840,6 +4896,9 @@ msgstr "Auto-evo gagal bekerja"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4847,6 +4906,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4858,6 +4920,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "Auto-evo gagal bekerja"
@@ -4866,9 +4937,15 @@ msgstr "Auto-evo gagal bekerja"
 msgid "MOD_DESCRIPTION"
 msgstr "Deskripsi:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Nitrogenase adalah protein yang dapat menggunakan gas nitrogen dan energi selular dalam bentuk ATP untuk memproduksi amonia, sebuah nutrisi penumbuh penting bagi sel. Ini proses yang disebut Fiksasi Nitrogen Anaerob. Karena nitrogenase tersuspensi secara langsung dalam sitoplasma, cairan sekelilingnya melakukan beberapa glikolisis."
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4888,15 +4965,30 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_LICENSE"
 msgstr "Lisensi dan Libraries yang Digunakan"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr ""
@@ -4919,17 +5011,32 @@ msgstr "Muat save tidak valid?"
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 #, fuzzy
 msgid "MOD_NAME"
 msgstr "Nama:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4941,6 +5048,9 @@ msgstr ""
 #, fuzzy
 msgid "MOD_VERSION"
 msgstr "Versi:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr ""
@@ -5332,6 +5442,9 @@ msgstr "Gerakan"
 msgid "NO_AI"
 msgstr "Nonaktifkan AI (kecerdasan buatan)"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Tidak Ada Data Untuk Ditampilkan"
 
@@ -5553,6 +5666,10 @@ msgstr "Organel"
 
 #, fuzzy
 msgid "ORGANELLE_AXON_DESCRIPTION"
+msgstr "Tusuk sel lain dengan ini."
+
+#, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
 msgstr "Tusuk sel lain dengan ini."
 
 #, fuzzy
@@ -6078,6 +6195,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Proses Sel"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Proses Sel"
 
 #, fuzzy
@@ -6743,6 +6864,34 @@ msgstr "{0} populasi berubah {1} karena: {2}"
 
 msgid "SFX_VOLUME"
 msgstr "Volume SFX"
+
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Filter Anisotrop:"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Tambah keybind baru"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Tambah keybind baru"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Resolusi:"
 
 msgid "SHIFT"
 msgstr ""
@@ -7763,6 +7912,20 @@ msgstr "Tambah keybind baru"
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+"[b]Spesies[/b]\n"
+"  {0}:{1}\n"
+"[b]Generasi[/b]\n"
+"  {2}\n"
+"[b]Populasi[/b]\n"
+"  {3}\n"
+"[b]Warna[/b]\n"
+"  #{4}\n"
+"[b]Perilaku[/b]\n"
+"  {5}"
+
 msgid "TOOLS"
 msgstr "Alat"
 
@@ -8107,6 +8270,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"Kamu telah memasuki mode lepas. Di mode ini kamu dapat mengklik anggota koloni untuk melepaskan mereka.\n"
+"\n"
+"Untuk lepas seluruhnya dari koloni kamu dapat mengklik pada selmu sendiri atau tekan tombol unbind all."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "Kamu telah memasuki mode lepas. Di mode ini kamu dapat mengklik anggota koloni untuk melepaskan mereka.\n"
 "\n"

@@ -5,10 +5,9 @@ using Godot;
 
 /// <summary>
 ///   An input group shown in the input tab in the options.
-///   Has multiple <see cref="InputActionItem">InputActions</see>.
-///   Used by OptionsMenu>Inputs>InputGroupContainer>InputGroupItem
+///   Contains the <see cref="InputActionBindingRow"/> controls for its actions.
 /// </summary>
-public partial class InputGroupItem : VBoxContainer
+public partial class InputBindingGroup : VBoxContainer
 {
 #pragma warning disable CA2213
     [Export]
@@ -44,7 +43,7 @@ public partial class InputGroupItem : VBoxContainer
     /// <summary>
     ///   The associated actions the group contains
     /// </summary>
-    public List<InputActionItem> Actions { get; private set; } = null!;
+    public List<InputActionBindingRow> Actions { get; private set; } = null!;
 
     /// <summary>
     ///   A list of environments the actions of the group are associated with.
@@ -53,9 +52,9 @@ public partial class InputGroupItem : VBoxContainer
     public List<string> EnvironmentId { get; private set; } = null!;
 
     /// <summary>
-    ///   The top level input list this input group is associated with
+    ///   The editor that owns this group
     /// </summary>
-    internal WeakReference<InputGroupList> AssociatedList { get; private set; } = null!;
+    internal WeakReference<InputBindingEditor> AssociatedEditor { get; private set; } = null!;
 
     public override void _Ready()
     {
@@ -65,8 +64,8 @@ public partial class InputGroupItem : VBoxContainer
         if (EnvironmentId == null)
             throw new InvalidOperationException($"{nameof(EnvironmentId)} can't be null");
 
-        if (AssociatedList == null)
-            throw new InvalidOperationException($"{nameof(AssociatedList)} can't be null");
+        if (AssociatedEditor == null)
+            throw new InvalidOperationException($"{nameof(AssociatedEditor)} can't be null");
 
         ApplyGroupName();
 
@@ -81,7 +80,7 @@ public partial class InputGroupItem : VBoxContainer
             FocusFlowDynamicChildrenHelper.NavigationInChildrenDirection.Vertical);
     }
 
-    public InputActionItem GetLastInputInGroup()
+    public InputActionBindingRow GetLastInputInGroup()
     {
         return Actions.Last();
     }
@@ -102,18 +101,18 @@ public partial class InputGroupItem : VBoxContainer
         }
     }
 
-    internal static InputGroupItem BuildGUI(InputGroupList associatedList, NamedInputGroup data,
+    internal static InputBindingGroup BuildGUI(InputBindingEditor editor, NamedInputGroup data,
         InputDataList inputData)
     {
-        var result = (InputGroupItem)associatedList.InputGroupItemScene.Instantiate();
+        var result = editor.InputBindingGroupScene.Instantiate<InputBindingGroup>();
 
-        result.AssociatedList = new WeakReference<InputGroupList>(associatedList);
+        result.AssociatedEditor = new WeakReference<InputBindingEditor>(editor);
         result.EnvironmentId = data.EnvironmentId.ToList();
         result.GroupName = data.GroupName;
 
         // Build child objects
         result.Actions = data.Actions
-            .Select(x => InputActionItem.BuildGUI(result, x, inputData[x.InputName].WhereNotNull())).ToList();
+            .Select(x => InputActionBindingRow.BuildGUI(result, x, inputData[x.InputName].WhereNotNull())).ToList();
 
         // When the result is attached to the scene tree, it attaches the child objects. So it *must* be attached
         // to at least one otherwise the child objects leak

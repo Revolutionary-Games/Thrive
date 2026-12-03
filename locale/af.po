@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-10 11:25+0200\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
 "PO-Revision-Date: 2025-05-25 15:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -356,6 +356,13 @@ msgstr ""
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr ""
 
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr ""
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tiepe selle met \"axons\")."
+
 msgid "AUTO_EVO"
 msgstr ""
 
@@ -663,6 +670,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -691,6 +701,9 @@ msgid "CATEGORY_VERY_LITTLE"
 msgstr ""
 
 msgid "CAUTIOUS"
+msgstr ""
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
 msgstr ""
 
 msgid "CELL"
@@ -761,6 +774,9 @@ msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tie
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
+msgid "CELL_SIZE"
+msgstr ""
+
 #, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tiepe selle met \"axons\")."
@@ -784,6 +800,9 @@ msgid "CELL_TYPE_NAME_ALREADY_EXISTS"
 msgstr ""
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
+msgstr ""
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
 msgstr ""
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -977,6 +996,14 @@ msgstr "3D redakteurder"
 
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr ""
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "3D redakteurder"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "3D redakteurder"
 
 msgid "COLOUR"
 msgstr ""
@@ -1981,6 +2008,10 @@ msgid "EDITOR_TUTORIAL_MULTICELLULAR_BODY_PLAN_LAYOUT"
 msgstr "3D redakteurder"
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr "3D redakteurder"
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr "3D redakteurder"
 
@@ -1998,6 +2029,10 @@ msgstr "3D redakteurder"
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr "3D redakteurder"
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr "3D redakteurder"
 
 #, fuzzy
@@ -3957,6 +3992,9 @@ msgstr ""
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr ""
 
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4111,6 +4149,9 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4118,6 +4159,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4129,13 +4173,28 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
+msgstr ""
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4150,13 +4209,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4177,16 +4251,31 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_NAME"
 msgstr ""
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4196,6 +4285,9 @@ msgid "MOD_UPLOADER"
 msgstr ""
 
 msgid "MOD_VERSION"
+msgstr ""
+
+msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
 msgid "MONITOR_AUTO"
@@ -4546,6 +4638,9 @@ msgstr ""
 msgid "NO_AI"
 msgstr ""
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr ""
 
@@ -4733,6 +4828,10 @@ msgstr ""
 
 msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr ""
+
+#, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "3D redakteurder"
 
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr ""
@@ -5183,6 +5282,10 @@ msgstr ""
 
 msgid "PROCESS_INACTIVE"
 msgstr ""
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "3D redakteurder"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr ""
@@ -5768,6 +5871,32 @@ msgid "SEXUAL_REPRODUCTION_UPGRADE_ANISOGAMY"
 msgstr ""
 
 msgid "SFX_VOLUME"
+msgstr ""
+
+msgid "SHADOW_FILTERING"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tiepe selle met \"axons\")."
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tiepe selle met \"axons\")."
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+msgid "SHADOW_RESOLUTION"
 msgstr ""
 
 msgid "SHIFT"
@@ -6629,6 +6758,10 @@ msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tie
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr "Beweeg na die wakker stadium. Besikbaar na jy genoeg brain krag het (tiepe selle met \"axons\")."
+
 msgid "TOOLS"
 msgstr ""
 
@@ -6802,6 +6935,10 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
 msgstr ""
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr "3D redakteurder"
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

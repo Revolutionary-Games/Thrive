@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-10 11:25+0200\n"
-"PO-Revision-Date: 2026-10-29 08:21+0000\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
+"PO-Revision-Date: 2026-11-20 13:38+0000\n"
 "Last-Translator: Søren Hansen <pjuske4life@gmail.com>\n"
 "Language-Team: Danish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/da/>\n"
 "Language: da\n"
@@ -397,6 +397,14 @@ msgstr "(procentdel af bestandændring auto-evo anvender på spillerens art)"
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Autolagring undervejs i spillet"
 
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "Forkert vækstrækkefølge"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "I denne fane kan rækkefølgen organeller vokser i ændres. Det kan være vigtigt for celler der har en ustabil ATP produktion mens de er i gang med at vokse. Organelrækkefølgen har også en effekt på bioproces kørselsrækkefølgen. Det anbefales at rækkefølgen først ændres efter alle strukturelle ændringer er foretaget, da ændringer på strukturen kan omgøre de ændringer der laves her."
+
 msgid "AUTO_EVO"
 msgstr "Auto-Evo"
 
@@ -703,6 +711,9 @@ msgstr "Kan ikke gå tilbage til et tidligere stadie ved at reducere hjernekraft
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan ikke skrive til lagring"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan ikke hente info omkring mod for {0}"
 
@@ -732,6 +743,9 @@ msgstr "meget lidt"
 
 msgid "CAUTIOUS"
 msgstr "Forsigtig"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Celle"
@@ -809,6 +823,10 @@ msgstr ""
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
+#, fuzzy
+msgid "CELL_SIZE"
+msgstr "Celler"
+
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Specialisering af en celle til at bruge færre organeltyper giver en effektivitets bonus til alle organeller i cellen.\n"
@@ -843,6 +861,9 @@ msgstr "Det valgte filnavn ({0}) eksistere allerede. Overskriv?"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Ændringsnoter er for lange"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "Skift membran type"
@@ -1051,6 +1072,14 @@ msgstr "Koloni hastighed"
 
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Denne fane tillader indstilling af rækkefølgen koloniens celler gror i, hvor den første celle i rækken er rod cellen. Du kan bruge det til at prioritere væksten af vigtige celler, eller sørge for at koloniens produktion og forbrug er balanceret."
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Koloni rotation"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Koloni hastighed"
 
 msgid "COLOUR"
 msgstr "Farve"
@@ -2189,6 +2218,17 @@ msgstr ""
 "Hvis din celle endnu ikke er klar til en cellekerne, så brug [b]fortryd knappen[/b] til at [u]fjerne[/u] cellekernen igen."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"For at fortsætte udviklingen skal du før eller siden placere en [b]cellekerne[/b].\n"
+"\n"
+"Ved at tilføje en [b]cellekerne[/b] låser du op for mere avancerede organeller, såsom [b]bindingsagenter[/b], der tillader dig at binde dig med andre celler af din art for derved at blive [u]flercellet[/u].\n"
+"\n"
+"Prøv at placere en [b]cellekerne[/b] for at lukke denne vejledning.\n"
+"\n"
+"Hvis din celle endnu ikke er klar til en cellekerne, så brug [b]fortryd knappen[/b] til at [u]fjerne[/u] cellekernen igen."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "For at fortsætte udviklingen skal du før eller siden placere en [b]cellekerne[/b].\n"
@@ -2234,6 +2274,17 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"For at fortsætte udviklingen skal du før eller siden placere en [b]cellekerne[/b].\n"
+"\n"
+"Ved at tilføje en [b]cellekerne[/b] låser du op for mere avancerede organeller, såsom [b]bindingsagenter[/b], der tillader dig at binde dig med andre celler af din art for derved at blive [u]flercellet[/u].\n"
+"\n"
+"Prøv at placere en [b]cellekerne[/b] for at lukke denne vejledning.\n"
+"\n"
+"Hvis din celle endnu ikke er klar til en cellekerne, så brug [b]fortryd knappen[/b] til at [u]fjerne[/u] cellekernen igen."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "For at fortsætte udviklingen skal du før eller siden placere en [b]cellekerne[/b].\n"
 "\n"
@@ -3064,18 +3115,22 @@ msgstr "{0} (x{1})"
 msgid "HYDROGENASE"
 msgstr "Hydrogenase"
 
+#, fuzzy
 msgid "HYDROGENASE_DESCRIPTION"
 msgstr "Fermenterer [thrive:compound type=\\\"glucose\\\"][/thrive:compound] for at skaffe energi samt lave biprodukter såsom hydrogen. Mere effektiv ved lave niveauer af [thrive:compound type=\\\"oxygen\\\"][/thrive:compound] end metabolosomer. Mange organismer i iltfattige miljøer bruge dette som deres primære energikilde."
 
+#, fuzzy
 msgid "HYDROGENASE_PROCESSES_DESCRIPTION"
 msgstr "Omdanner [thrive:compound type=\\\"glucose\\\"][/thrive:compound] til [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
 msgid "HYDROGENOSOME"
 msgstr "Hydrogenosome"
 
+#, fuzzy
 msgid "HYDROGENOSOME_DESCRIPTION"
 msgstr "Fermenterer [thrive:compound type=\\\"glucose\\\"][/thrive:compound] for at skaffe energi samt lave biprodukter såsom hydrogen. Hydrogenosomen er en membranbundet organel fyldt med proteiner og enzymer. Det er en prokaryot der er blevet assimileret af sin eukaryotiske vært. Mere effektiv end hydrogenase, og mere effektiv ved lave niveauer af [thrive:compound type=\\\"oxygen\\\"][/thrive:compound] end mitokondrien. Mange organismer i iltfattige miljøer bruge dette som deres primære energikilde."
 
+#, fuzzy
 msgid "HYDROGENOSOME_PROCESSES_DESCRIPTION"
 msgstr "Omdanner [thrive:compound type=\\\"glucose\\\"][/thrive:compound] til [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
@@ -4276,6 +4331,13 @@ msgstr ""
 "\n"
 "For at fortsætte, tryk på [b]\"Bliv flercellet\"[/b] knappen."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"For at overleve har en mikrobe brug for energi ([thrive:compound type=\"atp\"][/thrive:compound]). For din art betyder det at finde sukker ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Følg linjen fra din celle til den nærliggende hvide sky [thrive:compound type=\"glucose\"][/thrive:compound] og bevæge dig over skyen for at absorbere det."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "For at overleve har en mikrobe brug for energi ([thrive:compound type=\"atp\"][/thrive:compound]). For din art betyder det at finde sukker ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -4470,6 +4532,9 @@ msgstr "{0}: mod's assembly klasse fejlede instansiering"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: specificeret mod klasse \"{1}\" ikke fundet i mod's assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: mod'ens assembly initialisering metode kald fejlede"
 
@@ -4478,6 +4543,9 @@ msgstr "{0}: mod'ens assembly initialisering metode kald fejlede med en undtagel
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: assembly fejlede med en undtagelse {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: mod'ens assembly unload metode kald fejlede"
@@ -4488,14 +4556,29 @@ msgstr "{0}: mod'ens assembly unload metode kald fejlede med en undtagelse: {1}"
 msgid "MOD_AUTHOR"
 msgstr "Mod skaber:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod skabelse fejlede"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod beskrivelse:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod lang beskrivelse:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} mod'ens Harmony indhentning fejlede med en undtagelse: {1}"
@@ -4509,14 +4592,29 @@ msgstr "{0}: har ingen hentbare ressourcer"
 msgid "MOD_ICON_FILE"
 msgstr "Ikon fil:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Internt (mappe) navn:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod licens:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod indhentnings fejl"
@@ -4536,17 +4634,32 @@ msgstr "En eller flee mods kræver at spillet genstartes for at hente eller unlo
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximal understøttet Thrive version:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimum understøttet Trive version:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod navn:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck fil:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Anbefalet Thrive version:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod til upload:"
@@ -4556,6 +4669,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod version:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Auto"
@@ -4944,6 +5060,9 @@ msgstr "November"
 msgid "NO_AI"
 msgstr "Ingen AI"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Ingen data vises"
 
@@ -5148,6 +5267,10 @@ msgstr "Axon"
 
 msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Axoner er nervefibre som neuroner bruger til at kommunikere og forbinde med hinanden Placering af denne organel omdanner celletypen til hjernevæv."
+
+#, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Kan bruges til at stikke andre celler eller til at forsvare imod deres toksiner."
 
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Makroskopisk"
@@ -5619,6 +5742,10 @@ msgstr "@"
 #, fuzzy
 msgid "PROCESS_INACTIVE"
 msgstr "Organismeprocesser"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Organisme processpanel forklaring"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Organisme processpanel forklaring"
@@ -6230,6 +6357,40 @@ msgstr "Opgrader til Anisogami ({0} MP)"
 
 msgid "SFX_VOLUME"
 msgstr "SFX lydstyrke"
+
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Anisotropisk filtrering:"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr ""
+"Vis eller slå vejledninger helt fra. Det anbefales ikke at slå det fra.\n"
+"I stedet for, slå vejledninger når et nyt spil startes fra, dette sørger for at det kun er vejledninger du ikke har set endnu der vises.\n"
+"Vi anbefalet kraftigt dette, da nye vejledninger bliver tilføjet regelmæssigt, og som ellers ville blive overset af spillere der har spille Thrive før."
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr ""
+"Vis eller slå vejledninger helt fra. Det anbefales ikke at slå det fra.\n"
+"I stedet for, slå vejledninger når et nyt spil startes fra, dette sørger for at det kun er vejledninger du ikke har set endnu der vises.\n"
+"Vi anbefalet kraftigt dette, da nye vejledninger bliver tilføjet regelmæssigt, og som ellers ville blive overset af spillere der har spille Thrive før."
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Auto ({0}x{1})"
 
 msgid "SHIFT"
 msgstr "Shift"
@@ -7143,6 +7304,19 @@ msgstr "Tolerancer er påvirket af visse organeller, både positivt og negativt.
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr "Fleksibilitet:"
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+"[b]Temperatur[/b]\n"
+"  Foretrukken: {0}°C\n"
+"  Spænd: ±{1}°C\n"
+"[b]Tryk[/b]\n"
+"  Spænd: {2}-{3} Pa\n"
+"[b]Iltresistens[/b]\n"
+"  {4}%\n"
+"[b]UV-resistens[/b]\n"
+"  {5}%"
+
 msgid "TOOLS"
 msgstr "Værktøj"
 
@@ -7226,6 +7400,7 @@ msgstr "Omdanner [thrive:compound type=\"atp\"][/thrive:compound] til [thrive:co
 msgid "TOXISOME"
 msgstr "Toksisom"
 
+#, fuzzy
 msgid "TOXISOME_DESCRIPTION"
 msgstr "En modificeret metabolosome ansvarlig for at producere primitive former af det toksiske stof [thrive:compound type=\\\"oxytoxy\\\"][/thrive:compound]. Kan modificeres for at ændre den genererede toksintype til andre effekter, hvilket kan kræve [thrive:compound type=\"oxygen\"][/thrive:compound] for at kunne producere."
 
@@ -7460,6 +7635,15 @@ msgstr ""
 "Din celle har en begrænset kapacitet for hvor mange objekter der kan opsluges på en gang, Denne grænse er baseret på størrelse; mindre celler har en lavere kapacitet. \n"
 "\n"
 "Når den er fuld kan en celle ikke opsluge flere ting. For at fortsætte med at opsluge må du vente til en eller flere indtagede objekter er fuldt fordøjet."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Opslug genstande ved at bevæge dig over dem mens opslugtilstand er aktiveret. Slå opslugtilstand til/fra ved at trykke på [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Stop med at opsluge når genstanden bliver hevet ind.\n"
+"\n"
+"Linjen peger på noget du er [i]stor nok[/i] til at opsluge, men du er muligvis ikke i stand til rent faktisk at [i]fange[/i] den."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

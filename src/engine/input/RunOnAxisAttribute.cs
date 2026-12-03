@@ -172,33 +172,7 @@ public class RunOnAxisAttribute : InputAttribute
 
     public override bool OnInput(InputEvent @event)
     {
-        var wasUsed = false;
-
-        foreach (var entry in inputs)
-        {
-            if (entry.Input.OnInput(@event) && entry.Input.HeldDown)
-            {
-                wasUsed = true;
-
-                try
-                {
-                    entry.Data.LastDown = NextInputNumber;
-                }
-                catch (OverflowException)
-                {
-                    // Reset to a lower value
-                    OnInputNumberOverflow();
-
-                    entry.Data.LastDown = 0;
-                    inputNumber = 0;
-                }
-            }
-        }
-
-        if (wasUsed && TrackInputMethod)
-            LastUsedInputMethod = InputManager.InputMethodFromInput(@event);
-
-        return wasUsed;
+        return OnInput(@event, 0, 0);
     }
 
     /// <summary>
@@ -288,6 +262,54 @@ public class RunOnAxisAttribute : InputAttribute
         {
             entry.Input.FocusLost();
         }
+    }
+
+    internal override int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
+    {
+        int modifierCount = 0;
+        foreach (var entry in inputs)
+        {
+            modifierCount = Math.Max(modifierCount, entry.Input.GetMatchingModifierCount(input, modifiers));
+        }
+
+        return modifierCount;
+    }
+
+    internal override bool OnInput(InputEvent @event, KeyModifierMask modifiers, int modifierCount)
+    {
+        var wasUsed = false;
+
+        foreach (var entry in inputs)
+        {
+            if (modifierCount > 0 &&
+                entry.Input.GetMatchingModifierCount((InputEventWithModifiers)@event, modifiers) != modifierCount)
+            {
+                continue;
+            }
+
+            if (entry.Input.OnInput(@event) && entry.Input.HeldDown)
+            {
+                wasUsed = true;
+
+                try
+                {
+                    entry.Data.LastDown = NextInputNumber;
+                }
+                catch (OverflowException)
+                {
+                    // Reset to a lower value
+                    OnInputNumberOverflow();
+
+                    entry.Data.LastDown = 0;
+                    inputNumber = 0;
+                }
+            }
+        }
+
+        if (wasUsed && TrackInputMethod)
+            LastUsedInputMethod = InputManager.InputMethodFromInput(@event);
+
+        return wasUsed;
     }
 
     internal override void OnPostLoad()

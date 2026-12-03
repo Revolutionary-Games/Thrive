@@ -13,8 +13,9 @@
 [ext_resource type="LabelSettings" uid="uid://bx7mw3uvqpo42" path="res://src/gui_common/fonts/Body-Regular-Smaller.tres" id="11_kax5m"]
 [ext_resource type="PackedScene" uid="uid://ehx86lo13kcg" path="res://src/modding/ModUploader.tscn" id="12"]
 [ext_resource type="PackedScene" uid="uid://bgeijgq7runaw" path="res://src/gui_common/FocusGrabber.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://3vnrqlyumqtd" path="res://src/gui_common/dialogs/PermanentlyDismissibleDialog.tscn" id="14"]
 
-[node name="ModManager" type="Control" unique_id=334816235 node_paths=PackedStringArray("leftArrow", "rightArrow", "availableModsContainer", "enabledModsContainer", "openModInfoButton", "openModUrlButton", "disableAllModsButton", "selectedModName", "selectedModIcon", "selectedModAuthor", "selectedModVersion", "selectedModRecommendedThriveVersion", "selectedModMinimumThriveVersion", "selectedModDescription", "applyChangesButton", "unAppliedChangesWarning", "modFullInfoPopup", "fullInfoName", "fullInfoInternalName", "fullInfoAuthor", "fullInfoVersion", "fullInfoDescription", "fullInfoLongDescription", "fullInfoFromWorkshop", "fullInfoIconFile", "fullInfoInfoUrl", "fullInfoLicense", "fullInfoRecommendedThrive", "fullInfoMinimumThrive", "fullInfoMaximumThrive", "fullInfoPckName", "fullInfoModAssembly", "fullInfoAssemblyModClass", "openWorkshopButton", "modUploaderButton", "newModGUI", "modCreateErrorDialog", "modUploader", "modErrorDialog", "restartRequired")]
+[node name="ModManager" type="Control" unique_id=334816235 node_paths=PackedStringArray("leftArrow", "rightArrow", "availableModsContainer", "enabledModsContainer", "openModInfoButton", "openModUrlButton", "enableAllModsButton", "disableAllModsButton", "selectedModName", "selectedModIcon", "selectedModAuthor", "selectedModVersion", "selectedModRecommendedThriveVersion", "selectedModMinimumThriveVersion", "selectedModDescription", "incompatibleModLabel", "applyChangesButton", "unAppliedChangesWarning", "modCodeWarning", "noCompatibleModsError", "modFullInfoPopup", "fullInfoName", "fullInfoInternalName", "fullInfoAuthor", "fullInfoVersion", "fullInfoDescription", "fullInfoLongDescription", "fullInfoFromWorkshop", "fullInfoIconFile", "fullInfoInfoUrl", "fullInfoLicense", "fullInfoRecommendedThrive", "fullInfoMinimumThrive", "fullInfoMaximumThrive", "fullInfoPckName", "fullInfoModAssembly", "fullInfoAssemblyModClass", "openWorkshopButton", "modUploaderButton", "newModGUI", "modCreateErrorDialog", "modUploader", "modErrorDialog", "restartRequired")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,6 +30,7 @@ availableModsContainer = NodePath("CenterContainer/VBoxContainer/UpperPart/Left/
 enabledModsContainer = NodePath("CenterContainer/VBoxContainer/UpperPart/Right/ActiveMods")
 openModInfoButton = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/ButtonsLine/MoreInfo")
 openModUrlButton = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/ButtonsLine/Url")
+enableAllModsButton = NodePath("CenterContainer/VBoxContainer/HBoxContainer/LoadAll")
 disableAllModsButton = NodePath("CenterContainer/VBoxContainer/UpperPart/Right/DisableAll")
 selectedModName = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/NameLine/Label2")
 selectedModIcon = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/NameLine/Icon")
@@ -37,8 +39,11 @@ selectedModVersion = NodePath("CenterContainer/VBoxContainer/PanelContainer/Marg
 selectedModRecommendedThriveVersion = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/VersionLine/ThriveVersionLine/PanelContainer/MarginContainer/ModThriveVersion/Recommended")
 selectedModMinimumThriveVersion = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/VersionLine/ThriveVersionLine/PanelContainer2/MarginContainer/ModMinimumThrive/Minimum")
 selectedModDescription = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/DescriptionLine/HBoxContainer/Label2")
+incompatibleModLabel = NodePath("CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/Incompatible")
 applyChangesButton = NodePath("CenterContainer/VBoxContainer/HBoxContainer/Apply")
 unAppliedChangesWarning = NodePath("UnAppliedChangesWarning")
+modCodeWarning = NodePath("ModCodeWarning")
+noCompatibleModsError = NodePath("NoCompatibleModsError")
 modFullInfoPopup = NodePath("ModFullInfo")
 fullInfoName = NodePath("ModFullInfo/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/VBoxContainer/Name")
 fullInfoInternalName = NodePath("ModFullInfo/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/VBoxContainer15/InternalName")
@@ -218,6 +223,12 @@ editor_description = "PLACEHOLDER"
 layout_mode = 2
 text = "My cool mod"
 
+[node name="Incompatible" type="Label" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected" unique_id=1886706732]
+visible = false
+layout_mode = 2
+text = "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+autowrap_mode = 3
+
 [node name="AuthorLine" type="HBoxContainer" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected" unique_id=1640942252]
 layout_mode = 2
 
@@ -335,12 +346,13 @@ alignment = 2
 
 [node name="Label2" type="Label" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected/DescriptionLine/HBoxContainer" unique_id=1014383535]
 editor_description = "PLACEHOLDER"
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(150, 65)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mod description goes here that can get a bit long sometimes so this needs a bit of space here to allow it to fit here"
+vertical_alignment = 1
 autowrap_mode = 3
-max_lines_visible = 3
+max_lines_visible = 2
 
 [node name="ButtonsLine" type="HBoxContainer" parent="CenterContainer/VBoxContainer/PanelContainer/MarginContainer/CurrentlySelected" unique_id=340776135]
 layout_mode = 2
@@ -405,10 +417,10 @@ layout_mode = 2
 alignment = 1
 
 [node name="LoadAll" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=2009262396]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 18
+disabled = true
 text = "ENABLE_ALL_COMPATIBLE"
 
 [node name="Apply" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=162762127]
@@ -436,6 +448,27 @@ offset_bottom = 0.0
 DialogText = "UNAPPLIED_MOD_CHANGES_DESCRIPTION"
 ConfirmText = "DISCARD_CHANGES"
 WindowTitle = "UNAPPLIED_MOD_CHANGES"
+
+[node name="ModCodeWarning" parent="." unique_id=988933059 instance=ExtResource("14")]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 0
+NoticeType = 4
+DialogType = 1
+ConfirmText = "CONTINUE"
+WindowTitle = "MOD_CONTAINS_CODE_TITLE"
+
+[node name="Label" parent="ModCodeWarning/VBoxContainer" index="2" unique_id=889186934]
+custom_minimum_size = Vector2(0, 200)
+focus_mode = 2
+fit_content = false
+scroll_active = true
+
+[node name="NoCompatibleModsError" parent="." unique_id=936262858 instance=ExtResource("3")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 0
+HideCancelButton = true
+DialogText = "NO_COMPATIBLE_MODS_TO_ENABLE"
+WindowTitle = "ERROR"
 
 [node name="ModFullInfo" parent="." unique_id=922941617 instance=ExtResource("4")]
 layout_mode = 0
@@ -742,7 +775,12 @@ WindowTitle = "RESTART_REQUIRED"
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Workshop" to="." method="OpenWorkshopSite"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Upload" to="." method="OpenModUploader"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/New" to="." method="NewModPressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/LoadAll" to="." method="EnableAllPressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Apply" to="." method="ApplyChanges"]
 [connection signal="OnAccepted" from="NewModGUI" to="." method="SetupNewModFolder"]
 [connection signal="Confirmed" from="UnAppliedChangesWarning" to="." method="ConfirmBackWithUnAppliedChanges"]
+[connection signal="Canceled" from="ModCodeWarning" to="." method="CancelEnableMods"]
+[connection signal="Confirmed" from="ModCodeWarning" to="." method="ConfirmEnableMods"]
 [connection signal="pressed" from="ModFullInfo/VBoxContainer/Button" to="." method="CloseModInfoPopup"]
+
+[editable path="ModCodeWarning"]

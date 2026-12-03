@@ -109,9 +109,4 @@ public partial class SocietyCreature : Node3D, IEntity
     {
         movementTarget = destination;
     }
-
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
 }

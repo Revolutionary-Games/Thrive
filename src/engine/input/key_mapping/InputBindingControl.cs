@@ -2,15 +2,9 @@
 using Godot;
 
 /// <summary>
-///   Defines one specific event associated with an <see cref="InputActionItem">InputActionItem</see>.
-///   Handles the input rebinding and the asking the user for a new input action.
+///   Displays one input binding for an <see cref="InputActionBindingRow"/> and prompts the user for a replacement.
 /// </summary>
-/// <remarks>
-///   <para>
-///     Used by OptionsMenu>Inputs>InputGroupContainer>InputGroupItem>InputActionItem>InputEventItem
-///   </para>
-/// </remarks>
-public partial class InputEventItem : MarginContainer
+public partial class InputBindingControl : MarginContainer, IInputBindingContext
 {
     private readonly StringName uiSelectAction = new("ui_select");
     private readonly StringName uiAcceptAction = new("ui_accept");
@@ -37,6 +31,15 @@ public partial class InputEventItem : MarginContainer
 
     private double timeSinceModifier;
 
+    private WeakReference<InputActionBindingRow>? associatedAction;
+    private bool justAdded;
+
+    [Signal]
+    public delegate void BindingChangedEventHandler();
+
+    [Signal]
+    public delegate void RemovalRequestedEventHandler(InputBindingControl binding);
+
     private enum ModifierKeyMode
     {
         None,
@@ -51,64 +54,28 @@ public partial class InputEventItem : MarginContainer
     public bool WaitingForInput { get; private set; }
 
     /// <summary>
-    ///   The currently assigned key binding for this event. null if this InputEventItem was just created.
+    ///   The currently bound input, or null while a new binding is awaiting its first input.
     /// </summary>
-    public SpecifiedInputKey? AssociatedEvent { get; private set; }
+    public SpecifiedInputKey? BoundInput { get; private set; }
 
-    /// <summary>
-    ///   The game action InputEventItem is associated with
-    /// </summary>
-    internal WeakReference<InputActionItem>? AssociatedAction { get; set; }
+    InputBindingGroup? IInputBindingContext.Group => Action?.Group;
 
-    /// <summary>
-    ///   If this key binding was just created and has never been assigned with a value, so immediately prompt the user
-    ///   for a value
-    /// </summary>
-    internal bool JustAdded { get; set; }
-
-    private InputActionItem? Action
+    internal InputActionBindingRow? Action
     {
         get
         {
-            if (AssociatedAction == null)
+            if (associatedAction == null || !associatedAction.TryGetTarget(out var action))
                 return null;
 
-            if (!AssociatedAction.TryGetTarget(out var associatedAction))
-                return null;
-
-            return associatedAction;
+            return action;
         }
     }
 
-    private InputGroupItem? Group
-    {
-        get
-        {
-            var action = Action;
-
-            InputGroupItem? associatedGroup = null;
-            action?.AssociatedGroup?.TryGetTarget(out associatedGroup);
-
-            return associatedGroup;
-        }
-    }
-
-    private InputGroupList? GroupList
-    {
-        get
-        {
-            var group = Group;
-
-            InputGroupList? associatedList = null;
-            group?.AssociatedList.TryGetTarget(out associatedList);
-
-            return associatedList;
-        }
-    }
+    private InputBindingEditor? BindingEditor => ((IInputBindingContext)this).Editor;
 
     public override void _Ready()
     {
-        if (JustAdded)
+        if (justAdded)
         {
             OnRebindButtonPressed();
         }
@@ -119,7 +86,7 @@ public partial class InputEventItem : MarginContainer
 
         // ESC must not be re-assignable or removable, otherwise it can't be added back because ESC is the only key
         // reserved this way to serve as the way to cancel a rebind action.
-        if (AssociatedEvent?.Code == (uint)Key.Escape)
+        if (BoundInput?.Code == (uint)Key.Escape)
         {
             button.Disabled = true;
             xButton.Disabled = true;
@@ -202,24 +169,24 @@ public partial class InputEventItem : MarginContainer
                 return;
         }
 
-        var groupList = GroupList;
+        var editor = BindingEditor;
 
-        if (groupList == null)
+        if (editor == null)
         {
-            GD.PrintErr("InputEventItem has no group list");
+            GD.PrintErr("InputBindingControl has no binding editor");
             return;
         }
 
-        if (groupList.IsConflictDialogOpen())
+        if (editor.IsConflictDialogOpen())
             return;
 
         try
         {
-            var old = AssociatedEvent;
-            AssociatedEvent = new SpecifiedInputKey(newInput);
+            var old = BoundInput;
+            BoundInput = new SpecifiedInputKey(newInput);
 
             // Check conflicts, and don't proceed if there is a conflict
-            if (CheckNewKeyConflicts(newInput, groupList, old))
+            if (CheckNewKeyConflicts(newInput, editor, old))
                 return;
 
             OnKeybindingSuccessfullyChanged();
@@ -238,15 +205,15 @@ public partial class InputEventItem : MarginContainer
     /// </summary>
     public override void _Input(InputEvent @event)
     {
-        var groupList = GroupList;
+        var editor = BindingEditor;
 
-        if (groupList == null)
+        if (editor == null)
         {
-            GD.PrintErr("InputEventItem has no group list");
+            GD.PrintErr("InputBindingControl has no binding editor");
             return;
         }
 
-        if (groupList.IsConflictDialogOpen())
+        if (editor.IsConflictDialogOpen())
             return;
 
         // Ignore some unbindable inputs event types
@@ -328,7 +295,7 @@ public partial class InputEventItem : MarginContainer
                     // Rebind canceled, alert the InputManager so it can resume getting input
                     InputManager.PerformingRebind = false;
 
-                    if (AssociatedEvent == null)
+                    if (BoundInput == null)
                     {
                         Delete();
                     }
@@ -391,17 +358,17 @@ public partial class InputEventItem : MarginContainer
     }
 
     /// <summary>
-    ///   Rebinds this <see cref="InputEventItem"/> to use the given <see cref="InputEvent"/>; checks for conflicts.
+    ///   Rebinds the control to the given input event after checking for conflicts.
     /// </summary>
     public void Rebind(InputEvent inputEvent)
     {
         // The old key input event. Null if this event is assigned a value the first time.
-        var old = AssociatedEvent;
+        var old = BoundInput;
 
         try
         {
             // TODO: allow controlling if physical keys or key labels should be used when rebinding by the user
-            AssociatedEvent = new SpecifiedInputKey(inputEvent);
+            BoundInput = new SpecifiedInputKey(inputEvent);
         }
         catch (Exception e)
         {
@@ -409,15 +376,16 @@ public partial class InputEventItem : MarginContainer
             return;
         }
 
-        if (GroupList != null)
+        var editor = BindingEditor;
+        if (editor != null)
         {
             // Check conflicts, and don't proceed if there is a conflict
-            if (CheckNewKeyConflicts(inputEvent, GroupList, old))
+            if (CheckNewKeyConflicts(inputEvent, editor, old))
                 return;
         }
         else
         {
-            GD.PrintErr("InputEventItem has no group list");
+            GD.PrintErr("InputBindingControl has no binding editor");
         }
 
         OnKeybindingSuccessfullyChanged();
@@ -429,7 +397,7 @@ public partial class InputEventItem : MarginContainer
     }
 
     /// <summary>
-    ///   Delete this event from the associated action and update the godot InputMap
+    ///   Request removal of this binding from the action and an update of the Godot InputMap.
     /// </summary>
     /// <remarks>
     ///   <para>
@@ -443,32 +411,30 @@ public partial class InputEventItem : MarginContainer
         if (!path.IsEmpty)
             GetNode<Control>(path).GrabFocus();
 
-        Action?.Inputs.Remove(this);
-        GroupList?.ControlsChanged();
+        EmitSignal(SignalName.RemovalRequested, this);
     }
 
     public override bool Equals(object? obj)
     {
-        if (!(obj is InputEventItem input))
+        if (!(obj is InputBindingControl input))
             return false;
 
-        return Equals(AssociatedEvent, input.AssociatedEvent);
+        return Equals(BoundInput, input.BoundInput);
     }
 
     public override int GetHashCode()
     {
-        return AssociatedEvent?.GetHashCode() ?? 13;
+        return BoundInput?.GetHashCode() ?? 13;
     }
 
-    internal static InputEventItem BuildGUI(InputActionItem associatedAction, SpecifiedInputKey @event)
+    internal static InputBindingControl BuildGUI(InputActionBindingRow action, InputBindingEditor editor,
+        SpecifiedInputKey? input)
     {
-        if (associatedAction.GroupList == null)
-            throw new ArgumentException("Action doesn't have group list", nameof(associatedAction));
+        var result = editor.InputBindingControlScene.Instantiate<InputBindingControl>();
 
-        var result = (InputEventItem)associatedAction.GroupList.InputEventItemScene.Instantiate();
-
-        result.AssociatedAction = new WeakReference<InputActionItem>(associatedAction);
-        result.AssociatedEvent = @event;
+        result.associatedAction = new WeakReference<InputActionBindingRow>(action);
+        result.BoundInput = input;
+        result.justAdded = input == null;
         return result;
     }
 
@@ -516,22 +482,22 @@ public partial class InputEventItem : MarginContainer
         return new NodePath();
     }
 
-    private bool CheckNewKeyConflicts(InputEvent @event, InputGroupList groupList, SpecifiedInputKey? old)
+    private bool CheckNewKeyConflicts(InputEvent @event, InputBindingEditor editor, SpecifiedInputKey? old)
     {
         // Get the conflicts with the new input.
-        var conflict = groupList.Conflicts(this);
+        var conflict = editor.Conflicts(this);
         if (conflict != null)
         {
-            AssociatedEvent = old;
+            BoundInput = old;
 
             // If there are conflicts detected reset the changes and ask the user.
-            groupList.ShowInputConflictDialog(this, conflict, @event);
+            editor.ShowInputConflictDialog(this, conflict, @event);
             return true;
         }
 
-        var associatedAction = Action;
+        var bindings = Action?.Bindings;
 
-        if (associatedAction?.Inputs == null)
+        if (bindings == null)
         {
             GD.PrintErr("Can't check conflicts because associated action or its inputs is null");
             return false;
@@ -539,17 +505,15 @@ public partial class InputEventItem : MarginContainer
 
         // Check if the input is already defined for this action
         // This code works by finding a pair
-        for (var i = 0; i < associatedAction.Inputs.Count; ++i)
+        for (var i = 0; i < bindings.Count; ++i)
         {
-            for (var x = i + 1; x < associatedAction.Inputs.Count; ++x)
+            for (var x = i + 1; x < bindings.Count; ++x)
             {
                 // Pair found (input already defined)
-                if (!associatedAction.Inputs[i].Equals(associatedAction.Inputs[x]))
+                if (!bindings[i].Equals(bindings[x]))
                     continue;
 
-                // Set AssociatedEvent to null to not delete the wrong InputEventItem,
-                // because Equals treats it the same with the same AssociatedEvent.
-                AssociatedEvent = null;
+                // Remove the binding being edited and keep the existing binding.
                 Delete();
                 return true;
             }
@@ -561,12 +525,12 @@ public partial class InputEventItem : MarginContainer
     private void OnKeybindingSuccessfullyChanged()
     {
         WaitingForInput = false;
-        JustAdded = false;
+        justAdded = false;
 
         // Alternative button content doesn't need to become visible as it will be recreated in UpdateButtonText
 
-        // Update the godot InputMap
-        GroupList?.ControlsChanged();
+        // Notify the editor so the new binding can be applied to the Godot InputMap
+        EmitSignal(SignalName.BindingChanged);
 
         // Update the button text
         UpdateButtonText();
@@ -580,18 +544,18 @@ public partial class InputEventItem : MarginContainer
     /// </summary>
     private void OnButtonPressed(InputEventMouseButton @event)
     {
-        var groupList = GroupList;
+        var editor = BindingEditor;
 
-        if (groupList == null)
+        if (editor == null)
         {
-            GD.PrintErr($"Can't handle button press in {nameof(InputEventItem)} due to missing group list");
+            GD.PrintErr($"Can't handle button press in {nameof(InputBindingControl)} due to missing binding editor");
             return;
         }
 
-        if (groupList.IsConflictDialogOpen())
+        if (editor.IsConflictDialogOpen())
             return;
 
-        if (groupList.ListeningForInput)
+        if (editor.ListeningForInput)
             return;
 
         switch (@event.ButtonIndex)
@@ -628,7 +592,7 @@ public partial class InputEventItem : MarginContainer
             alternativeButtonContentToText = null;
         }
 
-        if (AssociatedEvent == null)
+        if (BoundInput == null)
         {
             button.Text = "error";
             button.TooltipText = string.Empty;
@@ -640,11 +604,11 @@ public partial class InputEventItem : MarginContainer
 
     private void UpdateButtonContentFromEvent()
     {
-        if (AssociatedEvent!.PrefersGraphicalRepresentation)
+        if (BoundInput!.PrefersGraphicalRepresentation)
         {
             button.Text = string.Empty;
 
-            alternativeButtonContentToText = AssociatedEvent.GenerateGraphicalRepresentation(graphicalLabelSettings);
+            alternativeButtonContentToText = BoundInput.GenerateGraphicalRepresentation(graphicalLabelSettings);
 
             button.AddChild(alternativeButtonContentToText);
 
@@ -652,11 +616,11 @@ public partial class InputEventItem : MarginContainer
                 alternativeButtonContentToText.Size.Y + 1);
 
             // To guard against broken inputs being entirely unknown, show the name of the key on hover
-            button.TooltipText = AssociatedEvent.ToString();
+            button.TooltipText = BoundInput.ToString();
         }
         else
         {
-            button.Text = AssociatedEvent.ToString();
+            button.Text = BoundInput.ToString();
             button.CustomMinimumSize = new Vector2(0, 0);
             button.TooltipText = string.Empty;
         }
@@ -664,7 +628,7 @@ public partial class InputEventItem : MarginContainer
 
     private void OnIconsChanged(object? sender, EventArgs eventArgs)
     {
-        if (AssociatedEvent != null && alternativeButtonContentToText != null)
+        if (BoundInput != null && alternativeButtonContentToText != null)
         {
             UpdateButtonContentFromEvent();
         }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-10 11:25+0200\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
 "PO-Revision-Date: 2026-01-01 23:54+0000\n"
 "Last-Translator: Alihan Yildiz <aywhy@protonmail.ch>\n"
 "Language-Team: Tatar <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/tt/>\n"
@@ -374,6 +374,12 @@ msgstr ""
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr ""
 
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr ""
+
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr ""
+
 msgid "AUTO_EVO"
 msgstr ""
 
@@ -678,6 +684,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -706,6 +715,9 @@ msgid "CATEGORY_VERY_LITTLE"
 msgstr ""
 
 msgid "CAUTIOUS"
+msgstr ""
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
 msgstr ""
 
 msgid "CELL"
@@ -774,6 +786,9 @@ msgstr ""
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
+msgid "CELL_SIZE"
+msgstr ""
+
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
 
@@ -793,6 +808,9 @@ msgid "CELL_TYPE_NAME_ALREADY_EXISTS"
 msgstr ""
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
+msgstr ""
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
 msgstr ""
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -984,6 +1002,14 @@ msgstr "AI mutatsiya tizlege"
 
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr ""
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "AI mutatsiya tizlege"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "AI mutatsiya tizlege"
 
 msgid "COLOUR"
 msgstr ""
@@ -1967,6 +1993,9 @@ msgstr ""
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_BODY_PLAN_LAYOUT"
 msgstr ""
 
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 
@@ -1980,6 +2009,9 @@ msgid "EDITOR_TUTORIAL_MULTICELLULAR_EDITOR_SPECIALIZATION"
 msgstr ""
 
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 
 msgid "EDIT_MICROBE_FIRST_TIME"
@@ -3891,6 +3923,9 @@ msgstr ""
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr ""
 
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4041,6 +4076,9 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4048,6 +4086,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4059,13 +4100,28 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
+msgstr ""
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4080,13 +4136,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4107,16 +4178,31 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_NAME"
 msgstr ""
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4126,6 +4212,9 @@ msgid "MOD_UPLOADER"
 msgstr ""
 
 msgid "MOD_VERSION"
+msgstr ""
+
+msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
 msgid "MONITOR_AUTO"
@@ -4465,6 +4554,9 @@ msgstr ""
 msgid "NO_AI"
 msgstr ""
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr ""
 
@@ -4649,6 +4741,9 @@ msgid "ORGANELLE_AXON"
 msgstr ""
 
 msgid "ORGANELLE_AXON_DESCRIPTION"
+msgstr ""
+
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
 msgstr ""
 
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
@@ -5089,6 +5184,14 @@ msgstr ""
 
 msgid "PROCESS_INACTIVE"
 msgstr ""
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr ""
+"Агрессив mikroorganizmnar олы arалыklar аša ulov \n"
+"ezәrlәр һәm hөjüm itkәndә jirtкıčlar belән suгаšırga mömkin. \n"
+"Тınıč mikroorganizmnar оlı аrалıklar аša башkaлar \n"
+"belән кереšmиләр һәm jirtкıčlar каršı agулar kuллаnmıйlar."
 
 #, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
@@ -5665,6 +5768,30 @@ msgid "SEXUAL_REPRODUCTION_UPGRADE_ANISOGAMY"
 msgstr ""
 
 msgid "SFX_VOLUME"
+msgstr ""
+
+msgid "SHADOW_FILTERING"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+msgid "SHADOW_RESOLUTION"
 msgstr ""
 
 msgid "SHIFT"
@@ -6511,6 +6638,9 @@ msgstr ""
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+
 msgid "TOOLS"
 msgstr ""
 
@@ -6677,6 +6807,9 @@ msgid "TUTORIAL_MICROBE_STAGE_ENGULFED_TEXT"
 msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"

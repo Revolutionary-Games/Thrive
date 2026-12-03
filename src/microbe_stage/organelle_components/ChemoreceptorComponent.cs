@@ -85,10 +85,6 @@ public class ChemoreceptorComponentFactory : IOrganelleComponentFactory
     {
         return new ChemoreceptorComponent();
     }
-
-    public void Check(string name)
-    {
-    }
 }
 
 public class ChemoreceptorUpgrades : IComponentSpecificUpgrades

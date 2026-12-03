@@ -372,8 +372,4 @@ public class CiliaComponentFactory : IOrganelleComponentFactory
     {
         return new CiliaComponent();
     }
-
-    public void Check(string name)
-    {
-    }
 }

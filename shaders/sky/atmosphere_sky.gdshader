@@ -1,8 +1,9 @@
 shader_type sky;
 
-// TODO: LUTs.
+// TODO: sky-view LUT.
 // uniform sampler2D skyViewLut : filter_linear, repeat_disable, hint_default_black;
-// uniform sampler2D transmittanceLut : filter_linear, repeat_disable, hint_default_white;
+
+uniform sampler2D transmittanceLut : filter_linear, repeat_disable, hint_default_white;
 
 uniform vec3 planetCenter = vec3(0.0);
 uniform vec3 sunDirection = vec3(0.4, 0.8, 0.3);
@@ -22,7 +23,8 @@ uniform float ozoneLayerCenter = 57.0;
 uniform float ozoneLayerWidth = 68.0;
 
 uniform int viewRaySteps : hint_range(4, 128) = 32;
-uniform int lightRaySteps : hint_range(2, 32) = 8;
+
+#include "res://shaders/sky/lib/atmosphere_transmittance.gdshaderinc"
 
 const float SKY_PI = 3.14159265358979323846;
 
@@ -57,27 +59,6 @@ vec2 atmosphereDensity(float altitude) {
 // only absorbs.
 vec3 atmosphereExtinction(vec2 density) {
     return rayleighScattering * density.x + ozoneAbsorption * density.y;
-}
-
-// How much sunlight survives the trip from the top of the atmosphere down to a point.
-vec3 sunTransmittance(vec3 position, vec3 directionToSun) {
-    if (hitsPlanet(raySphere(position, directionToSun, groundRadius))) {
-        return vec3(0.0);
-    }
-
-    vec2 topHit = raySphere(position, directionToSun, topRadius);
-    float stepSize = max(topHit.y, 0.0) / float(lightRaySteps);
-
-    vec3 opticalDepth = vec3(0.0);
-
-    for (int i = 0; i < lightRaySteps; ++i) {
-        vec3 samplePosition = position + directionToSun * (stepSize * (float(i) + 0.5));
-        float altitude = length(samplePosition) - groundRadius;
-
-        opticalDepth += atmosphereExtinction(atmosphereDensity(altitude)) * stepSize;
-    }
-
-    return exp(-opticalDepth);
 }
 
 void sky() {
@@ -116,8 +97,9 @@ void sky() {
             vec3 extinction = atmosphereExtinction(density);
             vec3 stepTransmittance = exp(-extinction * stepSize);
 
-            vec3 inScatter = rayleighScattering * density.x * rayleighPhase
-                    * sunTransmittance(samplePosition, directionToSun);
+            vec3 sunTransmittance = AtmosphereTransmittance(transmittanceLut, samplePosition, directionToSun,
+                groundRadius, topRadius);
+            vec3 inScatter = rayleighScattering * density.x * rayleighPhase * sunTransmittance;
 
             vec3 scattered = (inScatter - inScatter * stepTransmittance) / max(extinction, vec3(1e-9));
 

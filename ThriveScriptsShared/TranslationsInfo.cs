@@ -20,8 +20,4 @@ public class TranslationsInfo(Dictionary<string, float> translationProgress) : I
                 "translation progress is empty");
         }
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

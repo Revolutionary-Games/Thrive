@@ -26,6 +26,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arch.System", "third_party\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arch.System.SourceGenerator", "third_party\Arch.Extended\Arch.System.SourceGenerator\Arch.System.SourceGenerator.csproj", "{881D2A8D-3B39-4020-A8BB-750100AB0D6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GodotPckTool.CSharp", "third_party\GodotPckTool\GodotPckTool.CSharp\GodotPckTool.CSharp.csproj", "{1EF427DD-DB56-442C-B0E9-BE8604812C17}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,6 +113,12 @@ Global
 		{881D2A8D-3B39-4020-A8BB-750100AB0D6F}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
 		{881D2A8D-3B39-4020-A8BB-750100AB0D6F}.ExportRelease|Any CPU.ActiveCfg = Debug|Any CPU
 		{881D2A8D-3B39-4020-A8BB-750100AB0D6F}.ExportRelease|Any CPU.Build.0 = Debug|Any CPU
+		{1EF427DD-DB56-442C-B0E9-BE8604812C17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EF427DD-DB56-442C-B0E9-BE8604812C17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EF427DD-DB56-442C-B0E9-BE8604812C17}.ExportDebug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EF427DD-DB56-442C-B0E9-BE8604812C17}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
+		{1EF427DD-DB56-442C-B0E9-BE8604812C17}.ExportRelease|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EF427DD-DB56-442C-B0E9-BE8604812C17}.ExportRelease|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(MonoDevelopProperties) = preSolution
 		Policies = $0

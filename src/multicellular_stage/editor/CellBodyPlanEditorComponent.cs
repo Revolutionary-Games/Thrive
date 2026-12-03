@@ -12,9 +12,11 @@ public partial class CellBodyPlanEditorComponent :
     HexEditorComponentBase<MulticellularEditor, CombinedEditorAction, EditorAction, HexWithData<CellTemplate>,
         MulticellularSpecies>, IArchiveUpdatable
 {
-    public const ushort SERIALIZATION_VERSION = 12;
+    public const ushort SERIALIZATION_VERSION = 13;
 
     private static Vector3 microbeModelOffset = new(0, -0.1f, 0);
+
+    private readonly EditorAutoEvoPrediction autoEvoPrediction;
 
     private readonly Dictionary<string, CellTypeSelection> cellTypeSelectionButtons = new();
 
@@ -163,6 +165,9 @@ public partial class CellBodyPlanEditorComponent :
     private OrganismStatisticsPanel organismStatisticsPanel = null!;
 
     [Export]
+    private EditorAutoEvoPredictionPanel autoEvoPredictionPanel = null!;
+
+    [Export]
     private ScrollContainer rightPanelScrollContainer = null!;
 
     [Export]
@@ -264,6 +269,9 @@ public partial class CellBodyPlanEditorComponent :
 
     private SelectionMenuTab selectedSelectionMenuTab = SelectionMenuTab.Structure;
 
+    // CameraHeight stores the zoom for the current view. This stores the zoom for the other view.
+    private float inactiveViewCameraHeight = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
+
     private bool forceUpdateCellGraphics;
 
     private bool hasNegativeATPCells;
@@ -278,6 +286,14 @@ public partial class CellBodyPlanEditorComponent :
     private EnergyBalanceInfoFull? energyBalanceInfo;
 
     private StorageValueBreakdown? storageValueBreakdown;
+
+    public CellBodyPlanEditorComponent()
+    {
+        autoEvoPrediction = new EditorAutoEvoPrediction(_ => CreateAutoEvoPrediction(),
+            species => new EditorAutoEvoRun(Editor.CurrentGame.GameWorld,
+                Editor.CurrentGame.GameWorld.AutoEvoGlobalCache, Editor.EditedSpecies, species, Editor.TargetPatch),
+            () => Editor.EditedSpecies, () => autoEvoPredictionPanel.ShowWaiting(), OnAutoEvoPredictionComplete);
+    }
 
     [Signal]
     public delegate void OnCellTypeToEditSelectedEventHandler(string name, bool switchTab);
@@ -312,8 +328,7 @@ public partial class CellBodyPlanEditorComponent :
             if (wrongGrowthOrderCells.Count > 0)
                 return true;
 
-            // TODO: other cavity error cases
-            if (FirstCellIsCavity())
+            if (FirstCellIsCavity() || CellBodyPlanInternalCalculations.HasUnsupportedCavities(editedMicrobeCells))
                 return true;
 
             if (ReproductionMethod == MulticellularReproductionMethod.Sporulation && SporeCellType == null)
@@ -460,6 +475,10 @@ public partial class CellBodyPlanEditorComponent :
     public override void Init(MulticellularEditor owningEditor, bool fresh)
     {
         base.Init(owningEditor, fresh);
+        autoEvoPredictionPanel.ConfigureHost(finishOrNextButton,
+            () => (Editor.CurrentPatch, Editor.CurrentGame.GameWorld.WorldSettings));
+        autoEvoPredictionPanel.ShowWaiting();
+
         behaviourEditor.Init(owningEditor, fresh);
         tolerancesEditor.Init(owningEditor, fresh);
 
@@ -593,6 +612,8 @@ public partial class CellBodyPlanEditorComponent :
             OnCellsChanged();
             cellDataDirty = false;
         }
+
+        autoEvoPrediction.Process(delta, Editor.EditorReady, false);
 
         if (refreshTolerancesWarnings)
         {
@@ -746,6 +767,7 @@ public partial class CellBodyPlanEditorComponent :
         }
 
         writer.WriteObjectOrNull(manualLayoutSourcesToSave);
+        writer.Write(inactiveViewCameraHeight);
     }
 
     public override void ReadPropertiesFromArchive(ISArchiveReader reader, ushort version)
@@ -851,6 +873,9 @@ public partial class CellBodyPlanEditorComponent :
 
         if (version > 11)
             savedManualLayoutSources = reader.ReadObjectOrNull<List<CellTemplate>>();
+
+        // Older saves stored one zoom for both views.
+        inactiveViewCameraHeight = version >= 13 ? reader.ReadFloat() : CameraHeight;
     }
 
     public override void OnEditorSpeciesSetup(Species species)
@@ -935,9 +960,8 @@ public partial class CellBodyPlanEditorComponent :
         // Note that for the below calculations to work, all cell types need to be positioned correctly. So we need
         // to force that to happen here first. This also ensures that the skipped positioning to the origin of the cell
         // editor component (that is used as a special mode in multicellular) is performed.
-        editedSpecies.RepositionCellTypesToOrigin();
-
-        ApplyGrowthOrderToCells();
+        PrepareBodyPlanLayout(Editor.EditedSpecies, editedMicrobeCells,
+            editedMicrobeCells.AsModifiable().Select(cell => (cell, cell)));
 
         if (UsesManualPlayerLayout)
         {
@@ -1037,7 +1061,12 @@ public partial class CellBodyPlanEditorComponent :
             return false;
         }
 
-        // TODO: other cavity check cases
+        if (CellBodyPlanInternalCalculations.HasUnsupportedCavities(editedMicrobeCells))
+        {
+            ToolTipManager.Instance.ShowPopup(Localization.Translate("CAVITY_CELLS_NEED_NEIGHBOURS")
+                .FormatSafe(Constants.CAVITY_CELL_MINIMUM_NEIGHBOURS), 5);
+            return false;
+        }
 
         if (UsesManualPlayerLayout)
         {
@@ -1279,6 +1308,8 @@ public partial class CellBodyPlanEditorComponent :
         tolerancesEditor.OnDataTolerancesDependOnChanged();
         refreshTolerancesWarnings = true;
 
+        autoEvoPrediction.MarkDirty();
+
         UpdateFinishButtonWarningVisibility();
 
         UpdateSpecializationDisplay();
@@ -1459,6 +1490,7 @@ public partial class CellBodyPlanEditorComponent :
         refreshTolerancesWarnings = true;
 
         Editor.OnTolerancesChanged(newTolerances);
+        autoEvoPrediction.MarkDirty();
     }
 
     public ToleranceResult CalculateRawTolerances(bool excludePositiveBuffs = false)
@@ -1751,9 +1783,6 @@ public partial class CellBodyPlanEditorComponent :
         {
             // We are hovering over an existing hex, show its adjacency effects
             // Or placing a new cell
-            var text = "+" + Localization.Translate("PERCENTAGE_VALUE")
-                .FormatSafe(Math.Round(100 * Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS));
-
             float totalBonus = 0;
 
             // If placing on existing cell, check that type to show existing info, otherwise use the cell to place
@@ -1775,21 +1804,24 @@ public partial class CellBodyPlanEditorComponent :
                 if (cellAtPosition == null)
                     continue;
 
-                // For now cell adjacency only looks at the type, so we can easily re-calculate that here
+                // Match the adjacency calculation, including the bonus given by cavity cells
                 if (!ReferenceEquals(GetEditedCellDataIfEdited(cellAtPosition.Data!.ModifiableCellType),
                         GetEditedCellDataIfEdited(cellToCheckAgainst)))
                 {
                     continue;
                 }
 
-                totalBonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS;
+                var bonus = Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS *
+                    (cellAtPosition.Data.IsCavity ? Constants.CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER : 1);
+                totalBonus += bonus;
+                var text = "+" + Localization.Translate("PERCENTAGE_VALUE").FormatSafe(Math.Round(100 * bonus));
                 DisplayHexAdjacencyEffect(new Hex(q, r), positionToCheck, text, Colors.LightGreen);
             }
 
             if (totalBonus > 0)
             {
                 // TODO: show total bonus number
-                text = "+" + Localization.Translate("PERCENTAGE_VALUE")
+                var text = "+" + Localization.Translate("PERCENTAGE_VALUE")
                     .FormatSafe(Math.Round(100 * totalBonus));
 
                 // We just draw the text here and not the line
@@ -2328,6 +2360,8 @@ public partial class CellBodyPlanEditorComponent :
         UpdateSpecializationDisplay();
 
         UpdateMassBuddingCellCountSlider();
+
+        autoEvoPrediction.MarkDirty();
     }
 
     private void UpdateStats()
@@ -2572,23 +2606,37 @@ public partial class CellBodyPlanEditorComponent :
         UpdateGrowthOrderUI();
 
         UpdateFinishButtonWarningVisibility();
+
+        autoEvoPrediction.MarkDirty();
     }
 
-    private void ApplyGrowthOrderToCells()
+    /// <summary>
+    ///   Centres target cell types, applies source growth order, and moves both target position representations to
+    ///   the first cell's origin. Inputs must be non-empty, with valid templates referring to the target species'
+    ///   types. Only target data is changed; prediction callers must supply independent copies.
+    /// </summary>
+    private void PrepareBodyPlanLayout(MulticellularSpecies targetSpecies,
+        IndividualHexLayout<CellTemplate> targetLayout,
+        IEnumerable<(HexWithData<CellTemplate> Source, HexWithData<CellTemplate> Target)> cells)
     {
-        var order = new HexWithData<CellTemplate>[editedMicrobeCells.Count];
+        // Gameplay layout calculations require centred cell types. Editing deliberately defers this to preserve
+        // action history, so predictions must perform the same preparation on their independent copies.
+        targetSpecies.RepositionCellTypesToOrigin();
 
-        editedMicrobeCells.CopyTo(order, 0);
-        editedMicrobeCells.Clear();
+        // The picker recognises source template identities, not cloned targets. Materialise before clearing because
+        // completion reads from and writes to the same layout, retaining its collection callbacks and cell objects.
+        var orderedTargets = growthOrderGUI.ApplyOrderingToItems(cells, pair => pair.Source.Data!)
+            .Select(pair => pair.Target).ToArray();
+        targetLayout.Clear();
 
-        foreach (var cell in growthOrderGUI.ApplyOrderingToItems(order, i => i.Data!))
+        foreach (var cell in orderedTargets)
         {
-            editedMicrobeCells.AddFast(cell, hexTemporaryMemory, hexTemporaryMemory2);
+            targetLayout.AddFast(cell, hexTemporaryMemory, hexTemporaryMemory2);
         }
 
-        var leaderPosition = editedMicrobeCells[0].Position;
+        var leaderPosition = targetLayout[0].Position;
 
-        foreach (var cell in editedMicrobeCells.AsModifiable())
+        foreach (var cell in targetLayout.AsModifiable())
         {
             cell.Position -= leaderPosition;
             cell.Data!.Position -= leaderPosition;
@@ -2617,8 +2665,10 @@ public partial class CellBodyPlanEditorComponent :
                 if (!cell.Data!.IsCavity)
                     return material;
 
+                // Apply cavity material state as an override
                 return material == islandMaterial || wrongGrowthOrderCells.Contains(position) ||
-                    ReferenceEquals(cell, firstCell) ?
+                    ReferenceEquals(cell, firstCell) ||
+                    !CellBodyPlanInternalCalculations.HasEnoughCavityNeighbours(position, editedMicrobeCells) ?
                         invalidCavityMaterial :
                         cavityMaterial;
             });
@@ -2861,6 +2911,13 @@ public partial class CellBodyPlanEditorComponent :
 
         if (!BlockTabSwitchIfInProgressAction(CanCancelAction))
         {
+            // Only Layout shows the full organism. The other tabs share the compact structure view.
+            if ((selection == SelectionMenuTab.Layout) != (selectedSelectionMenuTab == SelectionMenuTab.Layout))
+            {
+                (CameraHeight, inactiveViewCameraHeight) = (inactiveViewCameraHeight, CameraHeight);
+                UpdateCamera();
+            }
+
             selectedSelectionMenuTab = selection;
             Editor.TutorialState.SendEvent(TutorialEventType.MulticellularBodyPlanEditorTabChanged,
                 new StringEventArgs(tab), this);

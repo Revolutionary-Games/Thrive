@@ -10,6 +10,16 @@ using Systems;
 /// </content>
 public partial class CellBodyPlanEditorComponent
 {
+    private static Hex[] autoGrowthOrderCalculationNeighborOrder =
+    [
+        new(0, -1),
+        new(-1, 0),
+        new(1, -1),
+        new(0, 1),
+        new(1, 0),
+        new(-1, 1),
+    ];
+
     private readonly List<Label> activeToleranceWarnings = new();
 
     private readonly List<(bool FulFilled, string Description)> macroscopicConditionResults = new();
@@ -94,6 +104,7 @@ public partial class CellBodyPlanEditorComponent
         base.OnTranslationsChanged();
 
         organismStatisticsPanel.OnTranslationsChanged();
+        autoEvoPredictionPanel.OnTranslationsChanged();
 
         UpdateSpecializationDisplay();
 
@@ -295,6 +306,54 @@ public partial class CellBodyPlanEditorComponent
         UpdateGrowthOrderNumbers();
     }
 
+    private void OnAutoCalculateGrowthOrderPressed()
+    {
+        var toAssign = new Queue<CellTemplate>();
+        var unassigned = new Dictionary<Hex, CellTemplate>();
+
+        foreach (var cell in growthOrderGUI.ApplyOrderingToItems(
+                     editedMicrobeCells.AsModifiable().Select(a => a.Data!)))
+        {
+            if (toAssign.Count == 0)
+            {
+                // This sets the root of the growth order
+                toAssign.Enqueue(cell);
+                continue;
+            }
+
+            unassigned.Add(cell.Position, cell);
+        }
+
+        var finalOrder = new List<CellTemplate>();
+
+        while (toAssign.Count > 0)
+        {
+            var current = toAssign.Dequeue();
+
+            foreach (var neighbor in autoGrowthOrderCalculationNeighborOrder)
+            {
+                if (unassigned.ContainsKey(current.Position + neighbor))
+                {
+                    toAssign.Enqueue(unassigned[current.Position + neighbor]);
+                    unassigned.Remove(current.Position + neighbor);
+                }
+            }
+
+            finalOrder.Add(current);
+        }
+
+        // Cells that remain unassigned are disconnected from the rest of the body plan. Which means that there is no
+        // valid growth order.
+        foreach (var pair in unassigned)
+        {
+            finalOrder.Add(pair.Value);
+        }
+
+        growthOrderGUI.UpdateItems(finalOrder);
+
+        UpdateGrowthOrderNumbers();
+    }
+
     private void UpdateGrowthOrderNumbers()
     {
         if (!ShowGrowthOrder)
@@ -336,9 +395,12 @@ public partial class CellBodyPlanEditorComponent
                 }
             }
 
+            var invalidCavity = cell.Data!.IsCavity && (order == 1 ||
+                !CellBodyPlanInternalCalculations.HasEnoughCavityNeighbours(cell.Position, editedMicrobeCells));
+
             yield return (Hex.AxialToCartesian(cell.Position), order.ToString(),
                 GrowthOrderNumberColour(cell.Data!.IsCavity,
-                    wrongGrowthOrderCells.Contains(cell.Position) || (order == 1 && cell.Data.IsCavity)));
+                    wrongGrowthOrderCells.Contains(cell.Position) || invalidCavity));
         }
     }
 
@@ -600,6 +662,7 @@ public partial class CellBodyPlanEditorComponent
 
         GUICommon.Instance.PlayButtonPressSound();
         SelectedGameteTypeForPlayer = GameteType.A;
+        autoEvoPrediction.MarkDirty();
     }
 
     private void OnPlayerSetGameteB(bool pressed)
@@ -612,6 +675,7 @@ public partial class CellBodyPlanEditorComponent
 
         GUICommon.Instance.PlayButtonPressSound();
         SelectedGameteTypeForPlayer = GameteType.B;
+        autoEvoPrediction.MarkDirty();
     }
 
     private void UpdateMassBuddingCellCountSlider()

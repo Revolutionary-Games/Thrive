@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-10 11:25+0200\n"
-"PO-Revision-Date: 2026-10-29 08:21+0000\n"
+"POT-Creation-Date: 2026-11-30 17:33+0200\n"
+"PO-Revision-Date: 2026-11-20 16:04+0000\n"
 "Last-Translator: Capivaresco <deepohsix@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -402,6 +402,14 @@ msgstr "(porcentagem de mudança de população a Auto-Evo aplica à espécie do
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Salvamento automático durante o jogo"
 
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "Ordem de Crescimento"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "Esta aba permite definir a ordem em que as organelas crescem. Isso pode ser importante para células que têm produção instável de ATP enquanto crescem. A ordem das organelas também impacta a ordem de execução dos bio processos. Recomenda-se editar essa aba apenas após terminar de editar a estrutura, já que a edição de estruturas pode reverter mudanças feitas aqui."
+
 msgid "AUTO_EVO"
 msgstr "Auto-evo"
 
@@ -712,6 +720,9 @@ msgstr "Não é possível reduzir a capacidade mental para voltar estágios"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Erro ao Salvar"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Não foi possível carregar as informações do mod {0}"
 
@@ -741,6 +752,9 @@ msgstr "muito pouco"
 
 msgid "CAUTIOUS"
 msgstr "Cauteloso"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Célula"
@@ -815,6 +829,10 @@ msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
 #, fuzzy
+msgid "CELL_SIZE"
+msgstr "Células"
+
+#, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Taxa de rotação da célula. Células maiores viram mais devagar, mas cílios podem ser adicionados para compensar.\n"
@@ -847,6 +865,9 @@ msgstr "O nome do arquivo ({0}) já existe. Sobrescrever?"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Notas de mudança são muito longas"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1046,6 +1067,14 @@ msgstr "Rotação:"
 
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Esta aba permite definir a ordem em que as células da colônia crescem, com a primeira célula na ordem sendo a célula raiz (ou broto). Você pode usar isso para priorizar o crescimento de células mais cruciais ou garantir que a produção e consumo da colônia estejam propriamente equilibrados."
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Rotação:"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Rotação:"
 
 msgid "COLOUR"
 msgstr "Coloração"
@@ -2197,6 +2226,17 @@ msgstr ""
 "Se a sua célula não estiver pronta para o núcleo, você pode usar o  [b]botão de desfazer[/b] para [u]reverter[/u] o núcleo."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Para continuar progredindo, você eventualmente vai querer adicionar um [b]núcleo[/b].\n"
+"\n"
+"Adicionar o [b]núcleo[/b] irá desbloquear organelas mais avançadas, como o [b]agente ligante[/b], o qual te permitirá se ligar com outras células de sua espécie a virar [u]multicelMulticelularular[/u].\n"
+"\n"
+"Tente colocar um [b]núcleo[/b] para fechar este tutorial\n"
+"\n"
+"Se a sua célula não estiver pronta para o núcleo, você pode usar o  [b]botão de desfazer[/b] para [u]reverter[/u] o núcleo."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Para continuar progredindo, você eventualmente vai querer adicionar um [b]núcleo[/b].\n"
@@ -2242,6 +2282,17 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"Para continuar progredindo, você eventualmente vai querer adicionar um [b]núcleo[/b].\n"
+"\n"
+"Adicionar o [b]núcleo[/b] irá desbloquear organelas mais avançadas, como o [b]agente ligante[/b], o qual te permitirá se ligar com outras células de sua espécie a virar [u]multicelMulticelularular[/u].\n"
+"\n"
+"Tente colocar um [b]núcleo[/b] para fechar este tutorial\n"
+"\n"
+"Se a sua célula não estiver pronta para o núcleo, você pode usar o  [b]botão de desfazer[/b] para [u]reverter[/u] o núcleo."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Para continuar progredindo, você eventualmente vai querer adicionar um [b]núcleo[/b].\n"
 "\n"
@@ -3087,18 +3138,22 @@ msgstr "{0} (x{1})"
 msgid "HYDROGENASE"
 msgstr "Hidrogenase"
 
+#, fuzzy
 msgid "HYDROGENASE_DESCRIPTION"
 msgstr "Fermenta [thrive:compound type=\\\"glucose\\\"][/thrive:compound] para ganhar energia e produz derivados como hidrogênio. Mais efetiva que metabolossomos a níveis baixos de [thrive:compound type=\\\"oxygen\\\"][/thrive:compound]. Muitos organismos em ambientes anóxicos usam isso como fonte primária de energia."
 
+#, fuzzy
 msgid "HYDROGENASE_PROCESSES_DESCRIPTION"
 msgstr "Transforma [thrive:compound type=\"glucose\"][/thrive:compound] em [thrive:compound type=\"atp\"][/thrive:compound]."
 
 msgid "HYDROGENOSOME"
 msgstr "Hidrogenossomo"
 
+#, fuzzy
 msgid "HYDROGENOSOME_DESCRIPTION"
 msgstr "Fermenta [thrive:compound type=\\\"glucose\\\"][/thrive:compound] para ganhar energia e produz derivados como hidrogênio. O hidrogenossomo é uma organela membranosa cheia de proteínas e enzimas. É uma procariota que foi assimilada para ser usada por seu hospedeiro eucariótico. Mais efetivo que hidrogenase, e mais efetivo que a mitocôndria a níveis baixos de [thrive:compound type=\\\"oxygen\\\"][/thrive:compound]. Muitos organismos em ambientes anóxicos usam pilhas de hidrogenossomos como fonte primária de energia."
 
+#, fuzzy
 msgid "HYDROGENOSOME_PROCESSES_DESCRIPTION"
 msgstr "Transforma [thrive:compound type=\\\"glucose\\\"][/thrive:compound] em [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
@@ -4310,6 +4365,13 @@ msgstr ""
 "\n"
 "Para avançar, pressione o botão [b]\"Tornar-se Multicelular\"[/b]."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Para sobreviver, um micróbio precisa de energia ([thrive:compound type=\"atp\"][/thrive:compound]). Para a sua espécie, isso significa encontrar açúcar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Siga a linha da sua célula até uma nuvem branca de [thrive:compound type=\"glucose\"][/thrive:compound] próxima e entre nela para absorvê-la."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Para sobreviver, um micróbio precisa de energia ([thrive:compound type=\"atp\"][/thrive:compound]). Para a sua espécie, isso significa encontrar açúcar ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -4506,6 +4568,9 @@ msgstr "{0}: chamada do método unload do assembly do mod falhou"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: classe do mod especificada \"{1}\" não encontrada no assembly do mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0} chamada do método initialize do assembly do mod falhou"
 
@@ -4514,6 +4579,9 @@ msgstr "{0} chamada do método initialize do assembly do mod falhou com uma exce
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: assembly carregando com uma exceção: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: chamada do método unload do assembly do mod falhou"
@@ -4524,14 +4592,29 @@ msgstr "{0}: chamada do método unload do assembly do mod falhou com uma exceç�
 msgid "MOD_AUTHOR"
 msgstr "Autor:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "A Criação do Mod Falhou"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Descrição do Mod:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Descrição Longa do Mod:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} carregamento de mod's Harmony falhou com uma exceção: {1}"
@@ -4545,14 +4628,29 @@ msgstr "{0}: não tem recursos carregáveis"
 msgid "MOD_ICON_FILE"
 msgstr "Arquivo do Ícone:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL da Informação do Mod:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nome Interno (da Pasta):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licenças do Mod:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Erro ao Carregar Mods"
@@ -4572,17 +4670,32 @@ msgstr "Um mod ou mais requer a renicialização do jogo para funcionar corretam
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Versão Máxima de Thrive Compatível:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Vesão Mínima de Thrive Exigida:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nome do Mod:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Arquivo .pck do Mod:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Versão de Thrive Recomendada:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod a Carregar:"
@@ -4592,6 +4705,9 @@ msgstr "Carregador de Mods"
 
 msgid "MOD_VERSION"
 msgstr "Versão do Mod:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Automático"
@@ -4978,6 +5094,9 @@ msgstr "Novembro"
 msgid "NO_AI"
 msgstr "Sem IA"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Nenhum Dado a Exibir"
 
@@ -5182,6 +5301,10 @@ msgstr "Axônio"
 
 msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Axônios são fibras nervosas que os neurônios utilizam para conectar e comunicar com outros neurônios. Essa organela transforma o tipo da célula em um tecido cerebral."
+
+#, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Perfure outras células com isto."
 
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Macroscópica"
@@ -5661,6 +5784,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Processos"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Processos"
 
 #, fuzzy
@@ -6282,6 +6409,34 @@ msgstr "Ganhar compostos para a reprodução passivamente"
 
 msgid "SFX_VOLUME"
 msgstr "Volume dos efeitos sonoros"
+
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Filtragem anisotrópica:"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Exportar os dados de todos os mundos no formato CSV (comma-separated values)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Exportar os dados de todos os mundos no formato CSV (comma-separated values)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Auto ({0}x{1})"
 
 msgid "SHIFT"
 msgstr "Shift"
@@ -7209,6 +7364,20 @@ msgstr "Quanta radiação ultravioleta a sua espécie pode aguentar antes de sof
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr "Flexibilidade:"
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+"[b]Espécie[/b]\n"
+"  {0}:{1}\n"
+"[b]Geração[/b]\n"
+"  {2}\n"
+"[b]População[/b]\n"
+"  {3}\n"
+"[b]Coloração[/b]\n"
+"  #{4}\n"
+"[b]Comportamento[/b]\n"
+"  {5}"
+
 msgid "TOOLS"
 msgstr "Ferramentas"
 
@@ -7292,6 +7461,7 @@ msgstr "Transforma [thrive:compound type=\"atp\"][/thrive:compound] em [thrive:c
 msgid "TOXISOME"
 msgstr "Toxissomo"
 
+#, fuzzy
 msgid "TOXISOME_DESCRIPTION"
 msgstr "Um metabolossomo modificado responsável pela prodição de uma forma primitiva do agente tóxico [thrive:compound type=\\\"oxytoxy\\\"][/thrive:compound]. Pode ser modificado para trocar o tipo de toxina gerada para outros efeitos, para os quais [thrive:compound type=\"oxygen\"][/thrive:compound] pode ser necessário."
 
@@ -7516,6 +7686,15 @@ msgstr ""
 "A sua célula tem uma capacidade limitada para objetos que podem ser fagocitados de uma vez. Esse limite é relativo ao seu tamanho; células menores têm menos capacidade.\n"
 "\n"
 "Quando cheio, um micróbio não pode fagocitar mais. É preciso esperar que pelo menos um objeto seja digerido."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Fagocite objetos ao passar por cima deles no modo apropriado. Ative e desative esse modo apertando [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Pare de fagocitar quando o objeto estiver sendo puxado.\n"
+"\n"
+"Siga a linha da sua célula até o objeto fagocitável mais próximo."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
@@ -8189,6 +8368,7 @@ msgstr "Disponível apenas a partir do Estágio Multicelular."
 msgid "WIKI_AXON_SCIENTIFIC_BACKGROUND"
 msgstr "A ser adicionado"
 
+#, fuzzy
 msgid "WIKI_AXON_STRATEGY"
 msgstr "Adicionar [b]Axônios[/b] é essencial para alcançar estágios futuros. Recomendamos adicionar um [b]Axônio[/b] a diversos tipos de células em seu organismo multicelular, mas adicionar mais de um é redundante. No momento, mais [b]Axônios[/b] não geram nenhum benefício."
 
@@ -8491,6 +8671,7 @@ msgstr ""
 msgid "WIKI_CREATURE_EDITOR_COMMA_TECH_EDITOR"
 msgstr "Editor do Plano Corporal, Editor de Célula"
 
+#, fuzzy
 msgid "WIKI_CYTOPLASM_EFFECTS"
 msgstr "Qualquer organela pode substituir [b]Citoplasma[/b] sem custo de pontos de mutação (além do custo da organela)."
 

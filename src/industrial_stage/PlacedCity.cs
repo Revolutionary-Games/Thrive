@@ -251,11 +251,6 @@ public partial class PlacedCity : Node3D, IEntityWithNameLabel
         EmitSignal(SignalName.OnSelected);
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     private void HandleProduction(float elapsed, IResourceContainer globalResourceHack)
     {
         globalResourceHack.Add(foodResource, CalculateFoodProduction() * elapsed);

@@ -95,16 +95,6 @@ public struct CellProperties : IArchivableComponent
 
 public static class CellPropertiesHelpers
 {
-    /// <summary>
-    ///   The default visual position if the organelle is on the microbe's center
-    ///   TODO: this should be made organelle type specific, chemoreceptors and pilus should point backward
-    ///   (in Godot coordinates to point forwards by default, and flagella should keep this current default value).
-    ///   Actually latest issue describing how this could be solved is:
-    ///   https://github.com/Revolutionary-Games/Thrive/issues/3620 and
-    ///   https://github.com/Revolutionary-Games/Thrive/issues/3109
-    /// </summary>
-    public static readonly Vector3 DefaultVisualPos = Vector3.Forward;
-
     public delegate void ModifyDividedCellCallback(ref Entity entity, CommandBuffer commandBuffer);
 
     public static CellProperties ReadFromArchive(ISArchiveReader reader, ushort version)
@@ -239,9 +229,11 @@ public static class CellPropertiesHelpers
 
         var spawnPosition = position.Position;
 
-        // Create one daughter cell.
-        var (recorder, weight) = SpawnHelpers.SpawnMicrobeWithoutFinalizing(worldSimulation, spawnEnvironment, species,
-            spawnPosition, true, (null, 0), sex, out var copyEntity, multicellularSpawnState);
+        // Create one daughter cell with its own storage capacities. Its compounds come from the parent.
+        var recorder = worldSimulation.StartRecordingEntityCommands();
+        var weight = SpawnHelpers.SpawnMicrobeWithoutFinalizing(worldSimulation, spawnEnvironment, species,
+            spawnPosition, true, (null, 0), recorder, out var copyEntity, out var copyEntityCompounds,
+            multicellularSpawnState, sex, false);
 
         recorder.Add(copyEntity, new CellDivisionCollisionDisabler
         {
@@ -259,14 +251,9 @@ public static class CellPropertiesHelpers
         spawnerToRegisterWith.NotifyExternalEntitySpawned(copyEntity, recorder,
             Constants.MICROBE_DESPAWN_RADIUS_SQUARED, weight);
 
-        // Remove the compounds from the created cell
         var originalCompounds = entity.Get<CompoundStorage>().Compounds;
 
-        // Copying the capacity should be fine like this as the original cell should be reset to the normal
-        // capacity already so
-        var copyEntityCompounds = new CompoundBag(originalCompounds.NominalCapacity);
-
-        // Also must copy the useful compounds, otherwise the bag will reject all of the compounds
+        // Must copy the useful compounds, otherwise the bag will reject all of the compounds
         copyEntityCompounds.CopyUsefulFrom(originalCompounds);
 
         // If the process system hasn't run yet on the original cell (for example when it was just spawned), nothing
@@ -325,11 +312,6 @@ public static class CellPropertiesHelpers
                 }
             }
         }
-
-        recorder.Set(copyEntity, new CompoundStorage
-        {
-            Compounds = copyEntityCompounds,
-        });
 
         customizeCallback?.Invoke(ref copyEntity, recorder);
 
@@ -443,32 +425,60 @@ public static class CellPropertiesHelpers
         return result;
     }
 
+    /// <summary>
+    ///   Calculates the (not normalized) direction from an externally positioned organelle towards the cell middle.
+    ///   This determines where on the membrane the organelle is placed, which way it points, and which way it
+    ///   applies force (for example, flagella).
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     For organelles at the cell origin, the direction cannot be calculated from the position. In that case the
+    ///     editor rotation of the organelle is used so that the organelle points the same way in the game as it
+    ///     does in the editor. Organelle models (with no rotation) point outwards towards Godot forward (negative
+    ///     Z), so the direction to the middle is the rotated backwards direction.
+    ///   </para>
+    /// </remarks>
+    /// <param name="hexPosition">Organelle position in the cell layout</param>
+    /// <param name="orientation">Organelle rotation in the editor</param>
+    /// <returns>Direction towards the cell middle, never zero</returns>
+    public static Vector3 CalculateExternalOrganelleDirectionToMiddle(Hex hexPosition, int orientation)
+    {
+        Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
+        var delta = middle - Hex.AxialToCartesian(hexPosition);
+
+        if (delta == Vector3.Zero)
+            return MathUtils.CreateRotationForOrganelle(orientation) * Vector3.Back;
+
+        return delta;
+    }
+
+    /// <summary>
+    ///   Calculates the rotation of an externally positioned organelle
+    /// </summary>
+    /// <param name="directionToMiddle">
+    ///   Direction towards the cell middle, see <see cref="CalculateExternalOrganelleDirectionToMiddle"/>
+    /// </param>
+    public static Quaternion CalculateExternalOrganelleRotation(Vector3 directionToMiddle)
+    {
+        return MathUtils.CreateRotationForExternal(GetExternalOrganelleAngle(directionToMiddle));
+    }
+
     public static Vector3 CalculateExternalOrganellePosition(this ref CellProperties cellProperties,
         Hex hexPosition, int orientation, out Quaternion rotation)
     {
-        // TODO: https://github.com/Revolutionary-Games/Thrive/issues/3109
-        _ = orientation;
-
         var membrane = cellProperties.CreatedMembrane;
         if (membrane == null)
         {
             throw new InvalidOperationException("Membrane is missing for cell properties, can't get external position");
         }
 
-        var organellePos = Hex.AxialToCartesian(hexPosition);
+        var relativeOrganellePosition = CalculateExternalOrganelleDirectionToMiddle(hexPosition, orientation);
 
         Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
-        var relativeOrganellePosition = middle - organellePos;
-
-        if (relativeOrganellePosition == Vector3.Zero)
-            relativeOrganellePosition = DefaultVisualPos;
-
         Vector3 exit = middle - relativeOrganellePosition;
         var membraneCoords = membrane.GetVectorTowardsNearestPointOfMembrane(exit.X, exit.Z);
 
-        var calculatedNewAngle = GetExternalOrganelleAngle(relativeOrganellePosition);
-
-        rotation = MathUtils.CreateRotationForExternal(calculatedNewAngle);
+        rotation = CalculateExternalOrganelleRotation(relativeOrganellePosition);
 
         return membraneCoords;
     }

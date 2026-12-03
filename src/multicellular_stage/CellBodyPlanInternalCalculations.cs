@@ -37,90 +37,7 @@ public static class CellBodyPlanInternalCalculations
     /// </summary>
     public static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate = false)
     {
-        var leader = cells[0].Data!;
-
-        // Just in case there is a colony with only one cell:
-        if (cells.Count == 1)
-        {
-            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(leader.Data, cells);
-
-            return MicrobeInternalCalculations.CalculateSpeed(leader.ModifiableOrganelles, leader.MembraneType,
-                leader.MembraneRigidity, leader.IsBacteria, leaderTotalSpecializationBonus, useEstimate);
-        }
-
-        var speed = MicrobeInternalCalculations.CalculateBaseMovement(leader.MembraneType, leader.MembraneRigidity,
-            leader.ModifiableOrganelles.HexCount, leader.IsBacteria);
-
-        ModifyCellSpeedWithColony(ref speed, cells.Count);
-
-        var shapeMass = 0.0f;
-        var massEstimate = 0.0f;
-
-        var addedSpeed = 0.0f;
-        var actomyosinCount = 0.0f;
-
-        foreach (var hex in cells)
-        {
-            var cell = hex.Data!;
-
-            var cellActomyosinCount = 0;
-
-            // Calculate cell specialization bonus
-            var totalSpecializationBonus = cell.CellTypeSpecializationBonus *
-                GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
-
-            // This is pretty expensive as we need to generate the membrane shape and *then* the collision shape to
-            // figure out the mass. We rely on the caches working extra hard here to ensure reasonable performance.
-            // This is why Auto-Evo just estimates the value of the output instead
-            if (!useEstimate)
-            {
-                shapeMass += MicrobeInternalCalculations.CalculateShapeMass(cell.ModifiableOrganelles,
-                    cell.MembraneType, cell.IsBacteria);
-            }
-
-            foreach (var organelle in cell.Organelles)
-            {
-                massEstimate += organelle.Definition.Density * organelle.Definition.HexCount *
-                    Constants.MASS_ESTIMATE_MULTIPLIER;
-
-                if (organelle.Definition.HasActomyosinComponent)
-                    ++cellActomyosinCount;
-
-                if (!organelle.Definition.HasMovementComponent)
-                    continue;
-
-                var upgradeForce = 0.0f;
-
-                if (organelle.Upgrades?.CustomUpgradeData is FlagellumUpgrades flagellumUpgrades)
-                {
-                    upgradeForce = Constants.FLAGELLA_MAX_UPGRADE_FORCE * flagellumUpgrades.LengthFraction;
-                }
-
-                var flagellumForce = (Constants.FLAGELLA_BASE_FORCE + upgradeForce)
-                    * organelle.Definition.Components.Movement!.Momentum;
-
-                if (!cell.IsBacteria)
-                    flagellumForce *= Constants.EUKARYOTIC_MOVEMENT_FORCE_MULTIPLIER;
-
-                flagellumForce *= totalSpecializationBonus;
-
-                addedSpeed += flagellumForce;
-            }
-
-            if (cellActomyosinCount > 0)
-            {
-                // The first actomyosin in a cell counts fully, while additional ones have diminishing returns.
-                actomyosinCount += CalculateEffectiveActomyosinCount(cellActomyosinCount) * totalSpecializationBonus;
-            }
-        }
-
-        // Actomyosin buffs the base movement of cells (not from organelles)
-        speed *= CalculateActomyosinMovementMultiplier(actomyosinCount);
-
-        var finalMass = useEstimate ? massEstimate : shapeMass;
-
-        return (speed + addedSpeed) / finalMass;
+        return CalculateSpeed(cells, useEstimate, -1);
     }
 
     /// <summary>
@@ -169,8 +86,21 @@ public static class CellBodyPlanInternalCalculations
     {
         float totalRotationSpeed = 0;
 
-        // We first calculate the actomyosin bonuses, because the individual cell calculations will be using it.
-        float actomyosinCount = 0;
+        // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
+        if (cells.Count == 1)
+        {
+            var leader = cells[0].Data!;
+            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus;
+
+            return MicrobeInternalCalculations.CalculateRotationSpeed(leader.ModifiableOrganelles,
+                leaderTotalSpecializationBonus);
+        }
+
+        // We first calculate the axon and actomyosin bonuses, because the individual cell calculations will be using
+        // them.
+        var axonPower = 0.0f;
+        var axonCount = 0;
+        float effectiveActomyosinCount = 0;
         int count = cells.Count;
 
         for (int i = 0; i < count; ++i)
@@ -181,11 +111,19 @@ public static class CellBodyPlanInternalCalculations
             var memberTotalSpecializationBonus = colonyMemberData.CellTypeSpecializationBonus *
                 GetAdjacencySpecializationBonusFromBodyPlan(colonyMemberData.Data, cells);
 
-            actomyosinCount += CalculateEffectiveActomyosinCount(colonyMemberData) * memberTotalSpecializationBonus;
+            var cellAxonCount = GetAxonCount(colonyMemberData);
+            axonPower += cellAxonCount * memberTotalSpecializationBonus;
+            if (cellAxonCount > 0)
+                ++axonCount;
+
+            effectiveActomyosinCount +=
+                CalculateEffectiveActomyosinCount(colonyMemberData) * memberTotalSpecializationBonus;
         }
 
         // The actomyosin bonus should only be applied to base rotation speed, not organelles.
-        var actomyosinMultiplier = CalculateActomyosinRotationMultiplier(actomyosinCount);
+        // The axon bonus should be applied to organelles, including to actomyosin.
+        var axonBonus = CalculateAxonRotationMultiplier(axonPower, axonCount);
+        var actomyosinMultiplier = CalculateActomyosinRotationMultiplier(effectiveActomyosinCount * axonBonus);
 
         for (int i = 0; i < count; ++i)
         {
@@ -201,7 +139,7 @@ public static class CellBodyPlanInternalCalculations
             totalRotationSpeed += AdjustedColonyMemberRotationFromPosition(
                 Hex.AxialToCartesian(colonyMember.Position) * 10,
                 MicrobeInternalCalculations.CalculateRotationSpeed(colonyMemberData.ModifiableOrganelles,
-                    memberTotalSpecializationBonus, actomyosinMultiplier));
+                    memberTotalSpecializationBonus * axonBonus, actomyosinMultiplier));
         }
 
         return CalculateFinalColonyRotation(totalRotationSpeed / cells.Count, cells.Count);
@@ -293,7 +231,8 @@ public static class CellBodyPlanInternalCalculations
             if (ReferenceEquals(cellInBodyPlan!.CellType, cell.Data!.CellType)
                 && cell.Position.DistanceTo(cellInBodyPlan.Position) <= 1)
             {
-                bonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS;
+                bonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS *
+                    (cell.Data.IsCavity ? Constants.CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER : 1);
             }
         }
 
@@ -318,11 +257,42 @@ public static class CellBodyPlanInternalCalculations
             if (ReferenceEquals(cellInBodyPlan!.CellType, cell.Data!.CellType)
                 && cell.Position.DistanceTo(cellInBodyPlan.Position) <= 1)
             {
-                bonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS;
+                bonus += Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS *
+                    (cell.Data.IsCavity ? Constants.CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER : 1);
             }
         }
 
         return 1 + bonus;
+    }
+
+    /// <summary>
+    ///   Checks support for a cavity in the main body plan, where each cell occupies a single position.
+    ///   Neighbours count regardless of their type or cavity status.
+    /// </summary>
+    /// <typeparam name="T">The type of the cell template.</typeparam>
+    public static bool HasEnoughCavityNeighbours<T>(Hex position, IReadOnlyIndividualLayout<T> bodyPlan)
+        where T : class, IReadOnlyCellTemplate
+    {
+        int neighbourCount = 0;
+        foreach (var offset in Hex.HexNeighbourOffset.Values)
+        {
+            if (bodyPlan.GetByExactElementRootPosition(position + offset)?.Data != null)
+                ++neighbourCount;
+        }
+
+        return neighbourCount >= Constants.CAVITY_CELL_MINIMUM_NEIGHBOURS;
+    }
+
+    public static bool HasUnsupportedCavities<T>(IReadOnlyIndividualLayout<T> bodyPlan)
+        where T : class, IReadOnlyCellTemplate
+    {
+        foreach (var cell in bodyPlan)
+        {
+            if (cell.Data!.IsCavity && !HasEnoughCavityNeighbours(cell.Position, bodyPlan))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -357,9 +327,56 @@ public static class CellBodyPlanInternalCalculations
         return 1 + (rawCountInCellType - 1) * Constants.EFFECTIVE_ACTOMYOSIN_MULTIPLIER;
     }
 
+    public static float GetAxonCount(CellTemplate cell)
+    {
+        var axonCount = 0;
+
+        foreach (var organelle in cell.Organelles)
+        {
+            if (organelle.Definition.HasAxonFeature)
+            {
+                ++axonCount;
+
+                // cells can only have one axon.
+                return axonCount;
+            }
+        }
+
+        return axonCount;
+    }
+
     public static float CalculateActomyosinMovementMultiplier(float effectiveActomyosinCount)
     {
         return 1 + Constants.ACTOMYOSIN_MOVEMENT_BUFF_PER * effectiveActomyosinCount;
+    }
+
+    public static float CalculateAxonMovementMultiplier(float axonPower, int axonCount)
+    {
+        if (axonPower <= 0)
+        {
+            return 1.0f;
+        }
+
+        return 1 + Constants.AXON_MOVEMENT_BUFF_PER * AxonDiminishingReturns(axonPower, axonCount);
+    }
+
+    public static float CalculateAxonRotationMultiplier(float axonPower, int axonCount)
+    {
+        if (axonPower <= 0)
+        {
+            return 1.0f;
+        }
+
+        return 1 + Constants.AXON_ROTATION_BUFF_PER * AxonDiminishingReturns(axonPower, axonCount);
+    }
+
+    /// <summary>
+    ///   Applies a multiplier causing diminishing returns on axon effectiveness based on the count of actual axons.
+    ///   This makes specialization of just a few cells more valuable.
+    /// </summary>
+    public static float AxonDiminishingReturns(float axonPower, int axonCount)
+    {
+        return axonPower * MathF.Pow(axonCount, -Constants.AXON_DIMINISHING_RETURNS_SCALE);
     }
 
     /// <summary>
@@ -485,5 +502,168 @@ public static class CellBodyPlanInternalCalculations
         conditionResults.Add((adjacencyPass,
             Localization.Translate("MACROSCOPIC_CONDITION_AVERAGE_ADJACENCY")
                 .FormatSafe(currentAdjacency, targetAdjacency)));
+    }
+
+    /// <summary>
+    ///   Calculates the colony's speed from its body plan.
+    /// </summary>
+    /// <param name="cells">
+    ///   All cells placed in the body plan, with the leader first. All of them will contribute to the calculation,
+    ///   even when several cells share a type.
+    /// </param>
+    /// <param name="useEstimate">
+    ///   Whether to estimate cell mass. Estimation is much faster, but have up to ~0.5% bias,
+    ///   so usually used in Auto-Evo.
+    /// </param>
+    /// <param name="registeredCellTypeCount">
+    ///   Number of cell types registered for the species. Cells of the same type share a mass estimate,
+    ///   so this count determines the initial cache capacity, capped at the number of placed cells.
+    ///   Pass -1 when the count is unknown to reserve one entry per placed cell when estimating mass.
+    /// </param>
+    internal static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate,
+        int registeredCellTypeCount)
+    {
+        var leader = cells[0].Data!;
+
+        // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
+        if (cells.Count == 1)
+        {
+            var leaderTotalSpecializationBonus = leader.CellTypeSpecializationBonus *
+                GetAdjacencySpecializationBonusFromBodyPlan(leader.Data, cells);
+
+            return MicrobeInternalCalculations.CalculateSpeed(leader.ModifiableOrganelles, leader.MembraneType,
+                leader.MembraneRigidity, leader.IsBacteria, leaderTotalSpecializationBonus, useEstimate);
+        }
+
+        var speed = MicrobeInternalCalculations.CalculateBaseMovement(leader.MembraneType, leader.MembraneRigidity,
+            leader.ModifiableOrganelles.HexCount, leader.IsBacteria);
+
+        ModifyCellSpeedWithColony(ref speed, cells.Count);
+
+        var totalMass = 0.0f;
+
+        // Cells of the same type share the same mass estimate. For each type we encounter,
+        // store the first cell's index alongside its estimated mass.
+        if (registeredCellTypeCount < 0)
+            registeredCellTypeCount = int.MaxValue;
+
+        int capacity = useEstimate ? Math.Min(cells.Count, registeredCellTypeCount) : 0;
+        Span<(int Member, float Mass)> masses = capacity <= 64 ?
+            stackalloc (int, float)[capacity] :
+            new (int, float)[capacity];
+        int typeCount = 0;
+        int memberIndex = 0;
+
+        var addedSpeed = 0.0f;
+        var axonPower = 0.0f;
+        var axonCount = 0;
+        var actomyosinCount = 0.0f;
+
+        foreach (var hex in cells)
+        {
+            var cell = hex.Data!;
+
+            var cellActomyosinCount = 0;
+
+            // Calculate cell specialization bonus
+            var totalSpecializationBonus = cell.CellTypeSpecializationBonus *
+                GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+
+            int typeIndex = 0;
+            if (useEstimate)
+            {
+                // Look up each saved cell and compare its type with the current cell's type.
+                // If none matches, typeIndex reaches typeCount and we calculate a new mass estimate.
+                while (typeIndex < typeCount &&
+                       !ReferenceEquals(cells[masses[typeIndex].Member].Data!.ModifiableCellType,
+                           cell.ModifiableCellType))
+                {
+                    ++typeIndex;
+                }
+            }
+
+            bool needsMass = useEstimate && typeIndex == typeCount;
+            int memberHexCount = 0;
+            foreach (var organelle in cell.Organelles)
+            {
+                if (needsMass)
+                    memberHexCount += organelle.Definition.HexCount;
+
+                if (organelle.Definition.HasActomyosinComponent)
+                    ++cellActomyosinCount;
+
+                if (organelle.Definition.HasAxonFeature)
+                {
+                    axonPower += totalSpecializationBonus;
+                    ++axonCount;
+                }
+
+                if (!organelle.Definition.HasMovementComponent)
+                    continue;
+
+                var upgradeForce = 0.0f;
+
+                if (organelle.Upgrades?.CustomUpgradeData is FlagellumUpgrades flagellumUpgrades)
+                {
+                    upgradeForce = Constants.FLAGELLA_MAX_UPGRADE_FORCE * flagellumUpgrades.LengthFraction;
+                }
+
+                var flagellumForce = (Constants.FLAGELLA_BASE_FORCE + upgradeForce)
+                    * organelle.Definition.Components.Movement!.Momentum;
+
+                if (!cell.IsBacteria)
+                    flagellumForce *= Constants.EUKARYOTIC_MOVEMENT_FORCE_MULTIPLIER;
+
+                flagellumForce *= totalSpecializationBonus;
+
+                addedSpeed += flagellumForce;
+            }
+
+            if (useEstimate)
+            {
+                if (needsMass)
+                {
+                    float mass = MicrobeInternalCalculations.EstimateShapeMass(cell.ModifiableOrganelles,
+                        memberHexCount, cell.IsBacteria);
+
+                    // If we find more cell types than were registered, copy the saved estimates into a larger array.
+                    // Make room for every cell so that even if each has a different type, they all fit.
+                    if (typeCount == masses.Length)
+                    {
+                        var expanded = new (int Member, float Mass)[cells.Count];
+                        masses.CopyTo(expanded);
+                        masses = expanded;
+                    }
+
+                    masses[typeCount++] = (memberIndex, mass);
+                }
+
+                totalMass += masses[typeIndex].Mass;
+            }
+            else
+            {
+                totalMass += MicrobeInternalCalculations.CalculateShapeMass(cell.ModifiableOrganelles,
+                    cell.MembraneType, cell.IsBacteria);
+            }
+
+            ++memberIndex;
+
+            if (cellActomyosinCount > 0)
+            {
+                // The first actomyosin in a cell counts fully, while additional ones have diminishing returns.
+                actomyosinCount += CalculateEffectiveActomyosinCount(cellActomyosinCount) * totalSpecializationBonus;
+            }
+        }
+
+        // The coordination bonus from axons should apply to all propulsion granted by organelles
+        var axonMovementMultiplier = CalculateAxonMovementMultiplier(axonPower, axonCount);
+
+        // Actomyosin buffs the base movement of cells (not from organelles)
+        speed *= CalculateActomyosinMovementMultiplier(actomyosinCount * axonMovementMultiplier);
+
+        // This matches the bonus applied to colony members in MicrobeMovementSystem.
+        addedSpeed *= axonMovementMultiplier;
+
+        return (speed + addedSpeed) / totalMass;
     }
 }

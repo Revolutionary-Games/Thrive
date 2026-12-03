@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using Arch.Buffer;
 using Arch.Core;
+using Arch.Core.Extensions;
 using Components;
 using Godot;
 using Xoshiro.PRNG32;
@@ -653,6 +654,20 @@ public static class SpawnHelpers
         CommandBuffer recorder, out Entity entity, MulticellularSpawnState multicellularSpawnState, GameteType sex,
         bool giveInitialCompounds = true, Random? random = null)
     {
+        return SpawnMicrobeWithoutFinalizing(worldSimulation, spawnEnvironment, species, location, aiControlled,
+            multicellularData, recorder, out entity, out _, multicellularSpawnState, sex, giveInitialCompounds, random);
+    }
+
+    /// <summary>
+    ///   Spawns a microbe and exposes its initialized compound bag for filling before the entity is finalized.
+    /// </summary>
+    public static float SpawnMicrobeWithoutFinalizing(IWorldSimulation worldSimulation,
+        IMicrobeSpawnEnvironment spawnEnvironment, Species species,
+        Vector3 location, bool aiControlled, (CellType? MulticellularCellType, int CellBodyPlanIndex) multicellularData,
+        CommandBuffer recorder, out Entity entity, out CompoundBag compoundBag,
+        MulticellularSpawnState multicellularSpawnState, GameteType sex,
+        bool giveInitialCompounds = true, Random? random = null)
+    {
         // If this method is modified, it must be ensured that CellPropertiesHelpers.ReApplyCellTypeProperties and
         // MicrobeVisualOnlySimulation microbe update methods are also up to date
 
@@ -776,8 +791,22 @@ public static class SpawnHelpers
 
                 resolvedCellType = multicellularData.MulticellularCellType;
 
-                usedCellDefinition = multicellularData.MulticellularCellType;
-                var properties = new CellProperties(multicellularData.MulticellularCellType);
+                // Use the placed cell's definition so cavity colours are included. Gametes have no body plan entry.
+                // This is because by default the type is just the type of the cell, and not the body plan template,
+                // which knows about the cavity state.
+                try
+                {
+                    usedCellDefinition = isGameteSpawn ?
+                        resolvedCellType :
+                        multicellularSpecies.ModifiableGameplayCells[multicellularData.CellBodyPlanIndex];
+                }
+                catch (Exception e)
+                {
+                    GD.PrintErr("Could not read body plan for spawned cell, cavity status will be unknown: ", e);
+                    usedCellDefinition = resolvedCellType;
+                }
+
+                var properties = new CellProperties(usedCellDefinition);
                 membraneType = properties.MembraneType;
                 recorder.Set(entity, properties);
 
@@ -948,10 +977,11 @@ public static class SpawnHelpers
             organelleCount = container.Organelles!.Count;
 
             // Compound storage
+            // 0 is used here as this is updated before adding the component anyway
+            compoundBag = new CompoundBag(0);
             var storage = new CompoundStorage
             {
-                // 0 is used here as this is updated before adding the component anyway
-                Compounds = new CompoundBag(0),
+                Compounds = compoundBag,
             };
 
             // Run the storage update logic for the first time (to ensure consistency with later updates)
@@ -1151,6 +1181,9 @@ public static class SpawnHelpers
 
             cellBodyPlanIndex = 0;
         }
+
+        // Project launch positions from cavity cells onto the gameplay plane for gamete movement and collisions
+        location.Y = 0;
 
         // We use the gamete type and -1 as the index to spawn this cell in a bit special state
         var (recorder, weight) = SpawnMicrobeWithoutFinalizing(worldSimulation, spawnEnvironment, species, location,
@@ -1580,7 +1613,19 @@ public static class SpawnHelpers
         Vector3 direction,
         float lifetime, Vector3 normalizedDirection, Entity emitter)
     {
-        commandBuffer.Set(entity, new WorldPosition(location + direction * 1.5f));
+        var spawnPosition = location + direction * 1.5f;
+
+        if (emitter.IsAliveAndHas<MulticellularSpeciesMember>() &&
+            emitter.Get<MulticellularSpeciesMember>().IsCavity())
+        {
+            // Cavities can fire from their centre without hitting themselves. Projectiles belong on the gameplay
+            // plane rather than at the cavity cell's visual height.
+            // This handling is here so that this accounts automatically for all projectile types.
+            spawnPosition = emitter.Get<WorldPosition>().Position;
+            spawnPosition.Y = 0;
+        }
+
+        commandBuffer.Set(entity, new WorldPosition(spawnPosition));
         commandBuffer.Set<SpatialInstance>(entity);
 
         commandBuffer.Set(entity, new TimedLife
