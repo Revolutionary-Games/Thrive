@@ -70,10 +70,6 @@ public partial class ColonyBindingSystem : BaseSystem<World, float>
         {
             // Just stop movement while doing unbinding (other systems and microbe input handle the rest)
             control.MovementDirection = Vector3.Zero;
-
-            ref var position = ref entity.Get<WorldPosition>();
-
-            control.LookAtPoint = position.Position + position.Rotation * Vector3.Forward;
         }
         else if (control.State == MicrobeState.Binding)
         {
