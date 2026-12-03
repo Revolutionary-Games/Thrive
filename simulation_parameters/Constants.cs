@@ -1965,6 +1965,14 @@ public static class Constants
 
     public const string SCREENSHOT_FOLDER = "user://screenshots";
 
+    /// <summary>
+    ///   How long to wait after the latest screenshot before showing the screenshot saved notification. This delay
+    ///   exists so that the notification text doesn't end up in screenshots taken in quick succession.
+    /// </summary>
+    public const float SCREENSHOT_NOTIFICATION_DELAY = 0.3f;
+
+    public const float SCREENSHOT_NOTIFICATION_VISIBLE_TIME = 1.2f;
+
     public const string LOGS_FOLDER = "user://" + ThriveLauncherSharedConstants.LOGS_FOLDER_NAME;
 
     public const string JSON_DEBUG_OUTPUT_FILE = LOGS_FOLDER + "/" + JSON_DEBUG_OUTPUT_FILE_NAME;

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-02 15:25+0200\n"
+"POT-Creation-Date: 2026-12-03 10:26+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -971,11 +971,11 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:231
+#: ../src/modding/ModLoader.cs:245
 msgid "CANT_LOAD_INCOMPATIBLE_MOD"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:224 ../src/modding/ModLoader.cs:373
+#: ../src/modding/ModLoader.cs:238 ../src/modding/ModLoader.cs:435
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -6130,11 +6130,11 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:507
+#: ../src/modding/ModLoader.cs:569
 msgid "MOD_ASSEMBLY_CLASS_CREATION_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:495
+#: ../src/modding/ModLoader.cs:557
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
@@ -6142,15 +6142,15 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:514
+#: ../src/modding/ModLoader.cs:576
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:533
+#: ../src/modding/ModLoader.cs:595
 msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:347
+#: ../src/modding/ModLoader.cs:419
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr ""
 
@@ -6158,11 +6158,11 @@ msgstr ""
 msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:386
+#: ../src/modding/ModLoader.cs:448
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:397
+#: ../src/modding/ModLoader.cs:459
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
@@ -6204,19 +6204,19 @@ msgstr ""
 msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:581
+#: ../src/modding/ModLoader.cs:650
 msgid "MOD_FILE_NAME_CASE_MISMATCH"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:528
+#: ../src/modding/ModLoader.cs:590
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:392
+#: ../src/modding/ModLoader.cs:454
 msgid "MOD_HARMONY_UNLOAD_FAILED_EXCEPTION"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:362
+#: ../src/modding/ModLoader.cs:384
 msgid "MOD_HAS_NO_LOADABLE_RESOURCES"
 msgstr ""
 
@@ -7458,11 +7458,11 @@ msgstr ""
 msgid "PAUSE_TOOLTIP"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:559
+#: ../src/modding/ModLoader.cs:625
 msgid "PCK_LOAD_FAILED"
 msgstr ""
 
-#: ../src/modding/ModLoader.cs:548
+#: ../src/modding/ModLoader.cs:614
 msgid "PCK_LOAD_FAILED_DOES_NOT_EXIST"
 msgstr ""
 
@@ -8467,6 +8467,14 @@ msgstr ""
 
 #: ../src/gui_common/menus/OptionsMenu.tscn:2599
 msgid "SCALING_ON_INVERSE"
+msgstr ""
+
+#: ../src/engine/ScreenShotTaker.cs:141
+msgid "SCREENSHOT_SAVED"
+msgstr ""
+
+#: ../src/engine/ScreenShotTaker.cs:140
+msgid "SCREENSHOT_SAVE_FAILED"
 msgstr ""
 
 #: ../src/gui_common/menus/OptionsMenu.tscn:3350

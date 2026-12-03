@@ -2,7 +2,8 @@
 using Godot;
 
 /// <summary>
-///   Controls the little popup text saying "saving" and "save complete"
+///   Controls the little popup text saying "saving" and "save complete". Also used for other short status messages
+///   like screenshot saving feedback.
 /// </summary>
 public partial class SaveStatusOverlay : Control
 {
@@ -35,6 +36,11 @@ public partial class SaveStatusOverlay : Control
     }
 
     public static SaveStatusOverlay Instance => instance ?? throw new InstanceNotLoadedYetException();
+
+    /// <summary>
+    ///   True when a status message is currently visible (including while it is fading out)
+    /// </summary>
+    public bool IsShowingMessage => Visible;
 
     public override void _Ready()
     {
@@ -76,6 +82,16 @@ public partial class SaveStatusOverlay : Control
         statusLabel.Text = message;
         hideTimer = visibleTime;
         ExternalSetStatus(true);
+    }
+
+    /// <summary>
+    ///   Immediately hides the current status message without playing the fade out animation
+    /// </summary>
+    public void HideMessageImmediately()
+    {
+        animationPlayer.Stop();
+        hideTimer = 0;
+        ExternalSetStatus(false);
     }
 
     /// <summary>
