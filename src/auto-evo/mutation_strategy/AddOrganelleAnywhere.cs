@@ -15,7 +15,7 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
 
     public AddOrganelleAnywhere(Func<OrganelleDefinition, bool> criteria, Direction direction = Direction.Neutral)
     {
-        allOrganelles = SimulationParameters.Instance.GetAllOrganelles().Where(criteria).Where(IsOrganelleValid)
+        allOrganelles = SimulationParameters.Instance.GetAllOrganelles().Where(criteria).Where(CanPlaceInMicrobeStage)
             .ToArray();
 
         this.direction = direction;
@@ -135,16 +135,5 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
         }
 
         return mutated;
-    }
-
-    /// <summary>
-    ///   Macroscopic, multicellular, and non-placeable organelles are invalid and so won't be considered.
-    /// </summary>
-    private static bool IsOrganelleValid(OrganelleDefinition organelle)
-    {
-        // TODO: allow placement of multicellular organelles in the appropriate stages.
-        return organelle.AutoEvoCanPlace &&
-            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Multicellular &&
-            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Macroscopic;
     }
 }

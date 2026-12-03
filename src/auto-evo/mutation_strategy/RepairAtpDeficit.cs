@@ -110,11 +110,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         while (definitions.MoveNext())
         {
             var definition = definitions.Current;
-            if (!owned.Contains(definition) || !definition.AutoEvoCanPlace || (lawk && !definition.LAWK) ||
+            if (!owned.Contains(definition) || !CanPlaceInMicrobeStage(definition) || (lawk && !definition.LAWK) ||
                 definition.Unique || (parent.IsBacteria && definition.RequiresNucleus) ||
-                definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp ||
-                definition.EditorButtonGroup is OrganelleDefinition.OrganelleGroup.Multicellular
-                    or OrganelleDefinition.OrganelleGroup.Macroscopic)
+                definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp)
             {
                 continue;
             }
