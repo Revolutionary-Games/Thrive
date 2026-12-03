@@ -291,6 +291,11 @@ public partial class OrganismStatisticsPanel : PanelContainer
         sizePenaltyTitleLabel.TooltipText = tooltip;
     }
 
+    public void HideSizePenalty()
+    {
+        sizePenaltyContainer.Visible = false;
+    }
+
     public void SendObjectsToTutorials(TutorialState tutorial, MicrobeEditorTutorialGUI gui)
     {
         tutorial.AtpBalanceIntroduction.ATPBalanceBarControl = atpBalancePanel;

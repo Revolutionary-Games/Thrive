@@ -259,13 +259,23 @@ public static class CellBodyPlanInternalCalculations
         var count = bodyPlan.Count;
         for (int i = 0; i < count; ++i)
         {
-            var organelles = bodyPlan[i].Data!.ModifiableOrganelles.Organelles;
+            total += CalculateHexCount(bodyPlan[i].Data!.ModifiableOrganelles.Organelles);
+        }
 
-            var organelleCount = organelles.Count;
-            for (int j = 0; j < organelleCount; ++j)
-            {
-                total += organelles[j].Definition.HexCount;
-            }
+        return total;
+    }
+
+    /// <summary>
+    ///   Counts the hexes of a single cell's organelles
+    /// </summary>
+    public static int CalculateHexCount(IReadOnlyList<OrganelleTemplate> organelles)
+    {
+        int total = 0;
+
+        var count = organelles.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            total += organelles[i].Definition.HexCount;
         }
 
         return total;

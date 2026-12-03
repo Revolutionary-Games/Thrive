@@ -398,6 +398,44 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
             bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), ref modifiedTolerances);
     }
 
+    public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        out int totalHexCount)
+    {
+        totalHexCount = 0;
+
+        if (selectedCellTypeToEdit == null)
+            return false;
+
+        var originalType = cellTypeEditsHolder.GetOriginalType(selectedCellTypeToEdit);
+
+        // Spores and gametes are exempt from the size penalty
+        if (bodyPlanEditorTab.IsReproductiveCellType(originalType))
+            return false;
+
+        var editedCellHexCount = CellBodyPlanInternalCalculations.CalculateHexCount(editedOrganelles);
+
+        // Sum up the other cells normally, but use the in-progress organelles for cells of the edited type as the
+        // edits are only applied to the type when exiting the cell editor
+        var cells = bodyPlanEditorTab.GetCurrentCellsWithLatestTypes();
+        var count = cells.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            var cellType = cells[i].Data!.ModifiableCellType;
+
+            if (ReferenceEquals(cellTypeEditsHolder.GetOriginalType(cellType), originalType))
+            {
+                totalHexCount += editedCellHexCount;
+            }
+            else
+            {
+                totalHexCount += CellBodyPlanInternalCalculations.CalculateHexCount(
+                    cellType.ModifiableOrganelles.Organelles);
+            }
+        }
+
+        return true;
+    }
+
     protected override void ResolveDerivedTypeNodeReferences()
     {
         tutorialGUI = GetNode<MulticellularEditorTutorialGUI>("TutorialGUI");
