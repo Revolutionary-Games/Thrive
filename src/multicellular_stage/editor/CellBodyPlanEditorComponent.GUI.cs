@@ -442,6 +442,15 @@ public partial class CellBodyPlanEditorComponent
         var cells = editedMicrobeCells;
 
         var count = cells.Count;
+
+        // The layout can be empty, for example while the last cell is picked up to be moved, so this avoids dividing
+        // by zero below
+        if (count == 0)
+        {
+            organismStatisticsPanel.UpdateCellBodyPlanSpecialization(1, 0, 1, mostSpecializedCellName);
+            return;
+        }
+
         for (int i = 0; i < count; ++i)
         {
             var cell = cells[i].Data!;
