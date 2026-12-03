@@ -695,6 +695,7 @@ public static class SpawnHelpers
             recorder.Set(entity, new MicrobeAI
             {
                 FocusedPrey = Entity.Null,
+                RespondingToMateCallFrom = Entity.Null,
             });
 
             // Darwinian evolution statistic tracking (these are the external effects that are passed to auto-evo)
