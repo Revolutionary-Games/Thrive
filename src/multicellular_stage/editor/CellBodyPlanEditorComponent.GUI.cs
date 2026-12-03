@@ -439,13 +439,15 @@ public partial class CellBodyPlanEditorComponent
         float maxSpecialization = -1;
         string mostSpecializedCellName = Localization.Translate("NONE");
 
-        var cells = editedMicrobeCells;
+        // Uses the same cells (with pending cell type edits applied) as the stats calculations so that the shown
+        // values match each other
+        var cells = GetCurrentCellsWithLatestTypes();
 
         var count = cells.Count;
         for (int i = 0; i < count; ++i)
         {
             var cell = cells[i].Data!;
-            var type = GetEditedCellDataIfEdited(cell.ModifiableCellType);
+            var type = cell.ModifiableCellType;
 
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(type.ModifiableOrganelles, tempMemory3);
