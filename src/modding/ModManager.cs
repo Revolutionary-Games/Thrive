@@ -194,6 +194,14 @@ public partial class ModManager : Control
         if (string.IsNullOrEmpty(mod.Info.Icon))
             return null;
 
+        // Require exact file name casing to not have icons that only work on some platforms
+        if (!FileUtils.FileExistsWithExactCase(ProjectSettings.GlobalizePath(mod.Folder), mod.Info.Icon!))
+        {
+            GD.PrintErr($"Icon for mod {mod.InternalName} doesn't exist with exactly the specified name " +
+                $"(file names must match case exactly): {mod.Info.Icon}");
+            return null;
+        }
+
         try
         {
             var image = Image.LoadFromFile(Path.Combine(mod.Folder, mod.Info.Icon!));
