@@ -1597,6 +1597,9 @@ public static class Constants
 
     public const float AUTO_EVO_PREDATION_DEFENSE_SCORE_MODIFIER = 0.5f;
 
+    public const int AUTO_EVO_REPRODUCTION_MODE_MAX_SPEED = 1;
+    public const int AUTO_EVO_REPRODUCTION_MODE_MAX_STORAGE = 16;
+
     public const float AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS_SMALL = 1.5f;
     public const float AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS = 20.0f;
 
