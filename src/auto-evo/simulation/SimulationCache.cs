@@ -991,6 +991,50 @@ public class SimulationCache
         return new PilusToolScores(pilusScore, injectisomeScore, defensivePilusScore, defensiveInjectisomeScore);
     }
 
+    private static float CalculateToxinHitProportion(float targetHexSize, float toxicity)
+    {
+        var sizeHitFactor = Constants.AUTO_EVO_SIZE_AFFECTED_PROJECTILE_MISS_FACTOR / float.Sqrt(targetHexSize);
+        var toxicityHitFactor = toxicity / Constants.AUTO_EVO_TOXICITY_HIT_MODIFIER;
+        return 1 - sizeHitFactor - toxicityHitFactor;
+    }
+
+    private static float CalculateBaseToxinDamage(in ToxinToolScores toxins, float targetOxygenUsingOrganellesCount,
+        float inhibitedProduction, float osmoregulationCost)
+    {
+        var oxytoxy = toxins.Oxytoxy * (1 - Math.Min(targetOxygenUsingOrganellesCount *
+            Constants.OXYTOXY_DAMAGE_DEBUFF_PER_ORGANELLE, Constants.OXYTOXY_DAMAGE_DEBUFF_MAX));
+        var oxygenInhibitor = toxins.OxygenMetabolismInhibitor * (1 + Math.Min(targetOxygenUsingOrganellesCount *
+            Constants.OXYGEN_INHIBITOR_DAMAGE_BUFF_PER_ORGANELLE, Constants.OXYGEN_INHIBITOR_DAMAGE_BUFF_MAX));
+        var score = oxytoxy + toxins.Cytotoxin + oxygenInhibitor;
+
+        // Channel inhibitor deals damage when the target cannot cover its osmoregulation costs.
+        if (inhibitedProduction < osmoregulationCost)
+            score += toxins.ChannelInhibitor;
+
+        return score;
+    }
+
+    private static float ApplyToxinStorageAndResistance(float score, float emitterStorage, float targetHitpoints,
+        float targetResistance)
+    {
+        // Once the attacker can store enough to kill the target, producing more toxin matters less.
+        var targetDurability = targetHitpoints * targetResistance;
+        var storageToKillRatio = Math.Min(emitterStorage * Constants.OXYTOXY_DAMAGE / targetDurability, 1);
+        return MathF.Pow(score, storageToKillRatio * 0.8f) / targetDurability;
+    }
+
+    private static float CalculateInhibitedEnergyProduction(float production, float channelInhibitorScore,
+        float toxicity)
+    {
+        if (channelInhibitorScore > 0)
+        {
+            production *= 1 - Constants.CHANNEL_INHIBITOR_ATP_DEBUFF *
+                MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(toxicity, ToxinType.ChannelInhibitor);
+        }
+
+        return production;
+    }
+
     private static float CalculateChannelInhibitorMovementFactor(float inhibitedEnergyProduction,
         float stationaryEnergyCost, float movementEnergyCost)
     {
@@ -1384,20 +1428,17 @@ public class SimulationCache
 
         var pilusScore = predatorToolScores.PilusScore;
         var injectisomeScore = predatorToolScores.InjectisomeScore;
-        var oxytoxyScore = predatorToolScores.OxytoxyScore;
-        var cytotoxinScore = predatorToolScores.CytotoxinScore;
-        var oxygenMetabolismInhibitorScore = predatorToolScores.OxygenMetabolismInhibitorScore;
-        var channelInhibitorScore = predatorToolScores.ChannelInhibitorScore;
+        var predatorToxins = ToxinToolScores.FromRaw(in predatorToolScores);
 
         // Don't bother with the rest if the predator cannot predate
         var engulfOnly = false;
 
         if (pilusScore == 0 &&
             injectisomeScore == 0 &&
-            oxytoxyScore == 0 &&
-            cytotoxinScore == 0 &&
-            oxygenMetabolismInhibitorScore == 0 &&
-            channelInhibitorScore == 0)
+            predatorToxins.Oxytoxy == 0 &&
+            predatorToxins.Cytotoxin == 0 &&
+            predatorToxins.OxygenMetabolismInhibitor == 0 &&
+            predatorToxins.ChannelInhibitor == 0)
         {
             if (canEngulf)
             {
@@ -1415,15 +1456,6 @@ public class SimulationCache
         const float strainPerHex = Constants.SPRINTING_STRAIN_INCREASE_PER_HEX / 5;
 
         const float membraneRigidityHitpointsModifier = Constants.MEMBRANE_RIGIDITY_HITPOINTS_MODIFIER;
-
-        const float sizeAffectedProjectileMissFactor = Constants.AUTO_EVO_SIZE_AFFECTED_PROJECTILE_MISS_FACTOR;
-        const float toxicityHitModifier = Constants.AUTO_EVO_TOXICITY_HIT_MODIFIER;
-        const float oxytoxyDebuffPerOrganelle = Constants.OXYTOXY_DAMAGE_DEBUFF_PER_ORGANELLE;
-        const float oxytoxyDebuffMax = Constants.OXYTOXY_DAMAGE_DEBUFF_MAX;
-        const float oxygenInhibitorBuffPerOrganelle = Constants.OXYGEN_INHIBITOR_DAMAGE_BUFF_PER_ORGANELLE;
-        const float oxygenInhibitorBuffMax = Constants.OXYGEN_INHIBITOR_DAMAGE_BUFF_MAX;
-        const float oxytoxyDamage = Constants.OXYTOXY_DAMAGE;
-        const float channelInhibitorATPDebuff = Constants.CHANNEL_INHIBITOR_ATP_DEBUFF;
 
         const float signallingBonus = Constants.AUTO_EVO_SIGNALLING_BONUS;
 
@@ -1468,25 +1500,19 @@ public class SimulationCache
         var preyIndividualCost = MichePopulation.CalculateIndividualCost(preySpecies, biomeConditions, this);
 
         var toxicity = predatorToolScores.AverageToxicity;
-        var macrolideScore = predatorToolScores.MacrolideScore;
         var predatorSlimeJetScore = predatorToolScores.SlimeJetScore;
 
         var preySlimeJetScore = preyToolScores.SlimeJetScore;
         var preyMucocystsScore = preyToolScores.MucocystsScore;
         var preyToxicity = preyToolScores.AverageToxicity;
-        var preyOxytoxyScore = preyToolScores.OxytoxyScore;
-        var preyCytotoxinScore = preyToolScores.CytotoxinScore;
-        var preyChannelInhibitorScore = preyToolScores.ChannelInhibitorScore;
-        var preyOxygenMetabolismInhibitorScore = preyToolScores.OxygenMetabolismInhibitorScore;
+        var preyToxins = ToxinToolScores.FromRaw(in preyToolScores);
 
         // Not an ideal solution, but accounts for the fact that the oxytoxy and cyanide processes require oxygen to run
         biomeConditions.Compounds.TryGetValue(Compound.Oxygen, out var oxygen);
         if (oxygen.Ambient == 0)
         {
-            oxytoxyScore = 0;
-            preyOxytoxyScore = 0;
-            oxygenMetabolismInhibitorScore = 0;
-            preyOxygenMetabolismInhibitorScore = 0;
+            predatorToxins = predatorToxins.WithoutOxygenDependentToxins();
+            preyToxins = preyToxins.WithoutOxygenDependentToxins();
         }
 
         var aggressionScore = predatorSpecies.Behaviour.Aggression / Constants.MAX_SPECIES_AGGRESSION;
@@ -1524,37 +1550,21 @@ public class SimulationCache
         var predatorSlimeSpeed = predatorSpeed + predatorSlimeJetScore / (predatorHexSize * 11);
         var preySlimeSpeed = preySpeed + preySlimeJetScore / (preyHexSize * 11);
 
-        // Calculating "hit chance" modifier from prey size and predator toxicity
-        var sizeHitFactor = sizeAffectedProjectileMissFactor / float.Sqrt(preyHexSize);
-        var toxicityHitFactor = toxicity / toxicityHitModifier;
-        var hitProportion = 1 - sizeHitFactor - toxicityHitFactor;
+        var hitProportion = CalculateToxinHitProportion(preyHexSize, toxicity);
+        var inhibitedPreyProduction = CalculateInhibitedEnergyProduction(preyEnergyBalance.TotalProduction,
+            predatorToxins.ChannelInhibitor, toxicity);
+        var inhibitedPredatorProduction = CalculateInhibitedEnergyProduction(predatorEnergyBalance.TotalProduction,
+            preyToxins.ChannelInhibitor, preyToxicity);
 
-        // Calculating prey energy production altered by channel inhibitor
-        var preyInhibitedPreyEnergyProduction = preyEnergyBalance.TotalProduction;
-        if (channelInhibitorScore > 0)
+        // If inhibited energy production affects movement, add part of the inhibitor score to macrolide.
+        var macrolideScore = predatorToxins.Macrolide;
+        if (predatorToxins.ChannelInhibitor > 0 && inhibitedPreyProduction < preyEnergyBalance.TotalConsumption)
         {
-            preyInhibitedPreyEnergyProduction *= 1 - channelInhibitorATPDebuff *
-                MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(toxicity, ToxinType.ChannelInhibitor);
-
-            // If inhibited energy production affects movement,
-            // add (part of) the inhibitor score to macrolide score
-            if (preyInhibitedPreyEnergyProduction < preyEnergyBalance.TotalConsumption)
-            {
-                var channelInhibitorMovementFactor = CalculateChannelInhibitorMovementFactor(
-                    preyInhibitedPreyEnergyProduction, preyEnergyBalance.TotalConsumptionStationary,
-                    preyEnergyBalance.TotalMovement);
-                macrolideScore += channelInhibitorScore * (1 - channelInhibitorMovementFactor);
-                slowedPreySpeed *= channelInhibitorMovementFactor;
-                slowedPreySprintSpeed *= channelInhibitorMovementFactor;
-            }
-        }
-
-        // Calculating predator energy production altered by channel inhibitor
-        var predatorInhibitedPreyEnergyProduction = predatorEnergyBalance.TotalProduction;
-        if (preyChannelInhibitorScore > 0)
-        {
-            predatorInhibitedPreyEnergyProduction *= 1 - channelInhibitorATPDebuff *
-                MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(preyToxicity, ToxinType.ChannelInhibitor);
+            var movementFactor = CalculateChannelInhibitorMovementFactor(inhibitedPreyProduction,
+                preyEnergyBalance.TotalConsumptionStationary, preyEnergyBalance.TotalMovement);
+            macrolideScore += predatorToxins.ChannelInhibitor * (1 - movementFactor);
+            slowedPreySpeed *= movementFactor;
+            slowedPreySprintSpeed *= movementFactor;
         }
 
         // Calculating how much prey is slowed down by macrolide, and how frequently they are succesfully slowed down
@@ -1574,38 +1584,22 @@ public class SimulationCache
             preyOpportunismScore, preyFocusScore, out var accidentalCatchScore);
 
         pilusScore = CalculatePhysicalPredationScores(in predatorData, in preyData, in predatorToolScores,
-            preyOxytoxyScore, preyOxygenMetabolismInhibitorScore, preyRotationModifier, preyFearScore,
-            preyAggressionScore, preyOpportunismScore, catchScore, accidentalCatchScore, defenseScoreModifier,
-            signallingBonus, canDigestPrey, out var preyPilusScore, out var engulfmentScore);
+            in preyToxins, preyRotationModifier, preyFearScore, preyAggressionScore, preyOpportunismScore, catchScore,
+            accidentalCatchScore, defenseScoreModifier, signallingBonus, canDigestPrey, out var preyPilusScore,
+            out var engulfmentScore);
 
         // Damaging toxin section
 
-        var predatorToxins = (Oxytoxy: oxytoxyScore, Cytotoxin: cytotoxinScore,
-            OxygenMetabolismInhibitor: oxygenMetabolismInhibitorScore, ChannelInhibitor: channelInhibitorScore);
-        var preyToxins = (Oxytoxy: preyOxytoxyScore, Cytotoxin: preyCytotoxinScore,
-            OxygenMetabolismInhibitor: preyOxygenMetabolismInhibitorScore,
-            ChannelInhibitor: preyChannelInhibitorScore, Toxicity: preyToxicity);
-        var inhibitedEnergy = (PreyProduction: preyInhibitedPreyEnergyProduction,
-            PreyOsmoregulationCost: preyOsmoregulationCost,
-            PredatorProduction: predatorInhibitedPreyEnergyProduction,
-            PredatorOsmoregulationCost: predatorOsmoregulationCost);
+        var inhibitedEnergy = (PreyProduction: inhibitedPreyProduction, PreyOsmoregulationCost: preyOsmoregulationCost,
+            PredatorProduction: inhibitedPredatorProduction, PredatorOsmoregulationCost: predatorOsmoregulationCost);
         var preyToxinBehaviour = (Fear: preyFearScore, Aggression: preyAggressionScore,
             Opportunism: preyOpportunismScore);
-        var predatorToxinBehaviour = (Activity: activityScore, Focus: focusScore);
+        var predatorToxinBehaviour = (Opportunism: opportunismScore, Activity: activityScore, Focus: focusScore);
         var toxinEncounter = (HitProportion: hitProportion, PredatorRotationModifier: predatorRotationModifier,
             PreyRotationModifier: preyRotationModifier, PreyIndividualCost: preyIndividualCost);
-        var toxinConstants = (OxytoxyDebuffPerOrganelle: oxytoxyDebuffPerOrganelle,
-            OxytoxyDebuffMax: oxytoxyDebuffMax,
-            OxygenInhibitorBuffPerOrganelle: oxygenInhibitorBuffPerOrganelle,
-            OxygenInhibitorBuffMax: oxygenInhibitorBuffMax, OxytoxyDamage: oxytoxyDamage,
-            SizeAffectedProjectileMissFactor: sizeAffectedProjectileMissFactor,
-            ToxicityHitModifier: toxicityHitModifier);
-        var toxinModifiers = (SignallingBonus: signallingBonus, DefenseScoreModifier: defenseScoreModifier);
-
-        var (damagingToxinScore, preyDamagingToxinScore) = CalculateToxinScores(predatorSpecies,
-            in predatorData, in preyData, in predatorToxins, in preyToxins, in inhibitedEnergy,
-            in preyToxinBehaviour, in predatorToxinBehaviour, in toxinEncounter, in toxinConstants,
-            in toxinModifiers);
+        var (damagingToxinScore, preyDamagingToxinScore) = CalculateToxinScores(in predatorData, in preyData,
+            in predatorToxins, in preyToxins, in inhibitedEnergy, in preyToxinBehaviour, in predatorToxinBehaviour,
+            in toxinEncounter);
 
         var predatorScores = (Pilus: pilusScore, Engulfment: engulfmentScore,
             DamagingToxin: damagingToxinScore);
@@ -1644,45 +1638,19 @@ public class SimulationCache
         return combinedScore;
     }
 
-    private (float Predator, float Prey) CalculateToxinScores(Species predatorSpecies,
-        in PredatorPredationData predatorData, in PreyPredationData preyData,
-        in (float Oxytoxy, float Cytotoxin, float OxygenMetabolismInhibitor, float ChannelInhibitor) predatorToxins,
-        in (float Oxytoxy, float Cytotoxin, float OxygenMetabolismInhibitor, float ChannelInhibitor,
-            float Toxicity) preyToxins,
+    private (float Predator, float Prey) CalculateToxinScores(in PredatorPredationData predatorData,
+        in PreyPredationData preyData, in ToxinToolScores predatorToxins, in ToxinToolScores preyToxins,
         in (float PreyProduction, float PreyOsmoregulationCost, float PredatorProduction,
             float PredatorOsmoregulationCost) inhibitedEnergy,
         in (float Fear, float Aggression, float Opportunism) preyBehaviour,
-        in (float Activity, float Focus) predatorBehaviour,
+        in (float Opportunism, float Activity, float Focus) predatorBehaviour,
         in (float HitProportion, float PredatorRotationModifier, float PreyRotationModifier,
-            float PreyIndividualCost) encounter,
-        in (float OxytoxyDebuffPerOrganelle, float OxytoxyDebuffMax, float OxygenInhibitorBuffPerOrganelle,
-            float OxygenInhibitorBuffMax, float OxytoxyDamage, float SizeAffectedProjectileMissFactor,
-            float ToxicityHitModifier) toxinConstants,
-        in (float SignallingBonus, float DefenseScoreModifier) modifiers)
+            float PreyIndividualCost) encounter)
     {
-        var oxytoxyScore = predatorToxins.Oxytoxy;
-        oxytoxyScore *= 1 - Math.Min(preyData.OxygenUsingOrganellesCount *
-            toxinConstants.OxytoxyDebuffPerOrganelle, toxinConstants.OxytoxyDebuffMax);
-        var oxygenMetabolismInhibitorScore = predatorToxins.OxygenMetabolismInhibitor;
-        oxygenMetabolismInhibitorScore *= 1 + Math.Min(preyData.OxygenUsingOrganellesCount *
-            toxinConstants.OxygenInhibitorBuffPerOrganelle, toxinConstants.OxygenInhibitorBuffMax);
-        var damagingToxinScore = oxytoxyScore + predatorToxins.Cytotoxin + oxygenMetabolismInhibitorScore;
-
-        var preyOxytoxyScore = preyToxins.Oxytoxy;
-        preyOxytoxyScore *= 1 - Math.Min(predatorData.OxygenUsingOrganellesCount *
-            toxinConstants.OxytoxyDebuffPerOrganelle, toxinConstants.OxytoxyDebuffMax);
-        var preyOxygenMetabolismInhibitorScore = preyToxins.OxygenMetabolismInhibitor;
-        preyOxygenMetabolismInhibitorScore *= 1 + Math.Min(
-            predatorData.OxygenUsingOrganellesCount * toxinConstants.OxygenInhibitorBuffPerOrganelle,
-            toxinConstants.OxygenInhibitorBuffMax);
-        var preyDamagingToxinScore = preyOxytoxyScore + preyToxins.Cytotoxin +
-            preyOxygenMetabolismInhibitorScore;
-
-        // If toxin-inhibited energy production is lower than osmoregulation cost, channel inhibitor is a damaging toxin
-        if (inhibitedEnergy.PreyProduction < inhibitedEnergy.PreyOsmoregulationCost)
-            damagingToxinScore += predatorToxins.ChannelInhibitor;
-        if (inhibitedEnergy.PredatorProduction < inhibitedEnergy.PredatorOsmoregulationCost)
-            preyDamagingToxinScore += preyToxins.ChannelInhibitor;
+        var damagingToxinScore = CalculateBaseToxinDamage(in predatorToxins, preyData.OxygenUsingOrganellesCount,
+            inhibitedEnergy.PreyProduction, inhibitedEnergy.PreyOsmoregulationCost);
+        var preyDamagingToxinScore = CalculateBaseToxinDamage(in preyToxins, predatorData.OxygenUsingOrganellesCount,
+            inhibitedEnergy.PredatorProduction, inhibitedEnergy.PredatorOsmoregulationCost);
 
         // MicrobeAISystem makes prey not fire toxins against predators under this condition
         if (preyBehaviour.Fear >= preyBehaviour.Aggression)
@@ -1695,26 +1663,17 @@ public class SimulationCache
 
             // Predators are less likely to use toxin against larger prey, unless they are opportunistic
             if (preyData.HexSize > predatorData.HexSize)
-            {
-                damagingToxinScore *= predatorSpecies.Behaviour.Opportunism / Constants.MAX_SPECIES_OPPORTUNISM;
-            }
+                damagingToxinScore *= predatorBehaviour.Opportunism;
 
-            // If you can store enough to kill the prey, producing more isn't as important
-            var storageToKillRatio = predatorData.StorageNominal * toxinConstants.OxytoxyDamage /
-                (preyData.Hitpoints * preyData.ToxinResistance);
-            storageToKillRatio = Math.Min(storageToKillRatio, 1);
-
-            damagingToxinScore = MathF.Pow(damagingToxinScore, storageToKillRatio * 0.8f);
-
-            // Targets that resist toxin are of course less vulnerable to being damaged with it
-            damagingToxinScore /= preyData.Hitpoints * preyData.ToxinResistance;
+            damagingToxinScore = ApplyToxinStorageAndResistance(damagingToxinScore, predatorData.StorageNominal,
+                preyData.Hitpoints, preyData.ToxinResistance);
 
             // Toxins also require facing and tracking the target
             damagingToxinScore *= encounter.PredatorRotationModifier;
 
             // Calling for allies helps with combat.
             if (predatorData.HasSignallingAgent)
-                damagingToxinScore *= modifiers.SignallingBonus;
+                damagingToxinScore *= Constants.AUTO_EVO_SIGNALLING_BONUS;
 
             // If you have a chemoreceptor, active hunting types are more effective
             if (predatorData.HasChemoreceptor)
@@ -1731,14 +1690,8 @@ public class SimulationCache
 
         if (preyDamagingToxinScore > 0)
         {
-            // Calculating "hit chance" modifier from predator size and prey toxicity
-            var predatorSizeHitFactor = toxinConstants.SizeAffectedProjectileMissFactor /
-                float.Sqrt(predatorData.HexSize);
-            var preyToxicityHitFactor = preyToxins.Toxicity / toxinConstants.ToxicityHitModifier;
-            var preyHitProportion = 1 - predatorSizeHitFactor - preyToxicityHitFactor;
-
-            // Applying projectile hit chance to damaging toxins
-            preyDamagingToxinScore *= preyHitProportion;
+            preyDamagingToxinScore *= CalculateToxinHitProportion(predatorData.HexSize,
+                preyData.ToolScores.AverageToxicity);
 
             // Prey are less likely to use toxin against larger predators, unless they are opportunistic
             if (predatorData.HexSize > preyData.HexSize)
@@ -1746,37 +1699,30 @@ public class SimulationCache
                 preyDamagingToxinScore *= preyBehaviour.Opportunism;
             }
 
-            // If you can store enough to kill the predator, producing more isn't as important
-            var preyStorageToKillRatio = preyData.StorageNominal * toxinConstants.OxytoxyDamage /
-                (predatorData.Hitpoints * predatorData.ToxinResistance);
-            preyStorageToKillRatio = Math.Min(preyStorageToKillRatio, 1);
-
-            preyDamagingToxinScore = MathF.Pow(preyDamagingToxinScore, preyStorageToKillRatio * 0.8f);
-
-            // Targets that resist toxin are of course less vulnerable to being damaged with it
-            preyDamagingToxinScore /= predatorData.Hitpoints * predatorData.ToxinResistance;
+            preyDamagingToxinScore = ApplyToxinStorageAndResistance(preyDamagingToxinScore, preyData.StorageNominal,
+                predatorData.Hitpoints, predatorData.ToxinResistance);
 
             // Toxins also require facing and tracking the target
             preyDamagingToxinScore *= encounter.PreyRotationModifier;
 
             // Calling for allies helps with combat.
             if (preyData.HasSignallingAgent)
-                preyDamagingToxinScore *= modifiers.SignallingBonus;
+                preyDamagingToxinScore *= Constants.AUTO_EVO_SIGNALLING_BONUS;
 
             // Prey can use toxins for defense, but only if they have the right behaviour
-            preyDamagingToxinScore *= encounter.PreyRotationModifier * modifiers.DefenseScoreModifier *
-                preyBehaviour.Aggression * (1 - preyBehaviour.Fear);
+            preyDamagingToxinScore *= encounter.PreyRotationModifier *
+                Constants.AUTO_EVO_PREDATION_DEFENSE_SCORE_MODIFIER * preyBehaviour.Aggression *
+                (1 - preyBehaviour.Fear);
         }
 
         return (damagingToxinScore, preyDamagingToxinScore);
     }
 
     private float CalculatePhysicalPredationScores(in PredatorPredationData predatorData,
-        in PreyPredationData preyData, in PredationToolsRawScores predatorToolScores, float preyOxytoxyScore,
-        float preyOxygenMetabolismInhibitorScore, float preyRotationModifier, float preyFearScore,
-        float preyAggressionScore, float preyOpportunismScore, float catchScore, float accidentalCatchScore,
-        float defenseScoreModifier, float signallingBonus, bool canDigestPrey, out float preyPilusScore,
-        out float engulfmentScore)
+        in PreyPredationData preyData, in PredationToolsRawScores predatorToolScores, in ToxinToolScores preyToxins,
+        float preyRotationModifier, float preyFearScore, float preyAggressionScore, float preyOpportunismScore,
+        float catchScore, float accidentalCatchScore, float defenseScoreModifier, float signallingBonus,
+        bool canDigestPrey, out float preyPilusScore, out float engulfmentScore)
     {
         var preyToolScores = preyData.ToolScores;
 
@@ -1790,9 +1736,6 @@ public class SimulationCache
         var preyHP = preyData.Hitpoints;
         var preyToxinResistance = preyData.ToxinResistance;
         var preyPhysicalResistance = preyData.PhysicalResistance;
-        var preyCytotoxinScore = preyToolScores.CytotoxinScore;
-        var preyMacrolideScore = preyToolScores.MacrolideScore;
-        var preyChannelInhibitorScore = preyToolScores.ChannelInhibitorScore;
         var preyHasSignallingAgent = preyData.HasSignallingAgent;
         var preyHexSize = preyData.HexSize;
 
@@ -1841,8 +1784,7 @@ public class SimulationCache
         {
             // total prey toxin amount for anti-engulfment purposes
             // Toxin content is higher if the toxin are not being shot for offense
-            var totalPreyToxinContent = preyOxytoxyScore + preyCytotoxinScore + preyMacrolideScore +
-                preyChannelInhibitorScore + preyOxygenMetabolismInhibitorScore;
+            var totalPreyToxinContent = preyToxins.Total;
             totalPreyToxinContent *= (1 - preyAggressionScore) + preyAggressionScore;
             if (predatorHexSize > preyHexSize)
             {
@@ -2385,11 +2327,19 @@ public class SimulationCache
         float ChannelInhibitor,
         float OxygenMetabolismInhibitor)
     {
+        public float Total => Oxytoxy + Cytotoxin + Macrolide + ChannelInhibitor + OxygenMetabolismInhibitor;
+
         public static ToxinToolScores operator +(ToxinToolScores left, ToxinToolScores right)
         {
             return new ToxinToolScores(left.Oxytoxy + right.Oxytoxy, left.Cytotoxin + right.Cytotoxin,
                 left.Macrolide + right.Macrolide, left.ChannelInhibitor + right.ChannelInhibitor,
                 left.OxygenMetabolismInhibitor + right.OxygenMetabolismInhibitor);
+        }
+
+        public static ToxinToolScores FromRaw(in PredationToolsRawScores scores)
+        {
+            return new ToxinToolScores(scores.OxytoxyScore, scores.CytotoxinScore, scores.MacrolideScore,
+                scores.ChannelInhibitorScore, scores.OxygenMetabolismInhibitorScore);
         }
 
         public ToxinToolScores WithSpecialization(float specialization)
@@ -2403,6 +2353,11 @@ public class SimulationCache
             const float bonus = Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
             return new ToxinToolScores(Oxytoxy * bonus, Cytotoxin, Macrolide * bonus, ChannelInhibitor * bonus,
                 OxygenMetabolismInhibitor * bonus);
+        }
+
+        public ToxinToolScores WithoutOxygenDependentToxins()
+        {
+            return this with { Oxytoxy = 0, OxygenMetabolismInhibitor = 0 };
         }
     }
 
