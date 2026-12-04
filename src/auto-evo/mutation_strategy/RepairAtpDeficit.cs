@@ -17,7 +17,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         BiomeConditions biomeToConsider, SimulationCache cache)
     {
         bool moving = baseSpecies.Behaviour.Activity >= Constants.SESSILE_ACTIVITY_THRESHOLD;
-        List<RepairTarget>? targets = null;
+        List<RepairTarget>? targets;
         HashSet<OrganelleDefinition> owned;
         float[] adjacencyBonuses = [];
         if (baseSpecies is MicrobeSpecies microbe)
@@ -49,39 +49,10 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             var parentTolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(
                 multicellular.Tolerances, cells, biomeToConsider, false, null, adjacencyBonuses);
             var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(parentTolerances);
-            List<RepairTarget>? movementOnlyDeficits = null;
-            for (int i = 0; i < types.Count; ++i)
-            {
-                var energy = cache.GetEnergyBalanceForCellType(types[i], multicellular, biomeToConsider,
-                    resolvedTolerances);
-                float balance = moving ? energy.FinalBalance : energy.FinalBalanceStationary;
-                if (balance >= 0)
-                    continue;
-
-                var target = new RepairTarget(multicellular, i, balance, moving);
-                if (energy.FinalBalanceStationary < 0)
-                {
-                    targets ??= new List<RepairTarget>();
-                    targets.Add(target);
-                }
-                else
-                {
-                    movementOnlyDeficits ??= new List<RepairTarget>();
-                    movementOnlyDeficits.Add(target);
-                }
-            }
-
+            targets = FindMulticellularRepairTargets(multicellular, moving, biomeToConsider, cache,
+                resolvedTolerances);
             if (targets == null)
-            {
-                if (movementOnlyDeficits == null)
-                    return null;
-
-                targets = movementOnlyDeficits;
-            }
-            else if (movementOnlyDeficits != null)
-            {
-                targets.AddRange(movementOnlyDeficits);
-            }
+                return null;
 
             owned = new HashSet<OrganelleDefinition>();
             foreach (var type in types)
@@ -130,6 +101,41 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         }
 
         return mutants.Count == 0 ? null : mutants;
+    }
+
+    private static List<RepairTarget>? FindMulticellularRepairTargets(MulticellularSpecies parent, bool moving,
+        BiomeConditions biome, SimulationCache cache, ResolvedMicrobeTolerances parentTolerances)
+    {
+        var types = parent.ModifiableCellTypes;
+        List<RepairTarget>? stationaryDeficits = null;
+        List<RepairTarget>? movementOnlyDeficits = null;
+        for (int i = 0; i < types.Count; ++i)
+        {
+            var energy = cache.GetEnergyBalanceForCellType(types[i], parent, biome, parentTolerances);
+            float balance = moving ? energy.FinalBalance : energy.FinalBalanceStationary;
+            if (balance >= 0)
+                continue;
+
+            var target = new RepairTarget(parent, i, balance, moving);
+            if (energy.FinalBalanceStationary < 0)
+            {
+                stationaryDeficits ??= new List<RepairTarget>();
+                stationaryDeficits.Add(target);
+            }
+            else
+            {
+                movementOnlyDeficits ??= new List<RepairTarget>();
+                movementOnlyDeficits.Add(target);
+            }
+        }
+
+        if (stationaryDeficits == null)
+            return movementOnlyDeficits;
+
+        if (movementOnlyDeficits != null)
+            stationaryDeficits.AddRange(movementOnlyDeficits);
+
+        return stationaryDeficits;
     }
 
     private static void CollectDefinitions(OrganelleLayout<OrganelleTemplate> organelles,
@@ -251,17 +257,19 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     }
 
     private static float CalculateBalance(Species species, ICellDefinition cell,
-        IReadOnlyList<OrganelleTemplate>? composition, float specialization, bool moving, Vector3 movementDirection,
-        BiomeConditions biome, SimulationCache cache, EnergyBalanceInfoSimple energy,
+        IReadOnlyList<OrganelleTemplate>? projectedOrganelles, float specialization, bool moving,
+        Vector3 movementDirection, BiomeConditions biome, SimulationCache cache, EnergyBalanceInfoSimple energy,
         ReadOnlySpan<float> adjacencyBonuses)
     {
-        var organelles = composition ?? cell.ModifiableOrganelles;
+        var organelles = projectedOrganelles ?? cell.ModifiableOrganelles;
         ToleranceResult tolerances;
         if (species is MulticellularSpecies multicellular)
         {
+            // Substitute projected organelles in every cell of the edited type. A placed clone already has the edit.
             tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(species.Tolerances,
                 multicellular.ModifiableEditorCells, biome, false,
-                composition == null ? null : (cell, composition, specialization), adjacencyBonuses);
+                projectedOrganelles == null ? null : (cell, projectedOrganelles, specialization),
+                adjacencyBonuses);
         }
         else
         {
