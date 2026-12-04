@@ -89,7 +89,7 @@ public class ReproductionSuccessPressure : SelectionPressure
                 modifiableSporeCellType.ModifiableOrganelles, modifiableSporeCellType.CellTypeSpecializationBonus);
 
             // Diminishing returns on storage
-            nominalStorageCapacity = (MathF.Pow(nominalStorageCapacity + 1, 0.8f) - 1) / 16f;
+            nominalStorageCapacity = MathF.Pow(nominalStorageCapacity + 1, 0.8f) - 1;
 
             score += Math.Min(speed, maxSpeed) * 0.1f;
             score += Math.Min(nominalStorageCapacity, maxStorage) * 0.1f;
@@ -110,7 +110,7 @@ public class ReproductionSuccessPressure : SelectionPressure
                 modifiableGameteCellType.ModifiableOrganelles, modifiableGameteCellType.CellTypeSpecializationBonus);
 
             // Diminishing returns on storage
-            nominalStorageCapacity = (MathF.Pow(nominalStorageCapacity + 1, 0.8f) - 1) / 16f;
+            nominalStorageCapacity = MathF.Pow(nominalStorageCapacity + 1, 0.8f) - 1;
 
             score += Math.Min(speed, maxSpeed) * 0.1f;
             score += Math.Min(nominalStorageCapacity, maxStorage) * 0.1f;
