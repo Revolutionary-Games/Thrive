@@ -1321,6 +1321,17 @@ public partial class CellBodyPlanEditorComponent :
     }
 
     /// <summary>
+    ///   Checks if a cell type is one of the reproductive types (spore or gamete) that are not part of the body plan
+    /// </summary>
+    /// <param name="originalCellType">The original (not the in-progress edit copy) cell type to check</param>
+    /// <returns>True if the type is a reproductive type</returns>
+    public bool IsReproductiveCellType(CellType originalCellType)
+    {
+        return ReferenceEquals(originalCellType, SporeCellType) || ReferenceEquals(originalCellType, GameteACellType) ||
+            ReferenceEquals(originalCellType, GameteBCellType);
+    }
+
+    /// <summary>
     ///   Gets the current body plan that is being edited. For calculating stats etc. based on this in other editor
     ///   parts. This also makes sure the latest cell types are applied to the layout, so this is a bit of an expensive
     ///   method to call.
@@ -2164,6 +2175,9 @@ public partial class CellBodyPlanEditorComponent :
         var tolerances = Editor.CalculateCurrentTolerances(tolerancesEditor.CurrentTolerances);
         var environmentalTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
+        var sizePenalty =
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(GetCurrentCellsWithLatestTypes());
+
         foreach (var button in cellTypeSelectionButtons.Values)
         {
             var cellType = button.CellType;
@@ -2178,16 +2192,23 @@ public partial class CellBodyPlanEditorComponent :
 
             cellTypesCount.TryGetValue(cellType, out var count);
 
+            // Spores and gametes are exempt from the size penalty
             UpdateCellTypeTooltipAndWarning(tooltip, button, GetEditedCellDataIfEdited(cellType),
-                environmentalTolerances, count);
+                environmentalTolerances, count, IsReproductiveCellType(cellType) ? 1 : sizePenalty);
         }
     }
 
     /// <summary>
     ///   Updates the info that the cell type tooltip contains and its button's ATP warning badge.
     /// </summary>
+    /// <param name="tooltip">The tooltip to update</param>
+    /// <param name="button">The button of the cell type</param>
+    /// <param name="cellType">The type to show info for</param>
+    /// <param name="environmentalTolerances">The environment the cell is in</param>
+    /// <param name="cellCount">How many of this cell are in the body plan</param>
+    /// <param name="sizePenalty">The organism size penalty applied to this type</param>
     private void UpdateCellTypeTooltipAndWarning(CellTypeTooltip tooltip, CellTypeSelection button, CellType cellType,
-        ResolvedMicrobeTolerances environmentalTolerances, int cellCount)
+        ResolvedMicrobeTolerances environmentalTolerances, int cellCount, float sizePenalty)
     {
         // Energy and compound balance calculations
         var balances = new Dictionary<Compound, CompoundBalance>();
@@ -2200,10 +2221,12 @@ public partial class CellBodyPlanEditorComponent :
         var maximumMovementDirection =
             MicrobeInternalCalculations.MaximumSpeedDirection(cellType.ModifiableOrganelles);
 
-        // Deliberately uses cell type specialization bonus without adjacency,
-        // because this is for editor cell type tooltips
+        // Deliberately uses cell type specialization bonus without adjacency, because this is for editor cell type
+        // tooltips. But the size penalty is included as it is the same for all cells and can make a big difference
+        // to whether the cell type has enough ATP.
         var totalSpecializationBonus =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles, tempMemory3);
+            MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles, tempMemory3) *
+            sizePenalty;
 
         ProcessSystem.ComputeEnergyBalanceFull(cellType.ModifiableOrganelles, Editor.CurrentPatch.Biome,
             environmentalTolerances, totalSpecializationBonus, cellType.MembraneType, maximumMovementDirection,
@@ -2433,14 +2456,16 @@ public partial class CellBodyPlanEditorComponent :
 
         tempCompoundSources.Clear();
 
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
         foreach (var hex in cells)
         {
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(hex.Data!.ModifiableOrganelles, tempMemory3);
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(hex.Data, cells);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
+            var totalSpecialization =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(hex.Data, specialization, cells,
+                    sizePenalty);
 
             ProcessSystem.ComputeEnergyBalanceFull(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
@@ -2478,7 +2503,7 @@ public partial class CellBodyPlanEditorComponent :
 
         // TODO: find out why this method used to take the cells parameter but now causes a warning so it is removed
         // HandleProcessList( cells, energyBalance, conditionsData);
-        HandleProcessList(energyBalanceInfo, conditionsData);
+        HandleProcessList(energyBalanceInfo, conditionsData, sizePenalty);
     }
 
     private Dictionary<Compound, CompoundBalance> CalculateCompoundBalanceWithMethod(BalanceDisplayType calculationType,
@@ -2488,15 +2513,18 @@ public partial class CellBodyPlanEditorComponent :
         in ResolvedMicrobeTolerances tolerances)
     {
         Dictionary<Compound, CompoundBalance> compoundBalanceData = new();
+
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
         foreach (var cell in cells)
         {
             var organelles = GetEditedCellDataIfEdited(cell.Data!.ModifiableCellType).ModifiableOrganelles;
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, tempMemory3);
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell.Data, cells);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
+            var totalSpecialization =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell.Data, specialization, cells,
+                    sizePenalty);
 
             AddCellTypeCompoundBalance(compoundBalanceData, organelles, calculationType,
                 amountType, biome, energyBalance, tolerances, totalSpecialization);

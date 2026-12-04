@@ -281,6 +281,14 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
             totalSpecializationBonus, ref modifiedTolerances);
     }
 
+    public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        out int totalHexCount)
+    {
+        // The organism size penalty is only for multicellular
+        totalHexCount = 0;
+        return false;
+    }
+
     protected override void ResolveDerivedTypeNodeReferences()
     {
         tutorialGUI = GetNode<MicrobeEditorTutorialGUI>("TutorialGUI");

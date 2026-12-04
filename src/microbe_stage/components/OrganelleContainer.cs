@@ -349,8 +349,19 @@ public static class OrganelleContainerHelpers
         return result;
     }
 
+    /// <summary>
+    ///   Creates the placed organelles from a cell definition and calculates the layout statistics
+    /// </summary>
+    /// <param name="container">The container to set up</param>
+    /// <param name="cellDefinition">Definition to get the organelles from</param>
+    /// <param name="totalSpecializationBonus">
+    ///   Total specialization of the cell (including adjacency and the organism size penalty when relevant), needs
+    ///   to match <see cref="SpecializationFactor.TotalSpecializationBonus"/>
+    /// </param>
+    /// <param name="workMemory1">Temporary memory for hex calculations</param>
+    /// <param name="workMemory2">Second temporary memory for hex calculations</param>
     public static void CreateOrganelleLayout(this ref OrganelleContainer container, ICellDefinition cellDefinition,
-        List<Hex> workMemory1, List<Hex> workMemory2)
+        float totalSpecializationBonus, List<Hex> workMemory1, List<Hex> workMemory2)
     {
         // Set an initial rotation rate that will be reset after this is properly calculated
         container.RotationSpeed = 0.5f;
@@ -370,7 +381,7 @@ public static class OrganelleContainerHelpers
             }, workMemory1, workMemory2);
         }
 
-        container.CalculateOrganelleLayoutStatistics(cellDefinition.CellTypeSpecializationBonus);
+        container.CalculateOrganelleLayoutStatistics(totalSpecializationBonus);
 
         container.AllOrganellesDivided = false;
 
@@ -394,7 +405,8 @@ public static class OrganelleContainerHelpers
         in Entity entity, ICellDefinition cellDefinition, Species baseReproductionCostFrom,
         IWorldSimulation worldSimulation, List<Hex> workMemory1, List<Hex> workMemory2)
     {
-        container.CreateOrganelleLayout(cellDefinition, workMemory1, workMemory2);
+        container.CreateOrganelleLayout(cellDefinition, specializationFactor.TotalSpecializationBonus, workMemory1,
+            workMemory2);
         container.UpdateEngulfingSizeData(ref entity.Get<Engulfer>(), ref entity.Get<Engulfable>(),
             cellDefinition.IsBacteria);
 

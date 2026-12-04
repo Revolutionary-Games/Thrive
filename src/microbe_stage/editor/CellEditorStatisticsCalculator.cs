@@ -14,13 +14,21 @@ public class CellEditorStatisticsCalculator
     private readonly Dictionary<Compound, List<Compound>> compoundSources = new();
     private readonly HashSet<Compound> compoundsThatDependOnDay = new();
 
-    public CellProperties PrepareCell(IReadOnlyList<OrganelleTemplate> organelles)
+    /// <summary>
+    ///   Prepares the cell data used by the other calculation methods
+    /// </summary>
+    /// <param name="organelles">The organelles of the cell</param>
+    /// <param name="sizePenalty">
+    ///   Organism size penalty to apply to the specialization (1 when the cell is not part of a multicellular body)
+    /// </param>
+    /// <returns>The prepared cell data</returns>
+    public CellProperties PrepareCell(IReadOnlyList<OrganelleTemplate> organelles, float sizePenalty)
     {
         var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(organelles);
 
         // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
         var specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(organelles,
-            specializationWorkMemory);
+            specializationWorkMemory) * sizePenalty;
 
         return new CellProperties(organelles, maximumMovementDirection, specialization);
     }
@@ -77,7 +85,7 @@ public class CellEditorStatisticsCalculator
 
     public List<ProcessSpeedInformation> CalculateProcessStatistics(IReadOnlyList<OrganelleTemplate> organelles,
         List<TweakedProcess> processes, in ResolvedMicrobeTolerances tolerances, EnergyBalanceInfoFull energyBalance,
-        IBiomeConditions biome)
+        IBiomeConditions biome, float sizePenalty)
     {
         // Empty list to later fill
         var processStatistics = new List<ProcessSpeedInformation>();
@@ -85,7 +93,8 @@ public class CellEditorStatisticsCalculator
         float consumptionProductionRatio = energyBalance.TotalConsumption / energyBalance.TotalProduction;
 
         var specialization =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, specializationWorkMemory);
+            MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, specializationWorkMemory) *
+            sizePenalty;
 
         var speedModifier = tolerances.ProcessSpeedModifier * specialization;
 
