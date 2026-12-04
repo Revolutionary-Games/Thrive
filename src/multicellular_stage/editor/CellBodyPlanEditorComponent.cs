@@ -2503,11 +2503,15 @@ public partial class CellBodyPlanEditorComponent :
                 organismStatisticsPanel.CompoundAmountType, null, energyBalanceInfo);
 
             // The above adds to the whole organism's balance, so the balance of just this cell needs to be calculated
-            // separately to be able to warn about individual cells
+            // separately to be able to warn about individual cells.
+            // The organism-wide movement direction above is in the first cell's local space, so it can miss the
+            // movement organelles of differently rotated or built cells. Each cell's own direction is used here
+            // instead to not hide the movement cost (this matches the cell type ATP warning).
             singleCellEnergyBalance.Clear();
             ProcessSystem.ComputeEnergyBalanceSimple(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
-                maximumMovementDirection, moving, true, Editor.CurrentGame.GameWorld.WorldSettings,
+                MicrobeInternalCalculations.MaximumSpeedDirection(hex.Data.ModifiableOrganelles), moving, true,
+                Editor.CurrentGame.GameWorld.WorldSettings,
                 organismStatisticsPanel.CompoundAmountType, null, singleCellEnergyBalance);
 
             cellEnergyWarnings[hex.Position] = GetEnergyWarningForCell(singleCellEnergyBalance);
