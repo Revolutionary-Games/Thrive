@@ -831,7 +831,7 @@ Git
   merge.
 
 - An exception to the above rule are the automatic PRs from
-  [ThriveDevCenter](https://translate.revolutionarygamesstudio.com/),
+  [ThriveDevCenter](https://dev.revolutionarygamesstudio.com/),
   those should (usually) be merged normally, otherwise contribution info from different 
   languages gets all mixed up.
 
