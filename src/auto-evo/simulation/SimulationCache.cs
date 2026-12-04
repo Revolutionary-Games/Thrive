@@ -1254,7 +1254,8 @@ public class SimulationCache
                             Constants.AUTO_EVO_TOXIN_PREDATION_SCORE / cellTypeToxinTypesCount;
 
                         // Each cell cycles through its own toxin types using its own average toxicity.
-                        toxinScores += CalculateToxinToolScores(cellTypeAverageToxicity, cellToxinScore, in samples);
+                        toxinScores = toxinScores.Add(CalculateToxinToolScores(cellTypeAverageToxicity,
+                            cellToxinScore, in samples));
                     }
 
                     slimeJetsCount += cellTypeSlimeJetsCount * specializationBonus * cellTypeSlimeJetsMultiplier;
@@ -2385,11 +2386,11 @@ public class SimulationCache
         float ChannelInhibitor,
         float OxygenMetabolismInhibitor)
     {
-        public static ToxinToolScores operator +(ToxinToolScores left, ToxinToolScores right)
+        public ToxinToolScores Add(in ToxinToolScores other)
         {
-            return new ToxinToolScores(left.Oxytoxy + right.Oxytoxy, left.Cytotoxin + right.Cytotoxin,
-                left.Macrolide + right.Macrolide, left.ChannelInhibitor + right.ChannelInhibitor,
-                left.OxygenMetabolismInhibitor + right.OxygenMetabolismInhibitor);
+            return new ToxinToolScores(Oxytoxy + other.Oxytoxy, Cytotoxin + other.Cytotoxin,
+                Macrolide + other.Macrolide, ChannelInhibitor + other.ChannelInhibitor,
+                OxygenMetabolismInhibitor + other.OxygenMetabolismInhibitor);
         }
 
         public ToxinToolScores WithSpecialization(float specialization)
@@ -2439,7 +2440,7 @@ public class SimulationCache
         float OxygenUsingOrganellesCount,
         float EnzymesScore);
 
-    private struct ToxinProcessSamples
+    private record struct ToxinProcessSamples
     {
         private int typeMask;
 
