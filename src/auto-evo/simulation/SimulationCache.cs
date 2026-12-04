@@ -810,6 +810,8 @@ public class SimulationCache
     {
         var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
 
+        // Needs to be modifiable type for now to be able to use the enzyme get function.
+        // TODO: refactor this in the future to work with readonly data
         var cellTypes = multicellularSpecies.ModifiableCellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
@@ -2264,6 +2266,7 @@ public class SimulationCache
             var totalCellCount = cells.Count;
             var sizePenalty = multicellularPredator.CalculateSizePenaltyMultiplier();
 
+            // TODO: using modifiable cell types here for enzyme calculations
             var cellTypes = multicellularPredator.ModifiableCellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
