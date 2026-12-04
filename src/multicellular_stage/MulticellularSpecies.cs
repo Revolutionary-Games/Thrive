@@ -22,6 +22,11 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
 
     private IndividualHexLayout<CellTemplate>? modifiableEditorCells;
 
+    /// <summary>
+    ///   Cached value of <see cref="SizePenaltyMultiplier"/>, negative when not calculated
+    /// </summary>
+    private float cachedSizePenalty = -1;
+
     public MulticellularSpecies(uint id, string genus, string epithet) : base(id, genus, epithet)
     {
     }
@@ -80,7 +85,11 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             modifiableEditorCells = result;
             return result;
         }
-        set => modifiableEditorCells = value;
+        set
+        {
+            modifiableEditorCells = value;
+            cachedSizePenalty = -1;
+        }
     }
 
     // TODO: find a away around this adapter class
@@ -126,6 +135,32 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
 
     public override ArchiveObjectType ArchiveObjectType =>
         (ArchiveObjectType)ThriveArchiveObjectType.MulticellularSpecies;
+
+    /// <summary>
+    ///   Cached version of <see cref="CalculateSizePenaltyMultiplier"/> for use in gameplay code that needs this
+    ///   often (for example when spawning cells).
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     The cache is reset when the species is edited or mutated. Code that modifies the body plan without
+    ///     those (for example the editor before applying the changes) should call
+    ///     <see cref="CalculateSizePenaltyMultiplier"/> instead.
+    ///   </para>
+    /// </remarks>
+    public float SizePenaltyMultiplier
+    {
+        get
+        {
+            var cached = cachedSizePenalty;
+            if (cached >= 0)
+                return cached;
+
+            // Multiple threads may calculate this at once, but they'll all just store the same value
+            cached = CalculateSizePenaltyMultiplier();
+            cachedSizePenalty = cached;
+            return cached;
+        }
+    }
 
     /// <summary>
     ///   Total hex size of all cells in the species put together
@@ -322,6 +357,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     {
         base.OnEdited();
 
+        cachedSizePenalty = -1;
+
         // TODO: do we need to reposition for auto-evo?
         RepositionToOrigin();
 
@@ -510,6 +547,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     public override void OnAttemptedInAutoEvo(bool refreshCache, bool updateInitialCompounds = true)
     {
         base.OnAttemptedInAutoEvo(refreshCache, updateInitialCompounds);
+
+        cachedSizePenalty = -1;
 
         // Refresh specialization calculations for all cell types
         for (int i = 0; i < CellTypes.Count; ++i)
@@ -817,6 +856,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         readonlyIndividualLayoutAdapter = null;
 
         cachedFillTimes.Clear();
+        cachedSizePenalty = -1;
     }
 
     public override float GetPredationTargetSizeFactor()
@@ -843,6 +883,11 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         return totalOrganelles;
     }
 
+    /// <summary>
+    ///   Calculates the average specialization (including adjacency bonuses) of all cells. This does not include the
+    ///   organism size penalty (<see cref="SizePenaltyMultiplier"/>), which needs to be applied separately when
+    ///   calculating effective values.
+    /// </summary>
     public float CalculateAverageSpecialization()
     {
         float score = 0;
@@ -858,6 +903,47 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         }
 
         return score / count;
+    }
+
+    /// <summary>
+    ///   Checks if a cell type is one of the reproductive types (spore or gamete) of this species. Those are not part
+    ///   of the body plan and are exempt from the organism size penalty.
+    /// </summary>
+    public bool IsReproductiveCellType(IReadOnlyCellTypeDefinition cellType)
+    {
+        // TODO: should this allow checking by name as well?
+        return ReferenceEquals(cellType, ModifiableSporeCellType) || ReferenceEquals(cellType, ModifiableGameteTypeA) ||
+            ReferenceEquals(cellType, ModifiableGameteTypeB);
+    }
+
+    /// <summary>
+    ///   Calculates the total specialization of a cell in the full body plan of this species, including the cell
+    ///   type's bonus, the adjacency bonus and the organism size penalty
+    /// </summary>
+    /// <param name="cellIndexInBodyPlan">Index of the cell in the body plan</param>
+    /// <param name="cellType">The type the cell is</param>
+    /// <returns>The total specialization multiplier</returns>
+    public float GetTotalSpecializationBonus(int cellIndexInBodyPlan, IReadOnlyCellTypeDefinition cellType)
+    {
+        return cellType.CellTypeSpecializationBonus * GetAdjacencySpecializationBonus(cellIndexInBodyPlan) *
+            SizePenaltyMultiplier;
+    }
+
+    /// <summary>
+    ///   Calculates the organism-wide size penalty for this species. This is meant to be applied by multiplying
+    ///   into the total specialization bonus of each cell (when the cell is part of the full organism, i.e. not
+    ///   for spores or gametes).
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This is based on the full body plan so the penalty doesn't depend on how much of the organism has
+    ///     grown (the same way as the adjacency bonus).
+    ///   </para>
+    /// </remarks>
+    /// <returns>The penalty multiplier, 1 if there is no penalty</returns>
+    public float CalculateSizePenaltyMultiplier()
+    {
+        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(ModifiableEditorCells);
     }
 
     /// <summary>

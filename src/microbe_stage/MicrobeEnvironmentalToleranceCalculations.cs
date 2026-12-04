@@ -242,7 +242,9 @@ public static class MicrobeEnvironmentalToleranceCalculations
     {
         result.Clear();
 
-        // Apply the same averaging as the real ApplyCellEffectsOnTolerances method
+        // Apply the same averaging as the real ApplyCellEffectsOnTolerances method. Note that these summaries show
+        // the raw organelle effects without any specialization effects (cell type bonus, adjacency or the organism
+        // size penalty) applied.
         double inverseCellCount = 1.0 / cells.Count;
 
         // TODO: should we sum things by cell or show by organelle?
@@ -324,6 +326,11 @@ public static class MicrobeEnvironmentalToleranceCalculations
         // Make a temporary object so that we can scale the effect for multicellular
         var typeTolerances = ToleranceValues.MakeEmpty();
 
+        // These tolerances are for the whole organism and are also used by spores. So spores are affected by the
+        // size penalty here even though they are otherwise exempt from it. This is a small inaccuracy that is
+        // accepted for now to not need separate spore tolerances.
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
         // For now in multicellular we just apply each cell's organelles one by one to the tolerance results
         int cellCount = cells.Count;
         for (int i = 0; i < cellCount; ++i)
@@ -332,8 +339,9 @@ public static class MicrobeEnvironmentalToleranceCalculations
 
             var type = cellTemplate.CellType;
 
-            var totalSpecializationBonus = type.CellTypeSpecializationBonus *
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cellTemplate, cells);
+            var totalSpecializationBonus =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cellTemplate,
+                    type.CellTypeSpecializationBonus, cells, sizePenalty);
 
             ApplyOrganelleEffectsOnTolerances(type.Organelles, totalSpecializationBonus, ref typeTolerances);
         }

@@ -1510,9 +1510,7 @@ public partial class CellEditorComponent :
 
     public float CalculateSpeed()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(
-            editedMicrobeOrganelles.Organelles, tempMemory3);
+        var specialization = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateSpeed(editedMicrobeOrganelles.Organelles, Membrane, Rigidity,
             !HasNucleus, specialization);
@@ -1520,9 +1518,7 @@ public partial class CellEditorComponent :
 
     public float CalculateRotationSpeed()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(
-            editedMicrobeOrganelles.Organelles, tempMemory3);
+        var specialization = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateRotationSpeed(editedMicrobeOrganelles.Organelles, specialization);
     }
@@ -1535,9 +1531,7 @@ public partial class CellEditorComponent :
     public Dictionary<Compound, float> GetAdditionalCapacities(out float nominalCapacity,
         StorageValueBreakdown? breakdown = null)
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var totalSpecializationBonus =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles.Organelles, tempMemory3);
+        var totalSpecializationBonus = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.GetTotalSpecificCapacity(editedMicrobeOrganelles,
             totalSpecializationBonus, out nominalCapacity, breakdown);
@@ -1545,9 +1539,7 @@ public partial class CellEditorComponent :
 
     public float CalculateTotalDigestionSpeed()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var totalSpecializationBonus =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles.Organelles, tempMemory3);
+        var totalSpecializationBonus = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateTotalDigestionSpeed(editedMicrobeOrganelles,
             totalSpecializationBonus);
@@ -1555,9 +1547,7 @@ public partial class CellEditorComponent :
 
     public Dictionary<Enzyme, float> CalculateDigestionEfficiencies()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var specialization =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles.Organelles, tempMemory3);
+        var specialization = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateDigestionEfficiencies(editedMicrobeOrganelles, specialization);
     }
@@ -2131,7 +2121,7 @@ public partial class CellEditorComponent :
         energyBalanceInfo = new EnergyBalanceInfoFull();
         energyBalanceInfo.SetupTrackingForRequiredCompounds();
 
-        var cell = statisticsCalculator.PrepareCell(organelles);
+        var cell = statisticsCalculator.PrepareCell(organelles, CalculateEditedCellSizePenalty(organelles));
         var tolerances = CalculateLatestTolerances();
         statisticsCalculator.CalculateEnergyBalance(cell, membrane, conditionsData, tolerances, moving,
             Editor.CurrentGame.GameWorld.WorldSettings, organismStatisticsPanel.CompoundAmountType, energyBalanceInfo);
@@ -2169,6 +2159,27 @@ public partial class CellEditorComponent :
         HandleProcessList(energyBalanceInfo, conditionsData);
     }
 
+    /// <summary>
+    ///   Calculates the total specialization of the edited cell. Adjacency is ignored as this editor doesn't know
+    ///   about cell positions, but the organism size penalty is included when editing a multicellular cell type.
+    /// </summary>
+    private float CalculateEditedCellTotalSpecialization(IReadOnlyList<OrganelleTemplate> organelles)
+    {
+        return MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, tempMemory3) *
+            CalculateEditedCellSizePenalty(organelles);
+    }
+
+    /// <summary>
+    ///   Calculates the organism size penalty for the edited cell, 1 if the penalty doesn't apply
+    /// </summary>
+    private float CalculateEditedCellSizePenalty(IReadOnlyList<OrganelleTemplate> organelles)
+    {
+        if (!Editor.TryCalculateOrganismHexCountWithEditedCell(organelles, out var totalHexCount))
+            return 1;
+
+        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount);
+    }
+
     private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome)
     {
         var processes = new List<TweakedProcess>();
@@ -2176,7 +2187,8 @@ public partial class CellEditorComponent :
 
         var tolerances = CalculateLatestTolerances();
         var processStatistics = statisticsCalculator.CalculateProcessStatistics(editedMicrobeOrganelles,
-            processes, tolerances, energyBalance, biome);
+            processes, tolerances, energyBalance, biome,
+            CalculateEditedCellSizePenalty(editedMicrobeOrganelles.Organelles));
 
         organismStatisticsPanel.UpdateProcessList(processStatistics);
     }

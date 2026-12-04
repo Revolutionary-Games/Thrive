@@ -750,6 +750,30 @@ public static class Constants
     public const float CELL_ADJACENCY_SPECIALIZATION_BONUS = 0.05f;
 
     /// <summary>
+    ///   How many hexes in total (summed across all cells in the body plan) a multicellular organism can have before
+    ///   the organism size penalty starts to apply
+    /// </summary>
+    public const int ORGANISM_SIZE_PENALTY_FREE_HEXES = 50;
+
+    /// <summary>
+    ///   Base strength of the organism size penalty per hex above <see cref="ORGANISM_SIZE_PENALTY_FREE_HEXES"/>.
+    ///   With small amounts of extra hexes this is pretty much the fraction of specialization lost per extra hex.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_PER_HEX = 0.001f;
+
+    /// <summary>
+    ///   Controls how fast the exponential part of the size penalty grows. Each time this many extra hexes are
+    ///   added, the per hex penalty strength is multiplied by e. Lower values make the penalty ramp up faster.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE = 230.0f;
+
+    /// <summary>
+    ///   The lowest the size penalty multiplier can go. Needs to stay above 0 as specialization factors must be
+    ///   positive.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER = 0.01f;
+
+    /// <summary>
     ///   Multiplier for the adjacency specialization bonus given by a cavity cell to its neighbours.
     /// </summary>
     public const float CAVITY_CELL_ADJACENCY_BONUS_MULTIPLIER = 2.0f;
@@ -1336,9 +1360,24 @@ public static class Constants
     public const float SIGNAL_GAMETE_TURN_OFF_AFTER = 20;
 
     public const float GAMETE_FORCE_SHOOT_INTERVAL = 10;
-    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 100 * 100;
+
+    /// <summary>
+    ///   Max distance between the closest cells of an AI colony and the colony that signals it to shoot a gamete for
+    ///   the AI to react
+    /// </summary>
+    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 90 * 90;
+
     public const float GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED = 550 * 550;
-    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 50 * 50;
+
+    /// <summary>
+    ///   How close (between the closest cells of the colonies) an AI responding to a mate call tries to get
+    /// </summary>
+    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 40 * 40;
+
+    /// <summary>
+    ///   How often an AI re-evaluates whether it should respond to a mate call (in seconds)
+    /// </summary>
+    public const float GAMETE_MATE_CALL_RECHECK_INTERVAL = 10;
 
     /// <summary>
     ///   This timer makes a colony fire a gamete even if it cannot turn to face the player within this many seconds

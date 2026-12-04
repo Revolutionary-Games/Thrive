@@ -73,11 +73,11 @@ public class MulticellularRotationTests
             new Hex(1, 0), 0));
 
         ref var leaderOrganelles = ref leader.Get<OrganelleContainer>();
-        leaderOrganelles.CreateOrganelleLayout(cellType, workMemory1, workMemory2);
+        leaderOrganelles.CreateOrganelleLayout(cellType, 1, workMemory1, workMemory2);
         leaderOrganelles.FetchLayoutOrganelleComponents();
 
         ref var memberOrganelles = ref member.Get<OrganelleContainer>();
-        memberOrganelles.CreateOrganelleLayout(cellType, workMemory1, workMemory2);
+        memberOrganelles.CreateOrganelleLayout(cellType, 1, workMemory1, workMemory2);
         memberOrganelles.FetchLayoutOrganelleComponents();
 
         colony.CalculateRotationSpeed();
@@ -90,7 +90,7 @@ public class MulticellularRotationTests
         List<Hex> workMemory2)
     {
         var result = default(OrganelleContainer);
-        result.CreateOrganelleLayout(cellType, workMemory1, workMemory2);
+        result.CreateOrganelleLayout(cellType, 1, workMemory1, workMemory2);
         result.FetchLayoutOrganelleComponents();
         return result;
     }
