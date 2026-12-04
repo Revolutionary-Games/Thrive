@@ -1869,6 +1869,16 @@ public static class Constants
 
     public const float CELL_BILLBOARD_DEFAULT_SCALE_MULTIPLIER = 1.8f;
 
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is slowly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_SLOW_WARNING_FLASH_PERIOD = 1.2f;
+
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is rapidly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_FAST_WARNING_FLASH_PERIOD = 0.3f;
+
     public const float MAX_SPECIES_NAME_LENGTH_PIXELS = 230.0f;
 
     /// <summary>
