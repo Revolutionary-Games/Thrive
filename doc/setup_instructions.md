@@ -678,6 +678,25 @@ with those instructions until the downloaded image files can be
 opened. After that Godot should be able to import all the assets
 properly.
 
+### Assets look or sound wrong after pulling changes
+
+When the import settings of an existing asset are changed, Godot
+might not automatically reimport that asset on other computers. So after
+pulling changes or switching branches, you may have outdated imported
+versions of some assets. This can show up as, for example, sounds
+playing wrong (such as not looping or looping when they shouldn't),
+textures looking wrong, or models being broken.
+
+To fix this, close the Godot editor and delete the `.godot/imported`
+folder inside your Thrive folder. When you open the project in Godot
+again, it will reimport all the assets. This will take a while. You
+can also delete the whole `.godot` folder, but that also removes your
+local editor settings for the project.
+
+If you only know which assets were changed, you can alternatively
+select them in the Godot editor file system dock and use the
+"Reimport" button in the Import tab.
+
 ### Native build issues on Mac
 
 First make sure that command line tools are installed with

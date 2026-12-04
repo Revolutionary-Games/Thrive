@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://wwpityxotg0w"]
 
-[ext_resource type="Script" uid="uid://cxnv4tqlrwawg" path="res://src/engine/input/key_mapping/InputGroupItem.cs" id="1"]
+[ext_resource type="Script" uid="uid://cxnv4tqlrwawg" path="res://src/engine/input/key_mapping/InputBindingGroup.cs" id="1"]
 [ext_resource type="Theme" uid="uid://b4cx0o110g4b6" path="res://src/gui_common/thrive_theme.tres" id="2"]
 [ext_resource type="LabelSettings" uid="uid://bnhcbmq3brx0s" path="res://src/gui_common/fonts/Title-SemiBold-Normal.tres" id="3_nhauy"]
 
-[node name="InputGroupItem" type="VBoxContainer" unique_id=1402054364 node_paths=PackedStringArray("inputGroupHeader", "inputActionsContainer")]
+[node name="InputBindingGroup" type="VBoxContainer" unique_id=1402054364 node_paths=PackedStringArray("inputGroupHeader", "inputActionsContainer")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

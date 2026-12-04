@@ -24,7 +24,7 @@ public class MicrobeEngulfmentExplanation : TutorialPhase
 
     public override void ApplyGUIState(MicrobeTutorialGUI gui)
     {
-        gui.EngulfmentExplanationVisible = ShownCurrently;
+        gui.UpdateEngulfmentTutorial(ShownCurrently, chunkPosition.HasValue);
     }
 
     public override bool CheckEvent(TutorialState overallState, TutorialEventType eventType, EventArgs args,

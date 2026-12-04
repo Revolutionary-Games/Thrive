@@ -307,12 +307,6 @@ public static class Constants
     public const int BASE_MOVEMENT_EXTRA_HEX_END = 40;
 
     /// <summary>
-    ///   This is used to make mass estimates for Microbe(/CellBodyPlan)InternalCalculations (used for auto-evo)
-    ///   closer to the numbers for generated "shape masses" (used for the editors)
-    /// </summary>
-    public const float MASS_ESTIMATE_MULTIPLIER = 1.4f;
-
-    /// <summary>
     ///   This is used to slightly debuff colony movement
     /// </summary>
     public const float CELL_COLONY_MOVEMENT_FORCE_MULTIPLIER = 0.98f;
@@ -499,6 +493,7 @@ public static class Constants
     public const int INITIAL_FREEBUILD_POPULATION_VARIANCE_MAX = 400;
 
     public const string MICROBE_MOVEMENT_SOUND = "res://assets/sounds/soundeffects/microbe-movement-ambience.ogg";
+    public const string MICROBE_TURN_SOUND = "res://assets/sounds/soundeffects/microbe-movement-3.ogg";
     public const string MICROBE_ENGULFING_MODE_SOUND = "res://assets/sounds/soundeffects/engulfment.ogg";
     public const string MICROBE_BINDING_MODE_SOUND = "res://assets/sounds/soundeffects/binding.ogg";
 
@@ -510,6 +505,11 @@ public static class Constants
 
     // TODO: should this volume be actually 0?
     public const float MICROBE_MOVEMENT_SOUND_START_VOLUME = 0.01f;
+
+    // Turn rates are measured in radians per second
+    public const float MICROBE_TURN_SOUND_MIN_RATE = 0.35f;
+    public const float MICROBE_TURN_SOUND_FULL_VOLUME_RATE = 9.0f;
+    public const float MICROBE_TURN_SOUND_MAX_VOLUME = 0.12f;
 
     /// <summary>
     ///   Max number of concurrent audio players that may be used per entity.
@@ -748,6 +748,30 @@ public static class Constants
     public const float DEFAULT_MICROBE_VENT_THRESHOLD = 2.0f;
 
     public const float CELL_ADJACENCY_SPECIALIZATION_BONUS = 0.05f;
+
+    /// <summary>
+    ///   How many hexes in total (summed across all cells in the body plan) a multicellular organism can have before
+    ///   the organism size penalty starts to apply
+    /// </summary>
+    public const int ORGANISM_SIZE_PENALTY_FREE_HEXES = 50;
+
+    /// <summary>
+    ///   Base strength of the organism size penalty per hex above <see cref="ORGANISM_SIZE_PENALTY_FREE_HEXES"/>.
+    ///   With small amounts of extra hexes this is pretty much the fraction of specialization lost per extra hex.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_PER_HEX = 0.001f;
+
+    /// <summary>
+    ///   Controls how fast the exponential part of the size penalty grows. Each time this many extra hexes are
+    ///   added, the per hex penalty strength is multiplied by e. Lower values make the penalty ramp up faster.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE = 230.0f;
+
+    /// <summary>
+    ///   The lowest the size penalty multiplier can go. Needs to stay above 0 as specialization factors must be
+    ///   positive.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER = 0.01f;
 
     /// <summary>
     ///   Multiplier for the adjacency specialization bonus given by a cavity cell to its neighbours.
@@ -1336,9 +1360,24 @@ public static class Constants
     public const float SIGNAL_GAMETE_TURN_OFF_AFTER = 20;
 
     public const float GAMETE_FORCE_SHOOT_INTERVAL = 10;
-    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 100 * 100;
+
+    /// <summary>
+    ///   Max distance between the closest cells of an AI colony and the colony that signals it to shoot a gamete for
+    ///   the AI to react
+    /// </summary>
+    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 90 * 90;
+
     public const float GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED = 550 * 550;
-    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 50 * 50;
+
+    /// <summary>
+    ///   How close (between the closest cells of the colonies) an AI responding to a mate call tries to get
+    /// </summary>
+    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 40 * 40;
+
+    /// <summary>
+    ///   How often an AI re-evaluates whether it should respond to a mate call (in seconds)
+    /// </summary>
+    public const float GAMETE_MATE_CALL_RECHECK_INTERVAL = 10;
 
     /// <summary>
     ///   This timer makes a colony fire a gamete even if it cannot turn to face the player within this many seconds
@@ -1354,6 +1393,11 @@ public static class Constants
     ///   The chance that a gamete spawns instead of a colony. Only works for species with sexual reproduction
     /// </summary>
     public const float GAMETE_SPAWN_CHANCE = 0.2f;
+
+    /// <summary>
+    ///   The compound gaining threshold that determines if an AI-controlled spore can germinate or not.
+    /// </summary>
+    public const float AI_SPORE_GERMINATION_COMPOUND_THRESHOLD = 0.6f;
 
     // Corpse info
     public const int CORPSE_CHUNK_MINIMUM = 1;
@@ -1690,7 +1734,7 @@ public static class Constants
 
     // Patch event variables
     public const float VENT_ERUPTION_CHANCE = 0.15f;
-    public const float VENT_ERUPTION_HYDROGEN_SULFIDE_INCREASE = 0.001f;
+    public const float VENT_ERUPTION_HYDROGEN_SULFIDE_INCREASE = 0.0005f;
     public const float VENT_ERUPTION_CARBON_DIOXIDE_INCREASE = 0.3f;
 
     public const float GLOBAL_GLACIATION_OXYGEN_THRESHOLD = 0.055f;
@@ -1828,6 +1872,16 @@ public static class Constants
 
     public const float CELL_BILLBOARD_DEFAULT_SCALE_MULTIPLIER = 1.8f;
 
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is slowly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_SLOW_WARNING_FLASH_PERIOD = 1.2f;
+
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is rapidly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_FAST_WARNING_FLASH_PERIOD = 0.3f;
+
     public const float MAX_SPECIES_NAME_LENGTH_PIXELS = 230.0f;
 
     /// <summary>
@@ -1962,6 +2016,14 @@ public static class Constants
     public const int MAX_PATH_LENGTH = 1024;
 
     public const string SCREENSHOT_FOLDER = "user://screenshots";
+
+    /// <summary>
+    ///   How long to wait after the latest screenshot before showing the screenshot saved notification. This delay
+    ///   exists so that the notification text doesn't end up in screenshots taken in quick succession.
+    /// </summary>
+    public const float SCREENSHOT_NOTIFICATION_DELAY = 0.3f;
+
+    public const float SCREENSHOT_NOTIFICATION_VISIBLE_TIME = 1.2f;
 
     public const string LOGS_FOLDER = "user://" + ThriveLauncherSharedConstants.LOGS_FOLDER_NAME;
 

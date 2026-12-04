@@ -83,10 +83,6 @@ public class GameCredits : IRegistryType
         }
     }
 
-    public void ApplyTranslations()
-    {
-    }
-
     public class GameDevelopers
     {
         // These are maps of the team and list of their members

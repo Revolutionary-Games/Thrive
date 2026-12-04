@@ -33,8 +33,4 @@ public class DayNightConfiguration : IRegistryType
         if (DaytimeFraction is < 0.0f or > 1.0f)
             throw new InvalidRegistryDataException(name, GetType().Name, "Daytime fraction must be between 0 and 1");
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

@@ -27,9 +27,13 @@ public abstract class InputAttribute : Attribute
     public bool OnlyUnhandled { get; set; } = true;
 
     /// <summary>
+    ///   Whether this attribute can handle input and run its callback while the game is paused
+    /// </summary>
+    public bool RunWhilePaused { get; set; }
+
+    /// <summary>
     ///   Defines the priority of the input.
-    ///   Priority defines which method gets to consume an input if two method match the input. Higher priority value
-    ///   means the input gets processed sooner (inputs are processed in descending order).
+    ///   For equally specific bindings, a higher priority value means the input gets processed sooner.
     /// </summary>
     public int Priority { get; set; }
 
@@ -65,8 +69,7 @@ public abstract class InputAttribute : Attribute
     public abstract void OnProcess(double delta);
 
     /// <summary>
-    ///   Called when the games window lost it's focus.
-    ///   Is used to reset things to their unpressed state.
+    ///   Resets the input to its unpressed state after focus loss or a pause that blocked this attribute
     /// </summary>
     public abstract void FocusLost();
 
@@ -96,6 +99,22 @@ public abstract class InputAttribute : Attribute
             throw new ArgumentException("Trying to re-initialize attribute with different method");
 
         Method = method;
+    }
+
+    /// <summary>
+    ///   Gets the greatest number of modifiers required by any binding matching this key or mouse button press.
+    /// </summary>
+    internal virtual int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
+    {
+        return 0;
+    }
+
+    /// <summary>
+    ///   Processes the input. Composite attributes use the modifier count to select matching members.
+    /// </summary>
+    internal virtual bool OnInput(InputEvent input, KeyModifierMask modifiers, int modifierCount)
+    {
+        return OnInput(input);
     }
 
     /// <summary>

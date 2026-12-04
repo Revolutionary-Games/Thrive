@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Components;
 using Godot;
 using Systems;
 
@@ -83,13 +84,60 @@ public class SimulationCache
 #endif
 #endif
 
+    private IReadOnlyDictionary<Species, Species>? speciesReplacements;
+
     public SimulationCache(WorldGenerationSettings worldSettings)
     {
         this.worldSettings = worldSettings;
     }
 
+    /// <summary>
+    ///   Applies simulation replacements to indirect species reads as well as the species being scored.
+    ///   Changing the replacement context invalidates cached fitness values.
+    /// </summary>
+    public void SetSpeciesReplacements(IReadOnlyDictionary<Species, Species> replacements)
+    {
+        if (ReferenceEquals(speciesReplacements, replacements))
+            return;
+
+        Clear();
+        speciesReplacements = replacements;
+    }
+
+    public Species ResolveSpecies(Species species)
+    {
+        // This line is a bit hard to read, but seems faster than (most) alternatives
+        return speciesReplacements != null && speciesReplacements.TryGetValue(species, out var replacement) ?
+            replacement :
+            species;
+
+        // TODO: test if collection marshal is faster
+        /*var value = CollectionsMarshal.GetValueRefOrNullRef<Species, Species>(replacements, species);
+        if (Unsafe.IsNullRef(ref value))
+            return species;*/
+    }
+
+    /// <summary>
+    ///   Reads the original patch population for a replacement without modifying the patch's species collection.
+    /// </summary>
+    public long GetSpeciesPopulation(Patch patch, Species species)
+    {
+        if (speciesReplacements != null)
+        {
+            foreach (var entry in speciesReplacements)
+            {
+                if (ReferenceEquals(entry.Value, species))
+                    return patch.SpeciesInPatch.GetValueOrDefault(entry.Key);
+            }
+        }
+
+        return patch.SpeciesInPatch.GetValueOrDefault(species);
+    }
+
     public float GetPressureScore(SelectionPressure pressure, Patch patch, Species species)
     {
+        species = ResolveSpecies(species);
+
 #if USE_HASHED_SCORE_KEYS
 
         // TODO: even better would be if pressure scores had unique IDs and we could use the species ID +
@@ -160,6 +208,8 @@ public class SimulationCache
             // so we need to add up from a temporary balance per cell.
             var cellBalance = new EnergyBalanceInfoSimple();
 
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+
             var cellTypes = multicellularSpecies.CellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
@@ -182,9 +232,9 @@ public class SimulationCache
 
                     cellBalance.Clear();
 
-                    var totalSpecializationBonus = cellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell,
-                            multicellularSpecies.EditorCells);
+                    var totalSpecializationBonus =
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellTypeSpecializationBonus, multicellularSpecies.EditorCells, sizePenalty);
 
                     // Auto-evo uses the average values of compound during the course of a simulated day
                     ProcessSystem.ComputeEnergyBalanceSimple(cellType.Organelles, biomeConditions,
@@ -213,7 +263,11 @@ public class SimulationCache
         // TODO: check if caching instances of these objects would be better than always recreating
         var cached = new EnergyBalanceInfoSimple();
 
+        // Adjacency is ignored as this is per type, but the organism size penalty applies to all cells (except the
+        // reproductive types) so that is included
         var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
+        if (!species.IsReproductiveCellType(celltype))
+            totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier();
 
         // Auto-evo uses the average values of compound during the course of a simulated day
         ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
@@ -243,17 +297,12 @@ public class SimulationCache
         float cached;
         if (species is MicrobeSpecies microbeSpecies)
         {
-            var organelles = microbeSpecies.Organelles;
-
-            // For MicrobeSpecies, Cell Type Specialization = Total Specialization Bonus
-            var totalSpecializationBonus = microbeSpecies.CellTypeSpecializationBonus;
-
-            cached = MicrobeInternalCalculations.CalculateSpeed(organelles.Organelles, microbeSpecies.MembraneType,
-                microbeSpecies.MembraneRigidity, microbeSpecies.IsBacteria, totalSpecializationBonus, true);
+            cached = MicrobeInternalCalculations.CalculateSpeed(microbeSpecies, true);
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
-            cached = CellBodyPlanInternalCalculations.CalculateSpeed(multicellularSpecies.ModifiableEditorCells, true);
+            cached = CellBodyPlanInternalCalculations.CalculateSpeed(multicellularSpecies.ModifiableEditorCells,
+                true, multicellularSpecies.CellTypes.Count);
         }
         else
         {
@@ -452,6 +501,9 @@ public class SimulationCache
 
     public float GetPredationScore(Species predatorSpecies, Species preySpecies, BiomeConditions biomeConditions)
     {
+        predatorSpecies = ResolveSpecies(predatorSpecies);
+        preySpecies = ResolveSpecies(preySpecies);
+
         if (predatorSpecies is not MicrobeSpecies and not MulticellularSpecies ||
             preySpecies is not MicrobeSpecies and not MulticellularSpecies)
         {
@@ -728,6 +780,7 @@ public class SimulationCache
             List<TweakedProcess>? cellProcesses = null;
             var cellOrganelles = new List<IReadOnlyOrganelleTemplate>();
             var cells = multicellularSpecies.EditorCells;
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
 
             foreach (var hex in cells)
             {
@@ -736,8 +789,9 @@ public class SimulationCache
                 cellOrganelles.Clear();
                 cellOrganelles.AddRange(cell.CellType.Organelles);
                 ProcessSystem.ComputeActiveProcessList(cellOrganelles, ref cellProcesses);
-                var specialization = cell.CellType.CellTypeSpecializationBonus *
-                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                var specialization =
+                    CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                        cell.CellType.CellTypeSpecializationBonus, cells, sizePenalty);
                 ApplySpecializationToProcessRates(cellProcesses, specialization);
                 ProcessSystem.MergeProcessLists(cached, cellProcesses);
             }
@@ -754,7 +808,11 @@ public class SimulationCache
     public float GetEnzymesScore(MulticellularSpecies multicellularSpecies, string dissolverEnzyme, float preyHexSize,
         float enzymesScore)
     {
-        var cellTypes = multicellularSpecies.CellTypes;
+        var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+
+        // Needs to be modifiable type for now to be able to use the enzyme get function.
+        // TODO: refactor this in the future to work with readonly data
+        var cellTypes = multicellularSpecies.ModifiableCellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
             var cellType = cellTypes[i];
@@ -774,8 +832,8 @@ public class SimulationCache
                 if (cell != null && ReferenceEquals(cell.CellType, cellType))
                 {
                     var cellEnzymesScore = GetEnzymesScore(cellType, dissolverEnzyme,
-                        cellTypeSpecializationBonus * CellBodyPlanInternalCalculations
-                            .GetAdjacencySpecializationBonusFromBodyPlan(cell, cells));
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellTypeSpecializationBonus, cells, sizePenalty));
                     if (cellEnzymesScore > enzymesScore)
                         enzymesScore = cellEnzymesScore;
                 }
@@ -952,6 +1010,31 @@ public class SimulationCache
         return 0.0f;
     }
 
+    private static float GetEnzymesScore(MicrobeSpecies species, string dissolverEnzyme, float specializationBonus)
+    {
+        var organelles = species.Organelles.Organelles;
+        return GetEnzymesScore(organelles, dissolverEnzyme, specializationBonus);
+    }
+
+    private static float GetEnzymesScore(CellType cellType, string dissolverEnzyme, float specializationBonus)
+    {
+        var organelles = cellType.ModifiableOrganelles.Organelles;
+        return GetEnzymesScore(organelles, dissolverEnzyme, specializationBonus);
+    }
+
+    private static float GetEnzymesScore(IReadOnlyList<OrganelleTemplate> organelles, string dissolverEnzyme,
+        float specializationBonus)
+    {
+        // This is not cached as it is not useful at the present time (as this is only called from places that cache
+        // stuff)
+        var score = new EnzymeScoreAccumulator(dissolverEnzyme);
+        var count = organelles.Count;
+        for (var i = 0; i < count; ++i)
+            score.Add(organelles[i].GetActiveTargetEnzyme(dissolverEnzyme));
+
+        return score.GetScore(specializationBonus);
+    }
+
     private PredationToolsRawScores CalculateMicrobePredationToolsRawScores(MicrobeSpecies species)
     {
         var averageToxicity = 0.0f;
@@ -990,8 +1073,8 @@ public class SimulationCache
             {
                 // Make sure that pili are positioned at the front of the cell for offensive action,
                 // and the back of the cell for defensive action
-                var piliValue = CalculateAngleMultiplier(organelle.Position, true);
-                var defensivePiliValue = CalculateAngleMultiplier(organelle.Position, false);
+                var piliValue = CalculateAngleMultiplier(organelle, true);
+                var defensivePiliValue = CalculateAngleMultiplier(organelle, false);
                 if (organelle.Upgrades.HasInjectisomeUpgrade())
                 {
                     injectisomeCount += piliValue;
@@ -1016,7 +1099,7 @@ public class SimulationCache
 
                 // Make sure that slime jets are positioned at the back of the cell, because otherwise they will
                 // push the cell backwards (into the predator or away from the prey) or to the side
-                slimeJetsMultiplier *= CalculateAngleMultiplier(organelle.Position, false);
+                slimeJetsMultiplier *= CalculateAngleMultiplier(organelle, false);
                 continue;
             }
 
@@ -1161,6 +1244,8 @@ public class SimulationCache
         var mucocystsCount = 0;
         var pullingCiliasCount = 0.0f;
 
+        var sizePenalty = species.CalculateSizePenaltyMultiplier();
+
         var cellTypes = species.CellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
@@ -1207,8 +1292,8 @@ public class SimulationCache
                 {
                     // Make sure that pili are positioned at the front of the cell for offensive action,
                     // and the back of the cell for defensive action
-                    var piliValue = CalculateAngleMultiplier(organelle.Position, true);
-                    var defensivePiliValue = CalculateAngleMultiplier(organelle.Position, false);
+                    var piliValue = CalculateAngleMultiplier(organelle, true);
+                    var defensivePiliValue = CalculateAngleMultiplier(organelle, false);
                     if (organelle.Upgrades.HasInjectisomeUpgrade())
                     {
                         cellTypeInjectisomeCount += piliValue;
@@ -1233,7 +1318,7 @@ public class SimulationCache
 
                     // Make sure that slime jets are positioned at the back of the cell, because otherwise they will
                     // push the cell backwards (into the predator or away from the prey) or to the side
-                    cellTypeSlimeJetsMultiplier *= CalculateAngleMultiplier(organelle.Position, false);
+                    cellTypeSlimeJetsMultiplier *= CalculateAngleMultiplier(organelle, false);
                     continue;
                 }
 
@@ -1312,8 +1397,9 @@ public class SimulationCache
                     mucocystsCount += cellTypeMucocystsCount;
 
                     // application of specializationBonus to appropriate scores
-                    var specializationBonus = cellType.CellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                    var specializationBonus =
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellType.CellTypeSpecializationBonus, cells, sizePenalty);
 
                     if (cellTypeToxinTypesCount > 0)
                     {
@@ -1366,96 +1452,6 @@ public class SimulationCache
             defensiveInjectisomeScore, averageToxicity, oxytoxyScore, cytotoxinScore, macrolideScore,
             channelInhibitorScore, oxygenMetabolismInhibitorScore, slimeJetScore, mucocystsScore, pullingCiliaModifier);
         return predationToolsRawScores;
-    }
-
-    private float GetEnzymesScore(MicrobeSpecies predator, string dissolverEnzyme, float specializationBonus)
-    {
-        // This is not cached as it is not useful at the present time (as this is only called from places that cache
-        // stuff)
-        var organelles = predator.Organelles.Organelles;
-        var isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
-        var enzymesScore = 0.0f;
-
-        if (isMembraneDigestible)
-        {
-            // Add the base digestion score that works even without any organelles added
-            enzymesScore += Constants.AUTO_EVO_BASE_DIGESTION_SCORE;
-        }
-
-        var scoreInfo = Constants.AutoEvoLysosomeEnzymesScores;
-
-        var count = organelles.Count;
-        for (var i = 0; i < count; ++i)
-        {
-            var placedOrganelle = organelles[i];
-
-            var enzyme = placedOrganelle.GetActiveTargetEnzyme(dissolverEnzyme);
-            if (enzyme != null)
-            {
-                // No need to check the amount here as organelle data validates enzyme amounts are above 0
-
-                isMembraneDigestible = true;
-
-                // This doesn't use safety as it will be otherwise masking very subtle bugs with some enzyme not
-                // working in auto-evo
-                ref var individualScore =
-                    ref CollectionsMarshal.GetValueRefOrNullRef(scoreInfo, enzyme.InternalName);
-                if (Unsafe.IsNullRef(ref individualScore))
-                    throw new InvalidOperationException("Missing enzyme score for: " + enzyme.InternalName);
-
-                enzymesScore += individualScore;
-            }
-        }
-
-        // If not digestible, mark that as a 0 score
-        if (!isMembraneDigestible)
-            return 0;
-
-        return enzymesScore * specializationBonus;
-    }
-
-    private float GetEnzymesScore(IReadOnlyCellTypeDefinition cellType, string dissolverEnzyme,
-        float specializationBonus)
-    {
-        // This is not cached as it is not useful at the present time (as this is only called from places that cache
-        // stuff)
-        var organelles = cellType.Organelles;
-        var isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
-        var enzymesScore = 0.0f;
-
-        if (isMembraneDigestible)
-        {
-            // Add the base digestion score that works even without any organelles added
-            enzymesScore += Constants.AUTO_EVO_BASE_DIGESTION_SCORE;
-        }
-
-        var scoreInfo = Constants.AutoEvoLysosomeEnzymesScores;
-
-        foreach (var organelle in organelles)
-        {
-            var enzyme = organelle.GetActiveTargetEnzyme(dissolverEnzyme);
-            if (enzyme != null)
-            {
-                // No need to check the amount here as organelle data validates enzyme amounts are above 0
-
-                isMembraneDigestible = true;
-
-                // This doesn't use safety as it will be otherwise masking very subtle bugs with some enzyme not
-                // working in auto-evo
-                ref var individualScore =
-                    ref CollectionsMarshal.GetValueRefOrNullRef(scoreInfo, enzyme.InternalName);
-                if (Unsafe.IsNullRef(ref individualScore))
-                    throw new InvalidOperationException("Missing enzyme score for: " + enzyme.InternalName);
-
-                enzymesScore += individualScore;
-            }
-        }
-
-        // If not digestible, mark that as a 0 score
-        if (!isMembraneDigestible)
-            return 0;
-
-        return enzymesScore * specializationBonus;
     }
 
     private float CalculatePredationScore(Species predatorSpecies, Species preySpecies, BiomeConditions biomeConditions)
@@ -2241,8 +2237,13 @@ public class SimulationCache
             for (int i = 0; i < count; ++i)
             {
                 var organelle = organelles[i];
-                if (organelle.Definition.HasChemoreceptorComponent && organelle.GetActiveTargetSpecies() == preySpecies)
+                if (organelle.Definition.HasChemoreceptorComponent &&
+                    organelle.GetActiveTargetSpecies() is { } targetSpecies &&
+                    ResolveSpecies(targetSpecies).ID == preySpecies.ID)
+                {
                     hasChemoreceptor = true;
+                }
+
                 if (organelle.Definition.HasSignalingFeature)
                     hasSignallingAgent = true;
                 if (organelles[i].Definition.IsOxygenMetabolism)
@@ -2263,8 +2264,10 @@ public class SimulationCache
             var totalPhysicalResistance = 0.0f;
             var cells = multicellularPredator.EditorCells;
             var totalCellCount = cells.Count;
+            var sizePenalty = multicellularPredator.CalculateSizePenaltyMultiplier();
 
-            var cellTypes = multicellularPredator.CellTypes;
+            // TODO: using modifiable cell types here for enzyme calculations
+            var cellTypes = multicellularPredator.ModifiableCellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
                 var cellType = cellTypes[i];
@@ -2284,8 +2287,8 @@ public class SimulationCache
                             cellTypeHexSize >= preyData.SmallestHexSize * Constants.ENGULF_SIZE_RATIO_REQ)
                         {
                             var cellEnzymesScore = GetEnzymesScore(cellType, preyData.DissolverEnzyme,
-                                cellTypeSpecializationBonus * CellBodyPlanInternalCalculations
-                                    .GetAdjacencySpecializationBonusFromBodyPlan(cell, cells));
+                                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                                    cellTypeSpecializationBonus, cells, sizePenalty));
                             enzymesScore = Math.Max(cellEnzymesScore, enzymesScore);
                         }
                     }
@@ -2307,7 +2310,8 @@ public class SimulationCache
                 foreach (var organelle in cellType.Organelles)
                 {
                     if (organelle.Definition.HasChemoreceptorComponent &&
-                        organelle.GetActiveTargetSpecies() == preySpecies)
+                        organelle.GetActiveTargetSpecies() is { } targetSpecies &&
+                        ResolveSpecies(targetSpecies).ID == preySpecies.ID)
                     {
                         hasChemoreceptor = true;
                     }
@@ -2341,15 +2345,15 @@ public class SimulationCache
     /// <summary>
     ///   Calculates cos of the angle between the organelle and vertical axis
     /// </summary>
-    private float CalculateAngleMultiplier(Hex pos, bool front)
+    private float CalculateAngleMultiplier(IReadOnlyOrganelleTemplate organelle, bool front)
     {
-        // Slime jets are biased to go backwards at position (0,0)
-        if (pos.R == 0 && pos.Q == 0)
-            return 1;
+        // The direction the organelle points outwards from the cell, this also handles organelles at the cell origin
+        // by using their rotation
+        var outwardDirection = -CellPropertiesHelpers
+            .CalculateExternalOrganelleDirectionToMiddle(organelle.Position, organelle.Orientation).Normalized();
 
-        Vector3 organellePosition = Hex.AxialToCartesian(pos);
         Vector3 downVector = front ? new Vector3(0, 0, -1) : new Vector3(0, 0, 1);
-        float angleCos = organellePosition.Normalized().Dot(downVector);
+        float angleCos = outwardDirection.Dot(downVector);
 
         // If degrees are higher than 40, then return 0
         return angleCos >= 0.75 ? angleCos : 0;
@@ -2503,4 +2507,65 @@ public class SimulationCache
         bool HasSignallingAgent,
         float OxygenUsingOrganellesCount,
         float EnzymesScore);
+
+    /// <summary>
+    ///   Accumulates the digestion score for one cell.
+    /// </summary>
+    private record struct EnzymeScoreAccumulator
+    {
+#if DEBUG
+        private readonly string dissolverEnzyme;
+#endif
+
+        private bool isMembraneDigestible;
+        private float score;
+
+        public EnzymeScoreAccumulator(string dissolverEnzyme)
+        {
+#if DEBUG
+            this.dissolverEnzyme = dissolverEnzyme;
+#endif
+
+            // Lipase provides base digestion even without any organelles.
+            isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
+            score = isMembraneDigestible ? Constants.AUTO_EVO_BASE_DIGESTION_SCORE : 0.0f;
+        }
+
+        /// <summary>
+        ///   Adds the digestion score contributed by one organelle.
+        /// </summary>
+        /// <param name="enzyme">
+        ///   The active enzyme must match the dissolver enzyme name supplied to the constructor.
+        ///   Pass null if the organelle has no matching active enzyme.
+        /// </param>
+        public void Add(Enzyme? enzyme)
+        {
+            if (enzyme == null)
+                return;
+
+#if DEBUG
+            if (enzyme.InternalName != dissolverEnzyme)
+            {
+                throw new ArgumentException($"Expected '{dissolverEnzyme}' but received '{enzyme.InternalName}'",
+                    nameof(enzyme));
+            }
+#endif
+
+            isMembraneDigestible = true;
+
+            // A missing score would silently disable the enzyme in auto-evo.
+            ref var individualScore =
+                ref CollectionsMarshal.GetValueRefOrNullRef(Constants.AutoEvoLysosomeEnzymesScores,
+                    enzyme.InternalName);
+            if (Unsafe.IsNullRef(ref individualScore))
+                throw new InvalidOperationException($"Missing {nameof(enzyme)} score for: {enzyme.InternalName}");
+
+            score += individualScore;
+        }
+
+        public readonly float GetScore(float specializationBonus)
+        {
+            return isMembraneDigestible ? score * specializationBonus : 0.0f;
+        }
+    }
 }

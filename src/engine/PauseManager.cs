@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Godot;
 
 /// <summary>
@@ -20,6 +21,11 @@ public partial class PauseManager : Node
 
         instance = this;
     }
+
+    /// <summary>
+    ///   Raised when the last pause lock is released
+    /// </summary>
+    public event Action? Resumed;
 
     public static PauseManager Instance => instance ?? throw new InstanceNotLoadedYetException();
 
@@ -43,6 +49,9 @@ public partial class PauseManager : Node
                 }
 
                 tree.Paused = value;
+
+                if (!value)
+                    Resumed?.Invoke();
             }
         }
     }

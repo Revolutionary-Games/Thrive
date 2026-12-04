@@ -77,8 +77,4 @@ public class VersionPatchNotes : IRegistryType
             }
         }
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

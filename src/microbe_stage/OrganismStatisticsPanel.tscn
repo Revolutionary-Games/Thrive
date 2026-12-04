@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://doveokjve1v3t" path="res://src/microbe_stage/editor/CompoundStorageStatistics.tscn" id="17_pca5e"]
 [ext_resource type="LabelSettings" uid="uid://deaqhtet373fq" path="res://src/gui_common/fonts/Body-Regular-AlmostSmall-Yellow.tres" id="19_lhi3n"]
 
-[node name="OrganismStatisticsPanel" type="PanelContainer" unique_id=1690124975 node_paths=PackedStringArray("sizeLabel", "speedLabel", "rotationSpeedLabel", "hpLabel", "storageLabel", "digestionSpeedLabel", "digestionEfficiencyLabel", "ammoniaCostLabel", "phosphatesCostLabel", "digestionStatsSeparator", "generationLabel", "atpBalancePanel", "atpBalanceBarContainer", "atpBalanceLabel", "atpProductionLabel", "atpConsumptionLabel", "atpProductionBar", "atpConsumptionBar", "compoundBalance", "compoundStorageLastingTimes", "notEnoughStorageWarning", "calculateBalancesAsIfDay", "calculateBalancesWhenMoving", "processListButton", "titleLabel", "specializationValueLabel", "specializationTitleLabel", "specializationPosition", "mainScrollContainer")]
+[node name="OrganismStatisticsPanel" type="PanelContainer" unique_id=1690124975 node_paths=PackedStringArray("sizeLabel", "speedLabel", "rotationSpeedLabel", "hpLabel", "storageLabel", "digestionSpeedLabel", "digestionEfficiencyLabel", "ammoniaCostLabel", "phosphatesCostLabel", "digestionStatsSeparator", "generationLabel", "atpBalancePanel", "atpBalanceBarContainer", "atpBalanceLabel", "atpProductionLabel", "atpConsumptionLabel", "atpProductionBar", "atpConsumptionBar", "compoundBalance", "compoundStorageLastingTimes", "notEnoughStorageWarning", "calculateBalancesAsIfDay", "calculateBalancesWhenMoving", "processListButton", "titleLabel", "specializationValueLabel", "specializationTitleLabel", "specializationPosition", "sizePenaltyContainer", "sizePenaltyValueLabel", "sizePenaltyTitleLabel", "mainScrollContainer")]
 size_flags_vertical = 3
 mouse_filter = 1
 theme = ExtResource("1_ca4to")
@@ -58,6 +58,9 @@ titleLabel = NodePath("VBoxContainer/Header/Title")
 specializationValueLabel = NodePath("VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/SpecializationValue")
 specializationTitleLabel = NodePath("VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/SpecializationTitle")
 specializationPosition = NodePath("VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer")
+sizePenaltyContainer = NodePath("VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/SizePenalty")
+sizePenaltyValueLabel = NodePath("VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/SizePenalty/SizePenaltyValue")
+sizePenaltyTitleLabel = NodePath("VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/SizePenalty/SizePenaltyTitle")
 mainScrollContainer = NodePath("VBoxContainer/Body/ScrollContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=188876858]
@@ -126,6 +129,45 @@ layout_mode = 2
 tooltip_text = "CELL_STAT_ROTATION_TOOLTIP"
 Icon = ExtResource("8_52j0g")
 Description = "ROTATION_COLON"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1717299048]
+layout_mode = 2
+
+[node name="SpecializationTitle" type="Label" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1520445102]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_SPECIALIZATION_TOOLTIP"
+mouse_filter = 1
+text = "SPECIALIZATION_COLON"
+label_settings = ExtResource("11_bfneb")
+
+[node name="SpecializationValue" type="Label" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=202352160]
+editor_description = "PLACEHOLDER"
+layout_mode = 2
+tooltip_text = "CELL_SPECIALIZATION_TOOLTIP"
+mouse_filter = 1
+text = "0%"
+label_settings = ExtResource("19_lhi3n")
+
+[node name="SizePenalty" type="HBoxContainer" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2017374423]
+visible = false
+layout_mode = 2
+
+[node name="SizePenaltyTitle" type="Label" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/SizePenalty" unique_id=1939147976]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "ORGANISM_SIZE_PENALTY_TOOLTIP"
+mouse_filter = 1
+text = "SIZE_PENALTY_COLON"
+label_settings = ExtResource("11_bfneb")
+
+[node name="SizePenaltyValue" type="Label" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/SizePenalty" unique_id=792414530]
+editor_description = "PLACEHOLDER"
+layout_mode = 2
+tooltip_text = "ORGANISM_SIZE_PENALTY_TOOLTIP"
+mouse_filter = 1
+text = "0%"
+label_settings = ExtResource("19_lhi3n")
 
 [node name="HSeparator3" type="HSeparator" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer" unique_id=662403762]
 layout_mode = 2
@@ -276,29 +318,6 @@ Icon = ExtResource("10_l6acm")
 Description = "DIGESTION_EFFICIENCY_COLON"
 
 [node name="HSeparator4" type="HSeparator" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer" unique_id=544545899]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1717299048]
-layout_mode = 2
-
-[node name="SpecializationTitle" type="Label" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1520445102]
-layout_mode = 2
-size_flags_horizontal = 3
-tooltip_text = "CELL_SPECIALIZATION_TOOLTIP"
-mouse_filter = 1
-text = "SPECIALIZATION_COLON"
-label_settings = ExtResource("11_bfneb")
-
-[node name="SpecializationValue" type="Label" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=202352160]
-editor_description = "PLACEHOLDER"
-layout_mode = 2
-tooltip_text = "CELL_SPECIALIZATION_TOOLTIP"
-mouse_filter = 1
-text = "0%"
-label_settings = ExtResource("19_lhi3n")
-
-[node name="HSeparator6" type="HSeparator" parent="VBoxContainer/Body/ScrollContainer/MarginContainer/VBoxContainer" unique_id=888886249]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 

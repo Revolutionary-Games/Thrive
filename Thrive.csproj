@@ -53,7 +53,7 @@
     <PackageReference Include="AngleSharp" Version="1.11.0" />
     <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Sugiyama" Version="0.18.0" />
+    <PackageReference Include="Sugiyama" Version="0.19.0" />
     <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
     <PackageReference Include="Nito.Collections.Deque" Version="1.2.1" />
     <PackageReference Include="XoshiroPRNG.Net" Version="1.6.0" />
@@ -106,6 +106,7 @@
     <ProjectReference Include="third_party\Arch.Extended\Arch.System.SourceGenerator\Arch.System.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="third_party\Arch.Extended\Arch.System\Arch.System.csproj" />
     <ProjectReference Include="third_party\Arch\src\Arch\Arch.csproj" />
+    <ProjectReference Include="third_party\GodotPckTool\GodotPckTool.CSharp\GodotPckTool.CSharp.csproj" />
     <ProjectReference Include="third_party\ThirdParty.csproj" />
     <ProjectReference Include="ThriveScriptsShared\ThriveScriptsShared.csproj" />
   </ItemGroup>

@@ -73,10 +73,6 @@ public class LysosomeComponentFactory : IOrganelleComponentFactory
     {
         return new LysosomeComponent();
     }
-
-    public void Check(string name)
-    {
-    }
 }
 
 public class LysosomeUpgrades : IComponentSpecificUpgrades

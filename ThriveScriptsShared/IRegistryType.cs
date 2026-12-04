@@ -29,7 +29,9 @@ public interface IRegistryType : IRegistryAssignable
     /// <summary>
     ///   Fetch translations (if needed) for this object
     /// </summary>
-    public void ApplyTranslations();
+    public void ApplyTranslations()
+    {
+    }
 }
 
 /// <summary>

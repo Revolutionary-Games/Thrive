@@ -43,18 +43,7 @@ public class RunOnAxisGroupAttribute : InputAttribute
 
     public override bool OnInput(InputEvent @event)
     {
-        var wasUsed = false;
-
-        foreach (var axis in axes)
-        {
-            if (axis.OnInput(@event))
-                wasUsed = true;
-        }
-
-        if (wasUsed && TrackInputMethod)
-            LastUsedInputMethod = InputManager.InputMethodFromInput(@event);
-
-        return wasUsed;
+        return OnInput(@event, 0, 0);
     }
 
     public override void OnProcess(double delta)
@@ -124,6 +113,39 @@ public class RunOnAxisGroupAttribute : InputAttribute
     public override void FocusLost()
     {
         axes.ForEach(p => p.FocusLost());
+    }
+
+    internal override int GetMatchingModifierCount(InputEventWithModifiers input, KeyModifierMask modifiers)
+    {
+        int modifierCount = 0;
+        foreach (var axis in axes)
+        {
+            modifierCount = Math.Max(modifierCount, axis.GetMatchingModifierCount(input, modifiers));
+        }
+
+        return modifierCount;
+    }
+
+    internal override bool OnInput(InputEvent @event, KeyModifierMask modifiers, int modifierCount)
+    {
+        var wasUsed = false;
+
+        foreach (var axis in axes)
+        {
+            if (modifierCount > 0 &&
+                axis.GetMatchingModifierCount((InputEventWithModifiers)@event, modifiers) != modifierCount)
+            {
+                continue;
+            }
+
+            if (axis.OnInput(@event, modifiers, modifierCount))
+                wasUsed = true;
+        }
+
+        if (wasUsed && TrackInputMethod)
+            LastUsedInputMethod = InputManager.InputMethodFromInput(@event);
+
+        return wasUsed;
     }
 
     internal override void OnPostLoad()

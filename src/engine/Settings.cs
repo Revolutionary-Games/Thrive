@@ -887,6 +887,13 @@ public class Settings
     /// <returns>True on success, false if the file can't be written.</returns>
     public bool Save()
     {
+        // The editor process should not touch the player's settings file
+        if (Engine.IsEditorHint())
+        {
+            GD.PrintErr("Settings shouldn't be saved within the Godot editor");
+            return false;
+        }
+
         using var file = FileAccess.Open(Constants.CONFIGURATION_FILE, FileAccess.ModeFlags.Write);
 
         if (file == null)
@@ -910,11 +917,9 @@ public class Settings
     /// </param>
     public void ApplyAll(bool delayedApply = false)
     {
+        // Do not apply settings within the Godot editor, as that would mess with the editor's own state
         if (Engine.IsEditorHint())
-        {
-            // Do not apply settings within the Godot editor.
             return;
-        }
 
         // Delayed apply was implemented to fix problems within the Godot editor.
         // So this might no longer be necessary, as this is now skipped within the editor.
@@ -950,6 +955,9 @@ public class Settings
     /// </summary>
     public void ApplyGraphicsSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         var viewport = GUICommon.Instance.GetTree().Root.GetViewport();
         viewport.AnisotropicFilteringLevel = AnisotropicFilterLevel;
         viewport.PositionalShadowAtlasSize = ShadowResolution;
@@ -1054,6 +1062,9 @@ public class Settings
 
     public void ApplyGUISettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         var root = GUICommon.Instance.GetTree().Root;
 
         var value = GUIScale.Value;
@@ -1068,6 +1079,9 @@ public class Settings
     /// </summary>
     public void ApplySoundSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         var master = AudioServer.GetBusIndex("Master");
 
         AudioServer.SetBusVolumeDb(master, VolumeMaster);
@@ -1099,6 +1113,9 @@ public class Settings
     /// </summary>
     public void ApplyInputSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         CurrentControls.Value.ApplyToGodotInputMap();
     }
 
@@ -1107,6 +1124,9 @@ public class Settings
     /// </summary>
     public void ApplyWindowSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         var mode = DisplayServer.WindowGetMode();
 
         // Treat maximized and windowed as the same thing to not reset maximized status after the user has set it
@@ -1202,6 +1222,9 @@ public class Settings
     /// </summary>
     public void ApplyAudioOutputDeviceSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         var audioOutputDevice = SelectedAudioOutputDevice.Value;
         if (string.IsNullOrEmpty(audioOutputDevice))
         {
@@ -1223,6 +1246,9 @@ public class Settings
     /// </summary>
     public void ApplyThreadSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         TaskExecutor.Instance.ReApplyThreadCount();
     }
 
@@ -1231,6 +1257,9 @@ public class Settings
     /// </summary>
     public void ApplyLanguageSettings()
     {
+        if (Engine.IsEditorHint())
+            return;
+
         string? language = SelectedLanguage.Value;
         CultureInfo cultureInfo;
 
@@ -1319,6 +1348,11 @@ public class Settings
     /// </summary>
     private static Settings InitializeGlobalSettings()
     {
+        // In the Godot editor process just use the default settings without touching the settings file or applying
+        // anything to not break the editor state
+        if (Engine.IsEditorHint())
+            return new Settings();
+
         try
         {
             Settings? settings = LoadSettings();
