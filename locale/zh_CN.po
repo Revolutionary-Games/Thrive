@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
-"PO-Revision-Date: 2026-11-20 13:38+0000\n"
-"Last-Translator: kuku <15721507614@163.com>\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
+"Last-Translator: tyttgdnz <noreply+286@revolutionarygamesstudio.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/zh_Hans/>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
@@ -707,6 +707,9 @@ msgstr "无法通过减少脑力退回先前阶段"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "无法写入存档"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "无法加载{0}的Mod信息"
 
@@ -803,6 +806,7 @@ msgstr ""
 "然而，空腔细胞必须大多数面上都有支撑，才算连接有效。\n"
 "细胞群落里的第一个细胞也不能被设为空腔。"
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "在多细胞阶段，此面板显示了所有细胞的平均特化加成，包括邻近加成。\n"
@@ -852,7 +856,7 @@ msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "更改说明太长了"
 
 msgid "CHANGE_GPU_IN_LAUNCHER"
-msgstr ""
+msgstr "可在启动器中切换使用的显卡"
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "更改细胞膜类型"
@@ -1217,6 +1221,22 @@ msgstr "高"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "低"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "低"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "非常高"
@@ -3084,24 +3104,20 @@ msgstr "{0} (x{1})"
 msgid "HYDROGENASE"
 msgstr "氢化酶"
 
-#, fuzzy
 msgid "HYDROGENASE_DESCRIPTION"
-msgstr "发酵作用通过分解 [thrive:compound type=\\\"glucose\\\"][/thrive:compound] 来获取能量，并产生氢气等副产物。在低 [thrive:compound type=\\\"oxygen\\\"][/thrive:compound] 环境下效率高于代谢体。许多厌氧环境中的生物以此作为主要能量来源。"
+msgstr "发酵作用通过分解 [thrive:compound type=\"glucose\"][/thrive:compound] 来获取能量，并产生氢气等副产物。在低 [thrive:compound type=\"oxygen\"][/thrive:compound] 环境下效率高于代谢体。许多厌氧环境中的生物以此作为主要能量来源。"
 
-#, fuzzy
 msgid "HYDROGENASE_PROCESSES_DESCRIPTION"
-msgstr "将[thrive:compound type=\\\"glucose\\\"][/thrive:compound]转换成[thrive:compound type=\\\"atp\\\"][/thrive:compound]。"
+msgstr "将 [thrive:compound type=\"glucose\"][/thrive:compound] 转换成 [thrive:compound type=\"atp\"][/thrive:compound] 。"
 
 msgid "HYDROGENOSOME"
 msgstr "氢化酶体"
 
-#, fuzzy
 msgid "HYDROGENOSOME_DESCRIPTION"
-msgstr "发酵作用通过分解 [thrive:compound type=\\\"glucose\\\"][/thrive:compound] 来获取能量，并产生氢气等副产物。氢化酶体曾经是一种原核细胞，但现在是一种已被真核细胞同化的、内含蛋白质和酶的细胞器，其效率高于氢化酶。在低 [thrive:compound type=\\\"oxygen\\\"][/thrive:compound] 环境下效率也高于线粒体。许多厌氧环境中的生物以氢化酶体作为主要能量来源。"
+msgstr "发酵作用通过分解 [thrive:compound type=\"glucose\"][/thrive:compound] 来获取能量，并产生氢气等副产物。氢化酶体是一种充满蛋白质和酶的有膜细胞器。它是一个已经被真核宿主同化利用的原核原核细胞。比氢化酶高效，在低 [thrive:compound type=\"oxygen\"][/thrive:compound] 环境下效率也高于线粒体。许多厌氧环境中的生物以氢化酶体作为主要能量来源。"
 
-#, fuzzy
 msgid "HYDROGENOSOME_PROCESSES_DESCRIPTION"
-msgstr "将 [thrive:compound type=\\\"glucose\\\"][/thrive:compound] 转换为[thrive:compound type=\\\"atp\\\"][/thrive:compound]。"
+msgstr "将 [thrive:compound type=\"glucose\"][/thrive:compound] 转换为 [thrive:compound type=\"atp\"][/thrive:compound] 。"
 
 msgid "HYDROGEN_SULFIDE"
 msgstr "硫化氢"
@@ -4279,6 +4295,13 @@ msgstr ""
 "\n"
 "按下[b]「成为多细胞」[/b]按钮以继续。"
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"微生物需要能量（[thrive:compound type=\"atp\"][/thrive:compound]）才能生存，对您的物种而言，您需要寻找糖分（[thrive:compound type=\"glucose\"][/thrive:compound]）。\n"
+"\n"
+"请跟随显示的线条，移动到附近白色的 [thrive:compound type=\"glucose\"][/thrive:compound] 中吸收它们。"
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "微生物需要能量（[thrive:compound type=\"atp\"][/thrive:compound]）才能生存，对您的物种而言，您需要寻找糖分（[thrive:compound type=\"glucose\"][/thrive:compound]）。\n"
@@ -4471,6 +4494,9 @@ msgstr "{0}: 模组程序集类(Mod's Assembly Class)实例化失败"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}：模组(Mod)的程序集(Assembly)里没有找到指定的模组类 「{1}」"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}：模组(Mod)的程序集(Assembly)初始化方法调用失败"
 
@@ -4479,6 +4505,9 @@ msgstr "{0}：模组(Mod)的程序集(Assembly)初始化方法调用失败，出
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}：程序集(Assembly)加载失败，出现异常：{1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}：模组(Mod)的程序集(Assembly)卸载方法调用失败"
@@ -4489,14 +4518,32 @@ msgstr "{0}：模组(Mod)的程序集(Assembly)卸载方法调用失败，出现
 msgid "MOD_AUTHOR"
 msgstr "Mod作者："
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod创建失败"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod介绍："
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod的完整描述："
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}：模组(Mod)的Harmony载入失败，出现异常：{1}"
@@ -4510,14 +4557,29 @@ msgstr "{0}：没有可加载的资源"
 msgid "MOD_ICON_FILE"
 msgstr "图标文件："
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod信息网址："
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "内部（文件夹）名称："
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "此Mod的许可："
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod加载错误"
@@ -4537,17 +4599,32 @@ msgstr "一个或多个模组(Mod)需要重新启动游戏才能正常加载或�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "支持的最高Thrive版本："
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "最低Thrive版本："
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod名称："
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod的.pck文件："
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "推荐的Thrive版本："
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "将上传的Mod："
@@ -4557,6 +4634,9 @@ msgstr "Mod上传工具"
 
 msgid "MOD_VERSION"
 msgstr "Mod版本："
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "自动"
@@ -4704,6 +4784,7 @@ msgstr "你可以控制躯体设计中细胞们的生长顺序，以优化幼年
 msgid "MULTICELLULAR_LOADING_TIP_7"
 msgstr "多细胞生物中的特化细胞是进化出真正器官的第一步。最初的同类细胞群最终将演变成组织。"
 
+#, fuzzy
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
 msgstr "该面板显示了您的群落的综合代谢过程，即所有细胞的代谢总和。请注意，与其他化合物不同，ATP 无法在细胞间共享。"
 
@@ -4925,6 +5006,9 @@ msgstr "十一月"
 
 msgid "NO_AI"
 msgstr "AI关闭"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "没有数据可显示"
@@ -5171,6 +5255,10 @@ msgstr "已启用细胞器解锁"
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "（一些细胞器需要前置解锁条件来放置）"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "用于生成世界的随机数种子，必须为正整数"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "生物数据"
@@ -5582,6 +5670,10 @@ msgstr "于"
 msgid "PROCESS_INACTIVE"
 msgstr "未激活的"
 
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "生物代谢过程面板说明"
+
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "生物代谢过程面板说明"
 
@@ -5755,10 +5847,6 @@ msgid "REPRODUCTION_SEXUAL_ISOGAMY"
 msgstr "有性同配生殖"
 
 msgid "REPRODUCTION_SPORE"
-msgstr "孢子形成"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "孢子形成"
 
 msgid "REQUIRES_NUCLEUS"
@@ -6054,6 +6142,14 @@ msgstr "成正比"
 msgid "SCALING_ON_INVERSE"
 msgstr "成反比"
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "截图"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "保存失败"
+
 msgid "SCREEN_EFFECT"
 msgstr "画面效果"
 
@@ -6321,6 +6417,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "大小："
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "大小："
 
 msgid "SLIDESHOW"
@@ -7189,9 +7289,8 @@ msgstr "将 [thrive:compound type=\"atp\"][/thrive:compound] 转换为 [thrive:c
 msgid "TOXISOME"
 msgstr "毒素体"
 
-#, fuzzy
 msgid "TOXISOME_DESCRIPTION"
-msgstr "一种特化的代谢体，负责生产毒素 [thrive:compound type=\\\"oxytoxy\\\"][/thrive:compound] 的前体。可修改产生的毒素类型以实现其他效果，这些毒素可能需要 [thrive:compound type=\"oxygen\"][/thrive:compound]。"
+msgstr "一种特化的代谢体，负责生产毒素  [thrive:compound type=\"oxytoxy\"][/thrive:compound] 的前体。可修改产生的毒素类型以实现其他效果，这些毒素可能需要 [thrive:compound type=\"oxygen\"][/thrive:compound]。"
 
 msgid "TRANSLATORS"
 msgstr "翻译者"
@@ -7423,6 +7522,15 @@ msgstr ""
 "您的细胞对一次可吞噬的物体的能力是有限的。这个限制基于大小；较小的细胞的容量较小。\n"
 "\n"
 "当充满时，细胞不能吞噬更多的东西。要继续吞噬，要等到一个或多个摄入的物体被完全消化。"
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"在吞噬模式下，通过移动到物体，盖住它们，来吞噬它们。按下[thrive:input]g_toggle_engulf[/thrive:input]从而切换吞噬模式。\n"
+"\n"
+"物体被吞进后，即可停止吞噬。\n"
+"\n"
+"感受器的指示线会指向一些因您[i]足够大[/i]而能够吞噬的东西，不过前提是您真的[i]抓得住[/i]它。"
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
@@ -7973,6 +8081,7 @@ msgstr "无修改。"
 msgid "WIKI_ACTOMYOSIN_PROCESSES"
 msgstr "无代谢过程。"
 
+#, fuzzy
 msgid "WIKI_ACTOMYOSIN_REQUIREMENTS"
 msgstr "要解锁[b]肌动球蛋白[/b]，玩家必须处于[color=#3796e1][url=https://wiki.revolutionarygamesstudio.com/wiki/Multicellular_Stage]多细胞阶段[/url][/color]，速度低于16，并使用[b]普通[/b]或[b]双层[/b]细胞膜。"
 
@@ -8060,6 +8169,7 @@ msgstr ""
 msgid "WIKI_AWARE_STAGE_UI"
 msgstr "敬请期待。"
 
+#, fuzzy
 msgid "WIKI_AXON_EFFECTS"
 msgstr ""
 "使生物中所有其他细胞器对移动和旋转速度的加成提高15%。移动时，消耗[thrive:compound type=\"atp\"][/thrive:compound]。每个细胞只能放置一个轴突，且躯体设计中已有的轴突总数越多，新添加的轴突效果就越弱。\n"
@@ -8290,7 +8400,7 @@ msgid "WIKI_CHEMOSYNTHESIZING_PROTEINS_UPGRADES"
 msgstr "无升级。"
 
 msgid "WIKI_CHLOROPLAST_EFFECTS"
-msgstr "使[thrive:compound type=\"sunlight\"][/thrive:compound] [b]紫外线耐受性[/b]增加8%，[thrive:compound type=\"oxygen\"][/thrive:compound] [b] 氧耐受性[/b]增加3.5%。"
+msgstr "使[thrive:compound type=\"sunlight\"][/thrive:compound] [b]耐受性[/b]增加25%，[thrive:compound type=\"oxygen\"][/thrive:compound] [b] 氧耐受性[/b]增加3.5%。"
 
 msgid "WIKI_CHLOROPLAST_INTRO"
 msgstr ""
@@ -8564,7 +8674,11 @@ msgid "WIKI_CREATURE_EDITOR_COMMA_TECH_EDITOR"
 msgstr "物种编辑器，科技编辑器"
 
 msgid "WIKI_CYTOPLASM_EFFECTS"
-msgstr "任何其他细胞器在取代[b]细胞质[/b]时不会消耗额外的变异点数（仅消耗细胞器本身所需要的变异点数）。"
+msgstr ""
+"增加2.5%的 [thrive:compound type=\"sunlight\"][/thrive:compound] \n"
+"\n"
+"\n"
+"任何其他细胞器在取代[b]细胞质[/b]时不会消耗额外的变异点数（仅消耗细胞器本身所需要的变异点数）。"
 
 msgid "WIKI_CYTOPLASM_INTRO"
 msgstr ""
@@ -9136,6 +9250,7 @@ msgstr ""
 "\n"
 "[b]溶酶体[/b]是一种有膜细胞器，包含有可以分解多种有机分子的水解酶。[b]溶酶体[/b]帮助细胞消化通过胞吞获得的物质，并通过名为自噬的生理过程清理细胞内的废物。"
 
+#, fuzzy
 msgid "WIKI_LYSOSOME_MODIFICATIONS"
 msgstr ""
 "修改[b]溶酶体[/b]所包含的酶的类型。默认情况下，溶酶体含有[b]脂酶[/b]，帮助消化[b]单层[/b]或[b]双层[/b]的细胞膜。\n"
@@ -9213,7 +9328,7 @@ msgstr ""
 "以下页面解释了各种机制。欢迎浏览这些页面以获取游戏提示和帮助。"
 
 msgid "WIKI_MELANOSOME_EFFECTS"
-msgstr "使[thrive:compound type=\"sunlight\"][/thrive:compound] [b] 紫外线耐受性[/b]增加2%。"
+msgstr "使[thrive:compound type=\"sunlight\"][/thrive:compound] [b]耐受性[/b]增加35%。"
 
 msgid "WIKI_MELANOSOME_INTRO"
 msgstr "[b]黑素体[/b]是进行[b]放射性合成[/b]的[color=#3796e1][url=thriveopedia:OrganellesRoot]细胞器[/url][/color]，该过程利用黑色素吸收辐射来捕获能量。"
@@ -9347,6 +9462,7 @@ msgstr ""
 "沉着 / 活跃：决定物种在没有刺激的情况下移动的意愿（或是否移动）。\n"
 "应变 / 专注：决定物种在追求目标时放弃的速度。[/ul]"
 
+#, fuzzy
 msgid "WIKI_MICROBE_STAGE_GAMEPLAY"
 msgstr ""
 "微生物阶段发生在一个采用二维视角观察的三维环境中，就像在显微镜下观察一样。在这里，玩家必须操控细胞进入色彩鲜艳的化合物云团，以维持细胞生存并使其生长，直到能够繁殖。游戏开始时没有捕食者，唯一的危险是饥饿和偶尔出现的毒素。然而，随着玩家的繁殖，新的竞争物种将从玩家的物种中分化出来，并逐渐成为玩家必须克服的日益危险的障碍。起初，玩家只是一个只能消耗 [thrive:compound type=\"glucose\"][/thrive:compound]、[thrive:compound type=\"ammonia\"][/thrive:compound] 和 [thrive:compound type=\"phosphates\"][/thrive:compound] 的微小细胞，但每次繁殖后，玩家都可以以自己选择的任何方式改造细胞，随着时间的推移获得新的能力和选项。然而，这是有代价的：随着玩家细胞变得更大、更复杂，它维持生命所需的食物也会增加。玩家必须确保存自己的细胞始终能够维持生存，否则很快就会饿死。此外，从您自身演化出的物种将继承您的适应性特征，因此玩家必须谨慎考虑发展武器等特征的时机。\n"
@@ -10034,7 +10150,7 @@ msgstr ""
 "\n"
 "任何没有[b]黏液喷嘴[/b]的细胞进入[thrive:compound type=\"mucilage\"][/thrive:compound] 区域将会减慢速度。\n"
 "\n"
-"使[thrive:compound type=\"sunlight\"][/thrive:compound] [b]紫外线耐受性[/b]增加1%."
+"使[thrive:compound type=\"sunlight\"][/thrive:compound] [b]紫外线耐受性[/b]增加6%."
 
 msgid "WIKI_SLIME_JET_INTRO"
 msgstr ""
@@ -10271,7 +10387,7 @@ msgid "WIKI_THE_PATCH_MAP_THE_PATCH_MAP"
 msgstr "[b]地区图[/b]表示您的星球，由 [b]地区[/b] 和 [b]区域[/b] 组成（如下所述）。每个区域包括多个相连或相邻的地区，并与其他区域相连。"
 
 msgid "WIKI_THYLAKOIDS_EFFECTS"
-msgstr "使 [thrive:compound type=\"sunlight\"][/thrive:compound] 增加 3%，并使 [thrive:compound type=\"oxygen\"][/thrive:compound] 增加 1.5%。"
+msgstr "使 [thrive:compound type=\"sunlight\"][/thrive:compound] 增加 5%，并使 [thrive:compound type=\"oxygen\"][/thrive:compound] 增加 1.5%。"
 
 msgid "WIKI_THYLAKOIDS_INTRO"
 msgstr ""

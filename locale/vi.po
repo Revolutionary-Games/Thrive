@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
-"PO-Revision-Date: 2026-06-11 13:41+0000\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: nam123depchai <amnickw@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/vi/>\n"
 "Language: vi\n"
@@ -721,6 +721,9 @@ msgstr "Không thể giảm năng lực não để quay lại giai đoạn"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Không thể ghi lưu"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Không thể tải thông tin mod cho {0}"
 
@@ -819,6 +822,7 @@ msgstr ""
 "Hiệu lực hiện tại được cấp vì có {1} ô {2}.  \n"
 "Hiệu lực tăng khi đặt nhiều bào tử của loại phổ biến nhất và loại bỏ các bào tử loại khác."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Trong đa bào, đây là mức thưởng chuyên môn trung bình của tất cả các tế bào, bao gồm cả thưởng kề cận.\n"
@@ -1218,6 +1222,22 @@ msgstr "Cao"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Thấp"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Thấp"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Rất cao"
@@ -4167,6 +4187,15 @@ msgstr ""
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr ""
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Để điều khiển tế bào, dùng các phím hiển thị gần tế bào (giữa màn hình) để di chuyển và chuột để điều chỉnh hướng.\n"
+"\n"
+"[b]Bạn có thể đổi chế độ di chuyển trong mục cài đặt.[/b]\n"
+"\n"
+"Hãy thử mọi phím trong vài giây để tiếp tục."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4323,6 +4352,9 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4330,6 +4362,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4341,13 +4376,31 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
+msgstr ""
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
 msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4362,13 +4415,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4389,16 +4457,31 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_NAME"
 msgstr ""
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4408,6 +4491,9 @@ msgid "MOD_UPLOADER"
 msgstr ""
 
 msgid "MOD_VERSION"
+msgstr ""
+
+msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
 msgid "MONITOR_AUTO"
@@ -4757,6 +4843,9 @@ msgstr ""
 msgid "NO_AI"
 msgstr ""
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr ""
 
@@ -4994,6 +5083,10 @@ msgstr ""
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr ""
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Giá trị dùng để tạo thế giới, phải là số nguyên dương"
 
 msgid "ORGANISM_STATISTICS"
 msgstr ""
@@ -5402,6 +5495,14 @@ msgid "PROCESS_INACTIVE"
 msgstr ""
 
 #, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr ""
+"Vi sinh vật hung hăng sẽ rượt đuổi con mồi từ khoảng cách xa hơn\n"
+"và có xu hướng chống trả kẻ săn mồi khi bị tấn công.\n"
+"Vi sinh vật hiền hòa sẽ không chủ động tiếp cận các sinh vật khác từ xa\n"
+"và ít có khả năng sử dụng độc tố để chống lại kẻ săn mồi."
+
+#, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr ""
 "Vi sinh vật hung hăng sẽ rượt đuổi con mồi từ khoảng cách xa hơn\n"
@@ -5587,10 +5688,6 @@ msgstr "Vô tính"
 
 #, fuzzy
 msgid "REPRODUCTION_SPORE"
-msgstr "Sản xuất ATP"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "Sản xuất ATP"
 
 msgid "REQUIRES_NUCLEUS"
@@ -5879,6 +5976,13 @@ msgstr ""
 msgid "SCALING_ON_INVERSE"
 msgstr ""
 
+msgid "SCREENSHOT_SAVED"
+msgstr ""
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Thành tựu {0} / {1}"
+
 msgid "SCREEN_EFFECT"
 msgstr ""
 
@@ -6162,6 +6266,10 @@ msgstr ""
 
 msgid "SIZE_COLON"
 msgstr ""
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
+msgstr "Bản vá tốt nhất:"
 
 msgid "SLIDESHOW"
 msgstr ""
@@ -7142,6 +7250,17 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
 msgstr ""
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Thích nghi khó khăn. Có nhiều nguồn [thrive:compound type=\"atp\"][/thrive:compound], nhưng không phải nơi nào cũng dùng được. Bạn có thể dùng mọi tab và bảng ở đây để đưa ra quyết định sáng suốt nhất, hoặc chỉ thử một cách và xem kết quả!\n"
+"\n"
+"Nhớ nhé: [u]nếu bạn không tạo đủ [thrive:compound type=\"atp\"][/thrive:compound] thì sẽ không sống sót[/u].\n"
+"\n"
+"Một lối sống tìm [thrive:compound type=\"glucose\"][/thrive:compound] và chuyển thành [thrive:compound type=\"atp\"][/thrive:compound] sẽ hiện tại hiệu quả, nhưng glucose tự nhiên sẽ giảm theo mỗi thế hệ.\n"
+"\n"
+"Cuối cùng, bạn có thể đổi tên loài bằng cách nhấn vào tên ở góc trái dưới và chỉnh sửa văn bản."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

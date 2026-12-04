@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
 "PO-Revision-Date: 2025-11-24 19:45+0000\n"
 "Last-Translator: Kristijan Miracevski <mircevskihristijan30@gmail.com>\n"
 "Language-Team: Macedonian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/mk/>\n"
@@ -730,6 +730,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -1215,6 +1218,22 @@ msgstr "Префрлете се на фазата на будење. Доста�
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Префрлете се на фазата на будење. Достапно откако ќе имате доволно мозочна моќ (тип на ткиво со аксони)."
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Префрлете се на фазата на будење. Достапно откако ќе имате доволно мозочна моќ (тип на ткиво со аксони)."
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -4205,6 +4224,9 @@ msgstr ""
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr ""
 
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4359,6 +4381,9 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4366,6 +4391,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4377,13 +4405,31 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
+msgstr ""
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
 msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4398,13 +4444,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4425,16 +4486,31 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_NAME"
 msgstr ""
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4444,6 +4520,9 @@ msgid "MOD_UPLOADER"
 msgstr ""
 
 msgid "MOD_VERSION"
+msgstr ""
+
+msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
 msgid "MONITOR_AUTO"
@@ -4803,6 +4882,9 @@ msgstr ""
 msgid "NO_AI"
 msgstr ""
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr ""
 
@@ -5040,6 +5122,10 @@ msgstr ""
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr ""
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Префрлете се на фазата на будење. Достапно откако ќе имате доволно мозочна моќ (тип на ткиво со аксони)."
 
 msgid "ORGANISM_STATISTICS"
 msgstr ""
@@ -5462,6 +5548,14 @@ msgid "PROCESS_INACTIVE"
 msgstr ""
 
 #, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr ""
+"Агресивните микроби ќе го бркаат пленот на поголеми растојанија\n"
+"и имаат поголема веројатност да се борат со предатори кога ќе бидат нападнати.\n"
+"Мирните микроби нема да ги ангажираат другите на поголеми растојанија\n"
+"и имаат помала веројатност да користат токсини против предатори."
+
+#, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr ""
 "Агресивните микроби ќе го бркаат пленот на поголеми растојанија\n"
@@ -5643,10 +5737,6 @@ msgstr "3Д Едитор"
 
 #, fuzzy
 msgid "REPRODUCTION_SPORE"
-msgstr "3Д Едитор"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "3Д Едитор"
 
 msgid "REQUIRES_NUCLEUS"
@@ -5928,6 +6018,13 @@ msgstr ""
 
 msgid "SCALING_ON_INVERSE"
 msgstr ""
+
+msgid "SCREENSHOT_SAVED"
+msgstr ""
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "достигнувања{0}/{1}"
 
 msgid "SCREEN_EFFECT"
 msgstr ""
@@ -6222,6 +6319,10 @@ msgstr ""
 
 msgid "SIZE_COLON"
 msgstr ""
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
+msgstr "Најдобар Регион:"
 
 msgid "SLIDESHOW"
 msgstr ""
@@ -7156,6 +7257,10 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
 msgstr ""
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr "3Д Едитор"
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

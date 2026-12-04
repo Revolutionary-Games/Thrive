@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
-"PO-Revision-Date: 2026-11-20 13:38+0000\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: Søren Hansen <pjuske4life@gmail.com>\n"
 "Language-Team: Danish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/da/>\n"
 "Language: da\n"
@@ -711,6 +711,9 @@ msgstr "Kan ikke gå tilbage til et tidligere stadie ved at reducere hjernekraft
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan ikke skrive til lagring"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan ikke hente info omkring mod for {0}"
 
@@ -809,6 +812,7 @@ msgstr ""
 "Den nuværende bonus gives da der er {1} {2} hexes.\n"
 "Bonussen øges i takt med at flere organeller er den mest almindelige type placeres, og organeller af andre typer fjernes."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "I flercelle viser dette den gennemsnitlige specialiseringsbonus for alle cellerne, inklusiv nærhedsbonusser.\n"
@@ -1228,6 +1232,22 @@ msgstr "Høj"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Lav"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Lav"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Meget høj"
@@ -4328,6 +4348,13 @@ msgstr ""
 "\n"
 "For at fortsætte, tryk på [b]\"Bliv flercellet\"[/b] knappen."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"For at overleve har en mikrobe brug for energi ([thrive:compound type=\"atp\"][/thrive:compound]). For din art betyder det at finde sukker ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Følg linjen fra din celle til den nærliggende hvide sky [thrive:compound type=\"glucose\"][/thrive:compound] og bevæge dig over skyen for at absorbere det."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "For at overleve har en mikrobe brug for energi ([thrive:compound type=\"atp\"][/thrive:compound]). For din art betyder det at finde sukker ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -4522,6 +4549,9 @@ msgstr "{0}: mod's assembly klasse fejlede instansiering"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: specificeret mod klasse \"{1}\" ikke fundet i mod's assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: mod'ens assembly initialisering metode kald fejlede"
 
@@ -4530,6 +4560,9 @@ msgstr "{0}: mod'ens assembly initialisering metode kald fejlede med en undtagel
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: assembly fejlede med en undtagelse {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: mod'ens assembly unload metode kald fejlede"
@@ -4540,14 +4573,32 @@ msgstr "{0}: mod'ens assembly unload metode kald fejlede med en undtagelse: {1}"
 msgid "MOD_AUTHOR"
 msgstr "Mod skaber:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod skabelse fejlede"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod beskrivelse:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod lang beskrivelse:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} mod'ens Harmony indhentning fejlede med en undtagelse: {1}"
@@ -4561,14 +4612,29 @@ msgstr "{0}: har ingen hentbare ressourcer"
 msgid "MOD_ICON_FILE"
 msgstr "Ikon fil:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Internt (mappe) navn:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod licens:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod indhentnings fejl"
@@ -4588,17 +4654,32 @@ msgstr "En eller flee mods kræver at spillet genstartes for at hente eller unlo
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximal understøttet Thrive version:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimum understøttet Trive version:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod navn:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck fil:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Anbefalet Thrive version:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod til upload:"
@@ -4608,6 +4689,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod version:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Auto"
@@ -4763,6 +4847,7 @@ msgstr "Mens dine celler deler stoffer mellem sig, så skal hver celle producere
 msgid "MULTICELLULAR_LOADING_TIP_7"
 msgstr "Mens dine celler deler stoffer mellem sig, så skal hver celle producere sin egen [thrive:compound type=\"atp\"][/thrive:compound]. En celle der løber tør for det vil dø."
 
+#, fuzzy
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
 msgstr "Dette panel viser din kolonis samlede processer på tværs af alle celler. Bemærk at ulig andre stoffer, så deles ATP ikke mellem celler."
 
@@ -4995,6 +5080,9 @@ msgstr "November"
 
 msgid "NO_AI"
 msgstr "Ingen AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Ingen data vises"
@@ -5250,6 +5338,10 @@ msgstr "Organel oplåsning aktiveret"
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(nogle organeller har oplåsnings krav som skal mødes før de kan placeres)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Værdien brugt til at generere verdenen, som skal være et positivt heltal"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organismestatistik"
@@ -5676,6 +5768,10 @@ msgstr "@"
 msgid "PROCESS_INACTIVE"
 msgstr "Organismeprocesser"
 
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Organisme processpanel forklaring"
+
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Organisme processpanel forklaring"
 
@@ -5858,10 +5954,6 @@ msgstr "Aseksuel"
 
 #, fuzzy
 msgid "REPRODUCTION_SPORE"
-msgstr "Reproduktion"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "Reproduktion"
 
 msgid "REQUIRES_NUCLEUS"
@@ -6155,6 +6247,14 @@ msgstr "Skaleret"
 msgid "SCALING_ON_INVERSE"
 msgstr "Inverst skaleret"
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Tag et skærmbillede"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Lagring fejlede"
+
 msgid "SCREEN_EFFECT"
 msgstr "Skærmeffekt"
 
@@ -6439,6 +6539,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Størrelse:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Størrelse:"
 
 msgid "SLIDESHOW"
@@ -7568,6 +7672,15 @@ msgstr ""
 "Din celle har en begrænset kapacitet for hvor mange objekter der kan opsluges på en gang, Denne grænse er baseret på størrelse; mindre celler har en lavere kapacitet. \n"
 "\n"
 "Når den er fuld kan en celle ikke opsluge flere ting. For at fortsætte med at opsluge må du vente til en eller flere indtagede objekter er fuldt fordøjet."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Opslug genstande ved at bevæge dig over dem mens opslugtilstand er aktiveret. Slå opslugtilstand til/fra ved at trykke på [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Stop med at opsluge når genstanden bliver hevet ind.\n"
+"\n"
+"Linjen peger på noget du er [i]stor nok[/i] til at opsluge, men du er muligvis ikke i stand til rent faktisk at [i]fange[/i] den."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
 "PO-Revision-Date: 2026-09-01 14:53+0000\n"
 "Last-Translator: Kelvin2500 <georgkostov6@gmail.com>\n"
 "Language-Team: Bulgarian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/bg/>\n"
@@ -734,6 +734,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Записът не може да бъде създаден"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Информацията за „{0}“ не може да бъде заредена"
 
@@ -1260,6 +1263,22 @@ msgstr "Баланс на химичните съединения"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Облаци"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Облаци"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -4596,6 +4615,15 @@ msgstr ""
 "Следвайте напътствията за да намерите глюкозата."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Събирайте [thrive:compound type=\"глюкоза\"][/thrive:compound] (белите облаци), като се движите през нея.\n"
+"\n"
+"Вашата клетка се нуждае от [thrive:compound type=\"глюкоза\"][/thrive:compound], за да произвежда [thrive:compound type=\"АТФ\"][/thrive:compound] (енергия), която е необходима за нейното оцеляване.\n"
+"\n"
+"Следвайте напътствията за да намерите [thrive:compound type=\"глюкозата\"][/thrive:compound]."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Събирайте [thrive:compound type=\"глюкоза\"][/thrive:compound] (белите облаци), като се движите през нея.\n"
@@ -4816,6 +4844,9 @@ msgstr "„{0}“: изключването на „Assembly“ е неуспе�
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "„{0}“: „{1}“ не съществува в „Assembly“"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "„{0}“: стартирането на „Assembly“ е неуспешно"
 
@@ -4824,6 +4855,9 @@ msgstr "„{0}“: стартирането на„Assembly“ е неуспеш
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "„{0}“: зареждането на „Assembly“ е неуспешно поради следната грешка: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "„{0}“: изключването на „Assembly“ е неуспешно"
@@ -4834,14 +4868,32 @@ msgstr "„{0}“: изключването на „Assembly“ е неуспе�
 msgid "MOD_AUTHOR"
 msgstr "Автор:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Създаването на модификацията е неуспешно"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Описание:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Подробно описание:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "„{0}“: зареждането на „Harmony“ е неуспешно поради следната грешка: {1}"
@@ -4855,14 +4907,29 @@ msgstr "„{0}“: няма ресурси за зареждане"
 msgid "MOD_ICON_FILE"
 msgstr "Икона:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Връзка:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Наименование на папката:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Лиценз:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Грешка по време на зареждането на модификацията"
@@ -4882,17 +4949,32 @@ msgstr "Една или повече модификации изискват р�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Максимална версия на „Thrive“:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Минимална версия на „Thrive“:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Наименование:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Основен файл:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Препоръчителна версия на „Thrive“:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "За качване:"
@@ -4902,6 +4984,9 @@ msgstr "Инструмент за качване на модификации"
 
 msgid "MOD_VERSION"
 msgstr "Версия:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5303,6 +5388,9 @@ msgstr "Ноември"
 msgid "NO_AI"
 msgstr "Самота"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Няма данни"
 
@@ -5575,6 +5663,10 @@ msgstr ""
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(ВНИМАНИЕ: понижава ефективността на фотосинтезата)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Идентификаторът трябва да е положително цяло число"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Характеристика"
@@ -6030,6 +6122,10 @@ msgid "PROCESS_INACTIVE"
 msgstr "Клетъчни процеси"
 
 #, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Клетъчни процеси"
+
+#, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Клетъчни процеси"
 
@@ -6216,10 +6312,6 @@ msgstr "Асексуално"
 
 #, fuzzy
 msgid "REPRODUCTION_SPORE"
-msgstr "Възпроизвеждане"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "Възпроизвеждане"
 
 msgid "REQUIRES_NUCLEUS"
@@ -6523,6 +6615,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr "Обратно"
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Снимка на екрана"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Запазването е неуспешно"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Странични ефекти:"
 
@@ -6816,6 +6916,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16 пъти"
 
 msgid "SIZE_COLON"
+msgstr "Размер:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Размер:"
 
 msgid "SLIDESHOW"
@@ -8014,6 +8118,15 @@ msgstr ""
 "Вашата клетка може да погълне определено количество обекти наведнъж, което зависи от нейния размер.\n"
 "\n"
 "Поглъщането не е възможно, ако мястото за съхранение е пълно. За да продължите, изчакайте, докато погълнатите обекти бъдат усвоени."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Поглъщайте обектите, като се придвижвате към тях в режим на поглъщане, с натискане на [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"След като поглъщането приключи, спрете режима на поглъщане.\n"
+"\n"
+"Следвайте линията от Вашата клетка до най-близкия обект, който може да погълнете."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"

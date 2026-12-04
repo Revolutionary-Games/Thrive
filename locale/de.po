@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
-"PO-Revision-Date: 2026-11-20 13:38+0000\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: KaeTuuN <KaeTuuN@mailbox.org>\n"
 "Language-Team: German <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/de/>\n"
 "Language: de\n"
@@ -710,6 +710,9 @@ msgstr "Die Gehirnleistung kann nicht reduziert werden um Stufen zurückzugehen"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kann nicht speichern"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Informationen zum Mod {0} konnten nicht geladen werden"
 
@@ -806,6 +809,7 @@ msgstr ""
 "Allerdings benötigt eine Hohlraumzelle an den meisten Seiten ausreichend Stützen, um richtig befestigt zu sein.\n"
 "Die erste Zelle darf zudem kein Hohlraum sein."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Im Mehrzellenmodus wird hier der durchschnittliche Spezialisierungsbonus aller Zellen angezeigt, einschließlich der Nachbarschaftsboni.\n"
@@ -1220,6 +1224,22 @@ msgstr "häufig"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "selten"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "selten"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "reichlich"
@@ -4294,6 +4314,13 @@ msgstr ""
 "\n"
 "Um fortzufahren, drücke die [b]\"Multizellulär werden\"[/b] Schaltfläche."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Eine Mikrobe braucht Energie ([thrive:compound type=\"atp\"][/thrive:compound]) zum Überleben. Für deine Spezies bedeutet das, Zucker ([thrive:compound type=\"glucose\"][/thrive:compound]) zu finden.\n"
+"\n"
+"Folge der Line von deiner Zelle zu einer nahegelegenen weißen Wolke aus [thrive:compound type=\"glucose\"][/thrive:compound] und bewege dich darüber um sie zu absorbieren."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Eine Mikrobe braucht Energie ([thrive:compound type=\"atp\"][/thrive:compound]) zum Überleben. Für deine Spezies bedeutet das, Zucker ([thrive:compound type=\"glucose\"][/thrive:compound]) zu finden.\n"
@@ -4488,6 +4515,9 @@ msgstr "{0}: Die Instanziierung der Assembly-Klasse von „mod“ ist fehlgeschl
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Die angegebene Klasse \"{1}\" wurde nicht im Mod gefunden"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Aufrufen der Initialisierungsmethode des Mods schlug fehl"
 
@@ -4496,6 +4526,9 @@ msgstr "{0}: Aufrufen der Initialisierungsmethode des Mods schlug mit folgenden 
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Laden der Assembly schlug mit folgenden Fehler fehl: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: Fehler beim Aufrufen der \"unload\"-Methode des Mods"
@@ -4506,14 +4539,32 @@ msgstr "{0}: Aufruf der \"unload\"-Methode schlug mit folgendem Fehler fehl: {1}
 msgid "MOD_AUTHOR"
 msgstr "Modauthor:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Moderstellung fehlgeschlagen"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Modbeschreibung:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Modbeschreibung:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: Aufrufen der Initialisierungsmethode des Mods schlug mit folgenden Fehler fehl: {1}"
@@ -4527,14 +4578,29 @@ msgstr "{0}: besitzt keinerlei Resourcen, die geladen werden können"
 msgid "MOD_ICON_FILE"
 msgstr "Icon-Datei:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod-Info-URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interner (Ordner-)Name:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod-Lizenz:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Fehler beim Laden der Mods"
@@ -4554,17 +4620,32 @@ msgstr "Einer oder mehrere Mods benötigen einen Programmneustart um korrekt gel
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximal unterstütze Thrive Version:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Mindestens erforderliche Thrive Version:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Modname:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Datei:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Empfohlene Thrive-Version:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod zum Hochladen:"
@@ -4574,6 +4655,9 @@ msgstr "Mod-Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Modversion:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -4967,6 +5051,9 @@ msgstr "November"
 msgid "NO_AI"
 msgstr "Keine KI"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Keine Daten zu zeigen"
 
@@ -5230,6 +5317,10 @@ msgstr ""
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(WARNUNG: Photosynthese wird wesentlich weniger effizient)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Der Zahlenwert zum Generieren der Zufallswelt. (Muss eine positive ganze Zahl sein.)"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organismus-Statistik"
@@ -5677,6 +5768,10 @@ msgid "PROCESS_INACTIVE"
 msgstr "Zellprozesse"
 
 #, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Zellprozesse"
+
+#, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Zellprozesse"
 
@@ -5861,10 +5956,6 @@ msgstr "Asexuell"
 
 #, fuzzy
 msgid "REPRODUCTION_SPORE"
-msgstr "Reproduktion"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "Reproduktion"
 
 msgid "REQUIRES_NUCLEUS"
@@ -6177,6 +6268,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr "invers skaliert"
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Screenshot aufnehmen"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Externe Effekte:"
 
@@ -6465,6 +6564,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Größe:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Größe:"
 
 msgid "SLIDESHOW"
@@ -7641,6 +7744,15 @@ msgstr ""
 "Deine Zelle kann nur eine begrenzte Menge an Objekten auf einmal verschlingen. Die Grenze hängt von der Größe der Zelle ab, kleinere Zellen haben weniger Kapazität. \n"
 "\n"
 "Eine volle Zelle kann nichts mehr verschlingen. Warte bis einige verschlungene Objekte verdaut sind."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Verschlinge Objekte indem du dich im Verschling-Modus über sie bewegst. Schalte Verschlingen an oder aus indem du [thrive:input]g_toggle_engulf[/thrive:input] drückst. \n"
+"\n"
+"Verlasse den Modus, sobald das Objekt von dir eingesogen wird. \n"
+"\n"
+"Folge der Linie zum nächsten verschlingbaren Objekt."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"

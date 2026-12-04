@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:05+0100\n"
-"PO-Revision-Date: 2026-11-16 15:35+0000\n"
+"POT-Creation-Date: 2026-12-03 13:22+0200\n"
+"PO-Revision-Date: 2026-11-20 14:14+0000\n"
 "Last-Translator: Henri Hyyryläinen <henri.hyyrylainen@gmail.com>\n"
 "Language-Team: Finnish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/fi/>\n"
 "Language: fi\n"
@@ -733,6 +733,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Ei voi niellä"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Tietoja ei voida ladata modista {0}"
 
@@ -1269,6 +1272,22 @@ msgstr "Yhdisteiden tasapainopisteet"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Yhdistepilvet"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Yhdistepilvet"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -4702,6 +4721,15 @@ msgstr ""
 "Seuraa viivaa, joka kulkee solustasi lähimpään glukoosipilveen."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Kerää glukooria (valkeat yhdistepilvet) liikkumalla niihin.\n"
+"\n"
+"Solusi tarvitsee glukoosia tuottaakseen energiaa pysyäkseen hengissä.\n"
+"\n"
+"Seuraa viivaa, joka kulkee solustasi lähimpään glukoosipilveen."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Kerää glukooria (valkeat yhdistepilvet) liikkumalla niihin.\n"
@@ -4949,6 +4977,9 @@ msgstr "Auto-evon suorittaminen epäonnistui"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4956,6 +4987,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4967,6 +5001,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr "Modin Tekijä:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "Auto-evon suorittaminen epäonnistui"
@@ -4975,9 +5018,18 @@ msgstr "Auto-evon suorittaminen epäonnistui"
 msgid "MOD_DESCRIPTION"
 msgstr "Kuvaus:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Jäykempi solukalvo kestää enemmän vahinkoa, mutta vaikeuttaa solun liikkumista."
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4993,15 +5045,30 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr "Kuvakkeen Tiedosto:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Modin Tietojen URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Sisäinen nimi (Kansio):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_LICENSE"
 msgstr "Lisenssit"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Modien latausvirheet"
@@ -5024,19 +5091,34 @@ msgstr "Lataa rikkinäinen tallennus?"
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Suurin Tuettu Thrive Versio:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Pienin Vaadittu Thrive-versio:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_NAME"
 msgstr "Nimi:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_PCK_NAME"
 msgstr "Alueen nimi"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Suositeltu Thriven Versio:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Lähetettävä Modi:"
@@ -5047,6 +5129,9 @@ msgstr "Modin Lähettäjä"
 #, fuzzy
 msgid "MOD_VERSION"
 msgstr "Versio:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5441,6 +5526,9 @@ msgstr "marraskuu"
 msgid "NO_AI"
 msgstr "Ei tekoälyä"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Ei dataa näytettäväksi"
 
@@ -5728,6 +5816,10 @@ msgstr ""
 "Keskittyneet mikrobit etsivät yhdisteitä, kappaleita ja saaliita pidemmän matkan päästä\n"
 "ja voivat olla kunnianhimoisempia löytyvien palasten keruussa.\n"
 "Responssiiviset mikrobit vaihtavat kohdetta nopeammin, jos ei niitä heti saa kiinni."
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Laita peli tauolle"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Statistiikkaa organismista"
@@ -6196,6 +6288,10 @@ msgid "PROCESS_INACTIVE"
 msgstr "Solun prosessit"
 
 #, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Solun prosessit"
+
+#, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Solun prosessit"
 
@@ -6399,10 +6495,6 @@ msgstr "Lisääntyminen"
 
 #, fuzzy
 msgid "REPRODUCTION_SPORE"
-msgstr "Lisääntyminen"
-
-#, fuzzy
-msgid "REPRODUCTION_SUCCESS_PRESSURE"
 msgstr "Lisääntyminen"
 
 #, fuzzy
@@ -6720,6 +6812,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr "Käänteisesti skaalattu"
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Ota ruudunkaappaus"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Tallennus epäonnistui"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Ulkoiset vaikutukset:"
 
@@ -7032,6 +7132,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Koko:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Koko:"
 
 msgid "SLIDESHOW"
@@ -8102,16 +8206,15 @@ msgstr ""
 "\n"
 "Valitse soluelinosa vasemmasta paneelista jatkaaksesi. Sitten klikkaa vasemmalla hiiren painikkeella hexaa, johon haluat osan sijoittaa. Voit kiertää osia painamalla A tai D."
 
-#, fuzzy
 msgid "TUTORIAL_MICROBE_EDITOR_ENDING_TEXT"
 msgstr ""
-"Olet nyt käynyt solun rakentamisen perusteet. Viimeistelläksesi voit vielä nimetä lajisi klikkaamalla lajin nimeä alhaalla vasemmalla, ja muokkaamalla nimeä.\n"
+"Sopeutuminen on hankalaa. Monia [thrive:compound type=\"atp\"]ATP:n[/thrive:compound] lähteitä on olemassa, mutta ne eivät ole kaikki käytettävissä joka paikassa. Voit käyttää välilehtiä ja paneeleja täällä tehdäksesi mahdollisimman informoituja päätöksiä, tai voit kokeilla jotain ja nähdä miten se toimii!\n"
 "\n"
-"Tutki vapaasti muita sivuja MP-palkin alla nähdäksesi miten muuten voit vielä muovata lajisi mutaatiota.\n"
+"Muista: [u]jos et tuota tarpeeksi [thrive:compound type=\"atp\"]ATP:tä[/thrive:compound], et selviä[/u].\n"
 "\n"
-"Selvitäksesi tässä raa'assa maailmassa, on sinun löydettävä varma energian lähde, sillä luonnossa esiintyvä glukoosi vähentyy nopeasti.\n"
+"Elämäntyyli, joka pohjautuu [thrive:compound type=\"glucose\"]glukoosiin[/thrive:compound] ja sen muuntamiseen [thrive:compound type=\"atp\"]ATP:ksi[/thrive:compound], toimii toistaiseksi, mutta luonnollisesti esiintyvä glukoosi vähenee joka sukupolvi.\n"
 "\n"
-"Lykkyä tykö!"
+"Viimesilauksena, voit nimetä lajisi uudelleen painamalla nimeä vasemmassa alareunassa ja muokkaamalla sitä tekstiä."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_EDITOR_FLAGELLUM"
@@ -8254,6 +8357,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"Valitsit erkaantumismoodin. Tässä moodissa voit klikata solukkosi jäseniä erottautuaksesi niistä.\n"
+"\n"
+"Jättääksesi solukon kokonaan, klikkaa omaa soluasi ja klikkaa erota-kaikki (unbind all) painiketta."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "Valitsit erkaantumismoodin. Tässä moodissa voit klikata solukkosi jäseniä erottautuaksesi niistä.\n"
 "\n"
