@@ -800,7 +800,7 @@ public class SimulationCache
     public float GetEnzymesScore(MulticellularSpecies multicellularSpecies, string dissolverEnzyme, float preyHexSize,
         float enzymesScore)
     {
-        var cellTypes = multicellularSpecies.CellTypes;
+        var cellTypes = multicellularSpecies.ModifiableCellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
             var cellType = cellTypes[i];
@@ -998,27 +998,27 @@ public class SimulationCache
         return 0.0f;
     }
 
-    private static float GetEnzymesScore(MicrobeSpecies predator, string dissolverEnzyme, float specializationBonus)
+    private static float GetEnzymesScore(MicrobeSpecies species, string dissolverEnzyme, float specializationBonus)
     {
-        // This is not cached as it is not useful at the present time (as this is only called from places that cache
-        // stuff)
-        var organelles = predator.Organelles.Organelles;
-        var score = new EnzymeScoreAccumulator(dissolverEnzyme);
-        var count = organelles.Count;
-        for (var i = 0; i < count; ++i)
-            score.Add(organelles[i].GetActiveTargetEnzyme(dissolverEnzyme));
-
-        return score.GetScore(specializationBonus);
+        var organelles = species.Organelles.Organelles;
+        return GetEnzymesScore(organelles, dissolverEnzyme, specializationBonus);
     }
 
-    private static float GetEnzymesScore(IReadOnlyCellTypeDefinition cellType, string dissolverEnzyme,
+    private static float GetEnzymesScore(CellType cellType, string dissolverEnzyme, float specializationBonus)
+    {
+        var organelles = cellType.ModifiableOrganelles.Organelles;
+        return GetEnzymesScore(organelles, dissolverEnzyme, specializationBonus);
+    }
+
+    private static float GetEnzymesScore(IReadOnlyList<OrganelleTemplate> organelles, string dissolverEnzyme,
         float specializationBonus)
     {
         // This is not cached as it is not useful at the present time (as this is only called from places that cache
         // stuff)
         var score = new EnzymeScoreAccumulator(dissolverEnzyme);
-        foreach (var organelle in cellType.Organelles)
-            score.Add(organelle.GetActiveTargetEnzyme(dissolverEnzyme));
+        var count = organelles.Count;
+        for (var i = 0; i < count; ++i)
+            score.Add(organelles[i].GetActiveTargetEnzyme(dissolverEnzyme));
 
         return score.GetScore(specializationBonus);
     }
@@ -2250,7 +2250,7 @@ public class SimulationCache
             var cells = multicellularPredator.EditorCells;
             var totalCellCount = cells.Count;
 
-            var cellTypes = multicellularPredator.CellTypes;
+            var cellTypes = multicellularPredator.ModifiableCellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
                 var cellType = cellTypes[i];
