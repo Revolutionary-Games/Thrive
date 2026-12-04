@@ -63,7 +63,8 @@ public class ReproductionSuccessPressure : SelectionPressure
         {
             return 1.0f;
         }
-        else if (reproductionMethod == MulticellularReproductionMethod.MassBudding)
+
+        if (reproductionMethod == MulticellularReproductionMethod.MassBudding)
         {
             // Simply provide score based on how large the bud is.
             score += 0.3f * ((float)multicellularSpecies.MassBuddingCellCount /
