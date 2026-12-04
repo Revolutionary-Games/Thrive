@@ -24,7 +24,7 @@ public class ReproductionSuccessPressure : SelectionPressure
     public override ushort CurrentArchiveVersion => SERIALIZATION_VERSION;
 
     public override ArchiveObjectType ArchiveObjectType =>
-        (ArchiveObjectType)ThriveArchiveObjectType.EnergyConsumptionPressure;
+        (ArchiveObjectType)ThriveArchiveObjectType.ReproductionSuccessPressure;
 
     public static ReproductionSuccessPressure ReadFromArchive(ISArchiveReader reader, ushort version,
         int referenceId)
