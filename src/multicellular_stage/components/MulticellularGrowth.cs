@@ -295,7 +295,17 @@ public static class MulticellularGrowthHelpers
 
         multicellularGrowth.LostPartsOfBodyPlan.Add(lostPartIndex);
         multicellularGrowth.GrownCellsData = null;
+
+        bool wasReadyToReproduce = organelleContainer.AllOrganellesDivided;
         organelleContainer.AllOrganellesDivided = false;
+
+        // Report that this is no longer ready to reproduce (for example, the player's editor button needs to go back
+        // to the not-ready state)
+        if (wasReadyToReproduce && colonyEntity.Has<MicrobeEventCallbacks>())
+        {
+            ref var callbacks = ref colonyEntity.Get<MicrobeEventCallbacks>();
+            callbacks.OnReproductionStatus?.Invoke(colonyEntity, false);
+        }
 
         if (multicellularGrowth.ResumeBodyPlanAfterReplacingLost != null)
         {
