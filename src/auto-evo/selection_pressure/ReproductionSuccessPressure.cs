@@ -153,7 +153,7 @@ public class ReproductionSuccessPressure : SelectionPressure
             score += Math.Min(nominalStorageCapacity, maxStorage) * 0.1f;
         }
 
-        return 1.0f + score;
+        return score;
     }
 
     public override float GetEnergy(Patch patch)
