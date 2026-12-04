@@ -53,6 +53,9 @@ public class ReproductionSuccessPressure : SelectionPressure
             throw new ArgumentException("Wrong type of Species passed to Microbe/Multicellular Species miche tree");
         }
 
+        // For now, we just give each non-default reproduction type a bonus to score. In the longer term, we want to
+        // replace this with more interesting scoring relevant to gameplay situations, but these should at least
+        // encourage the player and auto-evo to use and upgrade one of the non-default systems.
         var score = 1.0f;
 
         var reproductionMethod = multicellularSpecies.ReproductionMethod;
@@ -62,6 +65,7 @@ public class ReproductionSuccessPressure : SelectionPressure
         }
         else if (reproductionMethod == MulticellularReproductionMethod.MassBudding)
         {
+            // Simply provide score based on how large the bud is.
             score += 0.3f * ((float)multicellularSpecies.MassBuddingCellCount /
                 multicellularSpecies.ModifiableEditorCells.Count);
         }
@@ -74,9 +78,13 @@ public class ReproductionSuccessPressure : SelectionPressure
             if (modifiableSporeCellType == null)
                 return 0.0f;
 
+            // Speed helps the spore get to places that the non-spore might not be able to.
             var speed = MicrobeInternalCalculations.CalculateSpeed(modifiableSporeCellType.ModifiableOrganelles,
                 modifiableSporeCellType.MembraneType, modifiableSporeCellType.MembraneRigidity,
                 modifiableSporeCellType.IsBacteria, modifiableSporeCellType.CellTypeSpecializationBonus, true);
+
+            // Storage capacity helps it survive longer in adverse circumstance and carry over more resources from the
+            // parent.
             var nominalStorageCapacity = MicrobeInternalCalculations.GetTotalNominalCapacity(
                 modifiableSporeCellType.ModifiableOrganelles, modifiableSporeCellType.CellTypeSpecializationBonus);
 
@@ -98,7 +106,6 @@ public class ReproductionSuccessPressure : SelectionPressure
             var speed = MicrobeInternalCalculations.CalculateSpeed(modifiableGameteCellType.ModifiableOrganelles,
                 modifiableGameteCellType.MembraneType, modifiableGameteCellType.MembraneRigidity,
                 modifiableGameteCellType.IsBacteria, modifiableGameteCellType.CellTypeSpecializationBonus, true);
-
             var nominalStorageCapacity = MicrobeInternalCalculations.GetTotalNominalCapacity(
                 modifiableGameteCellType.ModifiableOrganelles, modifiableGameteCellType.CellTypeSpecializationBonus);
 
@@ -126,12 +133,19 @@ public class ReproductionSuccessPressure : SelectionPressure
             var speedB = MicrobeInternalCalculations.CalculateSpeed(modifiableGameteCellTypeB.ModifiableOrganelles,
                 modifiableGameteCellTypeB.MembraneType, modifiableGameteCellTypeB.MembraneRigidity,
                 modifiableGameteCellTypeB.IsBacteria, modifiableGameteCellTypeB.CellTypeSpecializationBonus, true);
+
+            // We only measure the fastest speed, to allow for one fast and one slow gamete.
+            // This is also an exaggeration of the real fact that the meeting chance of two particles is not efficiently
+            // improved by having both move faster.
             var speed = Math.Max(speedA, speedB);
 
             var nominalStorageCapacityA = MicrobeInternalCalculations.GetTotalNominalCapacity(
                 modifiableGameteCellTypeA.ModifiableOrganelles, modifiableGameteCellTypeA.CellTypeSpecializationBonus);
             var nominalStorageCapacityB = MicrobeInternalCalculations.GetTotalNominalCapacity(
                 modifiableGameteCellTypeB.ModifiableOrganelles, modifiableGameteCellTypeB.CellTypeSpecializationBonus);
+
+            // We assume a bit that resources from both gametes carry over, and are relevant for surviving longer.
+            // It may take some time for gameplay to catch up to this.
             var nominalStorageCapacity = 0.5f * (nominalStorageCapacityA + nominalStorageCapacityB);
 
             score += Math.Min(speed, 1) * 0.1f;
