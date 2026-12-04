@@ -9,7 +9,7 @@ Online
 ------
 
 There is an online translation site for Thrive available 
-[here](https://translate.revolutionarygamesstudio.com). You can use that site
+[here](https://dev.revolutionarygamesstudio.com/translations/engage/thrive). You can use that site
 with just a web browser (after registering) in order to provide translations
 to the game.
 
