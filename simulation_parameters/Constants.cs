@@ -1360,9 +1360,24 @@ public static class Constants
     public const float SIGNAL_GAMETE_TURN_OFF_AFTER = 20;
 
     public const float GAMETE_FORCE_SHOOT_INTERVAL = 10;
-    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 100 * 100;
+
+    /// <summary>
+    ///   Max distance between the closest cells of an AI colony and the colony that signals it to shoot a gamete for
+    ///   the AI to react
+    /// </summary>
+    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 90 * 90;
+
     public const float GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED = 550 * 550;
-    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 50 * 50;
+
+    /// <summary>
+    ///   How close (between the closest cells of the colonies) an AI responding to a mate call tries to get
+    /// </summary>
+    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 40 * 40;
+
+    /// <summary>
+    ///   How often an AI re-evaluates whether it should respond to a mate call (in seconds)
+    /// </summary>
+    public const float GAMETE_MATE_CALL_RECHECK_INTERVAL = 10;
 
     /// <summary>
     ///   This timer makes a colony fire a gamete even if it cannot turn to face the player within this many seconds

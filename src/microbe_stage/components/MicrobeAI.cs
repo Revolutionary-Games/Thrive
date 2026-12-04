@@ -14,7 +14,7 @@ using Systems;
 /// </summary>
 public struct MicrobeAI : IArchivableComponent
 {
-    public const ushort SERIALIZATION_VERSION = 3;
+    public const ushort SERIALIZATION_VERSION = 4;
 
     public float TimeUntilNextThink;
 
@@ -25,6 +25,12 @@ public struct MicrobeAI : IArchivableComponent
     public Entity FocusedPrey;
 
     public Vector3? LastSmelledCompoundPosition;
+
+    /// <summary>
+    ///   The entity whose mate call this AI has decided to respond to (by moving close to it). Re-evaluated each time
+    ///   <see cref="TimeUntilMateCallCheck"/> elapses. <see cref="Entity.Null"/> when not responding to a mate call.
+    /// </summary>
+    public Entity RespondingToMateCallFrom;
 
     public float PursuitThreshold;
 
@@ -55,6 +61,7 @@ public struct MicrobeAI : IArchivableComponent
     public bool HasBeenNearPlayer;
 
     public ushort CurrentArchiveVersion => SERIALIZATION_VERSION;
+
     public ThriveArchiveObjectType ArchiveObjectType => ThriveArchiveObjectType.ComponentMicrobeAI;
 
     public void WriteToArchive(ISArchiveWriter writer)
@@ -84,6 +91,7 @@ public struct MicrobeAI : IArchivableComponent
         writer.Write(TimeSinceGameteShoot);
         writer.Write(TimeUntilMateCallCheck);
         writer.Write(GameteShootAttemptTimer);
+        writer.WriteAnyRegisteredValueAsObject(RespondingToMateCallFrom);
     }
 }
 
@@ -103,6 +111,7 @@ public static class MicrobeAIHelpers
             PursuitThreshold = reader.ReadFloat(),
             ATPThreshold = reader.ReadFloat(),
             HasBeenNearPlayer = reader.ReadBool(),
+            RespondingToMateCallFrom = Entity.Null,
         };
 
         if (reader.ReadBool())
@@ -127,6 +136,11 @@ public static class MicrobeAIHelpers
             instance.GameteShootAttemptTimer = reader.ReadFloat();
         }
 
+        if (version > 3)
+        {
+            instance.RespondingToMateCallFrom = reader.ReadObject<Entity>();
+        }
+
         return instance;
     }
 
@@ -139,6 +153,7 @@ public static class MicrobeAIHelpers
         ai.TargetPosition = Vector3.Zero;
         ai.FocusedPrey = Entity.Null;
         ai.PursuitThreshold = 0;
+        ai.RespondingToMateCallFrom = Entity.Null;
 
         ref var absorber = ref entity.Get<CompoundAbsorber>();
         absorber.TotalAbsorbedCompounds?.Clear();
