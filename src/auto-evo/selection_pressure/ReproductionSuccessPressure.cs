@@ -15,9 +15,6 @@ public class ReproductionSuccessPressure : SelectionPressure
 
     public ReproductionSuccessPressure(float weight) :
         base(weight, [
-            new AddOrganelleAnywhere(organelle => organelle.HasBindingFeature),
-            new AddOrganelleAnywhere(organelle => organelle.HasSignalingFeature),
-            new ChangeBehaviorScore(ChangeBehaviorScore.BehaviorAttribute.Activity, -100.0f),
         ])
     {
     }
