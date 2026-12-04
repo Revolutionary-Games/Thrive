@@ -906,8 +906,8 @@ public class SimulationCache
         }
     }
 
-    private static ToxinToolScores CalculateToxinToolScores(float averageToxicity, float everyToxinScore,
-        in ToxinPresence presence)
+    private static ToxinToolScores CalculateToxinToolScores(float averageToxicity, float scorePerToxinType,
+        in ToxinProcessSamples samples)
     {
         var oxytoxyScore = 0.0f;
         var cytotoxinScore = 0.0f;
@@ -915,25 +915,25 @@ public class SimulationCache
         var channelInhibitorScore = 0.0f;
         var oxygenMetabolismInhibitorScore = 0.0f;
 
-        if (presence.HasOxytoxy)
+        if (samples.HasType(ToxinType.Oxytoxy))
         {
-            oxytoxyScore = everyToxinScore * (Constants.OXYTOXY_DAMAGE / Constants.CYTOTOXIN_DAMAGE) *
+            oxytoxyScore = scorePerToxinType * (Constants.OXYTOXY_DAMAGE / Constants.CYTOTOXIN_DAMAGE) *
                 MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(averageToxicity, ToxinType.Oxytoxy);
         }
 
-        if (presence.HasCytotoxin)
+        if (samples.HasType(ToxinType.Cytotoxin))
         {
-            cytotoxinScore = everyToxinScore *
+            cytotoxinScore = scorePerToxinType *
                 MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(averageToxicity, ToxinType.Cytotoxin);
         }
 
-        if (presence.HasMacrolide)
-            macrolideScore = everyToxinScore;
-        if (presence.HasChannelInhibitor)
-            channelInhibitorScore = everyToxinScore;
-        if (presence.HasOxygenMetabolismInhibitor)
+        if (samples.HasType(ToxinType.Macrolide))
+            macrolideScore = scorePerToxinType;
+        if (samples.HasType(ToxinType.ChannelInhibitor))
+            channelInhibitorScore = scorePerToxinType;
+        if (samples.HasType(ToxinType.OxygenMetabolismInhibitor))
         {
-            oxygenMetabolismInhibitorScore = everyToxinScore *
+            oxygenMetabolismInhibitorScore = scorePerToxinType *
                 (Constants.OXYGEN_INHIBITOR_DAMAGE / Constants.CYTOTOXIN_DAMAGE) *
                 MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(averageToxicity,
                     ToxinType.OxygenMetabolismInhibitor);
@@ -941,6 +941,19 @@ public class SimulationCache
 
         return new ToxinToolScores(oxytoxyScore, cytotoxinScore, macrolideScore, channelInhibitorScore,
             oxygenMetabolismInhibitorScore);
+    }
+
+    private static PredationToolsRawScores CreatePredationToolsRawScores(in PilusToolScores pilusScores,
+        float averageToxicity, in ToxinToolScores toxins, float slimeJetScore, float mucocystsScore,
+        float pullingCiliaModifier)
+    {
+        // Give upgrades a bonus because auto-evo rarely selects them otherwise.
+        var injectisomeScore = pilusScores.Injectisome * Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS_SMALL;
+        var toxinScores = toxins.WithUpgradeBonus();
+        return new PredationToolsRawScores(pilusScores.Pilus, injectisomeScore, pilusScores.DefensivePilus,
+            pilusScores.DefensiveInjectisome, averageToxicity, toxinScores.Oxytoxy, toxinScores.Cytotoxin,
+            toxinScores.Macrolide, toxinScores.ChannelInhibitor, toxinScores.OxygenMetabolismInhibitor,
+            slimeJetScore, mucocystsScore, pullingCiliaModifier);
     }
 
     private static PilusToolScores CalculatePilusToolScores(in PilusToolCounts counts)
@@ -1000,18 +1013,14 @@ public class SimulationCache
 
     private PredationToolsRawScores CalculateMicrobePredationToolsRawScores(MicrobeSpecies species)
     {
-        var averageToxicity = 0.0f;
-        var totalToxicity = 0.0f;
+        ToxinProcessSamples samples = default;
         var totalToxinScore = 0.0f;
-        var everyToxinScore = 0.0f;
         var slimeJetScore = Constants.AUTO_EVO_SLIME_JET_SCORE;
         var mucocystsScore = Constants.AUTO_EVO_MUCOCYST_SCORE;
         var pullingCiliaModifier = 1.0f;
 
         var organelles = species.Organelles.Organelles;
         var organelleCount = organelles.Count;
-        var totalToxinOrganellesCount = 0;
-        var totalToxinTypesCount = 0;
         var pilusCount = 0.0f;
         var injectisomeCount = 0.0f;
         var defensivePilusCount = 0.0f;
@@ -1020,12 +1029,6 @@ public class SimulationCache
         var mucocystsCount = 0;
         var pullingCiliasCount = 0;
         var slimeJetsMultiplier = 1.0f;
-
-        var hasOxytoxy = false;
-        var hasCytotoxin = false;
-        var hasMacrolide = false;
-        var hasChannelInhibitor = false;
-        var hasOxygenMetabolismInhibitor = false;
 
         for (int i = 0; i < organelleCount; ++i)
         {
@@ -1078,69 +1081,19 @@ public class SimulationCache
 
             foreach (var process in organelleDefinition.RunnableProcesses)
             {
-                ref var toxinAmount = ref CollectionsMarshal.GetValueRefOrNullRef(process.Process.Outputs, oxytoxy);
-                if (Unsafe.IsNullRef(ref toxinAmount))
-                    continue;
-
-                // Big branch to calculate scores for each toxin type
-                var activeToxin = organelle.GetActiveToxin();
-                if (activeToxin == ToxinType.Oxytoxy && !hasOxytoxy)
+                if (process.Process.Outputs.TryGetValue(oxytoxy, out var toxinAmount))
                 {
-                    totalToxinTypesCount += 1;
-                    hasOxytoxy = true;
+                    samples.Record(organelle);
+                    totalToxinScore += toxinAmount * Constants.AUTO_EVO_TOXIN_PREDATION_SCORE;
                 }
-
-                if (activeToxin == ToxinType.Cytotoxin && !hasCytotoxin)
-                {
-                    totalToxinTypesCount += 1;
-                    hasCytotoxin = true;
-                }
-
-                if (activeToxin == ToxinType.Macrolide && !hasMacrolide)
-                {
-                    totalToxinTypesCount += 1;
-                    hasMacrolide = true;
-                }
-
-                if (activeToxin == ToxinType.ChannelInhibitor && !hasChannelInhibitor)
-                {
-                    totalToxinTypesCount += 1;
-                    hasChannelInhibitor = true;
-                }
-
-                if (activeToxin == ToxinType.OxygenMetabolismInhibitor &&
-                    !hasOxygenMetabolismInhibitor)
-                {
-                    totalToxinTypesCount += 1;
-                    hasOxygenMetabolismInhibitor = true;
-                }
-
-                totalToxicity += organelle.GetActiveToxicity();
-                totalToxinOrganellesCount += 1;
-                totalToxinScore += toxinAmount * Constants.AUTO_EVO_TOXIN_PREDATION_SCORE;
             }
         }
 
-        // Matching current gameplay mechanics of the toxin organelles:
-
-        // Averaging out toxicity, as gameplay also does
-        if (totalToxinOrganellesCount != 0)
-            averageToxicity = totalToxicity / totalToxinOrganellesCount;
-
-        // Pooled production of toxin compound, equally distributed among all available toxin types (firing in sequence)
-        if (totalToxinTypesCount != 0)
-        {
-            everyToxinScore = totalToxinScore / totalToxinTypesCount;
-        }
-
-        var toxinPresence = new ToxinPresence(hasOxytoxy, hasCytotoxin, hasMacrolide, hasChannelInhibitor,
-            hasOxygenMetabolismInhibitor);
-        var toxinScores = CalculateToxinToolScores(averageToxicity, everyToxinScore, in toxinPresence);
-        var oxytoxyScore = toxinScores.Oxytoxy;
-        var cytotoxinScore = toxinScores.Cytotoxin;
-        var macrolideScore = toxinScores.Macrolide;
-        var channelInhibitorScore = toxinScores.ChannelInhibitor;
-        var oxygenMetabolismInhibitorScore = toxinScores.OxygenMetabolismInhibitor;
+        // Pooled production is distributed equally among the available toxin types (firing in sequence).
+        var typeCount = samples.TypeCount;
+        var scorePerToxinType = typeCount > 0 ? totalToxinScore / typeCount : 0;
+        var averageToxicity = samples.AverageToxicity;
+        var toxinScores = CalculateToxinToolScores(averageToxicity, scorePerToxinType, in samples);
 
         // Having lots of mucocysts and pulling cilias doesn't really help much
         mucocystsScore *= MathF.Sqrt(mucocystsCount);
@@ -1150,10 +1103,6 @@ public class SimulationCache
         var pilusCounts = new PilusToolCounts(pilusCount, injectisomeCount, defensivePilusCount,
             defensiveInjectisomeCount);
         var pilusScores = CalculatePilusToolScores(in pilusCounts);
-        var pilusScore = pilusScores.Pilus;
-        var injectisomeScore = pilusScores.Injectisome;
-        var defensivePilusScore = pilusScores.DefensivePilus;
-        var defensiveInjectisomeScore = pilusScores.DefensiveInjectisome;
 
         slimeJetScore *= slimeJetsCount;
         slimeJetScore *= slimeJetsMultiplier;
@@ -1161,44 +1110,27 @@ public class SimulationCache
         // application of specializationBonus to appropriate scores (microbe, so only CellTypeSpecializationBonus)
         var specializationBonus = species.CellTypeSpecializationBonus;
 
-        oxytoxyScore *= specializationBonus;
-        cytotoxinScore *= specializationBonus;
-        channelInhibitorScore *= specializationBonus;
-        macrolideScore *= specializationBonus;
-        oxygenMetabolismInhibitorScore *= specializationBonus;
+        toxinScores = toxinScores.WithSpecialization(specializationBonus);
         slimeJetScore *= specializationBonus;
         if (pullingCiliasCount > 0)
         {
             pullingCiliaModifier *= specializationBonus;
         }
 
-        // bonus score for upgrades because auto-evo does not like adding them much
-        injectisomeScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS_SMALL;
-        oxytoxyScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-        macrolideScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-        channelInhibitorScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-        oxygenMetabolismInhibitorScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-
-        var predationToolsRawScores = new PredationToolsRawScores(pilusScore, injectisomeScore, defensivePilusScore,
-            defensiveInjectisomeScore, averageToxicity, oxytoxyScore, cytotoxinScore, macrolideScore,
-            channelInhibitorScore, oxygenMetabolismInhibitorScore, slimeJetScore, mucocystsScore, pullingCiliaModifier);
-        return predationToolsRawScores;
+        return CreatePredationToolsRawScores(in pilusScores, averageToxicity, in toxinScores, slimeJetScore,
+            mucocystsScore, pullingCiliaModifier);
     }
 
     private PredationToolsRawScores CalculateMulticellularPredationToolsRawScores(MulticellularSpecies species)
     {
         var averageToxicity = 0.0f;
         var totalToxicity = 0.0f;
-        var oxytoxyScore = 0.0f;
-        var cytotoxinScore = 0.0f;
-        var macrolideScore = 0.0f;
-        var channelInhibitorScore = 0.0f;
-        var oxygenMetabolismInhibitorScore = 0.0f;
+        ToxinToolScores toxinScores = default;
         var slimeJetScore = Constants.AUTO_EVO_SLIME_JET_SCORE;
         var mucocystsScore = Constants.AUTO_EVO_MUCOCYST_SCORE;
         var pullingCiliaModifier = 1.0f;
 
-        var totalToxinOrganellesCount = 0;
+        var toxinProcessCount = 0;
         var pilusCount = 0.0f;
         var injectisomeCount = 0.0f;
         var defensivePilusCount = 0.0f;
@@ -1228,9 +1160,7 @@ public class SimulationCache
                 continue;
 
             var cellTypeToxinAmount = 0.0f;
-            var cellTypeToxinOrganellesCount = 0;
-            var cellTypeToxinTypesCount = 0;
-            var cellTypeToxicity = 0.0f;
+            ToxinProcessSamples samples = default;
             var cellTypePilusCount = 0.0f;
             var cellTypeInjectisomeCount = 0.0f;
             var cellTypeDefensivePilusCount = 0.0f;
@@ -1239,11 +1169,6 @@ public class SimulationCache
             var cellTypeMucocystsCount = 0;
             var cellTypePullingCiliasCount = 0;
             var cellTypeSlimeJetsMultiplier = 1.0f;
-            var cellTypeHasOxytoxy = false;
-            var cellTypeHasCytotoxin = false;
-            var cellTypeHasMacrolide = false;
-            var cellTypeHasChannelInhibitor = false;
-            var cellTypeHasOxygenMetabolismInhibitor = false;
 
             var organelles = cellType.Organelles;
             foreach (var organelle in organelles)
@@ -1295,62 +1220,24 @@ public class SimulationCache
 
                 foreach (var process in organelleDefinition.RunnableProcesses)
                 {
-                    ref var toxinAmount = ref CollectionsMarshal.GetValueRefOrNullRef(process.Process.Outputs, oxytoxy);
-                    if (Unsafe.IsNullRef(ref toxinAmount))
-                        continue;
-
-                    // Big branch to calculate scores for each toxin type
-                    var activeToxin = organelle.GetActiveToxin();
-                    if (activeToxin == ToxinType.Oxytoxy && !cellTypeHasOxytoxy)
+                    if (process.Process.Outputs.TryGetValue(oxytoxy, out var toxinAmount))
                     {
-                        cellTypeToxinTypesCount += 1;
-                        cellTypeHasOxytoxy = true;
+                        samples.Record(organelle);
+                        cellTypeToxinAmount += toxinAmount;
                     }
-
-                    if (activeToxin == ToxinType.Cytotoxin && !cellTypeHasCytotoxin)
-                    {
-                        cellTypeToxinTypesCount += 1;
-                        cellTypeHasCytotoxin = true;
-                    }
-
-                    if (activeToxin == ToxinType.Macrolide && !cellTypeHasMacrolide)
-                    {
-                        cellTypeToxinTypesCount += 1;
-                        cellTypeHasMacrolide = true;
-                    }
-
-                    if (activeToxin == ToxinType.ChannelInhibitor && !cellTypeHasChannelInhibitor)
-                    {
-                        cellTypeToxinTypesCount += 1;
-                        cellTypeHasChannelInhibitor = true;
-                    }
-
-                    if (activeToxin == ToxinType.OxygenMetabolismInhibitor &&
-                        !cellTypeHasOxygenMetabolismInhibitor)
-                    {
-                        cellTypeToxinTypesCount += 1;
-                        cellTypeHasOxygenMetabolismInhibitor = true;
-                    }
-
-                    cellTypeToxicity += organelle.GetActiveToxicity();
-                    cellTypeToxinOrganellesCount += 1;
-                    cellTypeToxinAmount += toxinAmount;
                 }
             }
 
-            var cellTypeAverageToxicity = cellTypeToxinOrganellesCount > 0 ?
-                cellTypeToxicity / cellTypeToxinOrganellesCount :
-                0.0f;
-            var cellTypeToxinPresence = new ToxinPresence(cellTypeHasOxytoxy, cellTypeHasCytotoxin,
-                cellTypeHasMacrolide, cellTypeHasChannelInhibitor, cellTypeHasOxygenMetabolismInhibitor);
+            var cellTypeAverageToxicity = samples.AverageToxicity;
+            var cellTypeToxinTypesCount = samples.TypeCount;
 
             foreach (var hex in cells)
             {
                 var cell = hex.Data;
                 if (cell != null && ReferenceEquals(cell.CellType, cellType))
                 {
-                    totalToxinOrganellesCount += cellTypeToxinOrganellesCount;
-                    totalToxicity += cellTypeToxicity;
+                    toxinProcessCount += samples.ProcessCount;
+                    totalToxicity += samples.TotalToxicity;
                     pilusCount += cellTypePilusCount;
                     injectisomeCount += cellTypeInjectisomeCount;
                     defensivePilusCount += cellTypeDefensivePilusCount;
@@ -1367,13 +1254,8 @@ public class SimulationCache
                             Constants.AUTO_EVO_TOXIN_PREDATION_SCORE / cellTypeToxinTypesCount;
 
                         // Each cell cycles through its own toxin types using its own average toxicity.
-                        var cellToxinScores = CalculateToxinToolScores(cellTypeAverageToxicity, cellToxinScore,
-                            in cellTypeToxinPresence);
-                        oxytoxyScore += cellToxinScores.Oxytoxy;
-                        cytotoxinScore += cellToxinScores.Cytotoxin;
-                        macrolideScore += cellToxinScores.Macrolide;
-                        channelInhibitorScore += cellToxinScores.ChannelInhibitor;
-                        oxygenMetabolismInhibitorScore += cellToxinScores.OxygenMetabolismInhibitor;
+                        toxinScores = toxinScores.Add(CalculateToxinToolScores(cellTypeAverageToxicity,
+                            cellToxinScore, in samples));
                     }
 
                     slimeJetsCount += cellTypeSlimeJetsCount * specializationBonus * cellTypeSlimeJetsMultiplier;
@@ -1383,8 +1265,8 @@ public class SimulationCache
         }
 
         // Keep the species-wide average for downstream hit-rate and status-effect approximations.
-        if (totalToxinOrganellesCount != 0)
-            averageToxicity = totalToxicity / totalToxinOrganellesCount;
+        if (toxinProcessCount != 0)
+            averageToxicity = totalToxicity / toxinProcessCount;
 
         // Having lots of mucocysts and pulling cilias doesn't really help much
         mucocystsScore *= MathF.Sqrt(mucocystsCount);
@@ -1394,24 +1276,11 @@ public class SimulationCache
         var pilusCounts = new PilusToolCounts(pilusCount, injectisomeCount, defensivePilusCount,
             defensiveInjectisomeCount);
         var pilusScores = CalculatePilusToolScores(in pilusCounts);
-        var pilusScore = pilusScores.Pilus;
-        var injectisomeScore = pilusScores.Injectisome;
-        var defensivePilusScore = pilusScores.DefensivePilus;
-        var defensiveInjectisomeScore = pilusScores.DefensiveInjectisome;
 
         slimeJetScore *= slimeJetsCount;
 
-        // bonus score for upgrades because auto-evo does not like adding them much
-        injectisomeScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS_SMALL;
-        oxytoxyScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-        macrolideScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-        channelInhibitorScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-        oxygenMetabolismInhibitorScore *= Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
-
-        var predationToolsRawScores = new PredationToolsRawScores(pilusScore, injectisomeScore, defensivePilusScore,
-            defensiveInjectisomeScore, averageToxicity, oxytoxyScore, cytotoxinScore, macrolideScore,
-            channelInhibitorScore, oxygenMetabolismInhibitorScore, slimeJetScore, mucocystsScore, pullingCiliaModifier);
-        return predationToolsRawScores;
+        return CreatePredationToolsRawScores(in pilusScores, averageToxicity, in toxinScores, slimeJetScore,
+            mucocystsScore, pullingCiliaModifier);
     }
 
     private float GetEnzymesScore(MicrobeSpecies predator, string dissolverEnzyme, float specializationBonus)
@@ -2511,17 +2380,32 @@ public class SimulationCache
         float MucocystsScore,
         float PullingCiliaModifier);
 
-    private readonly record struct ToxinPresence(bool HasOxytoxy,
-        bool HasCytotoxin,
-        bool HasMacrolide,
-        bool HasChannelInhibitor,
-        bool HasOxygenMetabolismInhibitor);
-
     private readonly record struct ToxinToolScores(float Oxytoxy,
         float Cytotoxin,
         float Macrolide,
         float ChannelInhibitor,
-        float OxygenMetabolismInhibitor);
+        float OxygenMetabolismInhibitor)
+    {
+        public ToxinToolScores Add(in ToxinToolScores other)
+        {
+            return new ToxinToolScores(Oxytoxy + other.Oxytoxy, Cytotoxin + other.Cytotoxin,
+                Macrolide + other.Macrolide, ChannelInhibitor + other.ChannelInhibitor,
+                OxygenMetabolismInhibitor + other.OxygenMetabolismInhibitor);
+        }
+
+        public ToxinToolScores WithSpecialization(float specialization)
+        {
+            return new ToxinToolScores(Oxytoxy * specialization, Cytotoxin * specialization, Macrolide * specialization,
+                ChannelInhibitor * specialization, OxygenMetabolismInhibitor * specialization);
+        }
+
+        public ToxinToolScores WithUpgradeBonus()
+        {
+            const float bonus = Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS;
+            return new ToxinToolScores(Oxytoxy * bonus, Cytotoxin, Macrolide * bonus, ChannelInhibitor * bonus,
+                OxygenMetabolismInhibitor * bonus);
+        }
+    }
 
     private readonly record struct PilusToolCounts(float Pilus,
         float Injectisome,
@@ -2555,4 +2439,34 @@ public class SimulationCache
         bool HasSignallingAgent,
         float OxygenUsingOrganellesCount,
         float EnzymesScore);
+
+    private record struct ToxinProcessSamples
+    {
+        private int typeMask;
+
+        public int ProcessCount { get; private set; }
+        public float TotalToxicity { get; private set; }
+
+        public readonly int TypeCount => int.PopCount(typeMask);
+
+        /// <summary>
+        ///   Auto-Evo averages by toxin-producing process to approximate the toxin vacuole average used when firing.
+        /// </summary>
+        public readonly float AverageToxicity => ProcessCount > 0 ? TotalToxicity / ProcessCount : 0;
+
+        public void Record(IReadOnlyOrganelleTemplate organelle)
+        {
+            var type = organelle.GetActiveToxin();
+            if ((uint)type <= (uint)ToxinType.OxygenMetabolismInhibitor)
+                typeMask |= 1 << (int)type;
+
+            TotalToxicity += organelle.GetActiveToxicity();
+            ++ProcessCount;
+        }
+
+        public readonly bool HasType(ToxinType type)
+        {
+            return (typeMask & (1 << (int)type)) != 0;
+        }
+    }
 }
