@@ -49,7 +49,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         composition.AddRange(originalOrganelles);
         var workMemory = new RepairWorkMemory();
         RepairPlan primary = default;
-        RepairPlan cheapest = default;
+        RepairPlan cheapestImprovement = default;
 
         do
         {
@@ -75,11 +75,8 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
                 if (plan.IsBetterPrimaryThan(primary))
                     primary = plan;
 
-                if (cheapest.Count == 0 || cost < cheapest.Cost ||
-                    (cost == cheapest.Cost && balance > cheapest.Balance))
-                {
-                    cheapest = plan;
-                }
+                if (plan.IsBetterLowCostOptionThan(cheapestImprovement))
+                    cheapestImprovement = plan;
 
                 if (balance >= 0)
                     break;
@@ -93,12 +90,12 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             return null;
 
         var mutants = new List<Mutant>(2);
-        ApplyRepair(primary, parent, mp, parentBalance, moving, movementDirection, biomeToConsider, cache, random,
-            mutants, workMemory);
-        if (cheapest.Cost < primary.Cost)
+        AddMutantIfImproved(primary, parent, mp, parentBalance, moving, movementDirection, biomeToConsider, cache,
+            random, mutants, workMemory);
+        if (cheapestImprovement.Cost < primary.Cost)
         {
-            ApplyRepair(cheapest, parent, mp, parentBalance, moving, movementDirection, biomeToConsider, cache, random,
-                mutants, workMemory);
+            AddMutantIfImproved(cheapestImprovement, parent, mp, parentBalance, moving, movementDirection,
+                biomeToConsider, cache, random, mutants, workMemory);
         }
 
         return mutants.Count == 0 ? null : mutants;
@@ -142,9 +139,9 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         return moving ? energy.FinalBalance : energy.FinalBalanceStationary;
     }
 
-    private static void ApplyRepair(RepairPlan plan, MicrobeSpecies parent, double remainingMp, float parentBalance,
-        bool moving, Vector3 movementDirection, BiomeConditions biome, SimulationCache cache, Random random,
-        List<Mutant> mutants, RepairWorkMemory workMemory)
+    private static void AddMutantIfImproved(RepairPlan plan, MicrobeSpecies parent, double remainingMp,
+        float parentBalance, bool moving, Vector3 movementDirection, BiomeConditions biome, SimulationCache cache,
+        Random random, List<Mutant> mutants, RepairWorkMemory workMemory)
     {
         var candidate = parent.Clone(true);
         bool recalculateDirectionAfterPlacement = moving && plan.Definition.HasMovementComponent;
@@ -173,17 +170,25 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             mutants.Add(new Mutant(candidate, remainingMp));
     }
 
-    private readonly record struct RepairPlan(OrganelleDefinition Definition, int Count, double Cost, float Balance)
+    private readonly record struct RepairPlan(OrganelleDefinition Definition, int Count, double Cost,
+        float EstimatedBalance)
     {
         public bool IsBetterPrimaryThan(RepairPlan other)
         {
             if (other.Count == 0)
                 return true;
 
-            if (Balance >= 0)
-                return other.Balance < 0 || Cost < other.Cost;
+            if (EstimatedBalance >= 0)
+                return other.EstimatedBalance < 0 || Cost < other.Cost;
 
-            return Balance > other.Balance || (Balance == other.Balance && Cost < other.Cost);
+            return EstimatedBalance > other.EstimatedBalance ||
+                (EstimatedBalance == other.EstimatedBalance && Cost < other.Cost);
+        }
+
+        public bool IsBetterLowCostOptionThan(RepairPlan other)
+        {
+            return other.Count == 0 || Cost < other.Cost ||
+                (Cost == other.Cost && EstimatedBalance > other.EstimatedBalance);
         }
     }
 
@@ -193,10 +198,6 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     /// </summary>
     private sealed class RepairWorkMemory
     {
-        private List<Hex>? temporaryHexes;
-        private List<Hex>? temporaryStorage2;
-        private HashSet<Hex>? occupiedHexes;
-
         public Dictionary<OrganelleDefinition, int> SpecializationCounts { get; } = new();
 
         public EnergyBalanceInfoSimple Energy { get; } = new();
@@ -204,16 +205,16 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         /// <summary>
         ///   Rotated hex offsets of one organelle, refilled when the layout examines another organelle.
         /// </summary>
-        public List<Hex> TemporaryHexes => temporaryHexes ??= new List<Hex>();
+        public List<Hex> TemporaryHexes => field ??= new List<Hex>();
 
         /// <summary>
         ///   Second scratch list required by the layout placement API. It must be distinct from the first.
         /// </summary>
-        public List<Hex> TemporaryStorage2 => temporaryStorage2 ??= new List<Hex>();
+        public List<Hex> TemporaryStorage2 => field ??= new List<Hex>();
 
         /// <summary>
         ///   Occupied positions in the current layout, rebuilt for each placement search.
         /// </summary>
-        public HashSet<Hex> OccupiedHexes => occupiedHexes ??= new HashSet<Hex>();
+        public HashSet<Hex> OccupiedHexes => field ??= new HashSet<Hex>();
     }
 }
