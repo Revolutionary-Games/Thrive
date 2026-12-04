@@ -55,6 +55,9 @@ public class ReproductionSuccessPressure : SelectionPressure
         // encourage the player and auto-evo to use and upgrade one of the non-default systems.
         var score = 1.0f;
 
+        var maxSpeed = Constants.AUTO_EVO_REPRODUCTION_MODE_MAX_SPEED;
+        var maxStorage = Constants.AUTO_EVO_REPRODUCTION_MODE_MAX_STORAGE;
+
         var reproductionMethod = multicellularSpecies.ReproductionMethod;
         if (reproductionMethod == MulticellularReproductionMethod.Budding)
         {
@@ -88,8 +91,8 @@ public class ReproductionSuccessPressure : SelectionPressure
             // Diminishing returns on storage
             nominalStorageCapacity = (MathF.Pow(nominalStorageCapacity + 1, 0.8f) - 1) / 16f;
 
-            score += Math.Min(speed, 1) * 0.1f;
-            score += Math.Min(nominalStorageCapacity, 1) * 0.1f;
+            score += Math.Min(speed, maxSpeed) * 0.1f;
+            score += Math.Min(nominalStorageCapacity, maxStorage) * 0.1f;
         }
         else if (reproductionMethod == MulticellularReproductionMethod.SexualIsogamy)
         {
@@ -109,8 +112,8 @@ public class ReproductionSuccessPressure : SelectionPressure
             // Diminishing returns on storage
             nominalStorageCapacity = (MathF.Pow(nominalStorageCapacity + 1, 0.8f) - 1) / 16f;
 
-            score += Math.Min(speed, 1) * 0.1f;
-            score += Math.Min(nominalStorageCapacity, 1) * 0.1f;
+            score += Math.Min(speed, maxSpeed) * 0.1f;
+            score += Math.Min(nominalStorageCapacity, maxStorage) * 0.1f;
         }
         else if (reproductionMethod == MulticellularReproductionMethod.SexualAnisogamy)
         {
@@ -145,8 +148,8 @@ public class ReproductionSuccessPressure : SelectionPressure
             // It may take some time for gameplay to catch up to this.
             var nominalStorageCapacity = 0.5f * (nominalStorageCapacityA + nominalStorageCapacityB);
 
-            score += Math.Min(speed, 1) * 0.1f;
-            score += Math.Min(nominalStorageCapacity, 1) * 0.1f;
+            score += Math.Min(speed, maxSpeed) * 0.1f;
+            score += Math.Min(nominalStorageCapacity, maxStorage) * 0.1f;
         }
 
         return 1.0f + score;
