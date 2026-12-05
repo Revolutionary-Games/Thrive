@@ -673,7 +673,7 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
             }
         }
 
-        bool isSessile = speciesActivity < Constants.MAX_SPECIES_ACTIVITY / 10;
+        bool isSessile = speciesActivity < Constants.SESSILE_ACTIVITY_THRESHOLD;
 
         // If I'm very far from the player, and I have not been near the player yet, get on stage
         if (!ai.HasBeenNearPlayer)
