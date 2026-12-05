@@ -1383,7 +1383,7 @@ Ref<PhysicsBody> PhysicalWorld::OnBodyCreated(Ref<PhysicsBody>&& body, bool addT
         return nullptr;
 
     // Safety check for pointer data alignment
-    if (reinterpret_cast<decltype(STUFFED_POINTER_DATA_MASK)>(body.get()) & STUFFED_POINTER_DATA_MASK) [[unlikely]]
+    if (reinterpret_cast<uint64_t>(body.get()) & STUFFED_POINTER_DATA_MASK) [[unlikely]]
     {
         LOG_ERROR("Allocated PhysicsBody doesn't follow alignment requirements! It uses low bits in the pointer.");
         std::abort();
