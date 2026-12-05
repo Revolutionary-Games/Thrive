@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
@@ -677,6 +677,16 @@ public static class Constants
     ///   many collisions that's going to be bad in terms of memory allocations
     /// </summary>
     public const int MAX_COLLISION_CACHE_BUFFER_RETURN_SIZE = 50;
+
+    /// <summary>
+    ///   Physics layer ground is on (used for finding ground with raycast)
+    /// </summary>
+    public const int GROUND_COLLISION_LAYER = 3;
+
+    /// <summary>
+    ///   Collision mask for only hitting <see cref="GROUND_COLLISION_LAYER"/>
+    /// </summary>
+    public const uint GROUND_COLLISION_MASK = 1u << (GROUND_COLLISION_LAYER - 1);
 
     /// <summary>
     ///   How many buffers of similar length can be in the collision cache. This is quite high to ensure that basically
