@@ -258,20 +258,8 @@ public class SimulationCache
     public EnergyBalanceInfoSimple GetEnergyBalanceForCellType(IReadOnlyCellTypeDefinition celltype,
         MulticellularSpecies species, BiomeConditions biomeConditions)
     {
-        var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(celltype.Organelles);
-
-        // TODO: check if caching instances of these objects would be better than always recreating
-        var cached = new EnergyBalanceInfoSimple();
-
-        var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
-
-        // Auto-evo uses the average values of compound during the course of a simulated day
-        ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
-            GetEnvironmentalTolerances(species, biomeConditions), totalSpecializationBonus, celltype.MembraneType,
-            maximumMovementDirection, true, species.PlayerSpecies, worldSettings, CompoundAmountType.Average, this,
-            cached);
-
-        return cached;
+        return GetEnergyBalanceForCellType(celltype, species, biomeConditions,
+            GetEnvironmentalTolerances(species, biomeConditions));
     }
 
     // TODO: Both of these seem like something that could easily be stored on the species with OnEdited
@@ -893,6 +881,24 @@ public class SimulationCache
 
         cachedPredationToolsRawScores.Add(key, predationToolsRawScores);
         return predationToolsRawScores;
+    }
+
+    internal EnergyBalanceInfoSimple GetEnergyBalanceForCellType(IReadOnlyCellTypeDefinition celltype,
+        MulticellularSpecies species, BiomeConditions biomeConditions, ResolvedMicrobeTolerances tolerances)
+    {
+        var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(celltype.Organelles);
+
+        // TODO: check if caching instances of these objects would be better than always recreating
+        var cached = new EnergyBalanceInfoSimple();
+
+        var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
+
+        // Auto-evo uses the average values of compound during the course of a simulated day
+        ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
+            tolerances, totalSpecializationBonus, celltype.MembraneType, maximumMovementDirection, true,
+            species.PlayerSpecies, worldSettings, CompoundAmountType.Average, this, cached);
+
+        return cached;
     }
 
     /// <summary>

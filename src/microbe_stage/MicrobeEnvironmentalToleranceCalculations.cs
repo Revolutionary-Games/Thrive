@@ -283,7 +283,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
     ///   Calculates effective tolerances given the species tolerances, cells, and environmental conditions.
     /// </summary>
     /// <param name="speciesTolerances">Configured tolerances</param>
-    /// <param name="cells">Organelles that may affect the tolerances</param>
+    /// <param name="cells">Body cells whose organelles may affect the tolerances</param>
     /// <param name="environment">Environment that the tolerances need to match to not get debuffs</param>
     /// <param name="excludePositiveBuffs">
     ///   If true, excludes perfect adaptation bonuses. This is used to show debuffs in a way that no buffs can get
@@ -295,54 +295,13 @@ public static class MicrobeEnvironmentalToleranceCalculations
     public static ToleranceResult CalculateTolerances(IReadOnlyEnvironmentalTolerances speciesTolerances,
         IndividualHexLayout<CellTemplate> cells, IBiomeConditions environment, bool excludePositiveBuffs = false)
     {
-        var resolvedTolerances = new ToleranceValues
-        {
-            PreferredTemperature = speciesTolerances.PreferredTemperature,
-            TemperatureTolerance = speciesTolerances.TemperatureTolerance,
-            PressureMinimum = speciesTolerances.PressureMinimum,
-            PressureTolerance = speciesTolerances.PressureTolerance,
-            OxygenResistance = speciesTolerances.OxygenResistance,
-            UVResistance = speciesTolerances.UVResistance + Constants.TOLERANCE_UV_DEFAULT_VALUE,
-        };
-
-        var noExtraEffects = resolvedTolerances;
-
-        ApplyCellEffectsOnTolerances(cells, ref resolvedTolerances);
-
-        ApplyResultMinimums(ref resolvedTolerances);
-
-        return CalculateTolerancesInternal(resolvedTolerances, noExtraEffects, speciesTolerances, environment,
-            excludePositiveBuffs);
+        return CalculateTolerances(speciesTolerances, cells, environment, excludePositiveBuffs, default);
     }
 
     public static void ApplyCellEffectsOnTolerances(IndividualHexLayout<CellTemplate> cells,
         ref ToleranceValues tolerances)
     {
-        // For averaging we need to divide by the total count, but for float speed we calculate an inverse factor
-        double inverseCellCount = 1.0 / cells.Count;
-
-        // Make a temporary object so that we can scale the effect for multicellular
-        var typeTolerances = ToleranceValues.MakeEmpty();
-
-        // For now in multicellular we just apply each cell's organelles one by one to the tolerance results
-        int cellCount = cells.Count;
-        for (int i = 0; i < cellCount; ++i)
-        {
-            var cellTemplate = cells[i].Data!;
-
-            var type = cellTemplate.CellType;
-
-            var totalSpecializationBonus = type.CellTypeSpecializationBonus *
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cellTemplate, cells);
-
-            ApplyOrganelleEffectsOnTolerances(type.Organelles, totalSpecializationBonus, ref typeTolerances);
-        }
-
-        // We apply the averaging here at the end to preserve more precision
-        typeTolerances.ScaleEffectsBy(inverseCellCount *
-            Constants.TOLERANCE_ORGANELLE_EFFECT_MULTIPLIER_IN_MULTICELLULAR);
-
-        tolerances.AddValuesFrom(typeTolerances);
+        ApplyCellEffectsOnTolerances(cells, ref tolerances, default);
     }
 
     public static float CalculateSliderOsmoregulationModifier(float oxygenResistance, float uvResistance)
@@ -447,6 +406,60 @@ public static class MicrobeEnvironmentalToleranceCalculations
 #endif
 
         return result;
+    }
+
+    internal static ToleranceResult CalculateTolerances(IReadOnlyEnvironmentalTolerances speciesTolerances,
+        IndividualHexLayout<CellTemplate> cells, IBiomeConditions environment, bool excludePositiveBuffs,
+        ReadOnlySpan<float> adjacencyBonuses)
+    {
+        var resolvedTolerances = new ToleranceValues
+        {
+            PreferredTemperature = speciesTolerances.PreferredTemperature,
+            TemperatureTolerance = speciesTolerances.TemperatureTolerance,
+            PressureMinimum = speciesTolerances.PressureMinimum,
+            PressureTolerance = speciesTolerances.PressureTolerance,
+            OxygenResistance = speciesTolerances.OxygenResistance,
+            UVResistance = speciesTolerances.UVResistance + Constants.TOLERANCE_UV_DEFAULT_VALUE,
+        };
+
+        var noExtraEffects = resolvedTolerances;
+
+        ApplyCellEffectsOnTolerances(cells, ref resolvedTolerances, adjacencyBonuses);
+
+        ApplyResultMinimums(ref resolvedTolerances);
+
+        return CalculateTolerancesInternal(resolvedTolerances, noExtraEffects, speciesTolerances, environment,
+            excludePositiveBuffs);
+    }
+
+    private static void ApplyCellEffectsOnTolerances(IndividualHexLayout<CellTemplate> cells,
+        ref ToleranceValues tolerances, ReadOnlySpan<float> adjacencyBonuses)
+    {
+        // For averaging we need to divide by the total count, but for float speed we calculate an inverse factor
+        double inverseCellCount = 1.0 / cells.Count;
+
+        // Make a temporary object so that we can scale the effect for multicellular
+        var typeTolerances = ToleranceValues.MakeEmpty();
+
+        // For now in multicellular we just apply each cell's organelles one by one to the tolerance results
+        int cellCount = cells.Count;
+        for (int i = 0; i < cellCount; ++i)
+        {
+            var cellTemplate = cells[i].Data!;
+
+            var type = cellTemplate.ModifiableCellType;
+            var adjacency = adjacencyBonuses.IsEmpty ?
+                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cellTemplate, cells) :
+                adjacencyBonuses[i];
+            ApplyOrganelleEffectsOnTolerances(type.ModifiableOrganelles, type.CellTypeSpecializationBonus * adjacency,
+                ref typeTolerances);
+        }
+
+        // We apply the averaging here at the end to preserve more precision
+        typeTolerances.ScaleEffectsBy(inverseCellCount *
+            Constants.TOLERANCE_ORGANELLE_EFFECT_MULTIPLIER_IN_MULTICELLULAR);
+
+        tolerances.AddValuesFrom(typeTolerances);
     }
 
     private static void ApplyResultMinimums(ref ToleranceValues resolvedTolerances)
