@@ -6,9 +6,9 @@ jobs:
     image: thrive/godot-ci:v37
     cache:
       loadFrom:
-        - v22-{Branch}-build
-        - v22-master-build
-      writeTo: v22-{Branch}-build
+        - v23-{Branch}-build
+        - v23-master-build
+      writeTo: v23-{Branch}-build
       shared:
         .git/lfs: v10-lfs
         .godot/imported: v21-import
@@ -98,9 +98,9 @@ jobs:
     image: thrive/godot-ci:v37
     cache:
       loadFrom:
-        - v17-{Branch}-format
-        - v17-master-format
-      writeTo: v17-{Branch}-format
+        - v18-{Branch}-format
+        - v18-master-format
+      writeTo: v18-{Branch}-format
       shared:
         .git/lfs: v10-lfs
         .godot/imported: v21-import
