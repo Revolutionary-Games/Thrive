@@ -247,7 +247,14 @@ public sealed class MicrobeEditorTestFixture : IDisposable
 
         protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
         {
-            return targetMethod!.Name switch
+            // These tests use the microbe editor setup, so the multicellular organism size penalty doesn't apply
+            if (targetMethod!.Name == nameof(ICellEditorData.TryCalculateOrganismHexCountWithEditedCell))
+            {
+                args![1] = 0;
+                return false;
+            }
+
+            return targetMethod.Name switch
             {
                 "get_RootOfDynamicallySpawned" => Fixture.visuals,
                 "get_CurrentPatch" => Fixture.patch,

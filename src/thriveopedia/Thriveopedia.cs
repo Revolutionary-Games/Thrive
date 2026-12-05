@@ -327,7 +327,7 @@ public partial class Thriveopedia : ControlWithInput, ISpeciesDataProvider
         Show();
     }
 
-    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY)]
+    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY, RunWhilePaused = true)]
     public bool OnEscapePressed()
     {
         // Only handle keypress when visible

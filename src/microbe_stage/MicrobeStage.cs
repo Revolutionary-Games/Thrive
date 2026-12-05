@@ -712,7 +712,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             "MicrobeStage", biome.ActiveMusicContexts);
     }
 
-    [RunOnKeyDown("g_pause")]
+    [RunOnKeyDown("g_pause", RunWhilePaused = true)]
     public void PauseKeyPressed()
     {
         // Check nothing else has keyboard focus and pause the game
@@ -1311,6 +1311,9 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
             float adjacencyBonus = 1.0f;
 
+            // Spores are exempt from the organism size penalty
+            float sizePenalty = 1.0f;
+
             ref var growth = ref Player.Get<MulticellularGrowth>();
 
             if (multicellularSpeciesType.Species.ReproductionMethod == MulticellularReproductionMethod.Sporulation)
@@ -1324,6 +1327,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             else
             {
                 growth.IsASpore = false;
+
+                sizePenalty = multicellularSpeciesType.Species.SizePenaltyMultiplier;
 
                 if (multicellularSpeciesType.Species.ReproductionMethod is MulticellularReproductionMethod.Budding
                     or MulticellularReproductionMethod.MassBudding)
@@ -1345,7 +1350,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             }
 
             var totalSpecializationBonus = multicellularSpeciesType.MulticellularCellType.CellTypeSpecializationBonus *
-                adjacencyBonus;
+                adjacencyBonus * sizePenalty;
 
             environmentalEffects.ApplyEffects(resolvedTolerances, totalSpecializationBonus, ref bioProcesses);
 
@@ -2081,6 +2086,19 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
         context.PrintErr("No active stage that can move to the editor");
         return false;
+    }
+
+    [Command("clearclouds", true, "Clears all compound clouds in the microbe stage.")]
+    private static bool ClearCloudsCommand(CommandContext context)
+    {
+        if (SceneManager.Instance.GetTree().CurrentScene is not MicrobeStage stage)
+        {
+            context.PrintErr("No active microbe stage");
+            return false;
+        }
+
+        stage.Clouds.EmptyAllClouds();
+        return true;
     }
 
     private static float CalculateMulticellularTerrainCollisionRadius(MulticellularSpecies multicellularSpecies)

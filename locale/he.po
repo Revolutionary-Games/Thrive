@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 17:27+0200\n"
+"POT-Creation-Date: 2026-12-05 11:58+0200\n"
 "PO-Revision-Date: 2026-05-13 03:55+0000\n"
 "Last-Translator: doomlightning <tamirt500@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/he/>\n"
@@ -735,6 +735,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "לא יכול לשכתב מחדש שמירה"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "לא יכול לטעון מידע על המוד מ{0}"
 
@@ -1245,6 +1248,22 @@ msgstr "מאזן תרכובות"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "ענני תרכובות"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "ענני תרכובות"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -4613,6 +4632,15 @@ msgstr ""
 "עקוב אחרי הקו מהתא שלך לגלוקוז הסמוך."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"את יכול לאסוף גלוקוז (הענן הלבן) על ידי מעבר מעליהם.\n"
+"\n"
+"התא שלך זקוק לגלוקוז על מנת ליצור אנרגיה שתשאיר אותך חיי.\n"
+"\n"
+"עקוב אחרי הקו מהתא שלך לגלוקוז הסמוך."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "את יכול לאסוף גלוקוז (הענן הלבן) על ידי מעבר מעליהם.\n"
@@ -4836,6 +4864,9 @@ msgstr "{0}: קריאת פריקה הרכבה של מוד זה נכשלה"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: מחלקת מוד ספיציפית \"{1}\" לא מצאה את קליטת המוד"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: קריאת שיטת אתחול הרכבת מוד זה נכשלה"
 
@@ -4844,6 +4875,9 @@ msgstr "{0}: קריאת שיטת האתחול של הרכבה של המוד נכ
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: טעינת הרכיב נכשלה עם חריגה: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: קריאת פריקה הרכבה של מוד זה נכשלה"
@@ -4854,14 +4888,32 @@ msgstr "{0}: קריאת פריקת הרכבה מוד זה נכשלה פרט ל: 
 msgid "MOD_AUTHOR"
 msgstr "יוצר המוד:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "יצירת מוד נכשלה"
 
 msgid "MOD_DESCRIPTION"
 msgstr "תיאור המוד:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "תיאור ארוך של המוד:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: טעינת Harmony מוד נכשל בפרט ל: {1}"
@@ -4875,14 +4927,29 @@ msgstr "{0}: אין רכיבים שניתנים לטעינה"
 msgid "MOD_ICON_FILE"
 msgstr "סמל הקובץ:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "כתובת אתר של מידע על המוד:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "שם (תיקייה) פנימי:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "רישיון המוד:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "שגיאה בעליית המוד"
@@ -4902,17 +4969,32 @@ msgstr "מוד אחד או יותר דורש מהמשחק אתחול מחדש ב
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "גרסת Thrive המקסימלית שתומך:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "מינימום גרסת Thrive דרושה:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "שם המוד:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "קובץ .pck של מוד:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "גרסת Thrive מומלצת:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "מוד להעלאה:"
@@ -4922,6 +5004,9 @@ msgstr "מעלה מוד"
 
 msgid "MOD_VERSION"
 msgstr "גרסת המוד:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5325,6 +5410,9 @@ msgstr "נובמבר"
 msgid "NO_AI"
 msgstr "מצב בודד"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "אין מידע להציג"
 
@@ -5604,6 +5692,10 @@ msgstr ""
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(מתחיל עם ענן גלוקוז חופשי קרוב בכל דור)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "הערך משומש ביצור העולם, ועל כך, שחייב להיות מספר שלם חיובי"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "סטטיסטיקת האורגניזם"
@@ -6065,6 +6157,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "תהליכי התא"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "תהליכי התא"
 
 #, fuzzy
@@ -6566,6 +6662,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr "בקנה מידה הפוך"
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "צלם מסך"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "שמירה נכשלה"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "השפעות חיצוניות:"
 
@@ -6864,6 +6968,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "גודל:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "גודל:"
 
 msgid "SLIDESHOW"
@@ -8093,6 +8201,15 @@ msgstr ""
 "לתא שלך מוגבל עד כמה אובייקטים מסוגלים להיבלע בבת אחת. המגבלה הזו תלויה בגדול של התא; תא קטן מכיל פחות מקום.\n"
 "\n"
 "כאשר שתא שלך מלא, הוא לא מסוגל לבלוע עוד. בשביל להמשיך לבלוע, תזדקק לחכות עד שיעוכלו לחלוטין אובייקט אחד או יותר."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"לבלוע אובייקטים על ידי תנועה עליהם בזמן שמצב בליעה פועל. את מצב הבליעה מופעל על ידי לחיצה על [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"המשך לבלוע עד שאובייקט נבלע לחלוטין.\n"
+"\n"
+"עקוב אחר הקו מהתא שלך אל ליד אובייקט שניתן לעיכול."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"

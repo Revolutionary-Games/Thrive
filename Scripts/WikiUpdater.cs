@@ -131,15 +131,6 @@ public class WikiUpdater
             DevelopmentPages = developmentPages.Select(p => p.UntranslatedPage).ToList(),
         };
 
-        await JsonWriteHelper.WriteJsonWithBom(WIKI_FILE, untranslatedWiki, cancellationToken);
-        ColourConsole.WriteSuccessLine($"Updated wiki at {WIKI_FILE}, running translations update");
-
-        var localizationUpdater = new LocalizationUpdate(new LocalizationOptionsBase { Quiet = true });
-        if (!await localizationUpdater.Run(cancellationToken))
-            return false;
-
-        ColourConsole.WriteSuccessLine("Translations update succeeded, inserting English strings for wiki content");
-
         var pages = new List<TranslationPair>
         {
             organellesRoot,
@@ -153,10 +144,53 @@ public class WikiUpdater
         pages.AddRange(mechanics);
         pages.AddRange(developmentPages);
 
+        await PreserveAdditionalSearchTerms(pages, cancellationToken);
+        await JsonWriteHelper.WriteJsonWithBom(WIKI_FILE, untranslatedWiki, cancellationToken);
+        ColourConsole.WriteSuccessLine($"Updated wiki at {WIKI_FILE}, running translations update");
+
+        var localizationUpdater = new LocalizationUpdate(new LocalizationOptionsBase { Quiet = true });
+        if (!await localizationUpdater.Run(cancellationToken))
+            return false;
+
+        ColourConsole.WriteSuccessLine("Translations update succeeded, inserting English strings for wiki content");
+
         await InsertTranslatedPageContent(pages, cancellationToken);
         ColourConsole.WriteSuccessLine("Successfully updated English translations for wiki content");
 
         return true;
+    }
+
+    private static async Task PreserveAdditionalSearchTerms(List<TranslationPair> pages,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(WIKI_FILE))
+            return;
+
+        var existingWiki = JsonSerializer.Deserialize<GameWiki>(await File.ReadAllTextAsync(WIKI_FILE,
+            cancellationToken)) ?? throw new NullDecodedJsonException();
+
+        GameWiki.Page[] existingPages =
+        [
+            existingWiki.OrganellesRoot,
+            existingWiki.StagesRoot,
+            existingWiki.MechanicsRoot,
+            existingWiki.DevelopmentRoot,
+            .. existingWiki.Organelles,
+            .. existingWiki.Stages,
+            .. existingWiki.Mechanics,
+            .. existingWiki.DevelopmentPages,
+        ];
+
+        // Internal names identify pages even if the wiki title or category changes
+        var searchTermsByPage = existingPages.Where(p => p.AdditionalSearchTerms != null)
+            .ToDictionary(p => p.InternalName, p => p.AdditionalSearchTerms);
+
+        foreach (var pair in pages)
+        {
+            var page = pair.UntranslatedPage;
+            if (searchTermsByPage.TryGetValue(page.InternalName, out var terms))
+                page.AdditionalSearchTerms = terms;
+        }
     }
 
     private static string[] LoadCompoundNames()

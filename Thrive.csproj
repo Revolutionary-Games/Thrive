@@ -9,8 +9,8 @@
     <LangVersion>14</LangVersion>
     <Nullable>enable</Nullable>
     <Company>Revolutionary Games Studio</Company>
-    <Version>1.9.0.0</Version>
-    <!--<InformationalVersion>-rc1</InformationalVersion>-->
+    <Version>2.0.0.0</Version>
+    <InformationalVersion>-rc1</InformationalVersion>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <!-- Ignore the subproject source files -->
@@ -106,6 +106,7 @@
     <ProjectReference Include="third_party\Arch.Extended\Arch.System.SourceGenerator\Arch.System.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="third_party\Arch.Extended\Arch.System\Arch.System.csproj" />
     <ProjectReference Include="third_party\Arch\src\Arch\Arch.csproj" />
+    <ProjectReference Include="third_party\GodotPckTool\GodotPckTool.CSharp\GodotPckTool.CSharp.csproj" />
     <ProjectReference Include="third_party\ThirdParty.csproj" />
     <ProjectReference Include="ThriveScriptsShared\ThriveScriptsShared.csproj" />
   </ItemGroup>

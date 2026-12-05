@@ -472,7 +472,7 @@ public abstract partial class CreatureStageHUDBase<TStage> : HUDWithPausing, ICr
         stage?.OnSuicide();
     }
 
-    [RunOnKeyDown("g_reproduce")]
+    [RunOnKeyDown("g_reproduce", RunWhilePaused = true)]
     public virtual void EditorButtonPressed()
     {
         if (editorButton.Disabled)

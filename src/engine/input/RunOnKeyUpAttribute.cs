@@ -2,8 +2,7 @@
 
 /// <summary>
 ///   Attribute for a method, that gets called when the defined key is released. Can be applied multiple times.
-///   Note that this is always run, even for otherwise consumed input. So care must be taken when writing any code
-///   using this attribute.
+///   A tracked key release can trigger this even if another handler consumes the release.
 /// </summary>
 /// <remarks>
 ///   <para>

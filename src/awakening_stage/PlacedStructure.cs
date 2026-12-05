@@ -85,9 +85,6 @@ public partial class PlacedStructure : Node3D, IInteractableEntity, IConstructab
     public bool CanBeCarried => false;
 
     [JsonIgnore]
-    public bool DepositActionAllowed => !Completed && missingResourcesToFullyConstruct != null;
-
-    [JsonIgnore]
     public bool AutoTakesResources => true;
 
     [JsonIgnore]
@@ -128,11 +125,6 @@ public partial class PlacedStructure : Node3D, IInteractableEntity, IConstructab
         {
             OnCompleted();
         }
-    }
-
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
     }
 
     /// <summary>

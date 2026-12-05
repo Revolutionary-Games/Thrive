@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 17:27+0200\n"
-"PO-Revision-Date: 2026-11-20 16:04+0000\n"
+"POT-Creation-Date: 2026-12-05 11:58+0200\n"
+"PO-Revision-Date: 2026-11-30 10:57+0000\n"
 "Last-Translator: NorwayFun <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ka/>\n"
 "Language: ka\n"
@@ -713,6 +713,9 @@ msgstr "წინა დონეებზე დასაბრუნებლ�
 msgid "CANNOT_WRITE_SAVE"
 msgstr "შენახულის ჩაწერა შეუძლებელია"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "ვერ ჩავტვირთე ინფორმაცია მოდულისთვის {0}"
 
@@ -1218,6 +1221,22 @@ msgstr "მაღალი"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "დაბალი"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "დაბალი"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "ძალიან მაღალი"
@@ -4179,6 +4198,13 @@ msgstr ""
 "\n"
 "გასაგრძელებლად დააწექით ღილაკს [b]\"მრავალუჯრედიანად გახდომა\"[/b]."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"განბლოკეთ შესაძლებლობა, [b]მრავალუჯრედიანი[/b] გახდეთ. ეს შემდეგი ნაბიჯია თქვენს მგზავრობაში.\n"
+"\n"
+"გასაგრძელებლად დააწექით ღილაკს [b]\"მრავალუჯრედიანად გახდომა\"[/b]."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4338,6 +4364,9 @@ msgstr "{0}: მოდის assembly-ის კლასის გამოტ�
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: მითითებული მოდის კლასი \"{1}\" მოდის assembly-ში აღმოჩენილი არაა"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: მოდის assembly-ის ინიციალიზაციის მეთოდის გამოძახება ჩავარდა"
 
@@ -4346,6 +4375,9 @@ msgstr "{0}: მოდის assembly-ის ინიციალიზაც�
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Assembly-ის ჩატვირთვა ჩავარდა გამონაკლისით: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: მოდის assembly-ის გამოტვირთვის მეთოდის გამოძახება ჩავარდა"
@@ -4356,14 +4388,32 @@ msgstr "{0} მოდის assembly-ის გამოტვირთვის
 msgid "MOD_AUTHOR"
 msgstr "მოდის ავტორი:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "მოდის შექმნა ჩავარდა"
 
 msgid "MOD_DESCRIPTION"
 msgstr "მოდის აღწერა:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "მოდის გრძელი აღწერა:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: მოდის Harmony-ის ჩატვირთვა ჩავარდა გამონაკლისით: {1}"
@@ -4377,14 +4427,29 @@ msgstr "{0}: ჩატვირთვადი რესურსების �
 msgid "MOD_ICON_FILE"
 msgstr "ხატულის ფაილი:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "მოდის ინფორმაციის ბმული:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "შიდა (საქაღალდის) სახელი:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "მოდის ლიცენზია:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "მოდის ჩატვირთვის შეცდომები"
@@ -4404,17 +4469,32 @@ msgstr "ერთ ან მეტ მოდს სწორად ჩასა�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Thrive-ის მაქსიმალური მხარდაჭერილი ვერსია:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Thrive-ის მინიმალური აუცილებელი ვერსია:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "მოდის სახელი:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "მოდის .pck ფაილი:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Thrive-ის რეკომენდებული ვერსია:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "ასატვირთი მოდი:"
@@ -4424,6 +4504,9 @@ msgstr "მოდის ამტვირთავი"
 
 msgid "MOD_VERSION"
 msgstr "მოდის ვერსია:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "ავტომატური"
@@ -4565,6 +4648,7 @@ msgstr "მაშინ, როცა თქვენი უჯრედებ�
 msgid "MULTICELLULAR_LOADING_TIP_7"
 msgstr "სპეციალიზებული უჯრედები მრავალუჯრედიანში პირველი ნაბიჯია სწორ ორგანოებამდე. ერთი ტიპის უჯრედების საწყისი კლასტერები დროთა განმავლობაში ქსოვილად გადაიქცევა."
 
+#, fuzzy
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
 msgstr "ეს პანელი აჩვენებს თქვენი კოლონიის კომბინირებულ პროცესებს ყველა მისი უჯრედებისთვის. დაიმახსოვრეთ, რომ სხვა ნაერთებისგან განსხვავებით ატფ უჯრედებს შორის გაზიარებული არაა."
 
@@ -4781,6 +4865,9 @@ msgstr "ნოემბერი"
 
 msgid "NO_AI"
 msgstr "AI-ის გარეშე"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "საჩვენებელი მონაცემების გარეშე"
@@ -5019,6 +5106,10 @@ msgstr "ორგანელების განბლოკვა ჩარ�
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(ზოგიერთი ორგანელა განბლოკავს პირობებს, რომელიც მათ დასასმელადაა საჭირო)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "სამყაროს გენერაციისთვის გამოყენებული მნიშვნელობა, რომელიც დადებითი მთელი რიცხვი უნდა იყოს"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "ორგანიზმის სტატისტიკები"
@@ -5435,6 +5526,10 @@ msgstr "დრო"
 
 msgid "PROCESS_INACTIVE"
 msgstr "არააქტიური"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "ორგანიზმის პროცესის პანელის ახსნა"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "ორგანიზმის პროცესის პანელის ახსნა"
@@ -5886,6 +5981,14 @@ msgstr "გადიდებული"
 msgid "SCALING_ON_INVERSE"
 msgstr "დაპატარავება"
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "ეკრანის ანაბეჭდის აღება"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "შენახვა ჩავარდა"
+
 msgid "SCREEN_EFFECT"
 msgstr "ეკრანის ეფექტი"
 
@@ -6152,6 +6255,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "ზომა:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "ზომა:"
 
 msgid "SLIDESHOW"
@@ -7126,6 +7233,13 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
 msgstr ""
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"განბლოკეთ შესაძლებლობა, [b]მრავალუჯრედიანი[/b] გახდეთ. ეს შემდეგი ნაბიჯია თქვენს მგზავრობაში.\n"
+"\n"
+"გასაგრძელებლად დააწექით ღილაკს [b]\"მრავალუჯრედიანად გახდომა\"[/b]."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

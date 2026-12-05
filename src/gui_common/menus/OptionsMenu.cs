@@ -376,7 +376,7 @@ public partial class OptionsMenu : ControlWithInput
     private Slider mouseEdgePanSensitivity = null!;
 
     [Export]
-    private InputGroupList inputGroupList = null!;
+    private InputBindingEditor inputBindingEditor = null!;
 
     [Export]
     private ControllerDeadzoneConfiguration deadzoneConfigurationPopup = null!;
@@ -523,8 +523,6 @@ public partial class OptionsMenu : ControlWithInput
             InitializeOptionsSelections();
         }
 
-        inputGroupList.OnControlsChanged += OnControlsChanged;
-
         deadzoneConfigurationPopup.OnDeadzonesConfirmed += OnDeadzoneConfigurationChanged;
 
         GetViewport().Connect(Viewport.SignalName.SizeChanged, new Callable(this, nameof(DisplayResolution)));
@@ -653,7 +651,7 @@ public partial class OptionsMenu : ControlWithInput
         isProgrammaticControlUpdateInProgress = false;
     }
 
-    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY)]
+    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY, RunWhilePaused = true)]
     public bool OnEscapePressed()
     {
         // Only handle keypress when visible
@@ -3131,12 +3129,12 @@ public partial class OptionsMenu : ControlWithInput
         UpdateResetSaveButtonState();
     }
 
-    private void OnControlsChanged(InputDataList data)
+    private void OnControlsChanged()
     {
         if (isProgrammaticControlUpdateInProgress)
             return;
 
-        Settings.Instance.CurrentControls.Value = data;
+        Settings.Instance.CurrentControls.Value = inputBindingEditor.GetCurrentlyPendingControls();
         Settings.Instance.ApplyInputSettings();
         UpdateResetSaveButtonState();
     }
@@ -3260,12 +3258,12 @@ public partial class OptionsMenu : ControlWithInput
 
     private void BuildInputRebindControls()
     {
-        inputGroupList.InitGroupList();
+        inputBindingEditor.InitGroups();
     }
 
     private void ClearInputRebindingControls()
     {
-        inputGroupList.ClearGroupList();
+        inputBindingEditor.ClearGroups();
     }
 
     private void OnOpenScreenshotFolder()

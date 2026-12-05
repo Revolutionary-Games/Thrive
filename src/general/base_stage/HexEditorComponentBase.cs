@@ -172,7 +172,7 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
         }
     }
 
-    public float CameraHeight { get; private set; } = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
+    public float CameraHeight { get; protected set; } = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
 
     public IEnumerable<(Hex Hex, int Orientation)>? MouseHoverPositions
     {
@@ -487,7 +487,7 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
         return false;
     }
 
-    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false)]
+    [RunOnKeyUp("e_pan_mouse", OnlyUnhandled = false, RunWhilePaused = true)]
     public bool ReleasePanCameraWithMouse()
     {
         mousePanningStart = null;
@@ -1439,7 +1439,9 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
 
     private void OnZoomChanged(float zoom)
     {
-        CameraHeight = zoom;
+        // The camera is shared between hex editor tabs. Only the active tab should remember its changes.
+        if (Visible)
+            CameraHeight = zoom;
     }
 
     // TODO: make this method trigger automatically on Symmetry assignment

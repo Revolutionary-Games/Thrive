@@ -420,6 +420,14 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
             UseSignalingAgent(ref position, ref organelles, speciesAggression, ref signaling, random, ref ourSpecies);
         }
 
+        // Forget the mate call response decision once the call stops so that it is immediately re-evaluated if a new
+        // call comes
+        if (signaling.ReceivedCommand != MicrobeSignalCommand.CallMate)
+        {
+            ai.RespondingToMateCallFrom = Entity.Null;
+            ai.TimeUntilMateCallCheck = 0;
+        }
+
         // Follow received commands if we have them
         if (organelles.HasSignalingAgent && signalExists)
         {
@@ -481,10 +489,15 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
                         // This is a really approximate timer
                         ai.TimeUntilMateCallCheck -= Constants.MICROBE_AI_THINK_INTERVAL;
 
-                        if (signalerDistanceSquared <= Constants.GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED &&
-                            ai.TimeUntilMateCallCheck <= 0)
+                        if (signalerDistanceSquared > Constants.GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED)
                         {
-                            ai.TimeUntilMateCallCheck = 10;
+                            ai.RespondingToMateCallFrom = Entity.Null;
+                        }
+                        else if (ai.TimeUntilMateCallCheck <= 0)
+                        {
+                            // Periodically decide whether to respond to the mate call. The decision is remembered
+                            // until the next check so that the AI keeps moving towards the caller in between.
+                            ai.TimeUntilMateCallCheck = Constants.GAMETE_MATE_CALL_RECHECK_INTERVAL;
 
                             // Make sure sexes are compatible and we are fully grown before reacting
                             bool compatible = true;
@@ -512,16 +525,29 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
                                 // TODO: should we check that the signal sender is fully grown?
                             }
 
-                            if (compatible)
-                            {
-                                // React to signal by moving close enough
-                                if (signalerDistanceSquared > Constants.GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED)
-                                {
-                                    ai.MoveToLocation(signalerPosition, ref control, entity);
-                                }
+                            ai.RespondingToMateCallFrom =
+                                compatible ? signaling.ReceivedCommandFromEntity : Entity.Null;
+                        }
 
-                                return;
+                        if (ai.RespondingToMateCallFrom != Entity.Null &&
+                            ai.RespondingToMateCallFrom == signaling.ReceivedCommandFromEntity)
+                        {
+                            // React to signal by moving close enough. The distance is checked between the closest
+                            // cells as for big colonies the leader cells may not be able to get close to each other.
+                            if (MicrobeColonyHelpers.CalculateClosestCellDistanceSquared(entity,
+                                    signaling.ReceivedCommandFromEntity) >
+                                Constants.GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED)
+                            {
+                                ai.MoveToLocation(signalerPosition, ref control, entity);
                             }
+                            else
+                            {
+                                // Close enough, wait for the mate while facing it
+                                control.LookAtPoint = signalerPosition;
+                                control.SetMoveSpeed(0);
+                            }
+
+                            return;
                         }
                     }
 
@@ -532,9 +558,12 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
                 {
                     if (signaling.ReceivedCommandFromEntity.IsAliveAndHas<WorldPosition>())
                     {
-                        if (signalerDistanceSquared <= Constants.GAMETE_FORCE_SHOOT_DISTANCE_SQUARED &&
-                            ai.TimeSinceGameteShoot > Constants.GAMETE_FORCE_SHOOT_INTERVAL &&
-                            entity.Has<MulticellularGrowth>())
+                        // The distance is checked between the closest cells (and last as it is the most expensive
+                        // check) as for big colonies the leader cells may not be able to get close to each other
+                        if (ai.TimeSinceGameteShoot > Constants.GAMETE_FORCE_SHOOT_INTERVAL &&
+                            entity.Has<MulticellularGrowth>() &&
+                            MicrobeColonyHelpers.CalculateClosestCellDistanceSquared(entity,
+                                signaling.ReceivedCommandFromEntity) <= Constants.GAMETE_FORCE_SHOOT_DISTANCE_SQUARED)
                         {
                             ref var growth = ref entity.Get<MulticellularGrowth>();
 
@@ -644,7 +673,7 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
             }
         }
 
-        bool isSessile = speciesActivity < Constants.MAX_SPECIES_ACTIVITY / 10;
+        bool isSessile = speciesActivity < Constants.SESSILE_ACTIVITY_THRESHOLD;
 
         // If I'm very far from the player, and I have not been near the player yet, get on stage
         if (!ai.HasBeenNearPlayer)
@@ -681,8 +710,18 @@ public partial class MicrobeAISystem : BaseSystem<World, float>, ISpeciesMemberL
 
             if (growth.IsASpore)
             {
-                // TODO: add a smarter condition here for when the AI decides to germinate as a spore
-                control.GerminatingSpore = true;
+                // Am I actively gaining and storing reproduction compounds?
+                var ammoniaAmount = compounds.GetCompoundAmount(Compound.Ammonia);
+                var ammoniaFraction = ammoniaAmount / compounds.GetCapacityForCompound(Compound.Ammonia);
+                var phosphatesAmount = compounds.GetCompoundAmount(Compound.Phosphates);
+                var phosphatesFraction = phosphatesAmount / compounds.GetCapacityForCompound(Compound.Phosphates);
+
+                if (ammoniaFraction > Constants.AI_SPORE_GERMINATION_COMPOUND_THRESHOLD ||
+                    phosphatesFraction > Constants.AI_SPORE_GERMINATION_COMPOUND_THRESHOLD)
+                {
+                    control.GerminatingSpore = true;
+                    return;
+                }
             }
         }
 

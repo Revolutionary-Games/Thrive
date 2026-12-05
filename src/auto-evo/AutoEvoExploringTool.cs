@@ -180,6 +180,8 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
     /// </summary>
     private Patch patchDisplayed = null!;
 
+    private PatchSnapshot? displayedMicheSnapshot;
+
     private bool ready;
 
     private enum TabIndex
@@ -605,6 +607,9 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
     /// </summary>
     private void ApplyAutoEvoRun()
     {
+        // Historical snapshots can still reference species changed by this run.
+        displayedMicheSnapshot = null;
+
         var results = autoEvoRun!.Results!;
         var gameWorld = world.GameProperties.GameWorld;
 
@@ -703,9 +708,11 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
         micheDetailsPanel.WorldSettings = world.WorldSettings;
 
+        var map = world.GameProperties.GameWorld.Map;
         patchMapDrawer.ClearMap();
-        patchMapDrawer.Map = world.GameProperties.GameWorld.Map;
-        patchMapDrawer.SelectedPatch = patchMapDrawer.PlayerPatch;
+        patchMapDrawer.SelectedPatch = null;
+        patchMapDrawer.Map = map;
+        patchMapDrawer.PlayerPatch = map.CurrentPatch;
         patchDetailsPanel.SelectedPatch = patchMapDrawer.PlayerPatch;
 
         // Rebuild history list
@@ -733,8 +740,8 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         UpdateCurrentWorldStatistics();
         patchMapDrawer.UpdatePatchEvents(world.PatchHistoryList[generationDisplayed]);
 
-        if (patchMapDrawer.PlayerPatch != null)
-            PatchListMenuUpdate(patchMapDrawer.PlayerPatch);
+        // Selecting the player patch displays its snapshot for the current generation.
+        patchMapDrawer.SelectedPatch = patchMapDrawer.PlayerPatch;
 
         world.GameProperties.GameWorld.BuildEvolutionaryTree(evolutionaryTree);
 
@@ -824,9 +831,17 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
         var selectedPatch = world.GameProperties.GameWorld.Map.Patches.Values
             .First(p => p.Name.ToString() == patchName);
 
-        // Get current snapshot
+        var snapshot = world.PatchHistoryList[generationDisplayed][selectedPatch.ID];
+        if (ReferenceEquals(displayedMicheSnapshot, snapshot) &&
+            patchDisplayed.TimePeriod == selectedPatch.TimePeriod &&
+            patchDisplayed.Visibility == selectedPatch.Visibility &&
+            patchDisplayed.Depth[0] == selectedPatch.Depth[0] && patchDisplayed.Depth[1] == selectedPatch.Depth[1])
+        {
+            return;
+        }
+
         var patch = new Patch(selectedPatch.Name, 0, selectedPatch.BiomeTemplate, selectedPatch.BiomeType,
-            world.PatchHistoryList[generationDisplayed][selectedPatch.ID], selectedPatch.DynamicDataSeed)
+            snapshot, selectedPatch.DynamicDataSeed)
         {
             TimePeriod = selectedPatch.TimePeriod,
             Depth = { [0] = selectedPatch.Depth[0], [1] = selectedPatch.Depth[1] },
@@ -838,68 +853,50 @@ public partial class AutoEvoExploringTool : NodeWithInput, ISpeciesDataProvider
 
     private void PatchListMenuUpdate(Patch patch)
     {
+        displayedMicheSnapshot = null;
         patchDisplayed = patch;
         patchListMenu.Text = patch.Name.ToString();
 
-        if (generationDisplayed != world.CurrentGeneration &&
-            world.MicheHistoryList[generationDisplayed].TryGetValue(patch, out Miche? miche))
-        {
-            micheTree.SetMiche(miche);
-        }
-        else
+        if (generationDisplayed == world.CurrentGeneration ||
+            !world.MicheHistoryList[generationDisplayed].TryGetValue(patch, out Miche? miche))
         {
             var cache = new SimulationCache(world.WorldSettings);
             var globalCache = new AutoEvoGlobalCache(world.WorldSettings);
 
             var generateMiche = new GenerateMiche(patch, cache, globalCache);
-            var newMiche = generateMiche.GenerateMicheTree(globalCache);
-
-            generateMiche.PopulateMiche(newMiche);
-
-            micheTree.SetMiche(newMiche);
+            miche = generateMiche.GenerateMicheTree(globalCache);
+            generateMiche.PopulateMiche(miche);
         }
+
+        if (micheTree.SetMiche(miche))
+        {
+            micheSpeciesDetailsPanel.PreviewSpecies = null;
+            micheDetailsPanel.ClearPreview();
+            micheDetailsPanel.Visible = false;
+            micheSpeciesDetailsPanel.Visible = false;
+        }
+
+        displayedMicheSnapshot = patch.CurrentSnapshot;
     }
 
-    private void MicheTreeNodeSelected(int micheHash)
+    private void MicheTreeNodeSelected(MicheTreeNode node)
     {
-        if (!micheTree.MicheByHash.TryGetValue(micheHash, out var micheData))
+        if (node.ShowsOccupant)
         {
-            throw new ArgumentException("Invalid hash passed into MicheTreeNodeSelected");
-        }
+            var occupant = node.Miche.Occupant;
+            if (occupant != null && generationDisplayed != world.CurrentGeneration)
+                occupant = world.SpeciesHistoryList[generationDisplayed][occupant.ID];
 
-        // NoOps are being used to hold species nodes
-        if (micheData.Pressure.GetType() == typeof(NoOpPressure))
-        {
-            if (micheData.Occupant == null)
-            {
-                // No species selected, so reset the display panel to not make the GUI as confusing
-                micheSpeciesDetailsPanel.Visible = false;
-                micheDetailsPanel.Visible = false;
-                return;
-            }
-
-            micheSpeciesDetailsPanel.Visible = true;
+            micheSpeciesDetailsPanel.PreviewSpecies = occupant;
+            micheSpeciesDetailsPanel.Visible = occupant != null;
             micheDetailsPanel.Visible = false;
-
-            Species species;
-            if (generationDisplayed == world.CurrentGeneration)
-            {
-                species = patchDisplayed.SpeciesInPatch.Keys.First(p => p.ID == micheData.Occupant.ID);
-            }
-            else
-            {
-                species = world.SpeciesHistoryList[generationDisplayed].Values
-                    .First(p => p.ID == micheData.Occupant.ID);
-            }
-
-            micheSpeciesDetailsPanel.PreviewSpecies = species;
         }
         else
         {
             micheSpeciesDetailsPanel.Visible = false;
             micheDetailsPanel.Visible = true;
 
-            micheDetailsPanel.SetPreview(micheData, patchDisplayed);
+            micheDetailsPanel.SetPreview(node.Miche, patchDisplayed);
         }
     }
 

@@ -70,4 +70,14 @@ public interface ICellEditorData : IHexEditor, IEditorWithPatches, IEditorWithAc
     /// <param name="modifiedTolerances">Tolerances to put the modifications in</param>
     public void CalculateBodyEffectOnTolerances(
         ref MicrobeEnvironmentalToleranceCalculations.ToleranceValues modifiedTolerances);
+
+    /// <summary>
+    ///   Calculates the total hex count of the whole organism when the currently edited cell (type) uses the given
+    ///   organelles. Used to apply the organism size penalty in the cell editor.
+    /// </summary>
+    /// <param name="editedOrganelles">The latest organelles of the edited cell</param>
+    /// <param name="totalHexCount">The total size of the organism in hexes</param>
+    /// <returns>False if the organism size penalty doesn't apply to the edited cell</returns>
+    public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        out int totalHexCount);
 }

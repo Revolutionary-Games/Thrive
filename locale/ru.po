@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 17:27+0200\n"
-"PO-Revision-Date: 2026-11-20 16:04+0000\n"
+"POT-Creation-Date: 2026-12-05 11:58+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: ILIA RIABOV <ilyarya131@gmail.com>\n"
 "Language-Team: Russian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ru/>\n"
 "Language: ru\n"
@@ -708,6 +708,9 @@ msgstr "Невозможно снизить развитость мозга дл
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Сохранение не удаётся записать"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Не удается загрузить информацию о моде {0}"
 
@@ -806,6 +809,7 @@ msgstr ""
 "Текущий бонус предоставляется в связи с {1} {2} ячейками.\n"
 "Бонус увеличивается по мере размещения большего количества органелл наиболее распространенного типа, и удаления органелл других типов."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "В многоклеточных организмах это показывает средний бонус специализации всех клеток, включая смежные бонусы.\n"
@@ -1224,6 +1228,22 @@ msgstr "Высокий"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Низкий"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Низкий"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Очень высокий"
@@ -4288,6 +4308,13 @@ msgstr ""
 "\n"
 "Чтобы продолжить, нажмите на кнопку [b]\"Стать многоклеточным\"[/b]."
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Для выживания, микробу необходима Энергия ([thrive:compound type=\"atp\"][/thrive:compound]). Для вашего вида единственный на данный момент способ произвести энергию -- Найти Сахар ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
+"\n"
+"Следуйте по Линии, исходящей из Вашей клетки, к ближайшему белому облаку, в коем находится [thrive:compound type=\"glucose\"][/thrive:compound]. Для поглощения Вещества вам нужно зайти в Облако Вещества."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Для выживания, микробу необходима Энергия ([thrive:compound type=\"atp\"][/thrive:compound]). Для вашего вида единственный на данный момент способ произвести энергию -- Найти Сахар ([thrive:compound type=\"glucose\"][/thrive:compound]).\n"
@@ -4481,6 +4508,9 @@ msgstr "{0}: не удалось выполнить вызов метода вы
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: указанный класс \"{1}\" не найден в сборке мода"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: не удалось инициализировать сборку мода"
 
@@ -4489,6 +4519,9 @@ msgstr "{0}: не удалось выполнить вызов метода ин
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: не удалось загрузить сборку с исключением: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: не удалось выполнить вызов метода выгрузки сборки мода"
@@ -4499,14 +4532,32 @@ msgstr "{0}: не удалось выполнить вызов метода вы
 msgid "MOD_AUTHOR"
 msgstr "Автор мода:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Не удалось создать мод"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Описание мода:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Полное описание мода:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: загрузка мода через Harmony провалилась с исключением: {1}"
@@ -4520,14 +4571,29 @@ msgstr "{0}: не имеет загружаемых ресурсов"
 msgid "MOD_ICON_FILE"
 msgstr "Иконка файла:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL-адрес информации о моде:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Внутреннее имя (Папки):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Лицензия мода:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Ошибки при загрузке модов"
@@ -4547,17 +4613,32 @@ msgstr "Для правильной загрузки или выгрузки о�
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Максимально поддерживаемая версия Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Минимальная требуемая версия Thrive:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Имя мода:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Файл мода .pck:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Рекомендованная версия Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Мод для загрузки:"
@@ -4567,6 +4648,9 @@ msgstr "Загрузчик модов"
 
 msgid "MOD_VERSION"
 msgstr "Версия мода:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Авто"
@@ -4714,6 +4798,7 @@ msgstr "Вы можете контролировать порядок роста
 msgid "MULTICELLULAR_LOADING_TIP_7"
 msgstr "Специализированные клетки в многоклеточных организмах — первый шаг к формированию полноценных органов. Первоначальные скопления клеток одного типа со временем превратятся в ткани."
 
+#, fuzzy
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
 msgstr "На этой панели показаны совокупные процессы в вашей колонии, суммированные по всем клеткам. Обратите внимание, что, в отличие от других соединений, АТФ не распределяется между клетками."
 
@@ -4935,6 +5020,9 @@ msgstr "Ноябрь"
 
 msgid "NO_AI"
 msgstr "Выключить ИИ"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Нет данных для отображения"
@@ -5182,6 +5270,10 @@ msgstr "Разблокировка органелл включена"
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(Некоторые органеллы будут обладать определёнными требованиями для возможности ставить их)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Это значение используется для генерации мира, оно должно быть положительным целым числом"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Статистика Организма"
@@ -5595,6 +5687,10 @@ msgstr "При"
 
 msgid "PROCESS_INACTIVE"
 msgstr "НЕАКТИВЕН"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Объяснение панели «Жизненный цикл организма»"
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Объяснение панели «Жизненный цикл организма»"
@@ -6070,6 +6166,14 @@ msgstr "Увеличивать"
 msgid "SCALING_ON_INVERSE"
 msgstr "Уменьшать"
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Сделать снимок экрана"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Сохранение не удалось"
+
 msgid "SCREEN_EFFECT"
 msgstr "Эффекты экрана"
 
@@ -6352,6 +6456,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Размер:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Размер:"
 
 msgid "SLIDESHOW"
@@ -7469,6 +7577,15 @@ msgstr ""
 "Вместимость клетки для поглощённых предметов ограничена. Ограничение основано на размере, чем меньше клетка, тем меньше вместимость.\n"
 "\n"
 "Полная клетка не может поглотить что-либо ещё. Чтобы продолжить поглощать, подождите пока что-то из уже поглощённого будет полностью переварено."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Захватывайте объекты, перемещаясь над ними в режиме захвата. Переключать режим захвата можно нажатием [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Прекратите поглощение, как только объект будет втянут внутрь.\n"
+"\n"
+"Линия указывает на что-то, чего вы [i]достаточно больше[/i], чтобы поглотить, но, возможно, у вас не получится [i]поймать[/i] его."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
@@ -9187,6 +9304,7 @@ msgstr ""
 "\n"
 "[b]Лизосома[/b] — это Мембранная органелла, что содержит в себе гидролитические энзимы, что могут разбивать на простые соединения биомолекулы. [b]Лизосомы[/b] позволяют растворять материалы с помощью процесса, именуемого \"эндоцитоз\" и очищать мусорную часть клетки в процессе, именуемой аутофагией."
 
+#, fuzzy
 msgid "WIKI_LYSOSOME_MODIFICATIONS"
 msgstr ""
 "Модифицируйте [b]Лизосому[/b], чтобы выбрать фермент, который в нем содержится. Изначально, она содержит [b]Липазу[/b], что целящаяся на [b]Простых мембранах[/b] и [b]Двойных мембранах[/b].\n"
@@ -9399,6 +9517,7 @@ msgstr ""
 "Сидячий/Активный: Определяет насколько охотно тот или иной вид перемещается, если вообще перемещается, без стимула.\n"
 "Отзывчивый/Сфокусированный: Определяет как быстро вид отказывается от достижения цели, если вообще отказывается.[/ul]"
 
+#, fuzzy
 msgid "WIKI_MICROBE_STAGE_GAMEPLAY"
 msgstr ""
 "Действие Микробного Этапа происходит в трёхмерной среде, которую мы видим в двухмерном пространстве, как будто через микроскоп. Здесь игрок должен направлять свою клетку в ярко окрашенные составные облака, чтобы поддерживать и увеличивать её, пока она не сможет размножаться. В начале игры хищников не будет, единственными опасностями будут голод и случайные выбросы токсинов. Однако по мере того, как игрок будет размножаться, от его вида будут отделяться новые конкурирующие виды, которые будут становиться всё более опасным препятствием для игрока. Поначалу игрок представляет собой крошечную клетку, способную только поглощать [thrive:compound type=\"glucose\"][/thrive:compound] [thrive:compound type=\"ammonia\"][/thrive:compound] и [thrive:compound type=\"phosphates\"][/thrive:compound], после каждого размножения игрок сможет адаптировать свою клетку по своему усмотрению, получая новые способности и возможности с течением времени. Однако за это приходится платить: чем больше и сложнее становится клетка игрока, тем больше пищи ей требуется для поддержания жизнедеятельности. Игрок должен следить за тем, чтобы его клетка всегда была жизнеспособной, иначе она быстро погибнет от голода. Кроме того, виды, которые появляются в результате ваших действий, будут наследовать ваши адаптации, поэтому игроку следует внимательно следить за тем, как быстро они создают такие вещи, как оружие.\n"

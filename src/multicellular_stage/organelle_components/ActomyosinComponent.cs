@@ -115,8 +115,4 @@ public class ActomyosinComponentFactory : IOrganelleComponentFactory
     {
         return new ActomyosinComponent();
     }
-
-    public void Check(string name)
-    {
-    }
 }

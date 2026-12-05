@@ -41,7 +41,7 @@ public partial class RadialPopup : CustomWindow
         Radial.ShowWithItems(items);
     }
 
-    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY)]
+    [RunOnKeyDown("ui_cancel", Priority = Constants.SUBMENU_CANCEL_PRIORITY, RunWhilePaused = true)]
     public bool RadialPopupCanceled()
     {
         if (!Visible)

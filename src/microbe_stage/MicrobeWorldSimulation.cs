@@ -13,7 +13,7 @@ using World = Arch.Core.World;
 /// </summary>
 public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
 {
-    public const ushort SERIALIZATION_VERSION = 2;
+    public const ushort SERIALIZATION_VERSION = 3;
 
     // Base systems
     private AnimationControlSystem animationControlSystem = null!;
@@ -177,6 +177,9 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
                 }
             }
         }
+
+        if (version < 3)
+            ApplySizePenaltyToOldMulticellularCells(instance);
 
         return instance;
     }
@@ -574,5 +577,46 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
         }
 
         base.Dispose(disposing);
+    }
+
+    /// <summary>
+    ///   Upgrades older saves to apply the organism size penalty to existing multicellular cells. Their stored
+    ///   specialization doesn't include the penalty, and they wouldn't otherwise get it until respawned.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This also recalculates storage capacity from the total specialization as older versions only used the cell
+    ///     type specialization for it.
+    ///   </para>
+    /// </remarks>
+    private static void ApplySizePenaltyToOldMulticellularCells(MicrobeWorldSimulation instance)
+    {
+        var cells = new List<Entity>();
+        instance.Entities.Query(new QueryDescription().WithAll<MulticellularSpeciesMember, SpecializationFactor,
+            MicrobeEnvironmentalEffects, BioProcesses, OrganelleContainer, CompoundStorage>(), cells.Add);
+
+        foreach (var cell in cells)
+        {
+            // Spores are exempt from the penalty
+            if (cell.Has<MulticellularGrowth>() && cell.Get<MulticellularGrowth>().IsASpore)
+                continue;
+
+            var sizePenalty = cell.Get<MulticellularSpeciesMember>().Species.SizePenaltyMultiplier;
+
+            ref var specialization = ref cell.Get<SpecializationFactor>();
+            specialization.TotalSpecializationBonus *= sizePenalty;
+
+            ref var environmentalEffects = ref cell.Get<MicrobeEnvironmentalEffects>();
+            environmentalEffects.ProcessSpeedModifier *= sizePenalty;
+            cell.Get<BioProcesses>().OverallSpeedModifier = environmentalEffects.ProcessSpeedModifier;
+
+            ref var organelleContainer = ref cell.Get<OrganelleContainer>();
+            if (organelleContainer.Organelles == null)
+                continue;
+
+            organelleContainer.CalculateOrganelleLayoutStatistics(specialization.TotalSpecializationBonus);
+            organelleContainer.UpdateCompoundBagStorageFromOrganelles(ref cell.Get<CompoundStorage>(),
+                specialization.TotalSpecializationBonus);
+        }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Godot;
+using BitOperations = System.Numerics.BitOperations;
 
 /// <summary>
 ///   A handler for inputs. Listens for inputs and notifies the input attributes.
@@ -29,6 +30,9 @@ public partial class InputManager : Node
     private readonly Dictionary<int, bool> deadzonedControllerAxes = new();
 
     private readonly List<WeakReference> temporaryItemsToDelete = new();
+
+    private readonly Dictionary<StringName,
+        List<(InputEventWithModifiers Event, KeyModifierMask Modifiers, int Count)>> modifiedBindings = new();
 
     /// <summary>
     ///   A list of all loaded attributes
@@ -250,6 +254,10 @@ public partial class InputManager : Node
         if (Engine.IsEditorHint())
             return;
 
+        PauseManager.Instance.Resumed += ResetPausedInputs;
+        InputDataList.InputsRemapped += RefreshModifiedKeyBindings;
+        RefreshModifiedKeyBindings(this, EventArgs.Empty);
+
         Input.Singleton.Connect(Input.SignalName.JoyConnectionChanged,
             new Callable(this, nameof(OnConnectedControllersChanged)));
 
@@ -286,12 +294,18 @@ public partial class InputManager : Node
     {
         base._ExitTree();
 
+        if (!Engine.IsEditorHint())
+        {
+            PauseManager.Instance.Resumed -= ResetPausedInputs;
+            InputDataList.InputsRemapped -= RefreshModifiedKeyBindings;
+        }
+
         if (staticInstance == this)
             staticInstance = null;
     }
 
     /// <summary>
-    ///   Calls all OnProcess methods of all input attributes
+    ///   Calls OnProcess on input attributes that are active in the current pause state
     /// </summary>
     /// <param name="delta">The time since the last _Process call</param>
     public override void _Process(double delta)
@@ -319,8 +333,13 @@ public partial class InputManager : Node
             ClearExpiredReferences();
         }
 
-        foreach (var attribute in staticInstance.attributes)
-            attribute.Key.OnProcess(delta);
+        var paused = PauseManager.Instance.Paused;
+
+        foreach (var attribute in attributes.Keys)
+        {
+            if (attribute.RunWhilePaused || !paused)
+                attribute.OnProcess(delta);
+        }
     }
 
     public override void _Notification(int what)
@@ -476,6 +495,30 @@ public partial class InputManager : Node
         return result;
     }
 
+    internal static (KeyModifierMask Modifiers, int Count) GetMatchingModifiers(StringName action,
+        InputEventWithModifiers input, KeyModifierMask modifiers)
+    {
+        if (modifiers == 0 || staticInstance == null ||
+            !staticInstance.modifiedBindings.TryGetValue(action, out var bindings))
+        {
+            return default;
+        }
+
+        (KeyModifierMask Modifiers, int Count) match = default;
+        foreach (var binding in bindings)
+        {
+            // A binding requiring a subset of the held modifiers still matches the press in Godot.
+            if (binding.Count > match.Count && (modifiers & binding.Modifiers) == binding.Modifiers &&
+                (binding.Event.Device == -1 || binding.Event.Device == input.Device) &&
+                binding.Event.IsMatch(input, false))
+            {
+                match = (binding.Modifiers, binding.Count);
+            }
+        }
+
+        return match;
+    }
+
     private static void PrintConsumeAttemptDelayedError(MethodBase method)
     {
         GD.PrintErr("A method with delayed call from input manager tried to control input consuming: ",
@@ -537,6 +580,9 @@ public partial class InputManager : Node
 
     private void OnInput(bool unhandledInput, InputEvent @event)
     {
+        var pauseManager = PauseManager.Instance;
+        bool wasPaused = pauseManager.Paused;
+
         UpdateUsedInputMethodType(@event);
 
         bool isDown = false;
@@ -574,33 +620,62 @@ public partial class InputManager : Node
             isDown = @event.IsPressed();
         }
 
+        var input = isDown ? @event as InputEventWithModifiers : null;
+        var modifiers = input != null ? input.GetModifiersMask() : 0;
+        int highestModifierCount = 0;
+        Span<int> modifierCounts = modifiers != 0 ? stackalloc int[attributes.Count] : default;
+
+        if (input != null && !modifierCounts.IsEmpty)
+        {
+            int index = 0;
+            foreach (var attribute in attributes.Keys)
+            {
+                int count = attribute.GetMatchingModifierCount(input, modifiers);
+                modifierCounts[index++] = count;
+                highestModifierCount = Math.Max(highestModifierCount, count);
+            }
+        }
+
         bool handled = false;
 
-        foreach (var entry in attributes)
+        // The attributes are already ordered by explicit priority within each modifier count.
+        for (int modifierCount = highestModifierCount; modifierCount >= 0; --modifierCount)
         {
-            // Skip attributes that have no active listener objects (if this is a key down)
-            // TODO: only CallMethod currently removes the invalid references from the list so the object might be dead
-            // already and we don't know that yet
-            // TODO: for efficiency causing a removed listener to trigger the key up once before being unregistered
-            // would be optimal
-            if (isDown && entry.Value.Count < 1)
-                continue;
-
-            var attribute = entry.Key;
-
-            // Inputs are passed to the attribute when they should be acted on *or* if the action is a key up action
-            // as up actions must be always processed to avoid attributes getting stuck in down state if they don't
-            // see the key release due to being consumed by something else
-            if (unhandledInput || !attribute.OnlyUnhandled || !isDown)
+            int index = 0;
+            foreach (var entry in attributes)
             {
-                if (attribute.OnInput(@event))
+                if (!modifierCounts.IsEmpty && modifierCounts[index++] != modifierCount)
+                    continue;
+
+                var attribute = entry.Key;
+
+                // An earlier handler may change the pause state while dispatching this event
+                if (!attribute.RunWhilePaused && (wasPaused || pauseManager.Paused))
+                    continue;
+
+                // Skip instance methods that have no active listener objects (if this is a key down)
+                // TODO: only CallMethod currently removes the invalid references from the list so the object might be
+                // dead already and we don't know that yet
+                // TODO: for efficiency causing a removed listener to trigger the key up once before being
+                // unregistered would be optimal
+                if (isDown && entry.Value.Count < 1 && attribute.Method?.IsStatic != true)
+                    continue;
+
+                // Active attributes also receive consumed releases so a key can't get stuck in the down state
+                if (!unhandledInput && attribute.OnlyUnhandled && isDown)
+                    continue;
+
+                if (attribute.OnInput(@event, modifiers, modifierCount))
                 {
                     handled = true;
 
                     // Key releases are passed along to all input listeners, key down is passed to only the first one
                     // that consumes it
                     if (isDown)
-                        break;
+                    {
+                        GetViewport().SetInputAsHandled();
+                        return;
+                    }
                 }
             }
         }
@@ -608,6 +683,44 @@ public partial class InputManager : Node
         // Define input as consumed to Godot if something reacted to it
         if (handled)
             GetViewport().SetInputAsHandled();
+    }
+
+    private void RefreshModifiedKeyBindings(object? sender, EventArgs args)
+    {
+        modifiedBindings.Clear();
+
+        foreach (var action in InputMap.GetActions())
+        {
+            foreach (var binding in InputMap.ActionGetEvents(action))
+            {
+                if (binding is not (InputEventWithModifiers input and (InputEventKey or InputEventMouseButton)))
+                {
+                    continue;
+                }
+
+                var modifiers = input.GetModifiersMask();
+                if (modifiers == 0)
+                    continue;
+
+                if (!modifiedBindings.TryGetValue(action, out var actionBindings))
+                {
+                    actionBindings = new List<(InputEventWithModifiers Event, KeyModifierMask Modifiers, int Count)>();
+                    modifiedBindings.Add(action, actionBindings);
+                }
+
+                actionBindings.Add((input, modifiers, BitOperations.PopCount((ulong)modifiers)));
+            }
+        }
+    }
+
+    private void ResetPausedInputs()
+    {
+        // Discard held and buffered input for attributes that could not see releases while paused
+        foreach (var attribute in attributes.Keys)
+        {
+            if (!attribute.RunWhilePaused)
+                attribute.FocusLost();
+        }
     }
 
     private void UpdateUsedInputMethodType(InputEvent @event)

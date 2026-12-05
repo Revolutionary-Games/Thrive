@@ -47,8 +47,4 @@ public class BuildInfo : IRegistryType
                 "branch is empty");
         }
     }
-
-    public void ApplyTranslations()
-    {
-    }
 }

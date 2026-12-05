@@ -330,7 +330,7 @@ public partial class PauseMenu : CanvasLayer
         ApplyGameState();
     }
 
-    [RunOnKeyDown("ui_cancel", Priority = Constants.PAUSE_MENU_CANCEL_PRIORITY)]
+    [RunOnKeyDown("ui_cancel", Priority = Constants.PAUSE_MENU_CANCEL_PRIORITY, RunWhilePaused = true)]
     public bool EscapeKeyPressed()
     {
         if (Visible)
@@ -357,7 +357,7 @@ public partial class PauseMenu : CanvasLayer
         return true;
     }
 
-    [RunOnKeyDown("help")]
+    [RunOnKeyDown("help", RunWhilePaused = true)]
     public void OpenToHelp()
     {
         if (GameLoading)

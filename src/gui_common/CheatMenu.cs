@@ -62,7 +62,7 @@ public partial class CheatMenu : CustomWindow
         base._ExitTree();
     }
 
-    [RunOnKeyDown("g_cheat_menu")]
+    [RunOnKeyDown("g_cheat_menu", RunWhilePaused = true)]
     public bool ToggleCheatMenu()
     {
         // Is closed and cheats disabled

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 17:27+0200\n"
-"PO-Revision-Date: 2026-11-22 17:17+0000\n"
+"POT-Creation-Date: 2026-12-05 11:58+0200\n"
+"PO-Revision-Date: 2026-11-29 17:20+0000\n"
 "Last-Translator: ProtoDevGames <noreply+280@revolutionarygamesstudio.com>\n"
 "Language-Team: Czech <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/cs/>\n"
 "Language: cs\n"
@@ -606,9 +606,8 @@ msgstr "Přeměňuje [thrive:compound type=\"atp\"][/thrive:compound] na [thrive
 msgid "BIOME_LABEL"
 msgstr "Biom: {0}"
 
-#, fuzzy
 msgid "BLOOM_RENDER_EFFECT"
-msgstr "Vedlejší účinky:"
+msgstr "Efekt bloom:"
 
 msgid "BLUESKY_TOOLTIP"
 msgstr "Navštivte nás na Bluesky"
@@ -657,9 +656,8 @@ msgstr "Jak dlouho bude uchovávána mezipaměť"
 msgid "CACHE_TIME_MEMORY_ONLY"
 msgstr "Právě využitá video paměť:"
 
-#, fuzzy
 msgid "CACHING_TITLE"
-msgstr "Chybí název"
+msgstr "Cachování"
 
 msgid "CALCIUM_CARBONATE"
 msgstr "Uhličitan vápenatý"
@@ -703,6 +701,9 @@ msgstr "Nelze snížit mozkovou kapacitu, abyste se vrátili zpět do fáze"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Nelze Zapsat zálohu"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Nelze načíst informace o módu pro {0}"
 
@@ -734,7 +735,7 @@ msgid "CAUTIOUS"
 msgstr "Obezřetnost"
 
 msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
-msgstr ""
+msgstr "Každá dutinová buňka potřebuje alespoň {0} sousedních pozic vyplněný buňkami v hlavním rozpoložení."
 
 msgid "CELL"
 msgstr "Buňka"
@@ -758,7 +759,7 @@ msgid "CELL_BODY_AUTOMATIC_LAYOUT_CANNOT_MOVE_CELL"
 msgstr "Přepněte na ruční rozvržení, abyste mohli hýbat s buňkami"
 
 msgid "CELL_BODY_LAYOUT_ROTATION_MAIN_VIEW_ONLY"
-msgstr ""
+msgstr "Rotace buněk může být provedena pouze v pohledu hlavní struktury"
 
 msgid "CELL_BODY_LAYOUT_SHIFT_NOTE"
 msgstr ""
@@ -770,7 +771,7 @@ msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_ADJACENCY_DISCONNECT"
 msgstr ""
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_DISCONNECT"
-msgstr ""
+msgstr "Rozpoložení není platné kvůli odděleným buňkám"
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_GROWTH_ORDER"
 msgstr ""
@@ -791,7 +792,7 @@ msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr ""
 
 msgid "CELL_IS_CAVITY"
-msgstr ""
+msgstr "Je dutina"
 
 #, fuzzy
 msgid "CELL_IS_CAVITY_TOOLTIP"
@@ -806,7 +807,7 @@ msgstr ""
 "Umístění organel ovlivňuje schopnost buňky se otáčet.  Čím dál jsou umístěny od středu buňky, tím se buňka hůře otáčí."
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
-msgstr ""
+msgstr "Prosím vyčkejte, kalkuluje se rozpoložení těla"
 
 msgid "CELL_SIZE"
 msgstr "Velikost buňky"
@@ -840,7 +841,7 @@ msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Poznámky ke změnám jsou příliš dlouhé"
 
 msgid "CHANGE_GPU_IN_LAUNCHER"
-msgstr ""
+msgstr "Použité GPU jde změnit v Thrive launcheru"
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "Změnit typ membrány"
@@ -1191,6 +1192,22 @@ msgstr "Vysoká"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Nízká"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Nízká"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Velice vysoká"
@@ -2852,37 +2869,29 @@ msgstr "Herní základy"
 msgid "GAMETE_CELL_ENTITY_NAME"
 msgstr "Kmenová buňka"
 
-#, fuzzy
 msgid "GAMETE_CELL_TYPE"
-msgstr "Vytvořit nový typ buňky"
+msgstr "Typ pohlavní buňky"
 
-#, fuzzy
 msgid "GAMETE_CELL_TYPE_A"
-msgstr "Název typu buňky"
+msgstr "Pohlavní buňka typu A"
 
-#, fuzzy
 msgid "GAMETE_CELL_TYPE_B"
-msgstr "Vytvořit nový typ buňky"
+msgstr "Pohlavní buňka typu B"
 
-#, fuzzy
 msgid "GAMETE_PRODUCED"
-msgstr "reprodukováno"
+msgstr "pohlavní buňka vytvořena"
 
-#, fuzzy
 msgid "GAMETE_TYPE_A"
-msgstr "Název typu buňky"
+msgstr "A"
 
-#, fuzzy
 msgid "GAMETE_TYPE_ALL"
-msgstr "Název typu buňky"
+msgstr "Vše"
 
-#, fuzzy
 msgid "GAMETE_TYPE_B"
-msgstr "Vytvořit nový typ buňky"
+msgstr "B"
 
-#, fuzzy
 msgid "GAMETE_TYPE_USED_BY_PLAYER_TOOLTIP"
-msgstr "Zobrazit / skrýt sloučeniny"
+msgstr "Zvolte tento typ pohlavní buňky která bude vytvořena hráčskou buněčnou kolonií"
 
 msgid "GAME_DESIGN_TEAM"
 msgstr "Herní design"
@@ -2890,9 +2899,8 @@ msgstr "Herní design"
 msgid "GAME_PHYSICS_PERFORMANCE_LOW_WARNING"
 msgstr ""
 
-#, fuzzy
 msgid "GAME_SYSTEMS_TITLE"
-msgstr "Herní design"
+msgstr "Herní systémy"
 
 #, fuzzy
 msgid "GATHERED_ENERGY_TOOLTIP"
@@ -2952,13 +2960,11 @@ msgstr ""
 "Aktivní mikrobi se rozběhnou, když se nic zajímavého neděje.\n"
 "Přisedlé mikroby jsou nehybné a čekají na změnu prostředí, než začnou jednat."
 
-#, fuzzy
 msgid "GERMINATE_SPORE"
-msgstr "Navštivte náš Patreon"
+msgstr "Vyklíčit sporu"
 
-#, fuzzy
 msgid "GERMINATE_SPORE_ACTION_TOOLTIP"
-msgstr "Navštivte náš Patreon"
+msgstr "Vyklíčit sporu do kolonie"
 
 msgid "GITHUB_TOOLTIP"
 msgstr "Navštiv náš GitHub repozitář"
@@ -3054,9 +3060,8 @@ msgstr ""
 msgid "GUI_SCALE_INCREASED_SIZE_NOTE"
 msgstr "(nižší hodnoty zvyšují výkon)"
 
-#, fuzzy
 msgid "GUI_SCALE_OPTION"
-msgstr "Zavřít možnosti?"
+msgstr "Násobič velikosti:"
 
 #, fuzzy
 msgid "GUI_TAB_NAVIGATION"
@@ -3069,7 +3074,7 @@ msgid "HEALTH"
 msgstr "Zdraví"
 
 msgid "HEALTH_MODIFIER"
-msgstr ""
+msgstr "Modifikátor zdraví"
 
 #, fuzzy
 msgid "HEAT_ACCUMULATION_BAR_TOOLTIP"
@@ -4420,6 +4425,15 @@ msgstr ""
 "Následujte čáru vedoucí z vaší buňky k blízké glukóze."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Pohybem skrze glukózu (bílé oblaky) ji lze posbírat.\n"
+"\n"
+"Vaše buňka potřebuje glukózu, aby mohla vyrábět energii a zůstat naživu.\n"
+"\n"
+"Následujte čáru vedoucí z vaší buňky k blízké glukóze."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Pohybem skrze glukózu (bílé oblaky) ji lze posbírat.\n"
@@ -4514,7 +4528,7 @@ msgid "MIGRATION_MANAGER"
 msgstr "Manažer migrace"
 
 msgid "MIGRATION_STATUS_DESTINATION_NOT_SELECTED"
-msgstr "migrovat populaci z {0} do ..."
+msgstr "Migrovat populaci z {0} do ..."
 
 #, fuzzy
 msgid "MIGRATION_STATUS_TEXT"
@@ -4533,7 +4547,7 @@ msgstr ""
 "a je méně pravděpodobné, že budou používat toxiny proti predátorům."
 
 msgid "MIGRATION_STEP_ONLY_ONE_ALLOWED"
-msgstr "pouze jedna migrace může být provedena za jednu návštěvu editoru. Můžete si dole prohlédnout migrace ve frontě a ponechat jí nebo zrušit, abyste vytvořili různé migrace"
+msgstr "Pouze jedna migrace může být provedena za jednu návštěvu editoru. Můžete si dole prohlédnout migrace ve frontě a ponechat jí nebo zrušit, abyste vytvořili různé migrace"
 
 #, fuzzy
 msgid "MIGRATION_STEP_POPULATION_EXPLANATION"
@@ -4636,6 +4650,9 @@ msgstr "{0}: zavolání unload metody sestavení modu selhalo"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: specifikovaná třída modu \"{1}\" nebyla nalezena v sestavení modu"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: selhalo zavolání inicializace sestavení modu"
 
@@ -4644,6 +4661,9 @@ msgstr "{0}: zavolání inicializující metody sestavení modu selhalo s výjim
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: načítání sestavy selhalo s výjimkou: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: zavolání unload metody sestavení modu selhalo"
@@ -4654,14 +4674,32 @@ msgstr "{0}: zavolání unload metody sestavení modu selhalo s výjimkou: {1}"
 msgid "MOD_AUTHOR"
 msgstr "Autor modu:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Vytvoření módu se nezdařilo"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Popis módu:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Dlouhý popis módu:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: načítání Harmony modu selhalo s výjimkou: {1}"
@@ -4675,14 +4713,29 @@ msgstr "{0}: nemá žádné načitatelné prostředky"
 msgid "MOD_ICON_FILE"
 msgstr "Soubor s ikonou:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interní název (složky):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licence módu:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Chyby načítání módu"
@@ -4702,17 +4755,32 @@ msgstr "Jeden nebo více módů vyžaduje restart pro správné načtení nebo v
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximální podporovaná verze Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Požadované minimum verze Thrive:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Název módu:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck soubor:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Doporučená verze Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod k nahrání:"
@@ -4722,6 +4790,9 @@ msgstr "Nahrávač módů"
 
 msgid "MOD_VERSION"
 msgstr "Verze modu:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Automaticky"
@@ -5091,7 +5162,7 @@ msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "Poškozen toxiny z potravy"
 
 msgid "NOTICE_ENGULF_MISSING_ENZYME"
-msgstr "chybí {0} na pohlcení cíle"
+msgstr "Chybí {0} na pohlcení cíle"
 
 msgid "NOTICE_ENGULF_SIZE_TOO_SMALL"
 msgstr "Velikost buňky je moc malá pro pohlcení cíle"
@@ -5100,7 +5171,7 @@ msgid "NOTICE_ENGULF_STORAGE_FULL"
 msgstr "Nedostatek úložného místa pro pohlcení cíle"
 
 msgid "NOTICE_HIT_BY_ATP_TOXIN"
-msgstr "produkce ATP zastavena toxinem"
+msgstr "Produkce ATP zastavena toxinem"
 
 msgid "NOTICE_HIT_BY_BASE_MOVEMENT_TOXIN"
 msgstr "Základní rychlost snížena kvůli toxinu"
@@ -5137,6 +5208,9 @@ msgstr "Listopad"
 
 msgid "NO_AI"
 msgstr "Žádné AI"
+
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Žádná data k zobrazení"
@@ -5226,7 +5300,7 @@ msgid "OCTOBER"
 msgstr "Říjen"
 
 msgid "OFF"
-msgstr "vypnuto"
+msgstr "Vypnuto"
 
 msgid "OFFICIAL_WEBSITE"
 msgstr "Oficiální stránka"
@@ -5401,6 +5475,10 @@ msgstr "Organely"
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(POZOR: fotosyntéza se stává mnohem méně životaschopnou)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Hodnota použita pro generování světa, která musí být pozitivní celé číslo"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Statistika organizmu"
@@ -5855,6 +5933,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Proces buňky"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Proces buňky"
 
 #, fuzzy
@@ -6351,6 +6433,14 @@ msgstr "Signalizující Prvek"
 msgid "SCALING_ON_INVERSE"
 msgstr ""
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Udělat screenshot"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Chyba ukládání"
+
 msgid "SCREEN_EFFECT"
 msgstr "Efekty na obrazovce"
 
@@ -6646,6 +6736,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Velikost:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Velikost:"
 
 msgid "SLIDESHOW"
@@ -7818,6 +7912,15 @@ msgstr ""
 "Buňka, když plna, nic víc nemůže jíst. Abys mohl/a jist dál, musíš počkat až jeden nebo dvě předměty jsou úplně strávený."
 
 #, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Můžeš sníst předměty když se přes ně pohybuješ a jsi během toho v pohlcovacího módu. Abys zapnul pohlcovací mód zmáčkni [thrive:input]g_toggle_engulf[/thrive:input]\n"
+"\n"
+"Přestaň pohlcovat až se ten předmět vtáhne dovnitř do buňky.\n"
+"\n"
+"Jeď po čáře od tvé buňky k nedalekému jedlému předmětu."
+
+#, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
 "Můžeš sníst předměty když se přes ně pohybuješ a jsi během toho v pohlcovacího módu. Abys zapnul pohlcovací mód zmáčkni [thrive:input]g_toggle_engulf[/thrive:input]\n"
@@ -8434,7 +8537,7 @@ msgid "WIKI_AWAKENING_STAGE_CURRENT_DEVELOPMENT"
 msgstr "Umožňuje spojení s ostatními buňkami. Toto je první krůček k mnohobuněčnému organismu. Když je vaše buňka součástí kolonie, sloučeniny jsou sdíleny mezi členy. Když jste součástí kolonie, nemůžete vstoupit do editoru a musíte se po nasbírání dostatečného množství od kolonie oddělit."
 
 msgid "WIKI_AWAKENING_STAGE_FEATURES"
-msgstr "Připravuje se"
+msgstr "Připravuje se."
 
 #, fuzzy
 msgid "WIKI_AWAKENING_STAGE_INTRO"
@@ -8542,7 +8645,7 @@ msgid "WIKI_BIOLUMINESCENT_VACUOLE_INTRO"
 msgstr "Bioluminiscenční vakuola"
 
 msgid "WIKI_BIOLUMINESCENT_VACUOLE_MODIFICATIONS"
-msgstr "Žádné modifikace"
+msgstr "Žádné modifikace."
 
 #, fuzzy
 msgid "WIKI_BIOLUMINESCENT_VACUOLE_PROCESSES"
@@ -8723,7 +8826,7 @@ msgid "WIKI_CILIA_UPGRADES"
 msgstr ""
 
 msgid "WIKI_COMPOUNDS_BUTTON"
-msgstr "Sloučeniny."
+msgstr "Sloučeniny"
 
 #, fuzzy
 msgid "WIKI_COMPOUNDS_DEVELOPMENT"

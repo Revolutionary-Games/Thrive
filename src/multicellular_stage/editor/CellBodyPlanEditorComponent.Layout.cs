@@ -507,6 +507,9 @@ public partial class CellBodyPlanEditorComponent
             PlacedModels.RemoveAt(PlacedModels.Count - 1);
         }
 
+        // Clear any energy warnings left on the models from the normal body plan view
+        UpdateCellEnergyWarningVisuals();
+
         cellLayoutBorderDisplay.DisplayCellLayoutBorders(cellPositions.Keys.ToList(), UsesManualPlayerLayout,
             GetEditedCellDataIfEdited);
         hoveringCellBorderDisplay.HideBorders();

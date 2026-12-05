@@ -13,7 +13,7 @@ public partial class FullScreenToggle : NodeWithInput
         ProcessMode = ProcessModeEnum.Always;
     }
 
-    [RunOnKeyDown("toggle_fullscreen", OnlyUnhandled = false)]
+    [RunOnKeyDown("toggle_fullscreen", OnlyUnhandled = false, RunWhilePaused = true)]
     public void ToggleFullScreenPressed()
     {
         if (Engine.IsEditorHint())

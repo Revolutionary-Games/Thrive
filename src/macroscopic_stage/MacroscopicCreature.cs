@@ -249,11 +249,6 @@ public partial class MacroscopicCreature : RigidBody3D, ICharacterInventory, IEn
         }
     }
 
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
-    }
-
     public void ApplySpecies(Species species)
     {
         if (species is not MacroscopicSpecies macroscopicSpecies)
