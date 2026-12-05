@@ -25,11 +25,14 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         if (parentBalance > 0)
             return null;
 
+        // Record which organelle types this species already has, for later use.
+        var originalOrganelles = parent.Organelles;
+
         // Repair can only copy organelle types already present in the parent.
         var ownedOrganelleDefinitions = new HashSet<OrganelleDefinition>();
-        for (int i = 0; i < parent.Organelles.Count; ++i)
+        for (int i = 0; i < originalOrganelles.Count; ++i)
         {
-            ownedOrganelleDefinitions.Add(parent.Organelles[i].Definition);
+            ownedOrganelleDefinitions.Add(originalOrganelles[i].Definition);
         }
 
         var atp = SimulationParameters.GetCompound(Compound.ATP);
@@ -124,7 +127,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         // Placements append organelles without moving earlier ones. Keep their actual positions and orientations.
         while (organelles.Count > bestOrganelleCount)
         {
-            organelles.Remove(organelles[organelles.Count - 1]);
+            organelles.Remove(organelles[^1]);
         }
 
         candidate.CellTypeSpecializationBonus = bestSpecialization;
