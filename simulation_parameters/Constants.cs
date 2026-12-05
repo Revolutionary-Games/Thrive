@@ -759,13 +759,13 @@ public static class Constants
     ///   Base strength of the organism size penalty per hex above <see cref="ORGANISM_SIZE_PENALTY_FREE_HEXES"/>.
     ///   With small amounts of extra hexes this is pretty much the fraction of specialization lost per extra hex.
     /// </summary>
-    public const float ORGANISM_SIZE_PENALTY_PER_HEX = 0.001f;
+    public const float ORGANISM_SIZE_PENALTY_PER_HEX = 0.00075f;
 
     /// <summary>
     ///   Controls how fast the exponential part of the size penalty grows. Each time this many extra hexes are
     ///   added, the per hex penalty strength is multiplied by e. Lower values make the penalty ramp up faster.
     /// </summary>
-    public const float ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE = 230.0f;
+    public const float ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE = 460.0f;
 
     /// <summary>
     ///   The lowest the size penalty multiplier can go. Needs to stay above 0 as specialization factors must be
