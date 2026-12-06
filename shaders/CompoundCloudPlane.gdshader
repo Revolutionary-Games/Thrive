@@ -19,6 +19,8 @@ uniform float NoiseScale = 14;
 uniform float BrightnessMultiplier = 1.0;
 uniform float CLOUD_SPEED = 0.013;
 
+uniform bool UseCubicBSpline;
+
 // Setting this too low makes the clouds invisible
 const float CLOUD_DISSIPATION = 0.7;
 const float DENSITY_MULTIPLIER = 0.95;
@@ -74,12 +76,19 @@ float cloudNoise(vec2 noiseUV, float offset) {
 void fragment() {
     vec2 scaledUV = UV + UVOffset;
     vec2 noiseUV = scaledUV * NoiseScale;
-
-    // Old, Cheap Sampling
-    //vec4 concentrations = texture(densities, scaledUV);
-
-    // New Cubic B-Spline Sampling
-    vec4 concentrations = sampleDensitiesBSpline(scaledUV);
+    
+    vec4 concentrations = vec4(0.0f);
+    
+    if (UseCubicBSpline)
+    {
+        // New Cubic B-Spline Sampling
+        concentrations = sampleDensitiesBSpline(scaledUV);
+    }
+    else
+    {
+        // Old, Cheap Sampling
+        concentrations = texture(densities, scaledUV);
+    }
 
     // Calculates the intensities for each color channel containing the concentrations,
     // skipping channels with no compounds at a pixel.
