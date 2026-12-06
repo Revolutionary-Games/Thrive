@@ -3,20 +3,22 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfv0jb3suwd2e"
-path="res://.godot/imported/Thrive_shallow2.png-685454fd9e783b66f692805a97678108.ctex"
+path.bptc="res://.godot/imported/Thrive_shallow2.png-685454fd9e783b66f692805a97678108.bptc.ctex"
+path.astc="res://.godot/imported/Thrive_shallow2.png-685454fd9e783b66f692805a97678108.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/background/Thrive_shallow2.png"
-dest_files=["res://.godot/imported/Thrive_shallow2.png-685454fd9e783b66f692805a97678108.ctex"]
+dest_files=["res://.godot/imported/Thrive_shallow2.png-685454fd9e783b66f692805a97678108.bptc.ctex", "res://.godot/imported/Thrive_shallow2.png-685454fd9e783b66f692805a97678108.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -36,5 +38,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=1024
+process/size_limit=0
 detect_3d/compress_to=0

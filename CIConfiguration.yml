@@ -11,7 +11,7 @@ jobs:
       writeTo: v23-{Branch}-build
       shared:
         .git/lfs: v10-lfs
-        .godot/imported: v21-import
+        .godot/imported: v22-import
         builds: v12-builds
         native_libs: v4-native
       system:
@@ -103,7 +103,7 @@ jobs:
       writeTo: v18-{Branch}-format
       shared:
         .git/lfs: v10-lfs
-        .godot/imported: v21-import
+        .godot/imported: v22-import
         native_libs: v4-native
       system:
         /root/.nuget: v10-nuget
