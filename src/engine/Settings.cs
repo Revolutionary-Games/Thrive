@@ -84,6 +84,12 @@ public class Settings
         None,
     }
 
+    public enum ShaderQualityEnum
+    {
+        Low,
+        High,
+    }
+
     public static Settings Instance => SingletonInstance;
 
     public static string DefaultLanguage => DefaultLanguageValue;
@@ -127,6 +133,12 @@ public class Settings
     [JsonProperty]
     public SettingValue<Viewport.AnisotropicFiltering> AnisotropicFilterLevel { get; private set; } =
         new(Viewport.AnisotropicFiltering.Anisotropy8X);
+
+    /// <summary>
+    ///   Sets the quality of shaders that don't have a dedicated option
+    /// </summary>
+    [JsonProperty]
+    public SettingValue<ShaderQualityEnum> ShaderQuality { get; private set; } = new(ShaderQualityEnum.Low);
 
     /// <summary>
     ///   Sets realtime shadows' resolution

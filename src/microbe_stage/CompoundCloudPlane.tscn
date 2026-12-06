@@ -28,6 +28,7 @@ shader_parameter/UVOffset = Vector2(0, 0)
 shader_parameter/NoiseScale = 14.0
 shader_parameter/BrightnessMultiplier = 1.0
 shader_parameter/CLOUD_SPEED = 0.013
+shader_parameter/UseCubicBSpline = false
 
 [sub_resource type="QuadMesh" id="1"]
 lightmap_size_hint = Vector2i(1002, 1002)
