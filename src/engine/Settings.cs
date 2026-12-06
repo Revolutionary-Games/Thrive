@@ -138,7 +138,7 @@ public class Settings
     ///   Sets the quality of shaders that don't have a dedicated option
     /// </summary>
     [JsonProperty]
-    public SettingValue<ShaderQualityEnum> ShaderQuality { get; private set; } = new(ShaderQualityEnum.Low);
+    public SettingValue<ShaderQualityEnum> ShaderQuality { get; private set; } = new(ShaderQualityEnum.High);
 
     /// <summary>
     ///   Sets realtime shadows' resolution
