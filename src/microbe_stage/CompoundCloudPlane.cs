@@ -892,6 +892,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
             {
                 brightnessParameterName.Dispose();
                 uvOffsetParameterName.Dispose();
+                useCubicBSplineParameterName.Dispose();
                 image.Dispose();
                 texture.Dispose();
             }
