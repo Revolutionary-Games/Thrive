@@ -261,8 +261,6 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
         if (Marshal.SizeOf<float>() * 4 != Marshal.SizeOf<Vector4>())
             throw new InvalidCastException("The assumption that Vector4 is 4 floats is not valid in this context.");
 
-        material = (ShaderMaterial)MaterialOverride;
-
         if (!IsLoadedFromSave)
         {
             PlaneSize = Settings.Instance.CloudSimulationWidth;
@@ -293,13 +291,9 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     {
         base._EnterTree();
 
+        material = (ShaderMaterial)MaterialOverride;
         Settings.Instance.ShaderQuality.OnChanged += OnShaderQualityChanged;
-
-        if (material != null!)
-        {
-            // Apply any mode updates we missed while being detached
-            OnShaderQualityChanged(Settings.Instance.ShaderQuality);
-        }
+        OnShaderQualityChanged(Settings.Instance.ShaderQuality);
     }
 
     public override void _ExitTree()
@@ -343,6 +337,9 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 
         decayRates = new Vector4(cloud1Definition.DecayRate, cloud2Definition?.DecayRate ?? 1.0f,
             cloud3Definition?.DecayRate ?? 1.0f, cloud4Definition?.DecayRate ?? 1.0f);
+
+        // This method can sometimes be called before EnterTree
+        material ??= (ShaderMaterial)MaterialOverride;
 
         // Setup colours
         material.SetShaderParameter("colour1", cloud1Definition.Colour);
