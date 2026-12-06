@@ -1415,7 +1415,7 @@ public partial class OptionsMenu : ControlWithInput
             case 1:
                 return Settings.ShaderQualityEnum.High;
             default:
-                GD.PrintErr("invalid shadow resolution index");
+                GD.PrintErr("invalid shader quality index");
                 return Settings.ShaderQualityEnum.Low;
         }
     }
