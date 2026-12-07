@@ -56,7 +56,7 @@ public static class InputTestHelpers
             }
         }
 
-        throw new InvalidOperationException($"No key binding for action {action}");
+        throw new ArgumentException($"No keyboard key is bound to '{action}'", nameof(action));
     }
 
     /// <summary>
