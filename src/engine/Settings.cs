@@ -1045,6 +1045,7 @@ public class Settings
                 viewport.Msaa2D = msaa2D;
                 break;
             }
+
             case AntiAliasingMode.TemporalAntiAliasing:
             {
                 viewport.UseTaa = allowTemporal;
@@ -1053,6 +1054,7 @@ public class Settings
                 viewport.Msaa2D = msaa2D;
                 break;
             }
+
             case AntiAliasingMode.MSAAAndTemporal:
             {
                 viewport.UseTaa = allowTemporal;
@@ -1061,6 +1063,7 @@ public class Settings
                 viewport.Msaa2D = msaa2D;
                 break;
             }
+
             case AntiAliasingMode.ScreenSpaceFx:
             {
                 viewport.UseTaa = false;
@@ -1069,6 +1072,7 @@ public class Settings
                 viewport.Msaa2D = msaa2D;
                 break;
             }
+
             case AntiAliasingMode.Disabled:
             {
                 viewport.UseTaa = false;
@@ -1077,6 +1081,7 @@ public class Settings
                 viewport.Msaa2D = Viewport.Msaa.Disabled;
                 break;
             }
+
             default:
                 GD.PrintErr("Unknown anti aliasing mode: ", AntiAliasing.Value);
                 break;
