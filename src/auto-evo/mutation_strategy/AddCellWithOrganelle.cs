@@ -43,9 +43,7 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
     public static AddCellWithOrganelle ThatCreateCompound(CompoundDefinition compound,
         Direction direction = Direction.Neutral)
     {
-        return new AddCellWithOrganelle(organelle =>
-                Enumerable.Any(organelle.RunnableProcesses, proc => proc.Process.Outputs.ContainsKey(compound)),
-            direction);
+        return new AddCellWithOrganelle(organelle => organelle.HasDefaultProcessOutput(compound), direction);
     }
 
     public static AddCellWithOrganelle ThatCreateCompound(Compound compound,
