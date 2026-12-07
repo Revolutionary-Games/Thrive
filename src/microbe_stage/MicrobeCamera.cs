@@ -267,8 +267,8 @@ public partial class MicrobeCamera : Camera3D, ISaveLoadedTracked, IGameCamera, 
         RunWhilePaused = true)]
     public bool Zoom(double delta, float value)
     {
-        // Zooming is allowed while paused, but not when the pause menu is open
-        if (!Current || PauseMenu.Instance.IsOpen)
+        // Zooming is allowed while paused, but not when the pause menu or an exclusive popup is open
+        if (!Current || PauseMenu.Instance.IsOpen || ModalManager.Instance.IsTopMostPopupExclusive)
             return false;
 
         var old = CameraHeight;
