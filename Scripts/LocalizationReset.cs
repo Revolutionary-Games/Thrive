@@ -67,7 +67,8 @@ public class LocalizationReset
             return false;
         }
 
-        await GitRunHelpers.Checkout("./", currentBranch, false, cancellationToken);
+        // Not using the cancellation token here to make sure the original branch is restored
+        await GitRunHelpers.Checkout("./", currentBranch, false, CancellationToken.None);
 
         ColourConsole.WriteInfoLine($"Resetting locales to '{mainBranch}'");
         await RunGit(cancellationToken, "checkout", mainBranch, "--", LocaleFolder);
@@ -76,8 +77,10 @@ public class LocalizationReset
         // Only commit if something actually changed, otherwise the commit would fail
         if (await RunGitForExitCode(cancellationToken, "diff", "--cached", "--quiet", "--", LocaleFolder) != 0)
         {
+            // Hooks are skipped as the locales are intentionally not up to date in this intermediate commit, which
+            // would make the pre-commit locale check fail
             await GitRunHelpers.Commit("./", $"Reset locales to {mainBranch}", LocaleFolder, null,
-                cancellationToken);
+                cancellationToken, true);
         }
         else
         {
@@ -145,9 +148,12 @@ public class LocalizationReset
 
         if (OperatingSystem.IsWindows())
         {
-            startInfo = new ProcessStartInfo("cmd.exe");
-            startInfo.ArgumentList.Add("/c");
-            startInfo.ArgumentList.Add($"{editor} \"{Path.GetFullPath(file)}\"");
+            // A raw argument string is used as cmd.exe doesn't understand the escaping ArgumentList would apply to the
+            // inner quotes. The whole command is quoted, and /s makes cmd strip just those outer quotes.
+            startInfo = new ProcessStartInfo("cmd.exe")
+            {
+                Arguments = $"/s /c \"{editor} \"{Path.GetFullPath(file)}\"\"",
+            };
         }
         else
         {
