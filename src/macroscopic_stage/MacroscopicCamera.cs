@@ -178,10 +178,12 @@ public partial class MacroscopicCamera : Node3D, IGodotEarlyNodeResolve
         arm!.Transform = new Transform3D(new Basis(rotation), Vector3.Zero);
     }
 
-    [RunOnAxis(new[] { "g_zoom_in", "g_zoom_out" }, new[] { -1.0f, 1.0f }, UseDiscreteKeyInputs = true, Priority = -1)]
+    [RunOnAxis(new[] { "g_zoom_in", "g_zoom_out" }, new[] { -1.0f, 1.0f }, UseDiscreteKeyInputs = true, Priority = -1,
+        RunWhilePaused = true)]
     public bool Zoom(double delta, float value)
     {
-        if (!Current || !AllowPlayerInput)
+        // Zooming is allowed while paused, but not when the pause menu is open
+        if (!Current || !AllowPlayerInput || PauseMenu.Instance.IsOpen)
             return false;
 
         ArmLength = Math.Clamp(ArmLength + ZoomSpeed * value, MinArmLength, MaxArmLength);

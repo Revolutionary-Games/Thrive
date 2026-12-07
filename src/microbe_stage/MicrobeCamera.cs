@@ -263,10 +263,12 @@ public partial class MicrobeCamera : Camera3D, ISaveLoadedTracked, IGameCamera, 
         // TODO: set listener node current status
     }
 
-    [RunOnAxis(new[] { "g_zoom_in", "g_zoom_out" }, new[] { -1.0f, 1.0f }, UseDiscreteKeyInputs = true)]
+    [RunOnAxis(new[] { "g_zoom_in", "g_zoom_out" }, new[] { -1.0f, 1.0f }, UseDiscreteKeyInputs = true,
+        RunWhilePaused = true)]
     public bool Zoom(double delta, float value)
     {
-        if (!Current)
+        // Zooming is allowed while paused, but not when the pause menu is open
+        if (!Current || PauseMenu.Instance.IsOpen)
             return false;
 
         var old = CameraHeight;

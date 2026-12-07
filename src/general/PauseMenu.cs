@@ -122,6 +122,11 @@ public partial class PauseMenu : CanvasLayer
     public bool GameLoading => GameState == MainGameState.Invalid;
 
     /// <summary>
+    ///   True when the pause menu is open (becomes false already when the close animation starts)
+    /// </summary>
+    public bool IsOpen => paused;
+
+    /// <summary>
     ///   If true, the user may not open the pause menu.
     /// </summary>
     /// <remarks>
