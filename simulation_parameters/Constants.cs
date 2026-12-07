@@ -679,6 +679,16 @@ public static class Constants
     public const int MAX_COLLISION_CACHE_BUFFER_RETURN_SIZE = 50;
 
     /// <summary>
+    ///   Physics layer ground is on (used for finding ground with raycast)
+    /// </summary>
+    public const int GROUND_COLLISION_LAYER = 3;
+
+    /// <summary>
+    ///   Collision mask for only hitting <see cref="GROUND_COLLISION_LAYER"/>
+    /// </summary>
+    public const uint GROUND_COLLISION_MASK = 1u << (GROUND_COLLISION_LAYER - 1);
+
+    /// <summary>
     ///   How many buffers of similar length can be in the collision cache. This is quite high to ensure that basically
     ///   all entities' buffers can go to the cache for example when loading a save while in game. That is required
     ///   because most entities have the exact same buffer length.
