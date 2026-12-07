@@ -679,6 +679,16 @@ public static class Constants
     public const int MAX_COLLISION_CACHE_BUFFER_RETURN_SIZE = 50;
 
     /// <summary>
+    ///   Physics layer ground is on (used for finding ground with raycast)
+    /// </summary>
+    public const int GROUND_COLLISION_LAYER = 3;
+
+    /// <summary>
+    ///   Collision mask for only hitting <see cref="GROUND_COLLISION_LAYER"/>
+    /// </summary>
+    public const uint GROUND_COLLISION_MASK = 1u << (GROUND_COLLISION_LAYER - 1);
+
+    /// <summary>
     ///   How many buffers of similar length can be in the collision cache. This is quite high to ensure that basically
     ///   all entities' buffers can go to the cache for example when loading a save while in game. That is required
     ///   because most entities have the exact same buffer length.
@@ -748,6 +758,30 @@ public static class Constants
     public const float DEFAULT_MICROBE_VENT_THRESHOLD = 2.0f;
 
     public const float CELL_ADJACENCY_SPECIALIZATION_BONUS = 0.05f;
+
+    /// <summary>
+    ///   How many hexes in total (summed across all cells in the body plan) a multicellular organism can have before
+    ///   the organism size penalty starts to apply
+    /// </summary>
+    public const int ORGANISM_SIZE_PENALTY_FREE_HEXES = 50;
+
+    /// <summary>
+    ///   Base strength of the organism size penalty per hex above <see cref="ORGANISM_SIZE_PENALTY_FREE_HEXES"/>.
+    ///   With small amounts of extra hexes this is pretty much the fraction of specialization lost per extra hex.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_PER_HEX = 0.00075f;
+
+    /// <summary>
+    ///   Controls how fast the exponential part of the size penalty grows. Each time this many extra hexes are
+    ///   added, the per hex penalty strength is multiplied by e. Lower values make the penalty ramp up faster.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE = 460.0f;
+
+    /// <summary>
+    ///   The lowest the size penalty multiplier can go. Needs to stay above 0 as specialization factors must be
+    ///   positive.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER = 0.01f;
 
     /// <summary>
     ///   Multiplier for the adjacency specialization bonus given by a cavity cell to its neighbours.
@@ -1336,9 +1370,24 @@ public static class Constants
     public const float SIGNAL_GAMETE_TURN_OFF_AFTER = 20;
 
     public const float GAMETE_FORCE_SHOOT_INTERVAL = 10;
-    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 100 * 100;
+
+    /// <summary>
+    ///   Max distance between the closest cells of an AI colony and the colony that signals it to shoot a gamete for
+    ///   the AI to react
+    /// </summary>
+    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 90 * 90;
+
     public const float GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED = 550 * 550;
-    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 50 * 50;
+
+    /// <summary>
+    ///   How close (between the closest cells of the colonies) an AI responding to a mate call tries to get
+    /// </summary>
+    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 40 * 40;
+
+    /// <summary>
+    ///   How often an AI re-evaluates whether it should respond to a mate call (in seconds)
+    /// </summary>
+    public const float GAMETE_MATE_CALL_RECHECK_INTERVAL = 10;
 
     /// <summary>
     ///   This timer makes a colony fire a gamete even if it cannot turn to face the player within this many seconds
@@ -1830,6 +1879,16 @@ public static class Constants
     public const float EDITOR_DEFAULT_CAMERA_HEIGHT = 10;
 
     public const float CELL_BILLBOARD_DEFAULT_SCALE_MULTIPLIER = 1.8f;
+
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is slowly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_SLOW_WARNING_FLASH_PERIOD = 1.2f;
+
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is rapidly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_FAST_WARNING_FLASH_PERIOD = 0.3f;
 
     public const float MAX_SPECIES_NAME_LENGTH_PIXELS = 230.0f;
 

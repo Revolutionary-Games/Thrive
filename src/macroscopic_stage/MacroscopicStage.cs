@@ -860,6 +860,9 @@ public partial class MacroscopicStage : CreatureStageBase<MacroscopicCreature, D
             },
         };
 
+        // Mark the ground on ground layer
+        ground.SetCollisionLayerValue(Constants.GROUND_COLLISION_LAYER, true);
+
         ground.AddChild(new CollisionShape3D
         {
             Shape = new WorldBoundaryShape3D

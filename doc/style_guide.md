@@ -831,15 +831,9 @@ Git
   merge.
 
 - An exception to the above rule are the automatic PRs from
-  [Weblate](https://translate.revolutionarygamesstudio.com/), those
-  must be merged normally, otherwise weblate won't detect that
-  correctly and fixing that requires a lot of manual merging. So merge
-  weblate PRs as separate commits, not squashed. If there is a merge
-  conflict with a Weblate PR or Weblate can't rebase on latest master
-  due to a conflict, a manual merge is needed. For this checkout
-  latest master locally, then fetch the Weblate remote to get the
-  latest code, and finally just merge `weblate/master` to `master` and
-  push the result to `origin/master`.
+  [ThriveDevCenter](https://dev.revolutionarygamesstudio.com/),
+  those should (usually) be merged normally, otherwise contribution info from different 
+  languages gets all mixed up.
 
 - You should not leave the co-authored-by line in a squashed commit if
   all that person did was merge master into the branch to make the

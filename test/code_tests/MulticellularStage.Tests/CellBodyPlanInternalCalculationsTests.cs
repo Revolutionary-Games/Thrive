@@ -131,6 +131,105 @@ public class CellBodyPlanInternalCalculationsTests
         Assert.True(1 / oneActomyosinBonus > 1 / twoActomyosinBonus);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES)]
+    public void SizePenalty_NoPenaltyUpToFreeHexes(int totalHexCount)
+    {
+        Assert.Equal(1.0f, CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount));
+    }
+
+    [Fact]
+    public void SizePenalty_StartsAtRoughlyPerHexPenalty()
+    {
+        var multiplier =
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES +
+                1);
+
+        Assert.Equal(1 - Constants.ORGANISM_SIZE_PENALTY_PER_HEX, multiplier, 4);
+    }
+
+    [Fact]
+    public void SizePenalty_GrowsFasterThanLinearlyAndStaysPositive()
+    {
+        float previousMultiplier = 1;
+        float previousStep = 0;
+
+        for (int extraHexes = 50; extraHexes <= 2000; extraHexes += 50)
+        {
+            var multiplier = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(
+                Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES + extraHexes);
+
+            Assert.True(multiplier <= previousMultiplier);
+            Assert.True(multiplier >= Constants.ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER);
+            Assert.True(multiplier > 0);
+
+            // Until the penalty gets really big, each step of the same number of hexes should take away more
+            if (multiplier > 0.5f)
+            {
+                var step = previousMultiplier - multiplier;
+                Assert.True(step > previousStep);
+                previousStep = step;
+            }
+
+            previousMultiplier = multiplier;
+        }
+
+        // At the very high end the minimum should be reached
+        Assert.Equal(Constants.ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER, previousMultiplier);
+    }
+
+    [Fact]
+    public void SizePenalty_CountsHexesOfAllCells()
+    {
+        var temporary1 = new List<Hex>();
+        var temporary2 = new List<Hex>();
+
+        var smallOrganelle = new OrganelleDefinition { Name = "Small", Hexes = [new Hex(0, 0)] };
+        var bigOrganelle = new OrganelleDefinition { Name = "Big", Hexes = [new Hex(0, 0), new Hex(1, 0)] };
+
+        var organelles = new OrganelleLayout<OrganelleTemplate>();
+        organelles.AddFast(new OrganelleTemplate(smallOrganelle, new Hex(0, 0), 0), temporary1, temporary2);
+        organelles.AddFast(new OrganelleTemplate(bigOrganelle, new Hex(0, 1), 0), temporary1, temporary2);
+
+        // 3 hexes per cell
+        var type = new CellType(organelles, new MembraneType { Name = "Dummy" });
+
+        var layout = new IndividualHexLayout<CellTemplate>();
+
+        Assert.Equal(0, CellBodyPlanInternalCalculations.CalculateTotalHexCount(layout));
+
+        AddCell(layout, type, new Hex(0, 0));
+        AddCell(layout, type, new Hex(1, 0), true);
+        AddCell(layout, type, new Hex(-1, 0));
+
+        Assert.Equal(9, CellBodyPlanInternalCalculations.CalculateTotalHexCount(layout));
+        Assert.Equal(CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(9),
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(layout));
+    }
+
+    [Fact]
+    public void TotalSpecialization_CombinesAllFactorsTheSameForBothLayoutTypes()
+    {
+        var type = CreateTestCellType();
+        var layout = new IndividualHexLayout<CellTemplate>();
+        var cell = AddCell(layout, type, new Hex(0, 0));
+        AddCell(layout, type, new Hex(1, 0));
+
+        var readonlyLayout = new ReadonlyIndividualLayoutAdapter<CellTemplate, IReadOnlyCellTemplate>(layout);
+        var cells = layout.AsModifiable().ToList();
+
+        const float cellTypeSpecialization = 1.5f;
+        const float sizePenalty = 0.8f;
+        var expected = cellTypeSpecialization * (1 + Constants.CELL_ADJACENCY_SPECIALIZATION_BONUS) * sizePenalty;
+
+        Assert.Equal(expected, CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+            cellTypeSpecialization, cells, sizePenalty), 5);
+        Assert.Equal(expected, CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+            cellTypeSpecialization, readonlyLayout, sizePenalty), 5);
+    }
+
     private static CellType CreateTestCellType()
     {
         return new CellType(new OrganelleLayout<OrganelleTemplate>(), new MembraneType { Name = "Dummy" });

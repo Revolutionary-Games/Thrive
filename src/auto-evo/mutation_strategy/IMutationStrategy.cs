@@ -21,7 +21,8 @@ public interface IMutationStrategy<T>
     /// </param>
     /// <param name="random">The random object</param>
     /// <param name="biomeToConsider">
-    ///   The local environment for assessing potential mutations.
+    ///   Gives environment to consider the mutations to be suitable for. At the time of writing,
+    ///   this only biases environmental tolerance changes.
     /// </param>
     /// <param name="cache">The simulation cache for the current mutation step</param>
     /// <returns>

@@ -80,10 +80,10 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
         Random random, BiomeConditions biomeToConsider, SimulationCache cache)
     {
-        return AddRandomOrganelles(baseSpecies, mp, lawk, random);
+        return GenerateOrganelleAdditionMutants(baseSpecies, mp, lawk, random);
     }
 
-    internal List<Mutant>? AddRandomOrganelles(Species baseSpecies, double mp, bool lawk, Random random)
+    internal List<Mutant>? GenerateOrganelleAdditionMutants(Species baseSpecies, double mp, bool lawk, Random random)
     {
         if (baseSpecies is not MicrobeSpecies baseMicrobeSpecies)
             return null;

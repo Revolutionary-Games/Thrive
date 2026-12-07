@@ -118,13 +118,8 @@ public partial class SoundEffectSystem : BaseSystem<World, float>
                 usedPositionalPlayers.RemoveWithoutPreservingOrder(i);
                 --positionalCount;
 
-                // Need to go back two spaces as this current slot may have something swapped into it now
-                i -= 2;
-
-                // The next loop increments i by one, so invalid values are -2 and below as that + 1 won't be a valid
-                // index
-                if (i < -1)
-                    break;
+                // This index needs to be checked again as the last item was swapped into it
+                --i;
             }
         }
 
@@ -149,10 +144,7 @@ public partial class SoundEffectSystem : BaseSystem<World, float>
                 used2DPlayers.RemoveWithoutPreservingOrder(i);
                 --nonPositionalCount;
 
-                i -= 2;
-
-                if (i < -1)
-                    break;
+                --i;
             }
         }
     }

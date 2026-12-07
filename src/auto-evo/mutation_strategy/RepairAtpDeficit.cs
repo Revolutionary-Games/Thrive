@@ -46,11 +46,12 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
                     CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cells[i].Data!, cells);
             }
 
+            var sizePenalty = multicellular.CalculateSizePenaltyMultiplier();
             var parentTolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(
-                multicellular.Tolerances, cells, biomeToConsider, false, adjacencyBonuses);
+                multicellular.Tolerances, cells, biomeToConsider, false, adjacencyBonuses, sizePenalty);
             var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(parentTolerances);
             targets = FindMulticellularRepairTargets(multicellular, moving, biomeToConsider, cache,
-                resolvedTolerances);
+                resolvedTolerances, sizePenalty);
             if (targets == null)
                 return null;
 
@@ -124,14 +125,14 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     }
 
     private static List<RepairTarget>? FindMulticellularRepairTargets(MulticellularSpecies parent, bool moving,
-        BiomeConditions biome, SimulationCache cache, ResolvedMicrobeTolerances parentTolerances)
+        BiomeConditions biome, SimulationCache cache, ResolvedMicrobeTolerances parentTolerances, float sizePenalty)
     {
         var types = parent.ModifiableCellTypes;
         List<RepairTarget>? stationaryDeficits = null;
         List<RepairTarget>? movementOnlyDeficits = null;
         for (int i = 0; i < types.Count; ++i)
         {
-            var energy = cache.GetEnergyBalanceForCellType(types[i], parent, biome, parentTolerances);
+            var energy = cache.GetEnergyBalanceForCellType(types[i], parent, biome, parentTolerances, sizePenalty);
             float balance = moving ? energy.FinalBalance : energy.FinalBalanceStationary;
             if (balance > 0)
                 continue;
@@ -274,11 +275,23 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     {
         var specialization = cell.CellTypeSpecializationBonus;
         var organelles = cell.ModifiableOrganelles;
-        var tolerances = candidate is MulticellularSpecies multicellular ?
-            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(candidate.Tolerances,
-                multicellular.ModifiableEditorCells, biome, false, adjacencyBonuses) :
-            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(candidate.Tolerances, organelles,
+        ToleranceResult tolerances;
+        if (candidate is MulticellularSpecies multicellular)
+        {
+            // Placements change the number of organelle hexes in the body plan.
+            var sizePenalty = multicellular.CalculateSizePenaltyMultiplier();
+            tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(candidate.Tolerances,
+                multicellular.ModifiableEditorCells, biome, false, adjacencyBonuses, sizePenalty);
+
+            if (!multicellular.IsReproductiveCellType((CellType)cell))
+                specialization *= sizePenalty;
+        }
+        else
+        {
+            tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(candidate.Tolerances, organelles,
                 specialization, biome);
+        }
+
         var resolved = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
         energy.Clear();
 

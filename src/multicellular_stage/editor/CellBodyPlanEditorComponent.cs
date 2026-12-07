@@ -261,6 +261,13 @@ public partial class CellBodyPlanEditorComponent :
     private Dictionary<OrganelleDefinition, int> tempMemory3 = new();
 
     /// <summary>
+    ///   Energy warning state of each placed cell (by position) based on the last energy balance calculation
+    /// </summary>
+    private Dictionary<Hex, CellBillboard.WarningFlashMode> cellEnergyWarnings = new();
+
+    private EnergyBalanceInfoSimple singleCellEnergyBalance = new();
+
+    /// <summary>
     ///   True, when visuals of already placed things need to be updated
     /// </summary>
     private bool cellDataDirty = true;
@@ -1321,6 +1328,17 @@ public partial class CellBodyPlanEditorComponent :
     }
 
     /// <summary>
+    ///   Checks if a cell type is one of the reproductive types (spore or gamete) that are not part of the body plan
+    /// </summary>
+    /// <param name="originalCellType">The original (not the in-progress edit copy) cell type to check</param>
+    /// <returns>True if the type is a reproductive type</returns>
+    public bool IsReproductiveCellType(CellType originalCellType)
+    {
+        return ReferenceEquals(originalCellType, SporeCellType) || ReferenceEquals(originalCellType, GameteACellType) ||
+            ReferenceEquals(originalCellType, GameteBCellType);
+    }
+
+    /// <summary>
     ///   Gets the current body plan that is being edited. For calculating stats etc. based on this in other editor
     ///   parts. This also makes sure the latest cell types are applied to the layout, so this is a bit of an expensive
     ///   method to call.
@@ -1708,6 +1726,25 @@ public partial class CellBodyPlanEditorComponent :
         }
 
         return highestPointInMiddleRows;
+    }
+
+    /// <summary>
+    ///   Determines how severe of an energy warning to show for a single cell in the body plan
+    /// </summary>
+    /// <param name="cellBalance">The energy balance of just the single cell</param>
+    /// <returns>
+    ///   Fast flash if the cell can't even produce enough ATP for osmoregulation, slow flash if the cell has a
+    ///   negative ATP balance, otherwise no warning
+    /// </returns>
+    private static CellBillboard.WarningFlashMode GetEnergyWarningForCell(EnergyBalanceInfoSimple cellBalance)
+    {
+        if (cellBalance.TotalProduction < cellBalance.Osmoregulation)
+            return CellBillboard.WarningFlashMode.Fast;
+
+        if (cellBalance.TotalProduction < cellBalance.TotalConsumption)
+            return CellBillboard.WarningFlashMode.Slow;
+
+        return CellBillboard.WarningFlashMode.None;
     }
 
     private void SetLightLevelOption(int option)
@@ -2164,6 +2201,9 @@ public partial class CellBodyPlanEditorComponent :
         var tolerances = Editor.CalculateCurrentTolerances(tolerancesEditor.CurrentTolerances);
         var environmentalTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
+        var sizePenalty =
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(GetCurrentCellsWithLatestTypes());
+
         foreach (var button in cellTypeSelectionButtons.Values)
         {
             var cellType = button.CellType;
@@ -2178,16 +2218,23 @@ public partial class CellBodyPlanEditorComponent :
 
             cellTypesCount.TryGetValue(cellType, out var count);
 
+            // Spores and gametes are exempt from the size penalty
             UpdateCellTypeTooltipAndWarning(tooltip, button, GetEditedCellDataIfEdited(cellType),
-                environmentalTolerances, count);
+                environmentalTolerances, count, IsReproductiveCellType(cellType) ? 1 : sizePenalty);
         }
     }
 
     /// <summary>
     ///   Updates the info that the cell type tooltip contains and its button's ATP warning badge.
     /// </summary>
+    /// <param name="tooltip">The tooltip to update</param>
+    /// <param name="button">The button of the cell type</param>
+    /// <param name="cellType">The type to show info for</param>
+    /// <param name="environmentalTolerances">The environment the cell is in</param>
+    /// <param name="cellCount">How many of this cell are in the body plan</param>
+    /// <param name="sizePenalty">The organism size penalty applied to this type</param>
     private void UpdateCellTypeTooltipAndWarning(CellTypeTooltip tooltip, CellTypeSelection button, CellType cellType,
-        ResolvedMicrobeTolerances environmentalTolerances, int cellCount)
+        ResolvedMicrobeTolerances environmentalTolerances, int cellCount, float sizePenalty)
     {
         // Energy and compound balance calculations
         var balances = new Dictionary<Compound, CompoundBalance>();
@@ -2200,10 +2247,12 @@ public partial class CellBodyPlanEditorComponent :
         var maximumMovementDirection =
             MicrobeInternalCalculations.MaximumSpeedDirection(cellType.ModifiableOrganelles);
 
-        // Deliberately uses cell type specialization bonus without adjacency,
-        // because this is for editor cell type tooltips
+        // Deliberately uses cell type specialization bonus without adjacency, because this is for editor cell type
+        // tooltips. But the size penalty is included as it is the same for all cells and can make a big difference
+        // to whether the cell type has enough ATP.
         var totalSpecializationBonus =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles, tempMemory3);
+            MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles, tempMemory3) *
+            sizePenalty;
 
         ProcessSystem.ComputeEnergyBalanceFull(cellType.ModifiableOrganelles, Editor.CurrentPatch.Biome,
             environmentalTolerances, totalSpecializationBonus, cellType.MembraneType, maximumMovementDirection,
@@ -2433,19 +2482,39 @@ public partial class CellBodyPlanEditorComponent :
 
         tempCompoundSources.Clear();
 
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
+        cellEnergyWarnings.Clear();
+
         foreach (var hex in cells)
         {
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(hex.Data!.ModifiableOrganelles, tempMemory3);
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(hex.Data, cells);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
+            // This is the same total specialization the cell gets in gameplay when spawned as part of the organism
+            // (cell type bonus, adjacency bonus and the organism size penalty)
+            var totalSpecialization =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(hex.Data, specialization, cells,
+                    sizePenalty);
 
             ProcessSystem.ComputeEnergyBalanceFull(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
                 maximumMovementDirection, moving, true, Editor.CurrentGame.GameWorld.WorldSettings,
                 organismStatisticsPanel.CompoundAmountType, null, energyBalanceInfo);
+
+            // The above adds to the whole organism's balance, so the balance of just this cell needs to be calculated
+            // separately to be able to warn about individual cells.
+            // The organism-wide movement direction above is in the first cell's local space, so it can miss the
+            // movement organelles of differently rotated or built cells. Each cell's own direction is used here
+            // instead to not hide the movement cost (this matches the cell type ATP warning).
+            singleCellEnergyBalance.Clear();
+            ProcessSystem.ComputeEnergyBalanceSimple(hex.Data.ModifiableOrganelles, conditionsData,
+                environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
+                MicrobeInternalCalculations.MaximumSpeedDirection(hex.Data.ModifiableOrganelles), moving, true,
+                Editor.CurrentGame.GameWorld.WorldSettings,
+                organismStatisticsPanel.CompoundAmountType, null, singleCellEnergyBalance);
+
+            cellEnergyWarnings[hex.Position] = GetEnergyWarningForCell(singleCellEnergyBalance);
 
             ProcessSystem.CalculateInputCompoundsNeededForOutputs(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, specialization,
@@ -2478,7 +2547,34 @@ public partial class CellBodyPlanEditorComponent :
 
         // TODO: find out why this method used to take the cells parameter but now causes a warning so it is removed
         // HandleProcessList( cells, energyBalance, conditionsData);
-        HandleProcessList(energyBalanceInfo, conditionsData);
+        HandleProcessList(energyBalanceInfo, conditionsData, sizePenalty);
+
+        UpdateCellEnergyWarningVisuals();
+    }
+
+    /// <summary>
+    ///   Applies the latest <see cref="cellEnergyWarnings"/> to the displayed placed cells
+    /// </summary>
+    private void UpdateCellEnergyWarningVisuals()
+    {
+        // The full layout preview reuses the same models, but those don't match the placed cells, so the warnings are
+        // only shown in the normal body plan view
+        bool showWarnings = !layoutPreviewActive;
+        int placedCellCount = editedMicrobeCells.Count;
+
+        for (int i = 0; i < PlacedModels.Count; ++i)
+        {
+            if (PlacedModels[i].InstancedNode is not CellBillboard billboard)
+                continue;
+
+            var warning = CellBillboard.WarningFlashMode.None;
+
+            // Placed models are in the same order as the placed cells (see UpdateAlreadyPlacedVisuals)
+            if (showWarnings && i < placedCellCount)
+                cellEnergyWarnings.TryGetValue(editedMicrobeCells[i].Position, out warning);
+
+            billboard.WarningFlash = warning;
+        }
     }
 
     private Dictionary<Compound, CompoundBalance> CalculateCompoundBalanceWithMethod(BalanceDisplayType calculationType,
@@ -2488,15 +2584,18 @@ public partial class CellBodyPlanEditorComponent :
         in ResolvedMicrobeTolerances tolerances)
     {
         Dictionary<Compound, CompoundBalance> compoundBalanceData = new();
+
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
         foreach (var cell in cells)
         {
             var organelles = GetEditedCellDataIfEdited(cell.Data!.ModifiableCellType).ModifiableOrganelles;
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, tempMemory3);
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell.Data, cells);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
+            var totalSpecialization =
+                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell.Data, specialization, cells,
+                    sizePenalty);
 
             AddCellTypeCompoundBalance(compoundBalanceData, organelles, calculationType,
                 amountType, biome, energyBalance, tolerances, totalSpecialization);
@@ -2697,6 +2796,8 @@ public partial class CellBodyPlanEditorComponent :
             PlacedModels[PlacedModels.Count - 1].DetachAndQueueFree();
             PlacedModels.RemoveAt(PlacedModels.Count - 1);
         }
+
+        UpdateCellEnergyWarningVisuals();
     }
 
     private void ShowCellTypeInModelHolder(SceneDisplayer modelHolder, CellType cell, Vector3 position, int orientation)

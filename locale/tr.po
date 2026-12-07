@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 11:53+0200\n"
-"PO-Revision-Date: 2026-11-21 18:32+0000\n"
+"POT-Creation-Date: 2026-12-05 11:58+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: punctdan <yunusemredilek@hotmail.com>\n"
 "Language-Team: Turkish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/tr/>\n"
 "Language: tr\n"
@@ -708,7 +708,7 @@ msgid "CANNOT_WRITE_SAVE"
 msgstr "Kayıt Yazılamadı"
 
 msgid "CANT_LOAD_INCOMPATIBLE_MOD"
-msgstr ""
+msgstr "Bu Thrive sürümü ile uyumsuz olan mod yüklenemedi: {0}"
 
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "{0} için mod bilgisi yüklenemedi"
@@ -806,6 +806,7 @@ msgstr ""
 "Ancak bir boşluk hücresinin düzgün bir şekilde bağlı olması için birçok taraftan yeterli desteğe ihtiyacı vardır.\n"
 "İlk hücre, beden boşluğu olamaz."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Çok hücrelilerde, yakınlık bonusları dahil, bu bölüm bütün hücrelerin özelleşme bonusunun ortalamasını gösterir.\n"
@@ -1220,21 +1221,20 @@ msgstr "Yüksek"
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Düşük"
 
-#, fuzzy
 msgid "COMPOUND_LEVEL_NONE"
-msgstr "Düşük"
+msgstr "Yok"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr ""
+msgstr "Olaylarda bileşik seviyesi etkisi"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr ""
+msgstr "Tam"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
+msgstr "Yarım"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr ""
+msgstr "Yok"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Çok yüksek"
@@ -2275,6 +2275,7 @@ msgstr ""
 "\n"
 "Şimdi, türünüzün ne yaptığını görmek için sağdaki panelin altındaki [u]gereksinimler butonuna basın[/u]."
 
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Özelleşmeyi arttırmak için hücre türlerinizden [u]gereksiz organelleri kaldırabilirsiniz[/u]. Yakınlık bonuslarını arttırmak için aynı türdeki hücreleri birbirine bitişik bir şekilde de gruplayabilirsiniz.\n"
@@ -4286,12 +4287,11 @@ msgstr ""
 "\n"
 "Devam etmek için [b]\"Çok Hücreli Ol\"[/b] butonuna basın."
 
-#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
 msgstr ""
 "Bir mikrop hayatta kalmak için enerjiye ([thrive:compound type=\"atp\"]ATP[/thrive:compound]) ihtiyaç duyar. Türünüz için bu, [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] bulmak demektir.\n"
 "\n"
-"Yakınlardaki bir beyaz bulut şeklindeki [thrive:compound type=\"glucose\"]glukoz[/thrive:compound] kaynağına doğru uzanan bu çizgiyi takip edin ve kaynağı emmek için onun üzerine doğru hareket edin."
+"Bir beyaz bulut şeklindeki [thrive:compound type=\"glucose\"]glukozu[/thrive:compound] bulmak için etrafta dolaşın ve onu emmek için ona doğru hareket edin."
 
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
@@ -4486,7 +4486,7 @@ msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Assembly modunda belirtilen mod sınıfı \"{1}\" bulunamadı"
 
 msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
-msgstr ""
+msgstr "Assembly modunun kod sınıfı adı"
 
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Assembly modu başlatma yöntem çağrısı başarısız"
@@ -4498,7 +4498,7 @@ msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Assembly yükleme işlemi başarısız, olağandışı bir durum oluştu: {1}"
 
 msgid "MOD_ASSEMBLY_TOOLTIP"
-msgstr ""
+msgstr "Bu mod (modun klasörüne göre) için C# kodunun yükleneceği bir derleme dosyası belirtin"
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: Assembly modu kaldırma yöntem çağrısı başarısız"
@@ -4510,13 +4510,18 @@ msgid "MOD_AUTHOR"
 msgstr "Mod Sahibi:"
 
 msgid "MOD_AUTHOR_TOOLTIP"
-msgstr ""
+msgstr "Mod için bir mod sahibi adı girin"
 
 msgid "MOD_CONTAINS_CODE_TITLE"
-msgstr ""
+msgstr "Mod, Kod İçeriyor"
 
 msgid "MOD_CONTAINS_CODE_WARNING"
 msgstr ""
+"Aşağıda listelenen modlar çalıştırılabilir kod içerebilir:\n"
+"{0}\n"
+"\n"
+"Bir moddaki herhangi bir kod, zararlı eylemler dahil, Thrive'ın yapabildiği şeyleri yapabilir. Yalnızca güvendiğiniz kaynaklardan modları etkinleştirin.\n"
+"Bu modların etkinleştirilmesine devam edilsin mi?"
 
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod Oluşturma Başarısız"
@@ -4525,16 +4530,16 @@ msgid "MOD_DESCRIPTION"
 msgstr "Mod Açıklaması:"
 
 msgid "MOD_DESCRIPTION_TOOLTIP"
-msgstr ""
+msgstr "Mod için kısa bir açıklama ekleyin"
 
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod Geniş Açıklaması:"
 
 msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
-msgstr ""
+msgstr "Geniş açıklama, eğer mod ile ilgili kısa açıklamaya sığmayan, paylaşmak için daha fazla detay varsa"
 
 msgid "MOD_FILE_NAME_CASE_MISMATCH"
-msgstr ""
+msgstr "{0}: belirtilen isme aynen sahip bir dosya \"{1}\" bulunamadı (büyük ve küçük harf dahil, dosya isimleri eşleşmelidir)"
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: mod Harmony yüklemesi başarısız, olağandışı bir durum oluştu: {1}"
@@ -4549,28 +4554,28 @@ msgid "MOD_ICON_FILE"
 msgstr "Simge Dosyası:"
 
 msgid "MOD_ICON_FILE_TOOLTIP"
-msgstr ""
+msgstr "Modlar listesinde (modun klasörüne göre), modun simgesi olarak kullanmak için bir dosya seçin"
 
 msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
-msgstr ""
+msgstr "Mevcut Thrive sürümü ile uyumsuz"
 
 msgid "MOD_INFO_URL"
 msgstr "Mod Bilgi URL'si:"
 
 msgid "MOD_INFO_URL_TOOLTIP"
-msgstr ""
+msgstr "Modun bilgi URL'si, eğer mod üzerine daha fazla bilgi bulmak için bir web siteniz varsa kullanın"
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "İç (Klasör) Ad:"
 
 msgid "MOD_INTERNAL_NAME_TOOLTIP"
-msgstr ""
+msgstr "Modun iç adı, genellikle klasör adına bağlıdır ve benzersiz olması gerekir"
 
 msgid "MOD_LICENSE"
 msgstr "Mod Lisansı:"
 
 msgid "MOD_LICENSE_TOOLTIP"
-msgstr ""
+msgstr "Mod için lisanslama bilgisi"
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Mod Yükleme Hataları"
@@ -4591,31 +4596,33 @@ msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Desteklenen Maksimum Thrive Sürümü:"
 
 msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
-msgstr ""
+msgstr "Bu mod ile uyumlu (eğer biliniyorsa) en üst Thrive sürümünü belirtin"
 
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Gerekli Minimum Thrive Sürümü:"
 
 msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
+"Bu modu yükleyebilen minimum Thrive sürümünü belirtin. Genellikle, test ettiğiniz en düşük Thrive sürümü girilmelidir.\n"
+"Eğer kararsızsanız, buraya mevcut Thrive sürümünü yazın."
 
 msgid "MOD_NAME"
 msgstr "Mod Adı:"
 
 msgid "MOD_NAME_TOOLTIP"
-msgstr ""
+msgstr "Oyunculara görüntülenmesi gereken modun ismi"
 
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Dosyası:"
 
 msgid "MOD_PCK_NAME_TOOLTIP"
-msgstr ""
+msgstr "Eğer modunuz bir .pck dosyası kullanmak istiyorsa, buraya ismini girin. Bu isim, büyük küçük harfe duyarlıdır ve modun klasörüne göredir."
 
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Önerilen Thrive Sürümü:"
 
 msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
-msgstr ""
+msgstr "Mod için önerilen Thrive sürümünü belirtin, genellikle mevcut Thrive sürümünün girilmesi gerekir"
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Yüklenecek Mod:"
@@ -4627,7 +4634,7 @@ msgid "MOD_VERSION"
 msgstr "Mod Sürümü:"
 
 msgid "MOD_VERSION_TOOLTIP"
-msgstr ""
+msgstr "Modunuzun sürüm numarası"
 
 msgid "MONITOR_AUTO"
 msgstr "Otomatik"
@@ -4776,7 +4783,7 @@ msgid "MULTICELLULAR_LOADING_TIP_7"
 msgstr "Çok hücrelideki özelleşmiş hücreler, tam organlara doğru ilk adımdır. Aynı türden ilk hücre grupları, zamanla dokulara dönüşür."
 
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
-msgstr "Bu panel, koloninizin tüm hücrelerinin toplamını veren birleştirilmiş işlemleri gösterir. Diğer bileşiklerin aksine, ATP'nin hücreler arasında paylaşılmadığını unutmayın."
+msgstr "Burada gösterilen işlemler, koloninizin her hücresinin birleştirilmiş (toplanmış) işlemleridir. Diğer bileşiklerin aksine, ATP'nin hücreler arasında paylaşılmadığını unutmayın."
 
 msgid "MULTICELLULAR_SPECIES_DETAIL_TEXT"
 msgstr ""
@@ -4998,7 +5005,7 @@ msgid "NO_AI"
 msgstr "AI Yok"
 
 msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
-msgstr ""
+msgstr "Etkinleştirmek için uyumlu bir mod bulunamadı"
 
 msgid "NO_DATA_TO_SHOW"
 msgstr "Gösterilecek Veri Yok"
@@ -5245,6 +5252,10 @@ msgstr "Organellerin kilidini açma etkin"
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(bazı organelleri yerleştirmek için gerekli olan kilit açma koşulları sağlanmalıdır)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Dünya oluşturmak için kullanılan değer pozitif bir tam sayı olmalıdır"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organizma İstatistikleri"
@@ -5656,9 +5667,8 @@ msgstr "@"
 msgid "PROCESS_INACTIVE"
 msgstr "İNAKTİF"
 
-#, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION"
-msgstr "Organizma İşlem Paneli Açıklaması"
+msgstr "Bu panel, organizmanızda gerçekleşen işlemlerin durumunu görüntüler. Verimli işlemler, tüketime bağlı olarak dinamik bir şekilde ölçeklenir. Bu nedenle, bu işlemler bazen tam hızlarının yalnızca bir kısmını kullanarak çalışabilir. Bu yüzden burada gösterilen veriler, bu işlemlerin maksimum hızda çalıştığını varsayan ATP dengesi çubukları ile tutarsız görünebilir."
 
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
 msgstr "Organizma İşlem Paneli Açıklaması"
@@ -6128,13 +6138,11 @@ msgstr "Arttırılmış"
 msgid "SCALING_ON_INVERSE"
 msgstr "Tersine Arttırılmış"
 
-#, fuzzy
 msgid "SCREENSHOT_SAVED"
-msgstr "Ekran görüntüsü al"
+msgstr "Ekran görüntüsü alındı"
 
-#, fuzzy
 msgid "SCREENSHOT_SAVE_FAILED"
-msgstr "Kaydetme başarısız"
+msgstr "Ekran görüntüsü kaydetme başarısız"
 
 msgid "SCREEN_EFFECT"
 msgstr "Ekran Efekti"
@@ -6403,6 +6411,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Büyüklük:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Büyüklük:"
 
 msgid "SLIDESHOW"
@@ -7503,14 +7515,13 @@ msgstr ""
 "\n"
 "Bir hücre dolduğunda, başka bir şey yutamaz. Yutmaya devam etmek için içeri alınmış bir ya da daha fazla nesnenin tamamen sindirilmesini bekleyin."
 
-#, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "Yutma modunda, nesnelerin üzerlerine gelerek onları yutun. Yutma moduna geçmek için [thrive:input]g_toggle_engulf[/thrive:input] tuşuna basın.\n"
 "\n"
 "Nesne tamamen içeri alındığında yutmayı durdurun.\n"
 "\n"
-"Bu çizgi, yutmak için [i]yeterince büyük olduğunuz[/i] bir nesneye işaret eder. Ancak, o nesneyi gerçekten [i]yakalayamayabilirsiniz[/i]."
+"Olası hedef kayboldu. Yeni bir yutma fırsatı bulmak için etrafta dolaşın."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
@@ -8062,7 +8073,14 @@ msgid "WIKI_ACTOMYOSIN_PROCESSES"
 msgstr "İşlem yok."
 
 msgid "WIKI_ACTOMYOSIN_REQUIREMENTS"
-msgstr "[b]Aktomiyozinin[/b] kilidini açmak için bir oyuncu [color=#3796e1][url=https://wiki.revolutionarygamesstudio.com/wiki/Multicellular_Stage]Çok Hücreli Evresi'nde[/url][/color] olmalı, oyuncunun hızı 16'nın altına düşmeli ve ya [b]Normal[/b] ya da [b]Çift Katlı[/b] hücre zarı seçili olmalıdır."
+msgstr ""
+"Yalnızca [color=#3796e1][url=https://wiki.revolutionarygamesstudio.com/wiki/Multicellular_Stage]Çok Hücreli Evresi'nden[/url][/color] itibaren mevcuttur.\n"
+"\n"
+"Eğer organellerin kilidini açma seçeneği oyun ayarlarından etkinleştirildiyse, aşağıdaki koşullar oyuncu türü için doğru olmalıdır:\n"
+"\n"
+"[ul][b]16[/b] değerinin altında bir hıza sahip olmak.[/ul]\n"
+"\n"
+"[ul][b]Normal[/b] ya da [b]Çift Katlı[/b] hücre zarını seçmiş olmak.[/ul]"
 
 msgid "WIKI_ACTOMYOSIN_SCIENTIFIC_BACKGROUND"
 msgstr ""
@@ -8154,7 +8172,7 @@ msgstr ""
 "\n"
 "[thrive:compound type=\"sunlight\"]Güneş Işığı[/thrive:compound] [b]Direncini[/b] [b]%10[/b] azaltır.\n"
 "\n"
-"[color=#3796e1][url=thriveopedia:macroscopic_stage]Makroskopik Evresi'nde[/url][/color], çok hücreli bir organizmada [b]Akson[/b] içeren her hücre için, organizmanın zihin gücü o hücrenin hacmi ile doğru orantılı olarak artar. [b]Aksonlu[/b] hücreler, beyin dokusu türüne sahip olarak sınıflandırılır.\n"
+"[color=#3796e1][url=thriveopedia:macroscopic_stage]Makroskopik Evresi'nde[/url][/color], çok hücreli bir organizmada [b]Akson[/b] içeren her hücre için, organizmanın zihin gücü o hücrenin hacmi ile doğru orantılı olarak artar. [b]Aksonlu[/b] hücreler, beyin dokusu türü olarak sınıflandırılır.\n"
 "\n"
 "Zihin gücü[b]+0.5'i[/b] aştığında, oyuncu Farkındalık Evresi'ne girer. Zihin gücü[b]+5.0'ı[/b] aştığında, oyuncu Uyanış Evresi'ne girebilir."
 
@@ -9232,8 +9250,8 @@ msgstr ""
 "\n"
 "Bir [b]Lizozom[/b] bunun yerine, aşağıdaki enzimlerden birini içerebilir:\n"
 "\n"
-"[ul][b]Kitin Hücre Zarını[/b] hedefleyen [b]Kitinaz[/b]\n"
-"[b]Selüloz Hücre Zarını[/b] hedefleyen [b]Selülaz[/b][/ul]"
+"[ul][b]Kitin Hücre Zarını[/b] hedefleyen [b]Kitinaz[/b]. [b]Kitin Hücre Zarlı[/b] hücreler, en az bir [b]Kitinaz Lizozomu[/b] olmadan asla yutulamaz ve sindirilemez.\n"
+"[b]Selüloz Hücre Zarını[/b] hedefleyen [b]Selülaz[/b]. [b]Selüloz Hücre Zarlı[/b] hücreler, en az bir [b]Selülaz Lizozomu[/b] olmadan asla yutulamaz ve sindirilemez.[/ul]"
 
 msgid "WIKI_LYSOSOME_PROCESSES"
 msgstr "İşlem yok."
@@ -9449,9 +9467,9 @@ msgstr ""
 "\n"
 "[b][u]Diğer[/u][/b]\n"
 "\n"
-"G tuşuna basmak Yutma Modunu etkinleştirir. Bu modda hücre, etrafında mavi bir tabaka ile yanıp söner ve kendinden küçük hücrelere temas ettiğinde hasar verir. Adaptasyonlara bakılmaksızın, bütün hücreler bu yeteneğe sahiptir. Bu nedenle, oyuncunun herhangi bir savunması yoksa daha büyük hücrelerden uzak durması akıllıca olacaktır.\n"
+"[b]G[/b] tuşuna basmak [b]Yutma Modunu[/b] etkinleştirir. Bu modda hücre, etrafından içeri doğru yayılan mavi halkalar ile yanıp sönmeye başlar. Yutan hücre ile temasa giren ve büyüklüğünün yarısı veya yarısından küçük olan herhangi bir hücre ya da parça hemen yutulur ve sonrasında yavaşça sindirilir [b]Normal[/b] ya da [b]Çift Katlı[/b] [b]Hücre Zarı Türleri[/b] bu yeteneğe sahiptir. Bu yüzden, eğer oyuncu herhangi bir savunmaya sahip değilse, daha büyük hücrelere yaklaşmaktan kaçınmak akıllıca olur.  [b]Selüloz[/b] ya da [b]Kitin[/b] [b]Hücre Zarı Türü[/b] olan hücreler, yutan hücre sırasıyla [b]Selülaz[/b] ya da [b]Kitinaz[/b] yükseltmeli bir [b][color=#3796e1][url=thriveopedia:lysosome]Lizozoma[/url][/color][/b] ([b][color=#3796e1][url=thriveopedia:nucleus]Çekirdek[/url][/color][/b] gerektirir) sahip olmazsa, yutulmaya karşı bağışıklıdır ve otomatik olarak dışarı atılır.\n"
 "\n"
-"Eğer hücrenizin toksin üreten parçaları varsa, E tuşuna basmak hücrenizden bir toksin mermisi fırlatır.\n"
+"Eğer hücrenizin toksin üreten parçaları varsa ve yeterli toksin depoluyorsanız, E tuşuna basmak hücrenizden ileriye doğru bir toksin mermisi fırlatır.\n"
 "\n"
 "Fare tekerleğini kullanarak oyuncu görüş alanını ayarlayabilir. Bu kontrol, oyuncunun etrafındaki ortamı seyretmesi veya hücresine yakından bakması için oldukça kullanışlıdır.\n"
 "\n"

@@ -242,7 +242,9 @@ public static class MicrobeEnvironmentalToleranceCalculations
     {
         result.Clear();
 
-        // Apply the same averaging as the real ApplyCellEffectsOnTolerances method
+        // Apply the same averaging as the real ApplyCellEffectsOnTolerances method. Note that these summaries show
+        // the raw organelle effects without any specialization effects (cell type bonus, adjacency or the organism
+        // size penalty) applied.
         double inverseCellCount = 1.0 / cells.Count;
 
         // TODO: should we sum things by cell or show by organelle?
@@ -295,13 +297,15 @@ public static class MicrobeEnvironmentalToleranceCalculations
     public static ToleranceResult CalculateTolerances(IReadOnlyEnvironmentalTolerances speciesTolerances,
         IndividualHexLayout<CellTemplate> cells, IBiomeConditions environment, bool excludePositiveBuffs = false)
     {
-        return CalculateTolerances(speciesTolerances, cells, environment, excludePositiveBuffs, default);
+        return CalculateTolerances(speciesTolerances, cells, environment, excludePositiveBuffs, default,
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells));
     }
 
     public static void ApplyCellEffectsOnTolerances(IndividualHexLayout<CellTemplate> cells,
         ref ToleranceValues tolerances)
     {
-        ApplyCellEffectsOnTolerances(cells, ref tolerances, default);
+        ApplyCellEffectsOnTolerances(cells, ref tolerances, default,
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells));
     }
 
     public static float CalculateSliderOsmoregulationModifier(float oxygenResistance, float uvResistance)
@@ -410,7 +414,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
 
     internal static ToleranceResult CalculateTolerances(IReadOnlyEnvironmentalTolerances speciesTolerances,
         IndividualHexLayout<CellTemplate> cells, IBiomeConditions environment, bool excludePositiveBuffs,
-        ReadOnlySpan<float> adjacencyBonuses)
+        ReadOnlySpan<float> adjacencyBonuses, float sizePenalty)
     {
         var resolvedTolerances = new ToleranceValues
         {
@@ -424,7 +428,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
 
         var noExtraEffects = resolvedTolerances;
 
-        ApplyCellEffectsOnTolerances(cells, ref resolvedTolerances, adjacencyBonuses);
+        ApplyCellEffectsOnTolerances(cells, ref resolvedTolerances, adjacencyBonuses, sizePenalty);
 
         ApplyResultMinimums(ref resolvedTolerances);
 
@@ -433,7 +437,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
     }
 
     private static void ApplyCellEffectsOnTolerances(IndividualHexLayout<CellTemplate> cells,
-        ref ToleranceValues tolerances, ReadOnlySpan<float> adjacencyBonuses)
+        ref ToleranceValues tolerances, ReadOnlySpan<float> adjacencyBonuses, float sizePenalty)
     {
         // For averaging we need to divide by the total count, but for float speed we calculate an inverse factor
         double inverseCellCount = 1.0 / cells.Count;
@@ -441,6 +445,8 @@ public static class MicrobeEnvironmentalToleranceCalculations
         // Make a temporary object so that we can scale the effect for multicellular
         var typeTolerances = ToleranceValues.MakeEmpty();
 
+        // These organism-wide tolerances also apply to spores, even though spores are otherwise exempt from the
+        // size penalty. This small inaccuracy avoids calculating separate tolerances for spores.
         // For now in multicellular we just apply each cell's organelles one by one to the tolerance results
         int cellCount = cells.Count;
         for (int i = 0; i < cellCount; ++i)
@@ -451,8 +457,8 @@ public static class MicrobeEnvironmentalToleranceCalculations
             var adjacency = adjacencyBonuses.IsEmpty ?
                 CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cellTemplate, cells) :
                 adjacencyBonuses[i];
-            ApplyOrganelleEffectsOnTolerances(type.ModifiableOrganelles, type.CellTypeSpecializationBonus * adjacency,
-                ref typeTolerances);
+            var totalSpecializationBonus = type.CellTypeSpecializationBonus * adjacency * sizePenalty;
+            ApplyOrganelleEffectsOnTolerances(type.ModifiableOrganelles, totalSpecializationBonus, ref typeTolerances);
         }
 
         // We apply the averaging here at the end to preserve more precision
