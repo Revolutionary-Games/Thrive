@@ -22,9 +22,10 @@ public class Program
         // arguments available from the library
         var parserResult = CommandLineHelpers.CreateParser()
             .ParseArguments(args, typeof(CheckOptions), typeof(NativeLibOptions), typeof(TestOptions),
-                typeof(ChangesOptions), typeof(LocalizationOptions), typeof(CleanupOptions), typeof(PackageOptions),
-                typeof(UploadOptions), typeof(ContainerOptions), typeof(SteamOptions), typeof(GodotTemplateOptions),
-                typeof(TranslationProgressOptions), typeof(CreditsOptions), typeof(WikiOptions),
+                typeof(ChangesOptions), typeof(LocalizationOptions), typeof(LocalizationResetOptions),
+                typeof(CleanupOptions), typeof(PackageOptions), typeof(UploadOptions), typeof(ContainerOptions),
+                typeof(SteamOptions), typeof(GodotTemplateOptions), typeof(TranslationProgressOptions),
+                typeof(CreditsOptions), typeof(WikiOptions),
                 typeof(GeneratorOptions), typeof(GodotProjectValidMakerOptions), typeof(GodotTestImportOptions));
 
         int result;
@@ -37,6 +38,7 @@ public class Program
                 TestOptions value => RunTests(value),
                 ChangesOptions value => RunChangesFinding(value),
                 LocalizationOptions value => RunLocalization(value),
+                LocalizationResetOptions value => RunLocalizationReset(value),
                 CleanupOptions value => RunCleanup(value),
                 PackageOptions value => RunPackage(value),
                 UploadOptions value => RunUpload(value),
@@ -237,6 +239,19 @@ public class Program
         var updater = new LocalizationUpdate(options);
 
         return updater.Run(tokenSource.Token).Result ? 0 : 1;
+    }
+
+    private static int RunLocalizationReset(LocalizationResetOptions options)
+    {
+        CommandLineHelpers.HandleDefaultOptions(options);
+
+        ColourConsole.WriteDebugLine("Running localization reset tool");
+
+        using var tokenSource = ConsoleHelpers.CreateSimpleConsoleCancellationSource();
+
+        var tool = new LocalizationReset(options);
+
+        return tool.Run(tokenSource.Token).Result ? 0 : 1;
     }
 
     private static int RunCleanup(CleanupOptions options)
@@ -570,6 +585,20 @@ public class Program
     }
 
     public class LocalizationOptions : LocalizationOptionsBase;
+
+    [Verb("reset-localization",
+        HelpText = "Reset translation changes in the current branch to the main branch state and merge it in. " +
+            "Requires no uncommitted changes.")]
+    public class LocalizationResetOptions : ScriptOptionsBase
+    {
+        [Option('b', "branch", Required = false, Default = "master",
+            HelpText = "The main branch to reset the locale files to")]
+        public string MainBranch { get; set; } = "master";
+
+        [Option('e', "editor", Required = false, Default = true,
+            HelpText = "Open the English translation file in an editor after resetting")]
+        public bool? OpenEditor { get; set; } = true;
+    }
 
     [Verb("cleanup", HelpText = "Cleanup Godot temporary files. WARNING: will lose uncommitted changes")]
     public class CleanupOptions : ScriptOptionsBase
