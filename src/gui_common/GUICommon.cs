@@ -106,6 +106,52 @@ public partial class GUICommon : Node
         control.AddThemeColorOverride("font_color", new Color(1, 1, 1));
     }
 
+    /// <summary>
+    ///   Swaps the positions of cancel and confirm buttons if the current platform wants the confirm button first
+    ///   (as reported by <see cref="DisplayServer.GetSwapCancelOk"/>). Scenes should be designed with the cancel
+    ///   button before the confirm button. The buttons must share the same parent container.
+    /// </summary>
+    /// <param name="cancelButton">The cancel button</param>
+    /// <param name="confirmButton">The confirm button</param>
+    /// <returns>True if the buttons were swapped</returns>
+    /// <remarks>
+    ///   <para>
+    ///     Doesn't do anything when running in the editor to not mess up the predefined button order in scenes.
+    ///     Left and right focus neighbours of the buttons are also swapped so that keyboard / controller navigation
+    ///     matches the new visual order.
+    ///   </para>
+    /// </remarks>
+    public static bool ApplyPlatformButtonOrder(Control cancelButton, Control confirmButton)
+    {
+        if (!DisplayServer.GetSwapCancelOk() || Engine.IsEditorHint())
+            return false;
+
+        var parent = cancelButton.GetParent();
+
+        if (parent == null || parent != confirmButton.GetParent())
+            throw new ArgumentException("Buttons to swap must have the same parent");
+
+        int cancelIndex = cancelButton.GetIndex();
+        int confirmIndex = confirmButton.GetIndex();
+
+        // Move the later one first so that the earlier index stays valid
+        if (cancelIndex < confirmIndex)
+        {
+            parent.MoveChild(confirmButton, cancelIndex);
+            parent.MoveChild(cancelButton, confirmIndex);
+        }
+        else
+        {
+            parent.MoveChild(cancelButton, confirmIndex);
+            parent.MoveChild(confirmButton, cancelIndex);
+        }
+
+        SwapHorizontalFocusNeighbours(cancelButton);
+        SwapHorizontalFocusNeighbours(confirmButton);
+
+        return true;
+    }
+
     public override void _Ready()
     {
         base._Ready();
@@ -281,5 +327,11 @@ public partial class GUICommon : Node
         }
 
         base.Dispose(disposing);
+    }
+
+    private static void SwapHorizontalFocusNeighbours(Control control)
+    {
+        (control.FocusNeighborLeft, control.FocusNeighborRight) =
+            (control.FocusNeighborRight, control.FocusNeighborLeft);
     }
 }
