@@ -182,9 +182,12 @@ public partial class MacroscopicCamera : Node3D, IGodotEarlyNodeResolve
         RunWhilePaused = true)]
     public bool Zoom(double delta, float value)
     {
-        // Zooming is allowed while paused, but not when the pause menu is open
-        if (!Current || !AllowPlayerInput || PauseMenu.Instance.IsOpen)
+        // Zooming is allowed while paused, but not when the pause menu or an exclusive popup is open
+        if (!Current || !AllowPlayerInput || PauseMenu.Instance.IsOpen ||
+            ModalManager.Instance.IsTopMostPopupExclusive)
+        {
             return false;
+        }
 
         ArmLength = Math.Clamp(ArmLength + ZoomSpeed * value, MinArmLength, MaxArmLength);
         return true;

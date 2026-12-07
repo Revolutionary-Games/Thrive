@@ -79,9 +79,6 @@ public partial class StrategicCamera : Camera3D
     {
         ProcessPriority = 1000;
 
-        // Process always so that zooming and panning work even while the game is paused
-        ProcessMode = ProcessModeEnum.Always;
-
         // TODO: add controlling for the listener parented to this camera
     }
 
@@ -109,7 +106,7 @@ public partial class StrategicCamera : Camera3D
     {
         cursorDirty = true;
 
-        if (edgePanEnabled && AllowPlayerInput && !PauseMenu.Instance.IsOpen)
+        if (edgePanEnabled && CanPlayerControl())
             HandleEdgePanning(delta);
 
         // TODO: interpolating if there's a small movement for more smoothness?
@@ -120,7 +117,7 @@ public partial class StrategicCamera : Camera3D
         RunWhilePaused = true)]
     public bool Zoom(double delta, float value)
     {
-        if (!Current || !AllowPlayerInput || PauseMenu.Instance.IsOpen)
+        if (!Current || !CanPlayerControl())
             return false;
 
         ZoomLevel = Math.Clamp(ZoomLevel + ZoomSpeed * value, MinZoomLevel, MaxZoomLevel);
@@ -132,7 +129,7 @@ public partial class StrategicCamera : Camera3D
     [RunOnAxisGroup(RunWhilePaused = true)]
     public bool PanCamera(double delta, float forwardMovement, float leftRightMovement)
     {
-        if (!Current || !AllowPlayerInput || PauseMenu.Instance.IsOpen)
+        if (!Current || !CanPlayerControl())
             return false;
 
         var movement = new Vector3(leftRightMovement, 0, forwardMovement);
@@ -151,9 +148,9 @@ public partial class StrategicCamera : Camera3D
         if (!Visible)
             return;
 
-        if (PauseMenu.Instance.IsOpen)
+        if (!CanPlayerControl())
         {
-            // Forget the start position to not jump when the pause menu is closed while the button is still held
+            // Forget the start position to not jump when control is allowed again while the button is still held
             mousePanningStart = null;
             return;
         }
@@ -174,6 +171,17 @@ public partial class StrategicCamera : Camera3D
     {
         mousePanningStart = null;
         return false;
+    }
+
+    /// <summary>
+    ///   Checks if the player is currently allowed to move this camera. Panning and zooming work while the game is
+    ///   paused, but not when the pause menu or an exclusive popup is open, or when this camera is not processing
+    ///   (for example, during stage loading).
+    /// </summary>
+    private bool CanPlayerControl()
+    {
+        return AllowPlayerInput && CanProcess() && !PauseMenu.Instance.IsOpen &&
+            !ModalManager.Instance.IsTopMostPopupExclusive;
     }
 
     private void ReadEdgePanMode(bool newValue)
