@@ -3350,7 +3350,10 @@ public partial class CellEditorComponent :
                     }
                 }
 
-                currentRun = null;
+                // Clear run if the reference is still the same we got (this is not exact but we don't have a lock
+                // that is held when editing this)
+                if (ReferenceEquals(currentRun, checkedRun))
+                    currentRun = null;
             }
 
             if (!StartNextRun())
