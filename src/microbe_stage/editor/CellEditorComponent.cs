@@ -3294,13 +3294,17 @@ public partial class CellEditorComponent :
         /// </summary>
         public void CheckProgress()
         {
+            // There seems to be a rare bug where the run is changed while we are checking it, so store in local
+            // variable
+            var checkedRun = currentRun;
+
             // When no run is in progress need to start the next one
-            if (currentRun != null && !currentRun.Finished)
+            if (checkedRun != null && !checkedRun.Finished)
                 return;
 
-            if (currentRun != null)
+            if (checkedRun != null)
             {
-                if (currentRun.Results == null)
+                if (checkedRun.Results == null)
                     throw new InvalidOperationException("Auto-evo suggestion doesn't have results object");
 
                 if (biome == null)
@@ -3309,7 +3313,7 @@ public partial class CellEditorComponent :
                 double score;
                 if (UsePurePopulationScore)
                 {
-                    score = currentRun.Results.GetGlobalPopulation(calculationSpecies);
+                    score = checkedRun.Results.GetGlobalPopulation(calculationSpecies);
                 }
                 else
                 {
@@ -3319,7 +3323,7 @@ public partial class CellEditorComponent :
                     var individualCost =
                         MichePopulation.CalculateIndividualCost(calculationSpecies, biome, simulationCache);
 
-                    score = currentRun.Results.GetGlobalPopulation(calculationSpecies) * individualCost;
+                    score = checkedRun.Results.GetGlobalPopulation(calculationSpecies) * individualCost;
                 }
 
                 // Store result of run
