@@ -62,6 +62,15 @@ vec4 sampleDensitiesBSpline(vec2 uv) {
                    g1.x * textureLod(densities, p1, 0.0));
 }
 
+// Cloud channel is not sampled if below cutoff
+// Visually tuned to 0.0035 is slightly too high, 0.002 is close to threshold, 0.001 gives extra headroom
+const float EMPTY_CUTOFF = 0.001;
+
+float cloudNoise(vec2 noiseUV, float offset) {
+    return textureLod(noise, noiseUV + vec2(TIME * CLOUD_SPEED, 0) + offset, 0.0).r *
+           textureLod(noise, noiseUV + vec2(0.5, TIME * CLOUD_SPEED) + offset, 0.0).r;
+}
+
 void fragment() {
     vec2 scaledUV = UV + UVOffset;
     vec2 noiseUV = scaledUV * NoiseScale;
@@ -72,22 +81,28 @@ void fragment() {
     // New Cubic B-Spline Sampling
     vec4 concentrations = sampleDensitiesBSpline(scaledUV);
 
-    // Calculates the intensities for each color channel containing the concentrations
-    float cloud1 = getIntensity(concentrations.r) *
-        texture(noise, noiseUV + vec2(TIME * CLOUD_SPEED, 0)).r *
-        texture(noise, noiseUV + vec2(0.5, TIME * CLOUD_SPEED)).r * CLOUD_DISSIPATION;
+    // Calculates the intensities for each color channel containing the concentrations,
+    // skipping channels with no compounds at a pixel.
+    float cloud1 = 0.0;
+    float cloud2 = 0.0;
+    float cloud3 = 0.0;
+    float cloud4 = 0.0;
 
-    float cloud2 = getIntensity(concentrations.g) *
-        texture(noise, noiseUV + vec2(TIME * CLOUD_SPEED, 0) + 0.2).r *
-        texture(noise, noiseUV + vec2(0.5, TIME * CLOUD_SPEED) + 0.2).r * CLOUD_DISSIPATION;
+    if (concentrations.r > EMPTY_CUTOFF) {
+        cloud1 = getIntensity(concentrations.r) * cloudNoise(noiseUV, 0.0) * CLOUD_DISSIPATION;
+    }
 
-    float cloud3 = getIntensity(concentrations.b) *
-        texture(noise, noiseUV + vec2(TIME * CLOUD_SPEED, 0) + 0.4).r *
-        texture(noise, noiseUV + vec2(0.5, TIME * CLOUD_SPEED) + 0.4).r * CLOUD_DISSIPATION;
+    if (concentrations.g > EMPTY_CUTOFF) {
+        cloud2 = getIntensity(concentrations.g) * cloudNoise(noiseUV, 0.2) * CLOUD_DISSIPATION;
+    }
 
-    float cloud4 = getIntensity(concentrations.a) *
-        texture(noise, noiseUV + vec2(TIME * CLOUD_SPEED, 0) + 0.6).r *
-        texture(noise, noiseUV + vec2(0.5, TIME * CLOUD_SPEED) + 0.6).r * CLOUD_DISSIPATION;
+    if (concentrations.b > EMPTY_CUTOFF) {
+        cloud3 = getIntensity(concentrations.b) * cloudNoise(noiseUV, 0.4) * CLOUD_DISSIPATION;
+    }
+
+    if (concentrations.a > EMPTY_CUTOFF) {
+        cloud4 = getIntensity(concentrations.a) * cloudNoise(noiseUV, 0.6) * CLOUD_DISSIPATION;
+    }
 
     // Sum everything and we also ensure that even the clouds with the lowest amount of compounds get some colour too
     vec4 colour = colour1 * cloud1 +
