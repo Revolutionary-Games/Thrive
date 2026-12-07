@@ -1027,32 +1027,45 @@ public class Settings
                 break;
         }
 
+        var msaa2D = Viewport.Msaa.Msaa2X;
+
+        // Disables 2D MSAA for OpenGL3 renderer, it is unsupported
+        if (FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3)
+        {
+            msaa2D = Viewport.Msaa.Disabled;
+        }
+
         switch (AntiAliasing.Value)
         {
             case AntiAliasingMode.MSAA:
                 viewport.UseTaa = false;
                 viewport.Msaa3D = MSAAResolution;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
+                viewport.Msaa2D = msaa2D;
                 break;
             case AntiAliasingMode.TemporalAntiAliasing:
                 viewport.UseTaa = allowTemporal;
                 viewport.Msaa3D = Viewport.Msaa.Disabled;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
+                viewport.Msaa2D = msaa2D;
                 break;
             case AntiAliasingMode.MSAAAndTemporal:
                 viewport.UseTaa = allowTemporal;
                 viewport.Msaa3D = MSAAResolution;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
+                viewport.Msaa2D = msaa2D;
                 break;
             case AntiAliasingMode.ScreenSpaceFx:
                 viewport.UseTaa = false;
                 viewport.Msaa3D = Viewport.Msaa.Disabled;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Fxaa;
+                viewport.Msaa2D = msaa2D;
                 break;
             case AntiAliasingMode.Disabled:
                 viewport.UseTaa = false;
                 viewport.Msaa3D = Viewport.Msaa.Disabled;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
+                viewport.Msaa2D = Viewport.Msaa.Disabled;
                 break;
             default:
                 GD.PrintErr("Unknown anti aliasing mode: ", AntiAliasing.Value);
