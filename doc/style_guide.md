@@ -817,7 +817,10 @@ Git
   can alternatively rebase the feature branch onto master, but this is
   not required normally. In a case where a direct merge (not squash)
   is wanted to master then a rebase needs to be performed to clean up
-  the commits in the feature branch.
+  the commits in the feature branch. If merging causes conflicts in
+  the translation files, see
+  [quick_fix_translations.md](quick_fix_translations.md) for the
+  easiest way to resolve them.
 
 - When a feature branch is done, open a pull request on GitHub so that
   others can review it. Chances are that during this review, there

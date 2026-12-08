@@ -86,6 +86,7 @@ files, and also update the `.po` files if the template (`.pot`) has
 changed. Unfortunately merging `master` branch to your branch will often cause
 merge conflicts in `.po` files if someone else merged their changes to `master`,
 so it is recommended to setup a custom merge driver (instructions are in the setup instructions file).
+If you still get conflicts, see the [Fixing Conflicts](#fixing-conflicts) section below.
 
 gettext automatically "guesses" some text which might be right when a new translation
 key appears in a file. This is fine as the texts are marked as needing changes (fuzzy),
