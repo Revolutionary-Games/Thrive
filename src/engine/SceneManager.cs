@@ -10,10 +10,11 @@ using LauncherThriveShared;
 public partial class SceneManager : Node
 {
     /// <summary>
-    ///   Detached scenes that have been queued for freeing. Godot processes the deletion queue only after the scene
-    ///   tree is deleted on shutdown, so these need to be freed manually before native resources are released.
+    ///   Instance IDs of detached scenes that have been queued for freeing. Godot processes the deletion queue only
+    ///   after the scene tree is deleted on shutdown, so these need to be freed manually before native resources are
+    ///   released. IDs are stored instead of references to not keep the managed data of freed scenes alive.
     /// </summary>
-    private static readonly List<Node> QueuedDetachedScenes = new();
+    private static readonly List<ulong> QueuedDetachedScenes = new();
 
     private static SceneManager? instance;
 
@@ -73,10 +74,10 @@ public partial class SceneManager : Node
     /// <param name="scene">The detached scene to free</param>
     public static void QueueFreeDetachedScene(Node scene)
     {
-        QueuedDetachedScenes.RemoveAll(n => !IsInstanceValid(n));
+        QueuedDetachedScenes.RemoveAll(id => !IsInstanceIdValid(id));
 
         scene.QueueFree();
-        QueuedDetachedScenes.Add(scene);
+        QueuedDetachedScenes.Add(scene.GetInstanceId());
     }
 
     /// <summary>
@@ -85,9 +86,9 @@ public partial class SceneManager : Node
     /// </summary>
     public static void FreeQueuedDetachedScenes()
     {
-        foreach (var scene in QueuedDetachedScenes)
+        foreach (var id in QueuedDetachedScenes)
         {
-            if (IsInstanceValid(scene))
+            if (InstanceFromId(id) is Node scene)
                 scene.Free();
         }
 
