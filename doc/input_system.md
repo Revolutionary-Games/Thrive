@@ -47,6 +47,12 @@ If the method is **not static** you must do one of the following:
 - inherit from `ControlWithInput` if your class needs to inherit from `Godot.Control` **or**
 - add `InputManager.RegisterReceiver(this)` to your `\_EnterTree` and `InputManager.UnregisterReceiver(this)` to your `\_ExitTree`
 
+If instances can be temporarily inactive (for example, hidden editor tabs), implement
+`IConditionalInputReceiver`. Key presses are not given to an input attribute when all of its
+receivers are inactive, so it can't consume an input meant for another receiver. This matters
+especially for `RunOnKey` and `RunOnAxis` based inputs, which consume a key press before their
+method is called, so the method can't reject the input itself.
+
 InvokeAlsoWithNoInput
 ---------------------
 
