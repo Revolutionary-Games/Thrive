@@ -143,6 +143,15 @@ public partial class OrganismStatisticsPanel : PanelContainer
     private Control specializationPosition = null!;
 
     [Export]
+    private Control sizePenaltyContainer = null!;
+
+    [Export]
+    private Label sizePenaltyValueLabel = null!;
+
+    [Export]
+    private Label sizePenaltyTitleLabel = null!;
+
+    [Export]
     private ScrollContainer mainScrollContainer = null!;
 
     [Export]
@@ -253,6 +262,38 @@ public partial class OrganismStatisticsPanel : PanelContainer
 
         specializationValueLabel.TooltipText = tooltip;
         specializationTitleLabel.TooltipText = tooltip;
+    }
+
+    /// <summary>
+    ///   Updates the organism-wide size penalty display
+    /// </summary>
+    /// <param name="sizePenaltyMultiplier">
+    ///   The penalty multiplier, see <see cref="CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(int)"/>
+    /// </param>
+    /// <param name="totalHexCount">The total hex count of the organism the penalty is from</param>
+    public void UpdateSizePenalty(float sizePenaltyMultiplier, int totalHexCount)
+    {
+        var penalty = Math.Round((1 - sizePenaltyMultiplier) * 100, 1);
+
+        // In the multicellular editor this is always shown, elsewhere this is hidden until the penalty applies to
+        // not overwhelm new players with extra information
+        sizePenaltyContainer.Visible = IsMulticellularEditor || penalty > 0;
+
+        var penaltyStr = Localization.Translate("PERCENTAGE_VALUE")
+            .FormatSafe(penalty.ToString(CultureInfo.CurrentCulture));
+
+        sizePenaltyValueLabel.Text = penalty > 0 ? "-" + penaltyStr : penaltyStr;
+
+        var tooltip = Localization.Translate("ORGANISM_SIZE_PENALTY_TOOLTIP").FormatSafe(penaltyStr, totalHexCount,
+            Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES);
+
+        sizePenaltyValueLabel.TooltipText = tooltip;
+        sizePenaltyTitleLabel.TooltipText = tooltip;
+    }
+
+    public void HideSizePenalty()
+    {
+        sizePenaltyContainer.Visible = false;
     }
 
     public void SendObjectsToTutorials(TutorialState tutorial, MicrobeEditorTutorialGUI gui)
@@ -709,22 +750,32 @@ public partial class OrganismStatisticsPanel : PanelContainer
         string baseText;
         string specializationText;
 
+        // Size-related penalties can make the overall specialization effect negative, in which case a minus sign
+        // needs to be shown instead of a plus.
+        // In the translated text it is assumed that only size-costs can make specialization negative.
+        bool negativeSpecialization = valueBreakdown.Specialization < 0;
+
         if (useIndent)
         {
             baseText = Localization.Translate("PLUS_FROM_BASE_VALUE_INDENTED");
-            specializationText = Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE_INDENTED");
+            specializationText = negativeSpecialization ?
+                Localization.Translate("MINUS_FROM_SPECIALIZATION_VALUE_INDENTED") :
+                Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE_INDENTED");
         }
         else
         {
             baseText = Localization.Translate("PLUS_FROM_BASE_VALUE");
-            specializationText = Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE");
+            specializationText = negativeSpecialization ?
+                Localization.Translate("MINUS_FROM_SPECIALIZATION_VALUE") :
+                Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE");
         }
 
         stringBuilder.Append('\n');
         stringBuilder.Append(baseText.FormatSafe(Math.Round(valueBreakdown.Base, decimalPlaces)));
 
         stringBuilder.Append('\n');
-        stringBuilder.Append(specializationText.FormatSafe(Math.Round(valueBreakdown.Specialization, decimalPlaces)));
+        stringBuilder.Append(specializationText.FormatSafe(Math.Round(Math.Abs(valueBreakdown.Specialization),
+            decimalPlaces)));
     }
 
     private class ATPComparer : IComparer<string>

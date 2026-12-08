@@ -295,7 +295,17 @@ public static class MulticellularGrowthHelpers
 
         multicellularGrowth.LostPartsOfBodyPlan.Add(lostPartIndex);
         multicellularGrowth.GrownCellsData = null;
+
+        bool wasReadyToReproduce = organelleContainer.AllOrganellesDivided;
         organelleContainer.AllOrganellesDivided = false;
+
+        // Report that this is no longer ready to reproduce (for example, the player's editor button needs to go back
+        // to the not-ready state)
+        if (wasReadyToReproduce && colonyEntity.Has<MicrobeEventCallbacks>())
+        {
+            ref var callbacks = ref colonyEntity.Get<MicrobeEventCallbacks>();
+            callbacks.OnReproductionStatus?.Invoke(colonyEntity, false);
+        }
 
         if (multicellularGrowth.ResumeBodyPlanAfterReplacingLost != null)
         {
@@ -603,8 +613,9 @@ public static class MulticellularGrowthHelpers
 
         ref var environmentalEffects = ref entity.Get<MicrobeEnvironmentalEffects>();
 
-        var totalSpecializationBonus = multicellularSpeciesType.MulticellularCellType.CellTypeSpecializationBonus *
-            multicellularSpeciesType.Species.GetAdjacencySpecializationBonus(0);
+        // Now that this is no longer a spore, the organism size penalty also applies
+        var totalSpecializationBonus = multicellularSpeciesType.Species.GetTotalSpecializationBonus(0,
+            multicellularSpeciesType.MulticellularCellType);
 
         environmentalEffects.ApplyEffects(resolvedTolerances, totalSpecializationBonus, ref entity.Get<BioProcesses>());
 

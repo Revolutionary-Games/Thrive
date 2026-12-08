@@ -398,7 +398,9 @@ libraries. If desired to only work on one variant of libraries the
 Debug versions offer easier native code development / more robust
 error condition checking. And the GDExtension library is required in
 debug mode when running Thrive through Godot without exporting the
-game.
+game. When working on anything physics related, always use the debug
+libraries, see [Working with
+Physics](architecture.md#working-with-physics) for more info.
 
 Note that the way to prepare the libraries for distribution requires
 two computers: a computer with Linux (a virtual machine likely works),

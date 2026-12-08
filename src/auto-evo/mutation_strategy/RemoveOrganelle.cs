@@ -48,7 +48,7 @@ public class RemoveOrganelle : IMutationStrategy<Species>
     // ReSharper restore InvokeAsExtensionMethod
 
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-        Random random, BiomeConditions biomeToConsider)
+        Random random, BiomeConditions biomeToConsider, SimulationCache cache)
     {
         return baseSpecies switch
         {

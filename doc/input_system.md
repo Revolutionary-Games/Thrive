@@ -47,6 +47,12 @@ If the method is **not static** you must do one of the following:
 - inherit from `ControlWithInput` if your class needs to inherit from `Godot.Control` **or**
 - add `InputManager.RegisterReceiver(this)` to your `\_EnterTree` and `InputManager.UnregisterReceiver(this)` to your `\_ExitTree`
 
+If instances can be temporarily inactive (for example, hidden editor tabs), implement
+`IConditionalInputReceiver`. Key presses are not given to an input attribute when all of its
+receivers are inactive, so it can't consume an input meant for another receiver. This matters
+especially for `RunOnKey` and `RunOnAxis` based inputs, which consume a key press before their
+method is called, so the method can't reject the input itself.
+
 InvokeAlsoWithNoInput
 ---------------------
 
@@ -110,6 +116,96 @@ release and press its key or mouse button again.
 For equally specific bindings, the input manager tries methods with higher `Priority`
 values first. It continues to the next method if the current one has no active receiver
 or leaves the press unconsumed.
+
+Cursor (captured mouse) input
+-----------------------------
+
+`RunOnAxis` can also be driven by mouse movement, which is used for camera look
+controls. Mouse movement is only read while the mouse is captured (see
+`MouseCaptureManager`), so these inputs do nothing while the cursor is visible and free.
+
+A mouse direction is added to an axis by putting a special input name, made from
+`RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX` and a
+`RunOnRelativeMouseAttribute.CapturedMouseAxis` value (`Left`, `Right`, `Up`, or
+`Down`), in the input name list. Mouse input names don't count as axis members of their
+own: each one must be placed **directly before** a normal input name, and it then shares
+that input's value. Because of this, the values array only has entries for the normal
+inputs. An exception is thrown if a mouse input name is not followed by a normal input
+name.
+
+```csharp
+[RunOnAxis(new[]
+    {
+        RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX +
+        nameof(RunOnRelativeMouseAttribute.CapturedMouseAxis.Right),
+        "g_look_yaw_negative",
+        RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX +
+        nameof(RunOnRelativeMouseAttribute.CapturedMouseAxis.Left),
+        "g_look_yaw_positive",
+    }, new[] { -1.0f, 1.0f })]
+public void OnYaw(double delta, float value) {}
+```
+
+Here moving the mouse right acts like `g_look_yaw_negative` (value `-1.0f`) and moving
+the mouse left acts like `g_look_yaw_positive` (value `1.0f`). The value given to the
+method is the axis member value multiplied by the strength of the input. For mouse
+input, the strength is the distance (in pixels) the mouse moved in the latest mouse
+motion event, so the result is not limited to the range of `-1` to `1`. Mouse movement
+is consumed when it is read, so it is reported only once instead of every frame like a
+held key.
+
+Mouse input values are also scaled by the window size according to the
+`ScaleMouseInputByWindowSize` setting.
+
+### Look mode
+
+Axes used for turning a camera should set the `Look` property to
+`RunOnAxisAttribute.LookMode.Yaw` or `RunOnAxisAttribute.LookMode.Pitch`.
+This makes the axis apply the player's look sensitivity and invert look settings.
+Mouse and non-mouse (keyboard and controller) inputs use separate settings.
+
+Mouse movement is already a distance moved during the frame, while a held key or
+controller stick gives a rate. To make them work together, in look mode the non-mouse
+input values are pre-multiplied with the frame delta (mouse input values are not).
+Because of this, the method should not multiply the received value by delta again, and
+the delta parameter can be left out by setting `InvokeWithDelta = false` on the
+`RunOnAxisGroup`. This pre-multiplication can be disabled with
+`AllowLookBasedDeltaPreMultiply = false`.
+
+The full yaw and pitch camera look setup (used for example in
+`PlayerMacroscopicInput` and `FreeViewCamera`) looks like this:
+
+```csharp
+[RunOnAxis(new[]
+    {
+        RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX +
+        nameof(RunOnRelativeMouseAttribute.CapturedMouseAxis.Right),
+        "g_look_yaw_negative",
+        RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX +
+        nameof(RunOnRelativeMouseAttribute.CapturedMouseAxis.Left),
+        "g_look_yaw_positive",
+    }, new[] { -1.0f, 1.0f },
+    Look = RunOnAxisAttribute.LookMode.Yaw)]
+[RunOnAxis(new[]
+    {
+        RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX +
+        nameof(RunOnRelativeMouseAttribute.CapturedMouseAxis.Down),
+        "g_look_pitch_negative",
+        RunOnKeyAttribute.CAPTURED_MOUSE_AS_AXIS_PREFIX +
+        nameof(RunOnRelativeMouseAttribute.CapturedMouseAxis.Up),
+        "g_look_pitch_positive",
+    }, new[] { -1.0f, 1.0f },
+    Look = RunOnAxisAttribute.LookMode.Pitch)]
+[RunOnAxisGroup(InvokeAlsoWithNoInput = false, InvokeWithDelta = false)]
+public void OnLook(float yawMovement, float pitchMovement)
+{
+    // No delta multiplication here, the look mode has already handled that
+    RotateCamera(yawMovement, pitchMovement);
+}
+```
+
+The look actions such as `g_look_yaw_negative` can be bound to keys or a controller
+stick, so this single method handles mouse, keyboard, and controller camera turning.
 
 Examples
 --------

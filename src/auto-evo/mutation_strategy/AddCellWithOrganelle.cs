@@ -76,7 +76,7 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
     }
 
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk, Random random,
-        BiomeConditions biomeToConsider)
+        BiomeConditions biomeToConsider, SimulationCache cache)
     {
         if (baseSpecies is not MulticellularSpecies baseMulticellularSpecies)
             return null;

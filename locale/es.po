@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 11:53+0200\n"
-"PO-Revision-Date: 2026-11-20 13:38+0000\n"
+"POT-Creation-Date: 2026-12-07 18:35+0200\n"
+"PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: Frank <fsanchezflorido@gmail.com>\n"
 "Language-Team: Spanish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/es/>\n"
 "Language: es\n"
@@ -812,6 +812,7 @@ msgstr ""
 "El bono actual se otorga porque hay {1} hexágonos de {2}.\n"
 "El bono aumenta a medida que se colocan más orgánulos del tipo más común y se eliminan orgánulos de otros tipos."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "En multicelular, esto muestra el bono de especialización promedio de todas las células, incluidos los bonos de adyacencia.\n"
@@ -4591,6 +4592,14 @@ msgstr "Cantidad mínima para detectar:"
 msgid "MINIMUM_VERSION"
 msgstr "Versión mínima:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "Población Total:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "Población Total:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "¡No se pueden mostrar menos de {0} dataset(s)!"
 
@@ -5511,6 +5520,10 @@ msgstr ""
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(ADVERTENCIA: la fotosíntesis se vuelve mucho menos viable)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "El valor usado para generar el planeta, debe ser un numero positivo"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Estadísticas del Organismo"
@@ -6797,6 +6810,10 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Tamaño:"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Tamaño:"
 
 msgid "SLIDESHOW"

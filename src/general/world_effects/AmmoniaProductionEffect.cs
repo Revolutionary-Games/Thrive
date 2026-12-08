@@ -62,7 +62,8 @@ public class AmmoniaProductionEffect : IWorldEffect
             resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
                 MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biome));
 
-            specialization = multicellularSpecies.CalculateAverageSpecialization();
+            specialization = multicellularSpecies.CalculateAverageSpecialization() *
+                multicellularSpecies.SizePenaltyMultiplier;
         }
 
         if (specialization <= 0)

@@ -527,7 +527,7 @@ public class ModifyExistingSpecies : IRunStep
                         // TODO: this seems like the longest part, so splitting this into multiple steps (maybe bundling
                         // up mutation strategies) would be good to have the auto-evo steps flow more smoothly
                         mutated = mutationStrategy.MutationsOf(speciesTuple.Species, speciesTuple.MP, lawk, random,
-                            patch.Biome);
+                            patch.Biome, cache);
                     }
 
                     if (mutated != null)

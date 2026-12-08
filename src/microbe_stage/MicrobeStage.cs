@@ -1311,6 +1311,9 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
             float adjacencyBonus = 1.0f;
 
+            // Spores are exempt from the organism size penalty
+            float sizePenalty = 1.0f;
+
             ref var growth = ref Player.Get<MulticellularGrowth>();
 
             if (multicellularSpeciesType.Species.ReproductionMethod == MulticellularReproductionMethod.Sporulation)
@@ -1324,6 +1327,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             else
             {
                 growth.IsASpore = false;
+
+                sizePenalty = multicellularSpeciesType.Species.SizePenaltyMultiplier;
 
                 if (multicellularSpeciesType.Species.ReproductionMethod is MulticellularReproductionMethod.Budding
                     or MulticellularReproductionMethod.MassBudding)
@@ -1345,7 +1350,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             }
 
             var totalSpecializationBonus = multicellularSpeciesType.MulticellularCellType.CellTypeSpecializationBonus *
-                adjacencyBonus;
+                adjacencyBonus * sizePenalty;
 
             environmentalEffects.ApplyEffects(resolvedTolerances, totalSpecializationBonus, ref bioProcesses);
 

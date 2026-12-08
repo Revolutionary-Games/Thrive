@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 11:53+0200\n"
+"POT-Creation-Date: 2026-12-07 18:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -93,9 +93,9 @@ msgid "ACTION_AWAKEN_TOOLTIP"
 msgstr ""
 
 #: ../src/general/base_stage/EditorBase.cs:973
-#: ../src/macroscopic_stage/editor/MacroscopicEditor.cs:576
+#: ../src/macroscopic_stage/editor/MacroscopicEditor.cs:584
 #: ../src/microbe_stage/editor/CellEditorComponent.GUI.cs:55
-#: ../src/multicellular_stage/editor/MulticellularEditor.cs:737
+#: ../src/multicellular_stage/editor/MulticellularEditor.cs:775
 msgid "ACTION_BLOCKED_WHILE_ANOTHER_IN_PROGRESS"
 msgstr ""
 
@@ -253,7 +253,7 @@ msgstr ""
 msgid "AMMONIA"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:309
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:328
 msgid "AMMONIA_COST"
 msgstr ""
 
@@ -383,45 +383,45 @@ msgstr ""
 msgid "ATP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:149
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:191
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:180
 msgid "ATP_BALANCE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:412
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:453
 msgid "ATP_BALANCE_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:416
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:457
 msgid "ATP_BALANCE_TOOLTIP_MULTICELLULAR"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:214
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:256
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:208
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:250
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:212
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:254
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:210
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:252
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:206
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:248
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:601
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:606
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:642
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:647
 msgid "ATP_PRODUCTION"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:607
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:648
 msgid "ATP_PRODUCTION_TOO_LOW"
 msgstr ""
 
@@ -619,7 +619,7 @@ msgstr ""
 msgid "BACKSPACE"
 msgstr ""
 
-#: ../src/gui_common/menus/PlanetCustomizerTool.cs:114
+#: ../src/gui_common/menus/PlanetCustomizerTool.cs:115
 msgid "BACK_TO_SETTINGS"
 msgstr ""
 
@@ -627,19 +627,19 @@ msgstr ""
 msgid "BACTERIAL_THERMOSYNTHESIS"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:228
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:270
 msgid "BALANCE_DISPLAY_AT_DAY_ALWAYS"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:226
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:268
 msgid "BALANCE_DISPLAY_AT_DAY_ALWAYS_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:237
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:279
 msgid "BALANCE_DISPLAY_WHILE_MOVING"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:234
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:276
 msgid "BALANCE_DISPLAY_WHILE_MOVING_TOOLTIP"
 msgstr ""
 
@@ -653,7 +653,7 @@ msgstr ""
 msgid "BASE_MOBILITY"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:374
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:415
 msgid "BASE_MOVEMENT"
 msgstr ""
 
@@ -1016,7 +1016,7 @@ msgstr ""
 msgid "CAUTIOUS"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1066
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1073
 msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
 msgstr ""
 
@@ -1046,12 +1046,12 @@ msgstr ""
 msgid "CELLULOSE_MEMBRANE_DESCRIPTION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1417
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1435
 msgid "CELL_BODY_AUTOMATIC_LAYOUT_CANNOT_MOVE_CELL"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1443
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1454
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1461
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1472
 msgid "CELL_BODY_LAYOUT_ROTATION_MAIN_VIEW_ONLY"
 msgstr ""
 
@@ -1059,31 +1059,31 @@ msgstr ""
 msgid "CELL_BODY_LAYOUT_SHIFT_NOTE"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1092
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1099
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:557
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:560
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_ADJACENCY_DISCONNECT"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:560
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:563
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_DISCONNECT"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:549
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:552
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_GROWTH_ORDER"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:559
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:562
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_OVERLAP"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:556
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:559
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_OVERLAP_AND_ADJACENCY_DISCONNECT"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:558
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.Layout.cs:561
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:1023
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_OVERLAP_AND_DISCONNECT"
 msgstr ""
@@ -1104,11 +1104,11 @@ msgstr ""
 msgid "CELL_IS_CAVITY_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:251
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:260
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1075
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1082
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
 
@@ -1116,23 +1116,23 @@ msgstr ""
 msgid "CELL_SIZE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:239
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:288
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:296
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:248
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:139
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:147
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:126
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:129
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:150
 msgid "CELL_STAT_ROTATION_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:120
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:123
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:143
 msgid "CELL_STAT_SPEED_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:455
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:496
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:136
 msgid "CELL_STAT_STORAGE_TOOLTIP"
 msgstr ""
@@ -2046,7 +2046,7 @@ msgstr ""
 msgid "CONTROLLER_UNKNOWN_AXIS"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:2392
+#: ../src/microbe_stage/MicrobeStage.cs:2397
 msgid "COOLDOWN_NOT_ELAPSED_FOR_MATE_SPAWN"
 msgstr ""
 
@@ -2376,15 +2376,15 @@ msgstr ""
 msgid "DEFAULT_AUDIO_OUTPUT_DEVICE"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:530
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:547
 msgid "DEFAULT_GAMETE_B_CELL_TYPE_NAME"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:527
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:544
 msgid "DEFAULT_GAMETE_CELL_TYPE_NAME"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:524
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:541
 msgid "DEFAULT_SPORE_CELL_TYPE_NAME"
 msgstr ""
 
@@ -2538,7 +2538,7 @@ msgstr ""
 msgid "DIGESTION_EFFICIENCY"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:276
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:318
 msgid "DIGESTION_EFFICIENCY_COLON"
 msgstr ""
 
@@ -2546,12 +2546,12 @@ msgstr ""
 msgid "DIGESTION_SPEED"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:271
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:313
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:164
 msgid "DIGESTION_SPEED_COLON"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:481
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:522
 #: ../src/multicellular_stage/editor/CellTypeTooltip.cs:131
 msgid "DIGESTION_SPEED_VALUE"
 msgstr ""
@@ -2994,15 +2994,15 @@ msgstr ""
 msgid "ENDOSYMBIOSIS_TITLE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:323
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:364
 msgid "ENERGY_BALANCE_REQUIRED_COMPOUND_LINE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:385
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:426
 msgid "ENERGY_BALANCE_TOOLTIP_CONSUMPTION"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:312
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:353
 msgid "ENERGY_BALANCE_TOOLTIP_PRODUCTION"
 msgstr ""
 
@@ -3119,11 +3119,11 @@ msgid "ERROR_LOADING"
 msgstr ""
 
 #: ../src/microbe_stage/MicrobeStage.cs:768
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1157
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1164
 msgid "ERROR_REQUIRED_AT_LEAST_TWO_CELLS_FOR_SEXUAL_REPRODUCTION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1178
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1185
 msgid "ERROR_REQUIRED_AT_LEAST_X_CELLS_FOR_MASS_BUDDING"
 msgstr ""
 
@@ -3139,7 +3139,7 @@ msgstr ""
 msgid "ESCAPE"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:3207
+#: ../src/microbe_stage/MicrobeStage.cs:3212
 msgid "ESCAPE_ENGULFING"
 msgstr ""
 
@@ -3404,8 +3404,8 @@ msgstr ""
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1060
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1081
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1067
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1088
 msgid "FIRST_CELL_CANNOT_BE_CAVITY"
 msgstr ""
 
@@ -3614,16 +3614,16 @@ msgstr ""
 msgid "GAMEPLAY_BASICS_TITLE"
 msgstr ""
 
-#: ../src/microbe_stage/Spawners.cs:1250
+#: ../src/microbe_stage/Spawners.cs:1260
 msgid "GAMETE_CELL_ENTITY_NAME"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:595
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:612
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:853
 msgid "GAMETE_CELL_TYPE"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:582
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:599
 msgid "GAMETE_CELL_TYPE_A"
 msgstr ""
 
@@ -3743,7 +3743,7 @@ msgstr ""
 msgid "GENERATIONS"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:322
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:341
 msgid "GENERATION_COLON"
 msgstr ""
 
@@ -4003,7 +4003,7 @@ msgstr ""
 msgid "HORIZONTAL_WITH_AXIS_NAME_COLON"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:111
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:114
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:131
 msgid "HP_COLON"
 msgstr ""
@@ -4583,7 +4583,7 @@ msgstr ""
 msgid "INTERACTION_CONSTRUCT"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:472
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:476
 msgid "INTERACTION_CONSTRUCT_MISSING_DEPOSITED_MATERIALS"
 msgstr ""
 
@@ -4595,7 +4595,7 @@ msgstr ""
 msgid "INTERACTION_DEPOSIT_RESOURCES"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:462
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:466
 msgid "INTERACTION_DEPOSIT_RESOURCES_NO_SUITABLE_RESOURCES"
 msgstr ""
 
@@ -4611,7 +4611,7 @@ msgstr ""
 msgid "INTERACTION_HARVEST"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:448
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:452
 msgid "INTERACTION_HARVEST_CANNOT_MISSING_TOOL"
 msgstr ""
 
@@ -4619,7 +4619,7 @@ msgstr ""
 msgid "INTERACTION_PICK_UP"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:425
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:429
 msgid "INTERACTION_PICK_UP_CANNOT_FULL"
 msgstr ""
 
@@ -4990,7 +4990,7 @@ msgstr ""
 msgid "LARGE_SULFUR_CHUNK"
 msgstr ""
 
-#: ../src/microbe_stage/editor/CellEditorComponent.cs:1883
+#: ../src/microbe_stage/editor/CellEditorComponent.cs:1873
 msgid "LAST_ORGANELLE_DELETE_OPTION_DISABLED_TOOLTIP"
 msgstr ""
 
@@ -5304,7 +5304,7 @@ msgstr ""
 msgid "LOADING_MICROBE_EDITOR"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:1826
+#: ../src/microbe_stage/MicrobeStage.cs:1831
 msgid "LOADING_MICROBE_STAGE"
 msgstr ""
 
@@ -5312,7 +5312,7 @@ msgstr ""
 msgid "LOADING_MULTICELLULAR_EDITOR"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:1822
+#: ../src/microbe_stage/MicrobeStage.cs:1827
 msgid "LOADING_MULTICELLULAR_STAGE"
 msgstr ""
 
@@ -5445,41 +5445,41 @@ msgstr ""
 msgid "MACROSCOPIC_CANNOT_CHANGE_MEMBRANE_TYPE"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:923
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:940
 msgid "MACROSCOPIC_CONDITIONS_ALL_SUCCEEDED"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:902
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:919
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:1359
 msgid "MACROSCOPIC_CONDITIONS_INTRO"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:924
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:941
 msgid "MACROSCOPIC_CONDITIONS_READY_TITLE"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:928
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:945
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:1360
 msgid "MACROSCOPIC_CONDITIONS_TITLE"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:503
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:604
 msgid "MACROSCOPIC_CONDITION_AVERAGE_ADJACENCY"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:445
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:546
 msgid "MACROSCOPIC_CONDITION_CELL_COUNT"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:470
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:571
 msgid "MACROSCOPIC_CONDITION_CELL_TYPE_COUNT"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:450
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:551
 msgid "MACROSCOPIC_CONDITION_REPRODUCTION_METHOD"
 msgstr ""
 
-#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:490
+#: ../src/multicellular_stage/CellBodyPlanInternalCalculations.cs:591
 msgid "MACROSCOPIC_CONDITION_SPECIALIZATION"
 msgstr ""
 
@@ -5532,7 +5532,7 @@ msgstr ""
 msgid "MASS_BUDDING_CELL_COUNT"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:548
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:555
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:829
 msgid "MASS_BUDDING_MINIMUM_SIZE_EXPLANATION"
 msgstr ""
@@ -5549,7 +5549,7 @@ msgstr ""
 msgid "MASTODON_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:2568
+#: ../src/microbe_stage/MicrobeStage.cs:2573
 msgid "MATE_SPAWNED_DUE_TO_CALLING_FOR_ONE"
 msgstr ""
 
@@ -6062,6 +6062,14 @@ msgstr ""
 msgid "MINIMUM_VERSION"
 msgstr ""
 
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:768
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr ""
+
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:761
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr ""
+
 #: ../src/gui_common/charts/line/LineChart.cs:1277
 #: ../src/gui_common/charts/line/LineChart.cs:1375
 msgid "MIN_VISIBLE_DATASET_WARNING"
@@ -6109,7 +6117,7 @@ msgstr ""
 msgid "MITOCHONDRION_PROCESSES_DESCRIPTION"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:494
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:535
 msgid "MIXED_DOT_DOT_DOT"
 msgstr ""
 
@@ -6552,7 +6560,7 @@ msgstr ""
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/MulticellularSpecies.cs:1145
+#: ../src/multicellular_stage/MulticellularSpecies.cs:1231
 msgid "MULTICELLULAR_SPECIES_DETAIL_TEXT"
 msgstr ""
 
@@ -6818,7 +6826,7 @@ msgstr ""
 #: ../simulation_parameters/common/wiki.json:2678
 #: ../simulation_parameters/common/wiki.json:2733
 #: ../src/gui_common/menus/OptionsMenu.tscn:748
-#: ../src/microbe_stage/editor/CellEditorComponent.GUI.cs:489
+#: ../src/microbe_stage/editor/CellEditorComponent.GUI.cs:501
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:440
 #: ../src/thriveopedia/pages/wiki/organelles/OrganelleInfoBox.cs:151
 #: ../src/thriveopedia/pages/wiki/organelles/OrganelleInfoBox.cs:160
@@ -6843,7 +6851,7 @@ msgstr ""
 msgid "NOTHING_TO_INTERACT_WITH"
 msgstr ""
 
-#: ../src/microbe_stage/systems/ColonyBindingSystem.cs:110
+#: ../src/microbe_stage/systems/ColonyBindingSystem.cs:106
 msgid "NOTICE_BINDING_OUT_OF_ATP"
 msgstr ""
 
@@ -6988,7 +6996,7 @@ msgstr ""
 msgid "NO_SUGGESTION"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:2523
+#: ../src/microbe_stage/MicrobeStage.cs:2528
 msgid "NO_UNBLOCKED_POSITION_FOUND_FOR_MATE_SPAWNED_ANYWAY"
 msgstr ""
 
@@ -6996,7 +7004,7 @@ msgstr ""
 msgid "NUCLEUS"
 msgstr ""
 
-#: ../src/microbe_stage/editor/CellEditorComponent.cs:1882
+#: ../src/microbe_stage/editor/CellEditorComponent.cs:1872
 msgid "NUCLEUS_DELETE_OPTION_DISABLED_TOOLTIP"
 msgstr ""
 
@@ -7012,8 +7020,8 @@ msgstr ""
 msgid "NUMLOCK"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:307
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:313
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:326
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:332
 msgid "NUTRIENT_COST_TOOLTIP"
 msgstr ""
 
@@ -7254,12 +7262,18 @@ msgstr ""
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:621
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:75
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:287
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:159
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:167
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr ""
+
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:662
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:78
 msgid "ORGANISM_STATISTICS"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:616
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:657
 msgid "ORGANISM_STATISTICS_MICROBE"
 msgstr ""
 
@@ -7267,7 +7281,7 @@ msgstr ""
 msgid "OR_UNLOCK_CONDITION"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:368
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:409
 msgid "OSMOREGULATION"
 msgstr ""
 
@@ -7545,12 +7559,13 @@ msgstr ""
 #: ../src/microbe_stage/organelle_unlocks/WorldBasedUnlockCondition.cs:145
 #: ../src/microbe_stage/organelle_unlocks/WorldBasedUnlockCondition.cs:163
 #: ../src/microbe_stage/organelle_unlocks/WorldBasedUnlockCondition.cs:164
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:489
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:515
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:635
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:639
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1817
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1824
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:282
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:530
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:556
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:676
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:680
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1854
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:1861
 #: ../src/society_stage/gui/ResearchScreen.cs:34
 msgid "PERCENTAGE_VALUE"
 msgstr ""
@@ -7591,7 +7606,7 @@ msgstr ""
 msgid "PHOSPHATE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:315
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:334
 msgid "PHOSPHATES_COST"
 msgstr ""
 
@@ -7624,7 +7639,7 @@ msgstr ""
 msgid "PIN_BUTTON_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/editor/CellEditorComponent.cs:2311
+#: ../src/microbe_stage/editor/CellEditorComponent.cs:2323
 msgid "PLACEMENT_BLOCKED_BECAUSE_INCOMPATIBLE_MEMBRANE"
 msgstr ""
 
@@ -7688,9 +7703,9 @@ msgid "PLAYER_NAME_HAS_INVALID_NODE_CHARACTERS"
 msgstr ""
 
 #: ../src/macroscopic_stage/editor/MetaballBodyEditorComponent.cs:1361
-#: ../src/microbe_stage/editor/CellEditorComponent.cs:2853
-#: ../src/microbe_stage/editor/CellEditorComponent.cs:2859
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:2769
+#: ../src/microbe_stage/editor/CellEditorComponent.cs:2865
+#: ../src/microbe_stage/editor/CellEditorComponent.cs:2871
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:2870
 msgid "PLAYER_NAME_REQUIREMENTS"
 msgstr ""
 
@@ -7740,19 +7755,19 @@ msgstr ""
 msgid "PLAY_WITH_CURRENT_SETTING"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:719
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:766
 msgid "PLUS_FROM_BASE_VALUE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:714
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:759
 msgid "PLUS_FROM_BASE_VALUE_INDENTED"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:720
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:769
 msgid "PLUS_FROM_SPECIALIZATION_VALUE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:715
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:762
 msgid "PLUS_FROM_SPECIALIZATION_VALUE_INDENTED"
 msgstr ""
 
@@ -8299,7 +8314,7 @@ msgstr ""
 msgid "ROTATE_TOOL_BUTTON_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:128
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:131
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:152
 msgid "ROTATION_COLON"
 msgstr ""
@@ -8669,12 +8684,12 @@ msgstr ""
 msgid "SEXUAL_REPRODUCTION_ANISOGAMY_METHOD_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:542
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:549
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:906
 msgid "SEXUAL_REPRODUCTION_BENEFITS_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:534
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.cs:541
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:913
 msgid "SEXUAL_REPRODUCTION_BENEFITS_EXPLANATION_ACTIVE"
 msgstr ""
@@ -8683,7 +8698,7 @@ msgstr ""
 msgid "SEXUAL_REPRODUCTION_METHOD_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:588
+#: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.GUI.cs:605
 #: ../src/multicellular_stage/editor/CellBodyPlanEditorComponent.tscn:869
 msgid "SEXUAL_REPRODUCTION_UPGRADE_ANISOGAMY"
 msgstr ""
@@ -8750,7 +8765,7 @@ msgstr ""
 msgid "SHOW_ITEM_COORDINATES"
 msgstr ""
 
-#: ../src/gui_common/menus/PlanetCustomizerTool.cs:110
+#: ../src/gui_common/menus/PlanetCustomizerTool.cs:111
 #: ../src/gui_common/menus/PlanetCustomizerTool.tscn:190
 msgid "SHOW_MAP"
 msgstr ""
@@ -8870,9 +8885,13 @@ msgstr ""
 msgid "SIXTEEN_TIMES"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:266
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:308
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:158
 msgid "SIZE_COLON"
+msgstr ""
+
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:161
+msgid "SIZE_PENALTY_COLON"
 msgstr ""
 
 #: ../src/gui_common/art_gallery/GalleryViewer.tscn:100
@@ -8999,7 +9018,7 @@ msgstr ""
 msgid "SPAWN_ENEMY"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:2582
+#: ../src/microbe_stage/MicrobeStage.cs:2587
 msgid "SPAWN_ENEMY_CHEAT_FAIL"
 msgstr ""
 
@@ -9019,7 +9038,7 @@ msgstr ""
 msgid "SPAWN_PHOSPHATES"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:290
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:141
 msgid "SPECIALIZATION_COLON"
 msgstr ""
 
@@ -9118,7 +9137,7 @@ msgstr ""
 msgid "SPECIES_WITH_POPULATION"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:122
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:125
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:145
 msgid "SPEED_COLON"
 msgstr ""
@@ -9148,7 +9167,7 @@ msgstr ""
 msgid "STAGE_MENU_BUTTON_TOOLTIP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:457
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:498
 msgid "STANDARD_COLON_VALUE"
 msgstr ""
 
@@ -9279,7 +9298,7 @@ msgstr ""
 msgid "STORAGE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:116
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:119
 #: ../src/multicellular_stage/editor/CellTypeTooltip.tscn:138
 msgid "STORAGE_COLON"
 msgstr ""
@@ -9367,11 +9386,11 @@ msgstr ""
 msgid "SUCCESSFULLY_PERFORM_ENDOSYMBIOSIS"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:3205
+#: ../src/microbe_stage/MicrobeStage.cs:3210
 msgid "SUCCESSFUL_KILL"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeStage.cs:3206
+#: ../src/microbe_stage/MicrobeStage.cs:3211
 msgid "SUCCESSFUL_SCAVENGE"
 msgstr ""
 
@@ -9512,7 +9531,7 @@ msgid "TECHNOLOGY_STEAM_POWER"
 msgstr ""
 
 #: ../src/general/base_stage/StrategyStageBase.cs:195
-#: ../src/macroscopic_stage/MacroscopicStage.cs:983
+#: ../src/macroscopic_stage/MacroscopicStage.cs:986
 msgid "TECHNOLOGY_UNLOCKED_NOTICE"
 msgstr ""
 
@@ -9906,7 +9925,7 @@ msgid "TOLERANCES_TOO_LOW_UV_PROTECTION"
 msgstr ""
 
 #: ../src/microbe_stage/MicrobeSpecies.cs:568
-#: ../src/multicellular_stage/MulticellularSpecies.cs:1148
+#: ../src/multicellular_stage/MulticellularSpecies.cs:1234
 msgid "TOLERANCE_DETAIL_TEXT"
 msgstr ""
 
@@ -10705,12 +10724,12 @@ msgstr ""
 msgid "VIEWER"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:622
-#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:255
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:663
+#: ../src/microbe_stage/OrganismStatisticsPanel.tscn:297
 msgid "VIEW_CELL_PROCESSES"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:617
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:658
 msgid "VIEW_CELL_PROCESSES_MICROBE"
 msgstr ""
 
@@ -10818,7 +10837,7 @@ msgstr ""
 msgid "WHEEL_UP"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:338
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:379
 msgid "WHILE_CONSUMING_COLON"
 msgstr ""
 

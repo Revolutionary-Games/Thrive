@@ -367,6 +367,23 @@ Code style rules
 
 - Don't add a `Dispose` method to classes that don't need it.
 
+- If a class owns disposable fields, it should normally implement
+  `IDisposable` and dispose of them. When disposing doesn't fit the
+  design (for example organelle components or other objects that
+  never get a dispose call), or the held objects don't need prompt
+  disposing (for example a few `StringName`s or Godot resources that
+  are fine to keep for the program's lifetime), suppress `CA1001` only
+  around the class declaration. Add the reason at the end of the
+  disable line. For example:
+
+```c#
+#pragma warning disable CA1001 // components don't support dispose
+public class BioluminescenceComponent : IOrganelleComponent
+#pragma warning restore CA1001
+{
+    private readonly StringName emissionParameterName = new("emissionEnergy");
+```
+
 - Use `TryGetValue` instead of first calling `Dictionary.ContainsKey`
   and then reading the value separate because `TryGetValue` is faster.
 
@@ -800,7 +817,10 @@ Git
   can alternatively rebase the feature branch onto master, but this is
   not required normally. In a case where a direct merge (not squash)
   is wanted to master then a rebase needs to be performed to clean up
-  the commits in the feature branch.
+  the commits in the feature branch. If merging causes conflicts in
+  the translation files, see
+  [quick_fix_translations.md](quick_fix_translations.md) for the
+  easiest way to resolve them.
 
 - When a feature branch is done, open a pull request on GitHub so that
   others can review it. Chances are that during this review, there
@@ -831,15 +851,9 @@ Git
   merge.
 
 - An exception to the above rule are the automatic PRs from
-  [Weblate](https://translate.revolutionarygamesstudio.com/), those
-  must be merged normally, otherwise weblate won't detect that
-  correctly and fixing that requires a lot of manual merging. So merge
-  weblate PRs as separate commits, not squashed. If there is a merge
-  conflict with a Weblate PR or Weblate can't rebase on latest master
-  due to a conflict, a manual merge is needed. For this checkout
-  latest master locally, then fetch the Weblate remote to get the
-  latest code, and finally just merge `weblate/master` to `master` and
-  push the result to `origin/master`.
+  [ThriveDevCenter](https://dev.revolutionarygamesstudio.com/),
+  those should (usually) be merged normally, otherwise contribution info from different 
+  languages gets all mixed up.
 
 - You should not leave the co-authored-by line in a squashed commit if
   all that person did was merge master into the branch to make the

@@ -519,6 +519,27 @@ public partial class InputManager : Node
         return match;
     }
 
+    /// <summary>
+    ///   Checks if any of the listeners would currently accept a key press
+    /// </summary>
+    /// <param name="listeners">The listener instances of an input attribute</param>
+    /// <returns>
+    ///   True if there's at least one listener that is not an inactive <see cref="IConditionalInputReceiver"/>
+    /// </returns>
+    private static bool HasListenerReceivingKeyPresses(List<WeakReference> listeners)
+    {
+        foreach (var listener in listeners)
+        {
+            var target = listener.Target;
+
+            // Dead references are only removed by CallMethod, so they are counted as listeners here as before
+            if (target is not IConditionalInputReceiver conditionalReceiver || conditionalReceiver.ReceivesKeyPresses)
+                return true;
+        }
+
+        return false;
+    }
+
     private static void PrintConsumeAttemptDelayedError(MethodBase method)
     {
         GD.PrintErr("A method with delayed call from input manager tried to control input consuming: ",
@@ -658,7 +679,7 @@ public partial class InputManager : Node
                 // dead already and we don't know that yet
                 // TODO: for efficiency causing a removed listener to trigger the key up once before being
                 // unregistered would be optimal
-                if (isDown && entry.Value.Count < 1 && attribute.Method?.IsStatic != true)
+                if (isDown && attribute.Method?.IsStatic != true && !HasListenerReceivingKeyPresses(entry.Value))
                     continue;
 
                 // Active attributes also receive consumed releases so a key can't get stuck in the down state

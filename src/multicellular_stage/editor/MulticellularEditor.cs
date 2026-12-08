@@ -398,6 +398,44 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
             bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), ref modifiedTolerances);
     }
 
+    public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        out int totalHexCount)
+    {
+        totalHexCount = 0;
+
+        if (selectedCellTypeToEdit == null)
+            return false;
+
+        var originalType = cellTypeEditsHolder.GetOriginalType(selectedCellTypeToEdit);
+
+        // Spores and gametes are exempt from the size penalty
+        if (bodyPlanEditorTab.IsReproductiveCellType(originalType))
+            return false;
+
+        var editedCellHexCount = CellBodyPlanInternalCalculations.CalculateHexCount(editedOrganelles);
+
+        // Sum up the other cells normally, but use the in-progress organelles for cells of the edited type as the
+        // edits are only applied to the type when exiting the cell editor
+        var cells = bodyPlanEditorTab.GetCurrentCellsWithLatestTypes();
+        var count = cells.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            var cellType = cells[i].Data!.ModifiableCellType;
+
+            if (ReferenceEquals(cellTypeEditsHolder.GetOriginalType(cellType), originalType))
+            {
+                totalHexCount += editedCellHexCount;
+            }
+            else
+            {
+                totalHexCount += CellBodyPlanInternalCalculations.CalculateHexCount(
+                    cellType.ModifiableOrganelles.Organelles);
+            }
+        }
+
+        return true;
+    }
+
     protected override void ResolveDerivedTypeNodeReferences()
     {
         tutorialGUI = GetNode<MulticellularEditorTutorialGUI>("TutorialGUI");
@@ -916,6 +954,8 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         var tolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
             MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(editedSpecies, CurrentPatch.Biome));
 
+        var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier();
+
         foreach (var cellType in editedSpecies.ModifiableCellTypes)
         {
             // We could calculate the max specialization, but for simplicity we just find the first one
@@ -934,11 +974,9 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
                 MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles.Organelles,
                     tempMemory1);
 
-            var adjacencySpecialization =
-                CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(placedCell.Data!,
-                    editedSpecies.EditorCells);
+            var totalSpecialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(
+                placedCell.Data!, specialization, editedSpecies.EditorCells, sizePenalty);
 
-            var totalSpecialization = specialization * adjacencySpecialization;
             ProcessSystem.ComputeEnergyBalanceSimple(cellType.ModifiableOrganelles.Organelles, CurrentPatch.Biome,
                 in tolerances, totalSpecialization, cellType.MembraneType, Vector3.Zero, false, true,
                 CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, null, cellEnergyBalance);

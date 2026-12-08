@@ -9,12 +9,13 @@ Online
 ------
 
 There is an online translation site for Thrive available 
-[here](https://translate.revolutionarygamesstudio.com). You can use that site
+[here](https://dev.revolutionarygamesstudio.com/translations/engage/thrive). You can use that site
 with just a web browser (after registering) in order to provide translations
 to the game.
 
-<a href="https://translate.revolutionarygamesstudio.com/engage/thrive/">
-<img src="https://translate.revolutionarygamesstudio.com/widgets/thrive/-/open-graph.png" alt="Translation status" width="600px"/>
+<a href="https://dev.revolutionarygamesstudio.com/translations/engage/thrive">
+<img src="https://dev.revolutionarygamesstudio.com/widgets/thrive/open-graph.webp" 
+alt="Translation status" width="900px"/>
 </a>
 
 This has the limitation that you can't test how the translations look in the game.
@@ -85,11 +86,12 @@ files, and also update the `.po` files if the template (`.pot`) has
 changed. Unfortunately merging `master` branch to your branch will often cause
 merge conflicts in `.po` files if someone else merged their changes to `master`,
 so it is recommended to setup a custom merge driver (instructions are in the setup instructions file).
+If you still get conflicts, see the [Fixing Conflicts](#fixing-conflicts) section below.
 
 gettext automatically "guesses" some text which might be right when a new translation
 key appears in a file. This is fine as the texts are marked as needing changes (fuzzy),
-meaning that the texts won't appear in the game and on Weblate they will appear as
-needing changes to translators to fix. If you do not speak a language (or you can't
+meaning that the texts won't appear in the game and on ThriveDevCenter translations they will 
+appear as needing changes to translators to fix. If you do not speak a language (or you can't
 be bothered) you can skip editing the translations for other languages than English.
 If you don't speak a language, **do not** remove the fuzzy marking for that language,
 otherwise the text won't show up as needing changes and the incorrect text may end up
@@ -101,11 +103,9 @@ or Poedit), search for your keys, and add your strings as translation. Once done
 you can launch the game and make sure everything works as expected.
 
 Note that you should configure your gettext tool to not use line
-wrapping. We don't use line wrapping because Weblate and gettext
-command line tools disagree where lines should be wrapped in many
-cases, so we don't use that to reduce cases where translations are
-automatically changed back and forth to different line wrapping
-lengths.
+wrapping. We don't use line wrapping because other tools and gettext
+command line tools have disagreed in the past where lines should be wrapped in many
+cases, so we don't use that to reduce the chance of the issue reocurring.
 
 ### How the translations work
 
