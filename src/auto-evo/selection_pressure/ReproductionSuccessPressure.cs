@@ -3,7 +3,7 @@
 using System;
 using SharedBase.Archive;
 
-public class ReproductionSuccessPressure : SelectionPressure
+public class ReproductionSuccessPressure(float weight) : SelectionPressure(weight, [])
 {
     public const ushort SERIALIZATION_VERSION = 1;
 
@@ -12,10 +12,6 @@ public class ReproductionSuccessPressure : SelectionPressure
     private static readonly LocalizedString NameString = new LocalizedString("REPRODUCTION_SUCCESS_PRESSURE");
 
     // ReSharper restore ArrangeObjectCreationWhenTypeEvident
-
-    public ReproductionSuccessPressure(float weight) : base(weight, [])
-    {
-    }
 
     public override LocalizedString Name => NameString;
 
@@ -54,6 +50,8 @@ public class ReproductionSuccessPressure : SelectionPressure
         return multicellularSpecies.ReproductionMethod switch
         {
             MulticellularReproductionMethod.Budding => 1.0f,
+
+            // Simply provide score based on how large the bud is.
             MulticellularReproductionMethod.MassBudding => 1.0f +
                 0.3f * ((float)multicellularSpecies.MassBuddingCellCount /
                     multicellularSpecies.ModifiableEditorCells.Count),
@@ -74,25 +72,37 @@ public class ReproductionSuccessPressure : SelectionPressure
 
     private static float ScoreSingleCell(CellType? cell)
     {
-        // Editor prediction can run before the player selects the reproductive cell.
+        // Logically, this should use an exception instead, but I would expect that to cause problems with in-editor
+        // auto-evo prediction before you select a cellType.
         if (cell == null)
             return 0.0f;
 
-        // Speed helps the cell reach new places. Storage lets it carry resources and survive adverse conditions.
+        // Speed helps the spore get to places that the non-spore might not be able to.
         var speed = GetSpeed(cell);
-        var storage = GetNominalStorage(cell);
-        return ScoreFromSpeedAndStorage(speed, MathF.Pow(storage + 1, 0.8f) - 1);
+
+        // Storage capacity helps it survive longer in adverse circumstance and carry over more resources from the
+        // parent.
+        var nominalStorage = GetNominalStorage(cell);
+
+        // Diminishing returns on storage
+        var effectiveStorage = MathF.Pow(nominalStorage + 1, 0.8f) - 1;
+        return ScoreFromSpeedAndStorage(speed, effectiveStorage);
     }
 
     private static float ScoreGametePair(CellType? gameteA, CellType? gameteB)
     {
+        // Logically, this should use an exception instead, but I would expect that to cause problems with in-editor
+        // auto-evo prediction before you select a cellType.
         if (gameteA == null || gameteB == null)
             return 0.0f;
 
-        // Taking the faster gamete allows one to specialise in movement.
+        // We only measure the fastest speed, to allow for one fast and one slow gamete.
+        // This is also an exaggeration of the real fact that the meeting chance of two particles is not efficiently
+        // improved by having both move faster.
         var speed = Math.Max(GetSpeed(gameteA), GetSpeed(gameteB));
 
-        // Assume resources from both gametes carry over, even before gameplay fully models this.
+        // We assume a bit that resources from both gametes carry over, and are relevant for surviving longer.
+        // It may take some time for gameplay to catch up to this.
         var storage = 0.5f * (GetNominalStorage(gameteA) + GetNominalStorage(gameteB));
         return ScoreFromSpeedAndStorage(speed, storage);
     }
