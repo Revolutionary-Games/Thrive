@@ -750,22 +750,32 @@ public partial class OrganismStatisticsPanel : PanelContainer
         string baseText;
         string specializationText;
 
+        // Size-related penalties can make the overall specialization effect negative, in which case a minus sign
+        // needs to be shown instead of a plus.
+        // In the translated text it is assumed that only size-costs can make specialization negative.
+        bool negativeSpecialization = valueBreakdown.Specialization < 0;
+
         if (useIndent)
         {
             baseText = Localization.Translate("PLUS_FROM_BASE_VALUE_INDENTED");
-            specializationText = Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE_INDENTED");
+            specializationText = negativeSpecialization ?
+                Localization.Translate("MINUS_FROM_SPECIALIZATION_VALUE_INDENTED") :
+                Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE_INDENTED");
         }
         else
         {
             baseText = Localization.Translate("PLUS_FROM_BASE_VALUE");
-            specializationText = Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE");
+            specializationText = negativeSpecialization ?
+                Localization.Translate("MINUS_FROM_SPECIALIZATION_VALUE") :
+                Localization.Translate("PLUS_FROM_SPECIALIZATION_VALUE");
         }
 
         stringBuilder.Append('\n');
         stringBuilder.Append(baseText.FormatSafe(Math.Round(valueBreakdown.Base, decimalPlaces)));
 
         stringBuilder.Append('\n');
-        stringBuilder.Append(specializationText.FormatSafe(Math.Round(valueBreakdown.Specialization, decimalPlaces)));
+        stringBuilder.Append(specializationText.FormatSafe(Math.Round(Math.Abs(valueBreakdown.Specialization),
+            decimalPlaces)));
     }
 
     private class ATPComparer : IComparer<string>

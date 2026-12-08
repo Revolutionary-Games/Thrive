@@ -156,7 +156,8 @@ public class CellBodyPlanInternalCalculationsTests
         float previousMultiplier = 1;
         float previousStep = 0;
 
-        for (int extraHexes = 50; extraHexes <= 2000; extraHexes += 50)
+        for (int extraHexes = 50; extraHexes <= Constants.ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE + 1500;
+             extraHexes += 50)
         {
             var multiplier = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(
                 Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES + extraHexes);

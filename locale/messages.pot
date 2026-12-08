@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 11:58+0200\n"
+"POT-Creation-Date: 2026-12-07 18:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4583,7 +4583,7 @@ msgstr ""
 msgid "INTERACTION_CONSTRUCT"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:472
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:476
 msgid "INTERACTION_CONSTRUCT_MISSING_DEPOSITED_MATERIALS"
 msgstr ""
 
@@ -4595,7 +4595,7 @@ msgstr ""
 msgid "INTERACTION_DEPOSIT_RESOURCES"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:462
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:466
 msgid "INTERACTION_DEPOSIT_RESOURCES_NO_SUITABLE_RESOURCES"
 msgstr ""
 
@@ -4611,7 +4611,7 @@ msgstr ""
 msgid "INTERACTION_HARVEST"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:448
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:452
 msgid "INTERACTION_HARVEST_CANNOT_MISSING_TOOL"
 msgstr ""
 
@@ -4619,7 +4619,7 @@ msgstr ""
 msgid "INTERACTION_PICK_UP"
 msgstr ""
 
-#: ../src/macroscopic_stage/MacroscopicCreature.cs:425
+#: ../src/macroscopic_stage/MacroscopicCreature.cs:429
 msgid "INTERACTION_PICK_UP_CANNOT_FULL"
 msgstr ""
 
@@ -6060,6 +6060,14 @@ msgstr ""
 
 #: ../src/modding/ModManager.tscn:322
 msgid "MINIMUM_VERSION"
+msgstr ""
+
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:768
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr ""
+
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:761
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
 msgstr ""
 
 #: ../src/gui_common/charts/line/LineChart.cs:1277
@@ -7747,19 +7755,19 @@ msgstr ""
 msgid "PLAY_WITH_CURRENT_SETTING"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:760
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:766
 msgid "PLUS_FROM_BASE_VALUE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:755
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:759
 msgid "PLUS_FROM_BASE_VALUE_INDENTED"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:761
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:769
 msgid "PLUS_FROM_SPECIALIZATION_VALUE"
 msgstr ""
 
-#: ../src/microbe_stage/OrganismStatisticsPanel.cs:756
+#: ../src/microbe_stage/OrganismStatisticsPanel.cs:762
 msgid "PLUS_FROM_SPECIALIZATION_VALUE_INDENTED"
 msgstr ""
 
@@ -9523,7 +9531,7 @@ msgid "TECHNOLOGY_STEAM_POWER"
 msgstr ""
 
 #: ../src/general/base_stage/StrategyStageBase.cs:195
-#: ../src/macroscopic_stage/MacroscopicStage.cs:983
+#: ../src/macroscopic_stage/MacroscopicStage.cs:986
 msgid "TECHNOLOGY_UNLOCKED_NOTICE"
 msgstr ""
 
