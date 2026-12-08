@@ -34,7 +34,7 @@ _data = {
 &"invalidSpeciesNameFlash": SubResource("1")
 }
 
-[node name="FossilisationDialog" unique_id=984753152 node_paths=PackedStringArray("speciesNameEdit", "speciesDetailsPanel", "fossiliseButton", "overwriteNameConfirmationDialog", "fossilisationFailedDialog") instance=ExtResource("4")]
+[node name="FossilisationDialog" unique_id=984753152 node_paths=PackedStringArray("speciesNameEdit", "speciesDetailsPanel", "fossiliseButton", "cancelButton", "overwriteNameConfirmationDialog", "fossilisationFailedDialog") instance=ExtResource("4")]
 custom_minimum_size = Vector2(364, 420)
 offset_right = 364.0
 offset_bottom = 420.0
@@ -42,6 +42,7 @@ script = ExtResource("1")
 speciesNameEdit = NodePath("VBoxContainer2/HBoxContainer2/SpeciesName")
 speciesDetailsPanel = NodePath("VBoxContainer2/SpeciesDetails")
 fossiliseButton = NodePath("VBoxContainer2/HBoxContainer/FossiliseButton")
+cancelButton = NodePath("VBoxContainer2/HBoxContainer/CancelButton")
 overwriteNameConfirmationDialog = NodePath("OverwriteNameConfirmation")
 fossilisationFailedDialog = NodePath("FossilisationFailedDialog")
 WindowTitle = "FOSSILISATION"
