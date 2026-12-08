@@ -47,6 +47,9 @@ public partial class ToxinUpgradeGUI : VBoxContainer, IOrganelleUpgrader
         }
     }
 
+    /// <inheritdoc/>
+    public event Action? OnSettingsChanged;
+
     public override void _Ready()
     {
         base._Ready();
@@ -244,6 +247,7 @@ public partial class ToxinUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     private void OnToxinTypeSelected(int index)
     {
         ApplySelection((ToxinType)toxinTypeSelection.GetItemId(index));
+        OnSettingsChanged?.Invoke();
     }
 
     private void OnToxicityChanged(float value)
@@ -252,5 +256,6 @@ public partial class ToxinUpgradeGUI : VBoxContainer, IOrganelleUpgrader
 
         // Update stats as the toxicity affects these
         UpdateToxinStats(latestToxinType);
+        OnSettingsChanged?.Invoke();
     }
 }

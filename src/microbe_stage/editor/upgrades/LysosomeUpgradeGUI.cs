@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Godot;
 
 /// <summary>
@@ -15,6 +16,9 @@ public partial class LysosomeUpgradeGUI : VBoxContainer, IOrganelleUpgrader
 #pragma warning restore CA2213
 
     private IReadOnlyList<Enzyme>? shownChoices;
+
+    /// <inheritdoc/>
+    public event Action? OnSettingsChanged;
 
     public override void _Ready()
     {
@@ -81,6 +85,7 @@ public partial class LysosomeUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     {
         _ = index;
         UpdateDescription();
+        OnSettingsChanged?.Invoke();
     }
 
     private void UpdateDescription()

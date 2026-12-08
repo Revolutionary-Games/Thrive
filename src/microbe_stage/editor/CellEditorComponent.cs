@@ -223,6 +223,16 @@ public partial class CellEditorComponent :
     private bool lightLevelChangeQueued;
     private float queuedLightFraction;
 
+    /// <summary>
+    ///   True when an organelle upgrade GUI is open and its cost is being previewed in the MP bar
+    /// </summary>
+    private bool organelleUpgradeCostPreviewActive;
+
+    /// <summary>
+    ///   The upgrade action that would be performed with the current settings in the organelle upgrade GUI
+    /// </summary>
+    private OrganelleUpgradeActionData? organelleUpgradeCostPreview;
+
     public CellEditorComponent()
     {
         autoEvoPrediction = new EditorAutoEvoPrediction(PrepareAutoEvoPredictionSpecies,
@@ -425,6 +435,8 @@ public partial class CellEditorComponent :
     protected override bool ShowFloatingLabels => ShowGrowthOrder;
 
     protected override bool ForceHideHover => MicrobePreviewMode;
+
+    protected override bool ShowActionCostWithoutHover => organelleUpgradeCostPreviewActive;
 
     private float CostMultiplier =>
         (IsMulticellularEditor ? Constants.MULTICELLULAR_EDITOR_COST_FACTOR : 1.0f) *
@@ -1582,8 +1594,34 @@ public partial class CellEditorComponent :
             actionData)));
     }
 
+    public void ShowOrganelleUpgradeCostPreview(OrganelleUpgradeActionData? previewAction)
+    {
+        organelleUpgradeCostPreviewActive = true;
+        organelleUpgradeCostPreview = previewAction;
+        UpdateMutationPointsBar();
+    }
+
+    public void EndOrganelleUpgradeCostPreview()
+    {
+        if (!organelleUpgradeCostPreviewActive)
+            return;
+
+        organelleUpgradeCostPreviewActive = false;
+        organelleUpgradeCostPreview = null;
+        UpdateMutationPointsBar();
+    }
+
     protected override double CalculateCurrentActionCost()
     {
+        // An open upgrade GUI takes priority as other actions can't be performed while it is open
+        if (organelleUpgradeCostPreviewActive)
+        {
+            if (organelleUpgradeCostPreview == null)
+                return 0;
+
+            return Editor.WhatWouldActionsCost([organelleUpgradeCostPreview]);
+        }
+
         if (string.IsNullOrEmpty(ActiveActionName) || !Editor.ShowHover)
             return 0;
 

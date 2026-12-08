@@ -102,3 +102,6 @@ edit_alpha = false
 [connection signal="item_selected" from="TargetType" to="." method="TypeChanged"]
 [connection signal="item_selected" from="Compound" to="." method="SelectionChanged"]
 [connection signal="item_selected" from="Species" to="." method="SelectionChanged"]
+[connection signal="value_changed" from="Distance" to="." method="OnSliderValueChanged"]
+[connection signal="value_changed" from="MinimumAmount" to="." method="OnSliderValueChanged"]
+[connection signal="color_changed" from="Colour" to="." method="OnColourChanged"]

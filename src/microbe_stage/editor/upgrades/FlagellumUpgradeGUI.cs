@@ -1,4 +1,5 @@
-﻿using Godot;
+﻿using System;
+using Godot;
 
 /// <summary>
 ///   Upgrade GUI for the flagellum that allows changing its length
@@ -9,6 +10,9 @@ public partial class FlagellumUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     [Export]
     private Slider lengthSlider = null!;
 #pragma warning restore CA2213
+
+    /// <inheritdoc/>
+    public event Action? OnSettingsChanged;
 
     public override void _Ready()
     {
@@ -44,5 +48,11 @@ public partial class FlagellumUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     public Vector2 GetMinDialogSize()
     {
         return new Vector2(420, 135);
+    }
+
+    private void OnLengthChanged(float value)
+    {
+        _ = value;
+        OnSettingsChanged?.Invoke();
     }
 }
