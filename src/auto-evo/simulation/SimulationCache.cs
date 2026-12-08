@@ -260,24 +260,8 @@ public class SimulationCache
     public EnergyBalanceInfoSimple GetEnergyBalanceForCellType(IReadOnlyCellTypeDefinition celltype,
         MulticellularSpecies species, BiomeConditions biomeConditions)
     {
-        var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(celltype.Organelles);
-
-        // TODO: check if caching instances of these objects would be better than always recreating
-        var cached = new EnergyBalanceInfoSimple();
-
-        // Adjacency is ignored as this is per type, but the organism size penalty applies to all cells (except the
-        // reproductive types) so that is included
-        var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
-        if (!species.IsReproductiveCellType(celltype))
-            totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier();
-
-        // Auto-evo uses the average values of compound during the course of a simulated day
-        ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
-            GetEnvironmentalTolerances(species, biomeConditions), totalSpecializationBonus, celltype.MembraneType,
-            maximumMovementDirection, true, species.PlayerSpecies, worldSettings, CompoundAmountType.Average, this,
-            cached);
-
-        return cached;
+        return GetEnergyBalanceForCellType(celltype, species, biomeConditions,
+            GetEnvironmentalTolerances(species, biomeConditions), species.CalculateSizePenaltyMultiplier());
     }
 
     // TODO: Both of these seem like something that could easily be stored on the species with OnEdited
@@ -905,6 +889,29 @@ public class SimulationCache
 
         cachedPredationToolsRawScores.Add(key, predationToolsRawScores);
         return predationToolsRawScores;
+    }
+
+    internal EnergyBalanceInfoSimple GetEnergyBalanceForCellType(IReadOnlyCellTypeDefinition celltype,
+        MulticellularSpecies species, BiomeConditions biomeConditions, ResolvedMicrobeTolerances tolerances,
+        float sizePenalty)
+    {
+        var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(celltype.Organelles);
+
+        // TODO: check if caching instances of these objects would be better than always recreating
+        var cached = new EnergyBalanceInfoSimple();
+
+        // Adjacency is ignored as this is per type, but the organism size penalty applies to all cells (except the
+        // reproductive types) so that is included.
+        var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
+        if (!species.IsReproductiveCellType(celltype))
+            totalSpecializationBonus *= sizePenalty;
+
+        // Auto-evo uses the average values of compound during the course of a simulated day
+        ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
+            tolerances, totalSpecializationBonus, celltype.MembraneType, maximumMovementDirection, true,
+            species.PlayerSpecies, worldSettings, CompoundAmountType.Average, this, cached);
+
+        return cached;
     }
 
     /// <summary>
