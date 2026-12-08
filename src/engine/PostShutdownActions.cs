@@ -39,6 +39,11 @@ public partial class PostShutdownActions : Node
     /// </summary>
     private void OnAfterGameShutdown()
     {
+        // Scenes queued for deletion while not being in the tree (for example, the stage an editor would return to)
+        // would otherwise be deleted only after the native library shutdown below, which would make their
+        // native resource release unsafe
+        SceneManager.FreeQueuedDetachedScenes();
+
         // This is done this late to ensure that game scenes exiting the tree won't put things in the cache after
         // it is cleared
         ToolTipHelper.ReleaseToolTipsCache();

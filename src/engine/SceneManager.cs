@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Godot;
 using LauncherThriveShared;
 
@@ -8,6 +9,12 @@ using LauncherThriveShared;
 [GodotAutoload]
 public partial class SceneManager : Node
 {
+    /// <summary>
+    ///   Detached scenes that have been queued for freeing. Godot processes the deletion queue only after the scene
+    ///   tree is deleted on shutdown, so these need to be freed manually before native resources are released.
+    /// </summary>
+    private static readonly List<Node> QueuedDetachedScenes = new();
+
     private static SceneManager? instance;
 
     private static bool alreadyQuit;
@@ -56,6 +63,35 @@ public partial class SceneManager : Node
     public static void NotifyEarlyQuit()
     {
         shouldQuitSoon = true;
+    }
+
+    /// <summary>
+    ///   Queues a scene that is not attached to the scene tree to be freed. Unlike a plain
+    ///   <see cref="Node.QueueFree"/>, this ensures that the scene is freed before the native libraries are shut down
+    ///   if the game is closed before the deletion queue is processed.
+    /// </summary>
+    /// <param name="scene">The detached scene to free</param>
+    public static void QueueFreeDetachedScene(Node scene)
+    {
+        QueuedDetachedScenes.RemoveAll(n => !IsInstanceValid(n));
+
+        scene.QueueFree();
+        QueuedDetachedScenes.Add(scene);
+    }
+
+    /// <summary>
+    ///   Immediately frees all scenes queued with <see cref="QueueFreeDetachedScene"/> that still exist. Only meant
+    ///   to be called on game shutdown.
+    /// </summary>
+    public static void FreeQueuedDetachedScenes()
+    {
+        foreach (var scene in QueuedDetachedScenes)
+        {
+            if (IsInstanceValid(scene))
+                scene.Free();
+        }
+
+        QueuedDetachedScenes.Clear();
     }
 
     public override void _Ready()
