@@ -685,9 +685,9 @@ public class ThreadedRunSimulator
 
         private void AnalyzeAndRemoveExtraBarriers()
         {
-            var runningThreadCountsPerSlot = new List<int>();
+            var activeThreadsPerSlot = new List<HashSet<Thread>>();
 
-            // Count how many threads are active between which barriers to determine where there are places with
+            // Find out which threads are active between which barriers to determine where there are places with
             // unnecessary barriers that don't guard against anything
             foreach (var thread in allThreads)
             {
@@ -695,13 +695,13 @@ public class ThreadedRunSimulator
 
                 foreach (var count in thread.CalculateTasksBetweenBarriers())
                 {
-                    while (runningThreadCountsPerSlot.Count <= index)
-                        runningThreadCountsPerSlot.Add(0);
+                    while (activeThreadsPerSlot.Count <= index)
+                        activeThreadsPerSlot.Add(new HashSet<Thread>());
 
                     // With more than 0 tasks executed, the thread is considered active
                     if (count > 0)
                     {
-                        runningThreadCountsPerSlot[index] += 1;
+                        activeThreadsPerSlot[index].Add(thread);
                     }
 
                     ++index;
@@ -710,14 +710,29 @@ public class ThreadedRunSimulator
 
             var pointIndexesToRemove = new List<int>();
 
-            for (int i = 0; i < runningThreadCountsPerSlot.Count - 1; ++i)
+            if (activeThreadsPerSlot.Count > 0)
             {
-                if (runningThreadCountsPerSlot[i] < 2 && runningThreadCountsPerSlot[i + 1] < 2)
+                // Threads active in the current group of slots that will be merged together once the barriers
+                // between them are removed
+                var mergedGroupThreads = new HashSet<Thread>(activeThreadsPerSlot[0]);
+
+                for (int i = 0; i < activeThreadsPerSlot.Count - 1; ++i)
                 {
-                    // Found two consecutive barriers where the earlier one should be fine to remove
-                    // The earlier slot either has multiple threads and protects this slot that way, or it is also
-                    // one thread slot and is safe to merge into this one.
-                    pointIndexesToRemove.Add(i);
+                    var nextSlotThreads = activeThreadsPerSlot[i + 1];
+
+                    // A barrier is only safe to remove if all the systems in the merged slots would still run on at
+                    // most one thread. Otherwise, systems that were separated by this barrier (and could have
+                    // ordering or component access conflicts) would run concurrently on different threads.
+                    if (mergedGroupThreads.Count + nextSlotThreads.Count(t => !mergedGroupThreads.Contains(t)) < 2)
+                    {
+                        pointIndexesToRemove.Add(i);
+                        mergedGroupThreads.UnionWith(nextSlotThreads);
+                    }
+                    else
+                    {
+                        // Barrier stays, so a new group starts from the next slot
+                        mergedGroupThreads = new HashSet<Thread>(nextSlotThreads);
+                    }
                 }
             }
 
