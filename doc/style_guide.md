@@ -367,6 +367,23 @@ Code style rules
 
 - Don't add a `Dispose` method to classes that don't need it.
 
+- If a class owns disposable fields, it should normally implement
+  `IDisposable` and dispose of them. When disposing doesn't fit the
+  design (for example organelle components or other objects that
+  never get a dispose call), or the held objects don't need prompt
+  disposing (for example a few `StringName`s or Godot resources that
+  are fine to keep for the program's lifetime), suppress `CA1001` only
+  around the class declaration. Add the reason at the end of the
+  disable line. For example:
+
+```c#
+#pragma warning disable CA1001 // components don't support dispose
+public class BioluminescenceComponent : IOrganelleComponent
+#pragma warning restore CA1001
+{
+    private readonly StringName emissionParameterName = new("emissionEnergy");
+```
+
 - Use `TryGetValue` instead of first calling `Dictionary.ContainsKey`
   and then reading the value separate because `TryGetValue` is faster.
 
