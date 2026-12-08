@@ -9,7 +9,7 @@ using SharedBase.Archive;
 /// </summary>
 public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 2;
+    public const ushort SERIALIZATION_VERSION = 3;
 
     public string Name;
 
@@ -23,7 +23,11 @@ public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
     /// </summary>
     public float Density;
 
-    public bool Dissolves;
+    /// <summary>
+    ///   How this chunk is automatically removed from the world (if at all)
+    /// </summary>
+    public ChunkDespawnMode DespawnMode;
+
     public float Radius;
     public float ChunkScale;
     public float PhysicsDensity;
@@ -61,10 +65,38 @@ public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
     public string? DissolverEnzyme;
 
     /// <summary>
-    ///   If above zero, this overrides the lifetime of this chunk if this is a timed chunk.
+    ///   If above zero, this overrides the lifetime of this chunk if this is a timed chunk
+    ///   (<see cref="ChunkDespawnMode.Timed"/>).
     ///   Value is in seconds.
     /// </summary>
     public int LifetimeOverride;
+
+    /// <summary>
+    ///   Controls how a chunk is despawned automatically
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     All chunk types can still be despawned by the spawn system when the player moves far away from them and
+    ///     by being deleted on touch (if configured).
+    ///   </para>
+    /// </remarks>
+    public enum ChunkDespawnMode
+    {
+        /// <summary>
+        ///   Chunk is despawned (faded out) after a timer runs out
+        /// </summary>
+        Timed = 0,
+
+        /// <summary>
+        ///   Chunk is destroyed once it has vented all of its compounds
+        /// </summary>
+        Dissolves = 1,
+
+        /// <summary>
+        ///   Chunk has no timer or other automatic despawning (other than the general spawn system despawning)
+        /// </summary>
+        Permanent = 2,
+    }
 
     [JsonIgnore]
     public ushort CurrentArchiveVersion => SERIALIZATION_VERSION;
@@ -103,7 +135,7 @@ public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
             Name = reader.ReadString() ?? throw new NullArchiveObjectException(),
             Meshes = reader.ReadObject<List<ChunkScene>>(),
             Density = reader.ReadFloat(),
-            Dissolves = reader.ReadBool(),
+            DespawnMode = ReadDespawnMode(reader, version),
             Radius = reader.ReadFloat(),
             ChunkScale = reader.ReadFloat(),
             PhysicsDensity = reader.ReadFloat(),
@@ -129,7 +161,7 @@ public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
         writer.Write(Name);
         writer.WriteObject(Meshes);
         writer.Write(Density);
-        writer.Write(Dissolves);
+        writer.Write((int)DespawnMode);
         writer.Write(Radius);
         writer.Write(ChunkScale);
         writer.Write(PhysicsDensity);
@@ -172,7 +204,7 @@ public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
     {
         return Name == other.Name &&
             Density == other.Density &&
-            Dissolves == other.Dissolves &&
+            DespawnMode == other.DespawnMode &&
             Radius == other.Radius &&
             ChunkScale == other.ChunkScale &&
             PhysicsDensity == other.PhysicsDensity &&
@@ -186,6 +218,15 @@ public struct ChunkConfiguration : IEquatable<ChunkConfiguration>, IArchivable
             DissolverEnzyme == other.DissolverEnzyme &&
             LifetimeOverride == other.LifetimeOverride &&
             Equals(Compounds, other.Compounds);
+    }
+
+    private static ChunkDespawnMode ReadDespawnMode(ISArchiveReader reader, ushort version)
+    {
+        if (version >= 3)
+            return (ChunkDespawnMode)reader.ReadInt32();
+
+        // Older versions only stored whether the chunk dissolves, otherwise it was a timed chunk
+        return reader.ReadBool() ? ChunkDespawnMode.Dissolves : ChunkDespawnMode.Timed;
     }
 
     public struct ChunkCompound : IEquatable<ChunkCompound>, IArchivable

@@ -342,7 +342,7 @@ public static class SpawnHelpers
         bool hasCompounds = chunkType.Compounds?.Count > 0;
         bool hasRadiation = hasCompounds && chunkType.Compounds?.Any(x => x.Key == Compound.Radiation) == true;
         bool vents = hasCompounds && chunkType.VentAmount > 0;
-        bool timedLife = !chunkType.Dissolves;
+        bool timedLife = chunkType.DespawnMode == ChunkConfiguration.ChunkDespawnMode.Timed;
         bool simpleShape = selectedMesh.ConvexShapePath == null;
         bool engulfable = chunkType.Size > 0;
         bool usesDamageTouch = chunkType.Damages > 0 || chunkType.DeleteOnTouch;
@@ -502,13 +502,14 @@ public static class SpawnHelpers
                 commandRecorder.Set(entity, new CompoundVenter
                 {
                     VentEachCompoundPerSecond = chunkType.VentAmount,
-                    DestroyOnEmpty = chunkType.Dissolves,
+                    DestroyOnEmpty = chunkType.DespawnMode == ChunkConfiguration.ChunkDespawnMode.Dissolves,
                     UsesMicrobialDissolveEffect = hasMicrobeShaderParameters,
                 });
             }
         }
 
-        // Chunks that don't dissolve naturally when running out of compounds, are despawned with a timer
+        // Timed chunks (that don't dissolve naturally when running out of compounds and aren't permanent) are despawned
+        // with a timer
         if (timedLife)
         {
             commandRecorder.Set(entity, new TimedLife
