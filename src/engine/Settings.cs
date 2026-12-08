@@ -1029,7 +1029,7 @@ public class Settings
 
         var msaa2D = Viewport.Msaa.Msaa2X;
 
-        // Disables 2D MSAA for OpenGL3 renderer, it is unsupported
+        // Disables 2D MSAA for OpenGL 3 renderer, it is unsupported
         if (FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3)
         {
             msaa2D = Viewport.Msaa.Disabled;
@@ -1042,7 +1042,6 @@ public class Settings
                 viewport.UseTaa = false;
                 viewport.Msaa3D = MSAAResolution;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
-                viewport.Msaa2D = msaa2D;
                 break;
             }
 
@@ -1051,7 +1050,6 @@ public class Settings
                 viewport.UseTaa = allowTemporal;
                 viewport.Msaa3D = Viewport.Msaa.Disabled;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
-                viewport.Msaa2D = msaa2D;
                 break;
             }
 
@@ -1060,7 +1058,6 @@ public class Settings
                 viewport.UseTaa = allowTemporal;
                 viewport.Msaa3D = MSAAResolution;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
-                viewport.Msaa2D = msaa2D;
                 break;
             }
 
@@ -1069,7 +1066,9 @@ public class Settings
                 viewport.UseTaa = false;
                 viewport.Msaa3D = Viewport.Msaa.Disabled;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Fxaa;
-                viewport.Msaa2D = msaa2D;
+
+                // TODO: do we need to allow turning of 2D MSAA when using FX AA?
+
                 break;
             }
 
@@ -1078,7 +1077,9 @@ public class Settings
                 viewport.UseTaa = false;
                 viewport.Msaa3D = Viewport.Msaa.Disabled;
                 viewport.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Disabled;
-                viewport.Msaa2D = Viewport.Msaa.Disabled;
+
+                // Make 2D MSAA follow the 3D MSAA setting for disabling
+                msaa2D = Viewport.Msaa.Disabled;
                 break;
             }
 
@@ -1086,6 +1087,9 @@ public class Settings
                 GD.PrintErr("Unknown anti aliasing mode: ", AntiAliasing.Value);
                 break;
         }
+
+        // Apply the 2D MSAA setting after setting the variable
+        viewport.Msaa2D = msaa2D;
     }
 
     public void ApplyGUISettings()
