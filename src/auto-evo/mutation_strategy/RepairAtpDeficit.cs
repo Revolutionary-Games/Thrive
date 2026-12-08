@@ -45,7 +45,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             if (!ownedOrganelleDefinitions.Contains(definition) || !CanPlaceInMicrobeStage(definition) ||
                 (lawk && !definition.LAWK) || definition.Unique || (parent.IsBacteria && definition.RequiresNucleus) ||
                 definition.IsIncompatibleWithMembrane(parent.MembraneType) || definition.MPCost > mp ||
-                !ProducesAtp(definition, atp))
+                !definition.HasDefaultProcessOutput(atp))
             {
                 continue;
             }
@@ -64,17 +64,6 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         }
 
         return mutants;
-    }
-
-    private static bool ProducesAtp(OrganelleDefinition definition, CompoundDefinition atp)
-    {
-        foreach (var process in definition.RunnableProcesses)
-        {
-            if (process.Process.Outputs.ContainsKey(atp))
-                return true;
-        }
-
-        return false;
     }
 
     private static bool TryRepair(MicrobeSpecies parent, OrganelleDefinition definition, double remainingMp,
