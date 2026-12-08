@@ -41,7 +41,8 @@ public partial class EditorComponentWithActionsBase<TEditor, TAction> : EditorCo
 
     /// <summary>
     ///   When true, the resulting MP after the current action is shown even when the editor hover is not active.
-    ///   Used for actions that are configured in a popup (for example organelle upgrades).
+    ///   Used for actions that are configured in a popup (for example organelle upgrades). This is also shown at 0 MP
+    ///   as changing upgrades can refund MP.
     /// </summary>
     protected virtual bool ShowActionCostWithoutHover => false;
 
@@ -67,7 +68,7 @@ public partial class EditorComponentWithActionsBase<TEditor, TAction> : EditorCo
         mutationPointsBar.UpdateBar(Editor.MutationPoints, possibleMutationPoints, tween);
 
         mutationPointsBar.UpdateMutationPoints(Editor.FreeBuilding,
-            (Editor.ShowHover || ShowActionCostWithoutHover) && Editor.MutationPoints > 0,
+            (Editor.ShowHover && Editor.MutationPoints > 0) || ShowActionCostWithoutHover,
             Editor.MutationPoints, possibleMutationPoints);
     }
 
