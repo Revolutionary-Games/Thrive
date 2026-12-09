@@ -607,7 +607,7 @@ public class SimulationCache
                 }
 
                 if (group < 0)
-                    throw new ArgumentException("editor cell has a cell type not in the species");
+                    throw new ArgumentException($"editor cell has a cell type not in the {nameof(species)}");
 
                 var specialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
                     cell.CellType.CellTypeSpecializationBonus, cells, sizePenalty);

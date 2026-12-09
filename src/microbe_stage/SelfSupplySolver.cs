@@ -654,7 +654,9 @@ public class SelfSupplySolver
 
     private readonly record struct PoolUse(int PoolIndex, float Amount);
 
+#pragma warning disable S3898 // private working memory that is never compared
     private struct ProcessEntry
+#pragma warning restore S3898
     {
         public BioProcess Process;
         public int Group;
@@ -678,7 +680,9 @@ public class SelfSupplySolver
         public int OutputCount;
     }
 
+#pragma warning disable S3898 // private working memory that is never compared
     private struct CompoundPool
+#pragma warning restore S3898
     {
         public Compound Compound;
         public int Group;
@@ -688,7 +692,9 @@ public class SelfSupplySolver
         public float SupplyFraction;
     }
 
+#pragma warning disable S3898 // private working memory that is never compared
     private struct OrganismProcessSum
+#pragma warning restore S3898
     {
         public float WeightedLimit;
         public float Speed;
