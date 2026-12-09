@@ -42,8 +42,11 @@ public class EditorSupplyLimits
     /// <summary>
     ///   Calculates the limits after processes have been added
     /// </summary>
-    /// <param name="specificCapacities">Organism's compound specific storage capacities</param>
-    /// <param name="nominalCapacity">Organism's storage capacity for other compounds</param>
+    /// <param name="specificCapacities">
+    ///   Organism's extra compound specific storage capacities (on top of the nominal capacity, like what
+    ///   <see cref="MicrobeInternalCalculations.AddSpecificCapacity"/> calculates)
+    /// </param>
+    /// <param name="nominalCapacity">Organism's storage capacity for all compounds</param>
     /// <param name="worldSettings">World settings to get the day length from</param>
     public void FinishCalculation(Dictionary<Compound, float> specificCapacities, float nominalCapacity,
         WorldGenerationSettings worldSettings)

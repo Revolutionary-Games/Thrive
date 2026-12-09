@@ -227,6 +227,50 @@ public class SelfSupplyLimitsTests
     }
 
     [TestCase]
+    public void SelfSupply_SpecializedStorageAddsToNominalStorage()
+    {
+        var organelles = CreateOrganelles(("chloroplast", 4), ("cytoplasm", 1));
+        var biome = CreateBiomeWithoutGlucose();
+        biome.CurrentCompoundAmounts[Compound.Sunlight] = default(BiomeCompoundProperties);
+        biome.MinimumCompounds[Compound.Sunlight] = default(BiomeCompoundProperties);
+
+        var settings = new WorldGenerationSettings();
+        var daySeconds = settings.DayLength * settings.DaytimeFraction;
+        var nightSeconds = settings.DayLength * (1 - settings.DaytimeFraction);
+
+        var production = GlucoseOutput("photosynthesis", "chloroplast", 4);
+        var demand = GlucoseInput("glycolysis_cytoplasm", "cytoplasm", 1);
+
+        // Normal storage for a third of the night and specialized glucose storage for a sixth more
+        var nominalCapacity = demand * nightSeconds / 3;
+        var glucoseCapacity = demand * nightSeconds / 6;
+
+        // The day surplus must be enough to fill the storage for the storage to be the limit
+        AssertThat((production - demand) * daySeconds).IsGreater(nominalCapacity + glucoseCapacity);
+
+        var solver = new SelfSupplySolver();
+        solver.Begin(biome);
+        solver.AddOrganelles(organelles, 1, 0);
+
+        var day = new SelfSupplyLimits();
+        var nightDrain = new SelfSupplyLimits();
+        solver.SolveDayAndNightDrain(day, nightDrain);
+
+        var withoutSpecialized = new SelfSupplyLimits();
+        solver.SolveCurrentWithStorage(day, new Dictionary<Compound, float>(), nominalCapacity, settings,
+            withoutSpecialized);
+
+        var withSpecialized = new SelfSupplyLimits();
+        solver.SolveCurrentWithStorage(day, new Dictionary<Compound, float> { [Compound.Glucose] = glucoseCapacity },
+            nominalCapacity, settings, withSpecialized);
+
+        AssertThat(GetLimit(withoutSpecialized, "glycolysis_cytoplasm").Limit).IsEqualApprox(1.0f / 3, TOLERANCE);
+
+        // Like in the real compound storage, the specialized storage is in addition to the normal storage
+        AssertThat(GetLimit(withSpecialized, "glycolysis_cytoplasm").Limit).IsEqualApprox(0.5f, TOLERANCE);
+    }
+
+    [TestCase]
     public void SelfSupply_ProcessesNotKnownByLimitsRequireBiomeInputs()
     {
         var organelles = CreateOrganelles(("chloroplast", 1));

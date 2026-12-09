@@ -250,8 +250,11 @@ public class SelfSupplySolver
     /// <param name="daySupply">
     ///   Results of a solve done with <see cref="CompoundAmountType.Biome"/> amounts (and no storage buffers)
     /// </param>
-    /// <param name="specificCapacities">Organism's compound specific storage capacities</param>
-    /// <param name="nominalCapacity">Organism's storage capacity for other compounds</param>
+    /// <param name="specificCapacities">
+    ///   Organism's extra compound specific storage capacities (on top of the nominal capacity, like what
+    ///   <see cref="MicrobeInternalCalculations.AddSpecificCapacity"/> calculates)
+    /// </param>
+    /// <param name="nominalCapacity">Organism's storage capacity for all compounds</param>
     /// <param name="worldSettings">Settings to get the day length from</param>
     /// <remarks>
     ///   <para>
@@ -281,7 +284,8 @@ public class SelfSupplySolver
             if (surplus <= 0)
                 continue;
 
-            var capacity = specificCapacities.GetValueOrDefault(entry.Key, nominalCapacity);
+            // Specialized storage is in addition to the normal storage, the same way as in CompoundBag
+            var capacity = nominalCapacity + specificCapacities.GetValueOrDefault(entry.Key);
 
             var stored = MathF.Min(capacity, surplus * daySeconds);
 
@@ -338,8 +342,11 @@ public class SelfSupplySolver
     ///   it makes during the day to use during the night (limited by the storage capacity)
     /// </summary>
     /// <param name="daySupply">Daytime limits, for example from <see cref="SolveDayAndNightDrain"/></param>
-    /// <param name="specificCapacities">Organism's compound specific storage capacities</param>
-    /// <param name="nominalCapacity">Organism's storage capacity for other compounds</param>
+    /// <param name="specificCapacities">
+    ///   Organism's extra compound specific storage capacities (on top of the nominal capacity, like what
+    ///   <see cref="MicrobeInternalCalculations.AddSpecificCapacity"/> calculates)
+    /// </param>
+    /// <param name="nominalCapacity">Organism's storage capacity for all compounds</param>
     /// <param name="worldSettings">Settings for the day length</param>
     /// <param name="result">Receives the limits</param>
     public void SolveCurrentWithStorage(SelfSupplyLimits daySupply, Dictionary<Compound, float> specificCapacities,
