@@ -371,6 +371,7 @@ public partial class GenerateThreadedSystems : Node
         var resultingThreads = simulator.Simulate(RandomStartSeed, tasks);
 
         CheckBarrierCounts(resultingThreads);
+        VerifyThreadedTimeslots(resultingThreads);
 
         // Generate the final results
         WriteResultOfThreadedRunning(resultingThreads, processSystemTextLines, variables);
@@ -440,6 +441,43 @@ public partial class GenerateThreadedSystems : Node
         {
             if (pair.Value != expectedCount)
                 throw new Exception($"Uneven barrier counts ({pair.Value} != {expectedCount}), run will get blocked");
+        }
+    }
+
+    /// <summary>
+    ///   Verifies that systems on different threads that end up running concurrently (same timeslot) don't conflict,
+    ///   and that system ordering requirements across threads are respected by the timeslots.
+    /// </summary>
+    private void VerifyThreadedTimeslots(List<List<SystemToSchedule>> threads)
+    {
+        var allSystems = threads.SelectMany(t => t).ToList();
+
+        foreach (var system in allSystems)
+        {
+            foreach (var other in allSystems)
+            {
+                if (ReferenceEquals(system, other) || system.ThreadId == other.ThreadId)
+                    continue;
+
+                if (system.ShouldRunBefore(other) || other.ShouldRunAfter(system))
+                {
+                    if (system.Timeslot >= other.Timeslot)
+                    {
+                        throw new Exception($"System {system.Type.Name} (timeslot {system.Timeslot}) must run " +
+                            $"before {other.Type.Name} (timeslot {other.Timeslot}) but is not scheduled to do so");
+                    }
+                }
+
+                if (system.Timeslot != other.Timeslot)
+                    continue;
+
+                if (system.WritesComponents.Any(c =>
+                        other.WritesComponents.Contains(c) || other.ReadsComponents.Contains(c)))
+                {
+                    throw new Exception($"Systems {system.Type.Name} and {other.Type.Name} run concurrently in " +
+                        $"timeslot {system.Timeslot} but have conflicting component access");
+                }
+            }
         }
     }
 
