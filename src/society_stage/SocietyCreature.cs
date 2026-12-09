@@ -55,10 +55,12 @@ public partial class SocietyCreature : Node3D, IEntity
     {
     }
 
-    public override void _PhysicsProcess(double delta)
+    /// <summary>
+    ///   Moves this creature towards its current target. Called by <see cref="CitizenMovingSystem"/>.
+    /// </summary>
+    /// <param name="delta">Elapsed (game) time</param>
+    public void ProcessMovement(float delta)
     {
-        base._PhysicsProcess(delta);
-
         if (movementTarget != null)
         {
             // Move towards the target
@@ -80,7 +82,7 @@ public partial class SocietyCreature : Node3D, IEntity
             // TODO: speed from species
             float speed = 10;
 
-            vectorToTarget *= speed * (float)delta;
+            vectorToTarget *= speed * delta;
 
             GlobalPosition += vectorToTarget;
         }

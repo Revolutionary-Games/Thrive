@@ -171,9 +171,18 @@ public partial class SpaceStage : StrategyStageBase, ISocietyStructureDataAccess
 
         if (!IsGameOver())
         {
-            planetSystem.Process(delta, this);
+            // Gameplay time runs faster in speed mode, but camera animations above don't
+            var gameplayDelta = delta * GetWorldTimeMultiplier();
 
-            structureSystem.Process(delta, this);
+            planetSystem.Process(gameplayDelta, this);
+
+            structureSystem.Process(gameplayDelta, this);
+
+            foreach (var fleet in rootOfDynamicallySpawned.GetChildrenToProcess<SpaceFleet>(Constants
+                         .SPACE_FLEET_ENTITY_GROUP))
+            {
+                fleet.ProcessFleet((float)gameplayDelta);
+            }
 
             resourceStorage.Capacity = planetSystem.CachedTotalStorage;
 
