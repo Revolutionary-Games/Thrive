@@ -12,7 +12,7 @@ public class HydrogenSulfideConsumptionEffect : IWorldEffect
     public const ushort SERIALIZATION_VERSION = 1;
 
     private readonly List<TweakedProcess> microbeProcesses = new();
-    private readonly SelfSupplyLimits microbeSupplyLimits = new();
+    private readonly WorldEffectSupplyLimits microbeSupplyLimits = new();
 
     private readonly GameWorld targetWorld;
 
@@ -77,7 +77,7 @@ public class HydrogenSulfideConsumptionEffect : IWorldEffect
 
                     var effectiveSpeed =
                         ProcessSystem.CalculateEffectiveProcessSpeedForEffect(process, balanceModifier, patch.Biome,
-                            resolvedTolerances.ProcessSpeedModifier, specialization, microbeSupplyLimits);
+                            resolvedTolerances.ProcessSpeedModifier, specialization, microbeSupplyLimits.Biome);
 
                     if (effectiveSpeed <= 0)
                         continue;
