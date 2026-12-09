@@ -947,15 +947,26 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
         var speedModifier = environmentTolerances.ProcessSpeedModifier * specializationFactor;
 
+        // Cleared for efficiency (not strictly required before calling ComputeActiveProcessList, but the way this is
+        // called time would be wasted on trying to match up processes between different species, which is unlikely to
+        // work)
+        processesResult.Clear();
+        ComputeActiveProcessList(microbeSpecies.Organelles, ref processesResult);
+
+        // The energy balance uses average amounts but the effect process speeds use biome amounts, so limits are
+        // needed for both
+        var solver = supplyLimits.Solver;
+        solver.Begin(conditions);
+        solver.AddProcesses(processesResult, speedModifier, 0);
+        solver.Solve(CompoundAmountType.Average, supplyLimits.Average);
+        solver.Solve(CompoundAmountType.Biome, supplyLimits.Biome);
+
         var balance = new EnergyBalanceInfoSimple();
         var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(microbeSpecies.Organelles);
 
-        var averageSupplyLimits = SelfSupplySolver.CalculateForCell(microbeSpecies.Organelles, speedModifier,
-            conditions, CompoundAmountType.Average);
-
         ComputeEnergyBalanceSimple(microbeSpecies.Organelles, conditions, environmentTolerances, specializationFactor,
             microbeSpecies.MembraneType, maximumMovementDirection, false, false, worldGenerationSettings,
-            CompoundAmountType.Average, averageSupplyLimits, cache, balance);
+            CompoundAmountType.Average, supplyLimits.Average, cache, balance);
 
         float balanceModifier = 1;
 
@@ -963,18 +974,6 @@ public partial class ProcessSystem : BaseSystem<World, float>
         // actual processes use this modifier.
         if (balance.TotalConsumption < balance.TotalProduction)
             balanceModifier = balance.TotalConsumption / balance.TotalProduction;
-
-        // Cleared for efficiency (not strictly required before calling ComputeActiveProcessList, but the way this is
-        // called time would be wasted on trying to match up processes between different species, which is unlikely to
-        // work)
-        processesResult.Clear();
-        ComputeActiveProcessList(microbeSpecies.Organelles, ref processesResult);
-
-        // The effect process speeds use biome amounts, so the limits need to match that
-        var solver = new SelfSupplySolver();
-        solver.Begin(conditions);
-        solver.AddProcesses(processesResult, speedModifier, 0);
-        solver.Solve(CompoundAmountType.Biome, supplyLimitsResult);
 
         return balanceModifier;
     }
