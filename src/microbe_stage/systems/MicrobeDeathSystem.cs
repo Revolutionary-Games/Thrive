@@ -149,7 +149,7 @@ public partial class MicrobeDeathSystem : BaseSystem<World, float>
             var chunkType = new ChunkConfiguration
             {
                 ChunkScale = chunkScale,
-                Dissolves = true,
+                DespawnMode = ChunkConfiguration.ChunkDespawnMode.Dissolves,
                 PhysicsDensity = 1200.0f,
                 Radius = chunkScale,
                 Size = 3 * chunkScale,
