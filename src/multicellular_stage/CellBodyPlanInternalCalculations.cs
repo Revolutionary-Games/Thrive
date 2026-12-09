@@ -6,13 +6,13 @@ using Godot;
 public static class CellBodyPlanInternalCalculations
 {
     public static Dictionary<Compound, float> GetTotalSpecificCapacity(IReadOnlyList<HexWithData<CellTemplate>> cells,
-        out float nominalCapacity, StorageValueBreakdown? breakdown = null)
+        float sizeCostMultiplier, out float nominalCapacity, StorageValueBreakdown? breakdown = null)
     {
         nominalCapacity = 0.0f;
 
         var capacities = new Dictionary<Compound, float>();
 
-        var sizePenalty = CalculateSizePenaltyMultiplier(cells);
+        var sizePenalty = CalculateSizePenaltyMultiplier(cells, sizeCostMultiplier);
 
         // TODO: Check if it's possible to do those calculations per cell type and multiply by the types' cell counts
         foreach (var hex in cells)
@@ -37,9 +37,16 @@ public static class CellBodyPlanInternalCalculations
     ///   Calculates a colony's speed. The algorithm is an approximation but should be based on the one in
     ///   MicrobeMovementSystem.cs
     /// </summary>
-    public static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate = false)
+    /// <param name="cells">The body plan cells</param>
+    /// <param name="sizeCostMultiplier">
+    ///   Size cost multiplier from the difficulty settings, see
+    ///   <see cref="WorldGenerationSettings.GetSizeCostMultiplier"/>
+    /// </param>
+    /// <param name="useEstimate">Whether to estimate cell mass</param>
+    public static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, float sizeCostMultiplier,
+        bool useEstimate = false)
     {
-        return CalculateSpeed(cells, useEstimate, -1);
+        return CalculateSpeed(cells, sizeCostMultiplier, useEstimate, -1);
     }
 
     /// <summary>
@@ -84,11 +91,12 @@ public static class CellBodyPlanInternalCalculations
     ///   Calculates a colony's rotation speed. The code here should be based on the algorithm in
     ///   <see cref="MicrobeColonyHelpers.CalculateRotationSpeed"/>
     /// </summary>
-    public static float CalculateRotationSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells)
+    public static float CalculateRotationSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells,
+        float sizeCostMultiplier)
     {
         float totalRotationSpeed = 0;
 
-        var sizePenalty = CalculateSizePenaltyMultiplier(cells);
+        var sizePenalty = CalculateSizePenaltyMultiplier(cells, sizeCostMultiplier);
 
         // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
         if (cells.Count == 1)
@@ -227,26 +235,53 @@ public static class CellBodyPlanInternalCalculations
     ///   specialization bonus of each cell in the body plan, so this works like a negative specialization bonus.
     /// </summary>
     /// <param name="totalHexCount">Total number of hexes in all the cells of the full body plan</param>
+    /// <param name="sizeCostMultiplier">
+    ///   Multiplier on the penalty strength from the difficulty settings. Species should get this through
+    ///   <see cref="WorldGenerationSettings.GetSizeCostMultiplier"/>.
+    /// </param>
     /// <returns>Multiplier between 1 (no penalty) and a small positive value (very big penalty)</returns>
-    public static float CalculateSizePenaltyMultiplier(int totalHexCount)
+    public static float CalculateSizePenaltyMultiplier(int totalHexCount, float sizeCostMultiplier)
+    {
+        return SizePenaltyStrengthToMultiplier(CalculateSizePenaltyStrength(totalHexCount), sizeCostMultiplier);
+    }
+
+    public static float CalculateSizePenaltyMultiplier(IReadOnlyList<HexWithData<CellTemplate>> bodyPlan,
+        float sizeCostMultiplier)
+    {
+        return CalculateSizePenaltyMultiplier(CalculateTotalHexCount(bodyPlan), sizeCostMultiplier);
+    }
+
+    /// <summary>
+    ///   Calculates the base strength of the size penalty (before applying the difficulty size cost multiplier).
+    ///   Convert the result to a final multiplier with <see cref="SizePenaltyStrengthToMultiplier"/>.
+    /// </summary>
+    /// <param name="totalHexCount">Total number of hexes in all the cells of the full body plan</param>
+    /// <returns>The penalty strength, 0 if there is no penalty</returns>
+    public static float CalculateSizePenaltyStrength(int totalHexCount)
     {
         var extraHexes = totalHexCount - Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES;
 
         if (extraHexes <= 0)
-            return 1;
+            return 0;
 
         // Linear penalty per hex that is made to grow exponentially the more extra hexes there are
-        var penaltyStrength = extraHexes * Constants.ORGANISM_SIZE_PENALTY_PER_HEX *
+        return extraHexes * Constants.ORGANISM_SIZE_PENALTY_PER_HEX *
             MathF.Exp(extraHexes / Constants.ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE);
-
-        // Then convert to a multiplier in a way that can never reach 0 or go negative. With small penalties this is
-        // very close to 1 - penaltyStrength.
-        return Math.Max(MathF.Exp(-penaltyStrength), Constants.ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER);
     }
 
-    public static float CalculateSizePenaltyMultiplier(IReadOnlyList<HexWithData<CellTemplate>> bodyPlan)
+    /// <summary>
+    ///   Converts a size penalty strength (from <see cref="CalculateSizePenaltyStrength"/>) into the final penalty
+    ///   multiplier that is applied to specialization
+    /// </summary>
+    public static float SizePenaltyStrengthToMultiplier(float penaltyStrength, float sizeCostMultiplier)
     {
-        return CalculateSizePenaltyMultiplier(CalculateTotalHexCount(bodyPlan));
+        if (penaltyStrength <= 0)
+            return 1;
+
+        // Convert to a multiplier in a way that can never reach 0 or go negative. With small penalties this is
+        // very close to 1 - penaltyStrength.
+        return Math.Max(MathF.Exp(-penaltyStrength * sizeCostMultiplier),
+            Constants.ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER);
     }
 
     /// <summary>
@@ -293,7 +328,7 @@ public static class CellBodyPlanInternalCalculations
     /// <param name="bodyPlan">The full body plan the cell is in</param>
     /// <param name="sizePenalty">
     ///   Size penalty of the organism, calculated once per body plan with
-    ///   <see cref="CalculateSizePenaltyMultiplier(IReadOnlyList{HexWithData{CellTemplate}})"/>
+    ///   <see cref="CalculateSizePenaltyMultiplier(IReadOnlyList{HexWithData{CellTemplate}}, float)"/>
     /// </param>
     /// <returns>The total specialization multiplier</returns>
     public static float GetTotalSpecializationFromBodyPlan(IReadOnlyCellTemplate? cellInBodyPlan,
@@ -612,6 +647,10 @@ public static class CellBodyPlanInternalCalculations
     ///   All cells placed in the body plan, with the leader first. All of them will contribute to the calculation,
     ///   even when several cells share a type.
     /// </param>
+    /// <param name="sizeCostMultiplier">
+    ///   Size cost multiplier from the difficulty settings, see
+    ///   <see cref="WorldGenerationSettings.GetSizeCostMultiplier"/>
+    /// </param>
     /// <param name="useEstimate">
     ///   Whether to estimate cell mass. Estimation is much faster, but have up to ~0.5% bias,
     ///   so usually used in Auto-Evo.
@@ -621,12 +660,12 @@ public static class CellBodyPlanInternalCalculations
     ///   so this count determines the initial cache capacity, capped at the number of placed cells.
     ///   Pass -1 when the count is unknown to reserve one entry per placed cell when estimating mass.
     /// </param>
-    internal static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, bool useEstimate,
-        int registeredCellTypeCount)
+    internal static float CalculateSpeed(IReadOnlyList<HexWithData<CellTemplate>> cells, float sizeCostMultiplier,
+        bool useEstimate, int registeredCellTypeCount)
     {
         var leader = cells[0].Data!;
 
-        var sizePenalty = CalculateSizePenaltyMultiplier(cells);
+        var sizePenalty = CalculateSizePenaltyMultiplier(cells, sizeCostMultiplier);
 
         // Just in case there is a "colony" given with only one cell (for example, from the Multicellular Editor):
         if (cells.Count == 1)

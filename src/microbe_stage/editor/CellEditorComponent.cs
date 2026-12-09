@@ -2215,7 +2215,8 @@ public partial class CellEditorComponent :
         if (!Editor.TryCalculateOrganismHexCountWithEditedCell(organelles, out var totalHexCount))
             return 1;
 
-        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount);
+        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount,
+            Editor.EditedBaseSpecies.GetSizeCostMultiplier(Editor.CurrentGame.GameWorld.WorldSettings));
     }
 
     private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome)

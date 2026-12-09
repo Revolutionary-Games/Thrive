@@ -2233,6 +2233,8 @@ public static class Constants
     public const float MAX_GLUCOSE_DECAY = 0.95f;
     public const float MIN_ENERGYCOST_MULTIPLIER = 0.2f;
     public const float MAX_ENERGYCOST_MULTIPLIER = 2;
+    public const float MIN_SIZE_COST_MULTIPLIER = 0.1f;
+    public const float MAX_SIZE_COST_MULTIPLIER = 1.5f;
     public const float MIN_AUTO_EVO_STRENGTH_MULTIPLIER = 0.01f;
     public const float MAX_AUTO_EVO_STRENGTH_MULTIPLIER = 1.0f;
 

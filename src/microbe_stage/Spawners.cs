@@ -820,7 +820,7 @@ public static class SpawnHelpers
                 else
                 {
                     totalSpecializationBonus = multicellularSpecies.GetTotalSpecializationBonus(
-                        multicellularData.CellBodyPlanIndex, resolvedCellType);
+                        multicellularData.CellBodyPlanIndex, resolvedCellType, spawnEnvironment.WorldSettings);
                 }
 
                 recorder.Set(entity, new SpecializationFactor
@@ -910,7 +910,7 @@ public static class SpawnHelpers
                 else
                 {
                     totalSpecializationBonus = multicellularSpecies.GetTotalSpecializationBonus(
-                        multicellularData.CellBodyPlanIndex, resolvedCellType);
+                        multicellularData.CellBodyPlanIndex, resolvedCellType, spawnEnvironment.WorldSettings);
                 }
 
                 recorder.Set(entity, new SpecializationFactor

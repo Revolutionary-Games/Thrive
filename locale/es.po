@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 18:35+0200\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
 "PO-Revision-Date: 2026-12-04 11:25+0000\n"
 "Last-Translator: Frank <fsanchezflorido@gmail.com>\n"
 "Language-Team: Spanish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/es/>\n"
@@ -1910,6 +1910,20 @@ msgstr "Colaboradores de desarrollo"
 
 msgid "DIFFICULTY"
 msgstr "Dificultad"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr ""
+"Dificultad: {0}\n"
+"Multiplicador de coste de mutación: {1}\n"
+"Velocidad de mutación de IA: {2}\n"
+"Densidad de nubes de compuestos: {3}\n"
+"Penalización de población tras muerte del jugador: {4}\n"
+"Retención ambiental de la glucosa: {5}\n"
+"Multiplicador de coste de la osmorregulación: {6}\n"
+"Nube de glucosa de regalo al salir del editor: {7}\n"
+"Ganar progreso de reproducción pasivamente: {8}\n"
+"Limitar el crecimiento del uso de compuestos: {9}"
 
 #, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
@@ -6811,6 +6825,14 @@ msgstr "16x"
 
 msgid "SIZE_COLON"
 msgstr "Tamaño:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Multiplicador de costo de mutación"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(Costo de orgánulos, membranas, y otros objetos en el editor)"
 
 #, fuzzy
 msgid "SIZE_PENALTY_COLON"

@@ -479,7 +479,8 @@ public partial class CellBodyPlanEditorComponent
 
         var totalHexCount = CellBodyPlanInternalCalculations.CalculateTotalHexCount(cells);
         organismStatisticsPanel.UpdateSizePenalty(
-            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount), totalHexCount);
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, SizeCostMultiplier),
+            totalHexCount);
     }
 
     private void UpdateReproductionMethodChoice()

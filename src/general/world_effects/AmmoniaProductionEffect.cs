@@ -60,10 +60,11 @@ public class AmmoniaProductionEffect : IWorldEffect
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biome));
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biome,
+                    worldGenerationSettings));
 
             specialization = multicellularSpecies.CalculateAverageSpecialization() *
-                multicellularSpecies.SizePenaltyMultiplier;
+                multicellularSpecies.GetSizePenaltyMultiplier(worldGenerationSettings);
         }
 
         if (specialization <= 0)
