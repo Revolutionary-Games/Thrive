@@ -436,6 +436,61 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         return true;
     }
 
+    public bool TryAddOrganismToSupplySolver(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        float processSpeedModifier, SelfSupplySolver solver, Dictionary<Compound, float> specificCapacities,
+        out float nominalCapacity, out int editedCellGroup)
+    {
+        nominalCapacity = 0;
+        editedCellGroup = 0;
+
+        if (selectedCellTypeToEdit == null)
+            return false;
+
+        var originalType = cellTypeEditsHolder.GetOriginalType(selectedCellTypeToEdit);
+
+        var cells = bodyPlanEditorTab.GetCurrentCellsWithLatestTypes();
+
+        // Cell types not in the body plan (spores and gametes) live on their own, so they can only use compounds they
+        // make themselves. So those are calculated like a single cell.
+        bool placed = false;
+        foreach (var cell in cells)
+        {
+            if (ReferenceEquals(cellTypeEditsHolder.GetOriginalType(cell.Data!.ModifiableCellType), originalType))
+            {
+                placed = true;
+                break;
+            }
+        }
+
+        if (!placed)
+            return false;
+
+        // Reproductive cell types are exempt from the size penalty, but the other cells still have it
+        if (!TryCalculateOrganismHexCountWithEditedCell(editedOrganelles, out var totalHexCount))
+            totalHexCount = CellBodyPlanInternalCalculations.CalculateTotalHexCount(cells);
+
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount);
+
+        var cellTypeGroups = new Dictionary<CellType, int>();
+
+        // Edits are only applied to the type when exiting the cell editor, so the in-progress organelles are used
+        // for the edited type
+        CellBodyPlanInternalCalculations.AddBodyPlanToSupplySolver(cells, processSpeedModifier, sizePenalty, solver,
+            cellTypeGroups, specificCapacities, out nominalCapacity,
+            t => ReferenceEquals(cellTypeEditsHolder.GetOriginalType(t), originalType), editedOrganelles);
+
+        foreach (var entry in cellTypeGroups)
+        {
+            if (ReferenceEquals(cellTypeEditsHolder.GetOriginalType(entry.Key), originalType))
+            {
+                editedCellGroup = entry.Value;
+                return true;
+            }
+        }
+
+        throw new InvalidOperationException("Edited cell type is in the body plan but didn't get a supply group");
+    }
+
     protected override void ResolveDerivedTypeNodeReferences()
     {
         tutorialGUI = GetNode<MulticellularEditorTutorialGUI>("TutorialGUI");
@@ -956,8 +1011,36 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
         var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier();
 
-        foreach (var cellType in editedSpecies.ModifiableCellTypes)
+        var cellTypes = editedSpecies.ModifiableCellTypes;
+
+        // Compounds shared within the organism are calculated for the whole body plan. Groups are the cell type
+        // indexes.
+        var supplySolver = new SelfSupplySolver();
+        supplySolver.Begin(CurrentPatch.Biome);
+
+        foreach (var cell in editedSpecies.EditorCells)
         {
+            var group = cellTypes.FindIndex(t => t.CellTypeName == cell.Data!.CellType.CellTypeName);
+            if (group < 0)
+                continue;
+
+            var cellType = cellTypes[group];
+
+            var cellSpecialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell.Data,
+                MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles.Organelles,
+                    tempMemory1), editedSpecies.EditorCells, sizePenalty);
+
+            supplySolver.AddOrganelles(cellType.ModifiableOrganelles.Organelles,
+                tolerances.ProcessSpeedModifier * cellSpecialization, group);
+        }
+
+        var supplyLimits = new SelfSupplyLimits();
+        supplySolver.Solve(CompoundAmountType.Maximum, supplyLimits);
+
+        for (int i = 0; i < cellTypes.Count; ++i)
+        {
+            var cellType = cellTypes[i];
+
             // We could calculate the max specialization, but for simplicity we just find the first one
             var placedCell =
                 editedSpecies.EditorCells.FirstOrDefault(c => c.Data!.CellType.CellTypeName == cellType.CellTypeName);
@@ -979,7 +1062,8 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
             ProcessSystem.ComputeEnergyBalanceSimple(cellType.ModifiableOrganelles.Organelles, CurrentPatch.Biome,
                 in tolerances, totalSpecialization, cellType.MembraneType, Vector3.Zero, false, true,
-                CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, null, cellEnergyBalance);
+                CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, supplyLimits.GetGroupLimits(i),
+                null, cellEnergyBalance);
 
             GetBestEnergyBalanceProperties(energyBalance, cellEnergyBalance);
         }

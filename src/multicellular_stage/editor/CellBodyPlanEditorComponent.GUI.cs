@@ -187,13 +187,16 @@ public partial class CellBodyPlanEditorComponent
         var environmentalTolerances =
             MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(Editor.CalculateRawTolerances());
 
+        // The processes of all cells are combined, so the organism level limits are used
+        var currentSupplyLimits = supplyLimits.GetForAmountType(CompoundAmountType.Current);
+
         foreach (var process in processes)
         {
-            // This requires the inputs to be in the biome to give a realistic prediction of how fast the processes
-            // *might* run once swimming around in the stage.
+            // This requires the inputs to be in the biome (or made by the organism itself) to give a realistic
+            // prediction of how fast the processes *might* run once swimming around in the stage.
             // This uses just environmental factors as we put the specialization into the above loop.
             var singleProcess = ProcessSystem.CalculateProcessMaximumSpeed(process,
-                environmentalTolerances.ProcessSpeedModifier, biome, CompoundAmountType.Current, true);
+                environmentalTolerances.ProcessSpeedModifier, biome, CompoundAmountType.Current, currentSupplyLimits);
 
             // If produces more ATP than consumes, lower down production for inputs and for outputs,
             // otherwise use maximum production values (this matches the equilibrium display mode and what happens

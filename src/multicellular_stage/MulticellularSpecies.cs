@@ -644,7 +644,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                     throw new ArgumentException("editor layout hex does not contain cell template");
 
                 ProcessSystem.ComputeCompoundBalance(cellTemplate.ModifiableOrganelles,
-                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, compoundBalances);
+                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, null,
+                    compoundBalances);
 
                 storageCapacity += MicrobeInternalCalculations.CalculateCapacity(cellTemplate.ModifiableOrganelles);
             }
@@ -654,7 +655,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             for (int i = 0; i < initialCellCount; ++i)
             {
                 ProcessSystem.ComputeCompoundBalance(ModifiableGameplayCells[i].ModifiableOrganelles,
-                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, compoundBalances);
+                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, null,
+                    compoundBalances);
 
                 storageCapacity +=
                     MicrobeInternalCalculations.CalculateCapacity(ModifiableGameplayCells[i].ModifiableOrganelles);

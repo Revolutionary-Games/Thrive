@@ -166,7 +166,6 @@ public partial class CellEditorComponent :
 
     private StorageValueBreakdown? storageValueBreakdown;
 
-    private List<TweakedProcess> tempAllProcesses = new();
     private Dictionary<OrganelleDefinition, int> tempMemory3 = new();
 
     private Dictionary<OrganelleDefinition, MicrobePartSelection> placeablePartSelectionElements = new();
@@ -2150,10 +2149,8 @@ public partial class CellEditorComponent :
 
         if (organismStatisticsPanel.ResourceLimitingMode != ResourceLimitingMode.AllResources)
         {
-            ProcessSystem.ComputeActiveProcessList(organelles, ref tempAllProcesses);
-
             conditionsData = new BiomeResourceLimiterAdapter(organismStatisticsPanel.ResourceLimitingMode,
-                conditionsData, tempAllProcesses);
+                conditionsData);
         }
 
         energyBalanceInfo = new EnergyBalanceInfoFull();
@@ -2161,8 +2158,15 @@ public partial class CellEditorComponent :
 
         var cell = statisticsCalculator.PrepareCell(organelles, CalculateEditedCellSizePenalty(organelles));
         var tolerances = CalculateLatestTolerances();
+
+        // Processes using compounds the cell (or the organism it is part of) makes itself are limited by how much is
+        // made
+        var supplyLimits = statisticsCalculator.CalculateSupplyLimits(cell, conditionsData, tolerances,
+            Editor.CurrentGame.GameWorld.WorldSettings, Editor);
+
         statisticsCalculator.CalculateEnergyBalance(cell, membrane, conditionsData, tolerances, moving,
-            Editor.CurrentGame.GameWorld.WorldSettings, organismStatisticsPanel.CompoundAmountType, energyBalanceInfo);
+            Editor.CurrentGame.GameWorld.WorldSettings, organismStatisticsPanel.CompoundAmountType, supplyLimits,
+            energyBalanceInfo);
 
         organismStatisticsPanel.UpdateEnergyBalance(energyBalanceInfo);
 
@@ -2178,23 +2182,24 @@ public partial class CellEditorComponent :
         // This takes balanceType into account as well, https://github.com/Revolutionary-Games/Thrive/issues/2068
         var compoundBalanceData = statisticsCalculator.CalculateCompoundBalance(cell,
             organismStatisticsPanel.BalanceDisplayType, organismStatisticsPanel.CompoundAmountType, conditionsData,
-            energyBalanceInfo, ref specificStorages, ref nominalStorage, tolerances);
+            energyBalanceInfo, ref specificStorages, ref nominalStorage, tolerances, supplyLimits);
 
         var dayDependentCompounds = statisticsCalculator.CalculateDayDependentCompounds(cell, conditionsData,
-            tolerances, organismStatisticsPanel.CompoundAmountType);
+            tolerances, organismStatisticsPanel.CompoundAmountType, supplyLimits);
 
         UpdateCompoundBalances(compoundBalanceData, dayDependentCompounds);
 
         // TODO: should this skip on being affected by the resource limited?
+        // The night limits assume compounds made during the day are stored, so this shows how fast those are used
         var nightBalanceData = statisticsCalculator.CalculateCompoundBalance(cell,
             organismStatisticsPanel.BalanceDisplayType, CompoundAmountType.Minimum, conditionsData, energyBalanceInfo,
-            ref specificStorages, ref nominalStorage, tolerances);
+            ref specificStorages, ref nominalStorage, tolerances, supplyLimits);
 
         UpdateCompoundLastingTimes(compoundBalanceData, nightBalanceData, nominalStorage,
             specificStorages ?? throw new Exception("Special storages should have been calculated"),
             dayDependentCompounds);
 
-        HandleProcessList(energyBalanceInfo, conditionsData);
+        HandleProcessList(energyBalanceInfo, conditionsData, supplyLimits);
     }
 
     /// <summary>
@@ -2218,7 +2223,8 @@ public partial class CellEditorComponent :
         return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount);
     }
 
-    private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome)
+    private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome,
+        in CellEditorStatisticsCalculator.CellSupplyLimits supplyLimits)
     {
         var processes = new List<TweakedProcess>();
         ProcessSystem.ComputeActiveProcessList(editedMicrobeOrganelles, ref processes);
@@ -2226,7 +2232,7 @@ public partial class CellEditorComponent :
         var tolerances = CalculateLatestTolerances();
         var processStatistics = statisticsCalculator.CalculateProcessStatistics(editedMicrobeOrganelles,
             processes, tolerances, energyBalance, biome,
-            CalculateEditedCellSizePenalty(editedMicrobeOrganelles.Organelles));
+            CalculateEditedCellSizePenalty(editedMicrobeOrganelles.Organelles), supplyLimits);
 
         organismStatisticsPanel.UpdateProcessList(processStatistics);
     }

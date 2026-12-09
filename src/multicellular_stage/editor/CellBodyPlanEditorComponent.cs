@@ -22,6 +22,25 @@ public partial class CellBodyPlanEditorComponent :
 
     private readonly IndividualHexLayout<CellTemplate> tempFreshlyUpdatedCells = [];
 
+    /// <summary>
+    ///   Limits for processes that use compounds the organism makes itself, for the organism balance display
+    /// </summary>
+    private readonly EditorSupplyLimits supplyLimits = new();
+
+    /// <summary>
+    ///   Separate limits for cell type tooltips as those use the base patch conditions
+    /// </summary>
+    private readonly EditorSupplyLimits cellTypeSupplyLimits = new();
+
+    /// <summary>
+    ///   Limits for a cell type tooltip when the type is not in the body plan
+    /// </summary>
+    private readonly EditorSupplyLimits unplacedCellTypeSupplyLimits = new();
+
+    private readonly Dictionary<CellType, int> supplyLimitGroups = new();
+    private readonly Dictionary<CellType, int> cellTypeSupplyLimitGroups = new();
+    private readonly Dictionary<Compound, float> supplyCapacitiesWorkMemory = new();
+
     private readonly List<Hex> hexTemporaryMemory = [];
     private readonly List<Hex> hexTemporaryMemory2 = [];
     private readonly HashSet<Hex> hexTemporaryMemory3 = [];
@@ -256,8 +275,6 @@ public partial class CellBodyPlanEditorComponent :
 
     private IndividualHexLayout<CellTemplate> editedMicrobeCells = null!;
 
-    private List<IReadOnlyOrganelleTemplate> tempAllOrganelles = [];
-    private List<TweakedProcess> tempAllProcesses = [];
     private Dictionary<OrganelleDefinition, int> tempMemory3 = new();
 
     /// <summary>
@@ -2201,8 +2218,10 @@ public partial class CellBodyPlanEditorComponent :
         var tolerances = Editor.CalculateCurrentTolerances(tolerancesEditor.CurrentTolerances);
         var environmentalTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
-        var sizePenalty =
-            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(GetCurrentCellsWithLatestTypes());
+        var cells = GetCurrentCellsWithLatestTypes();
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+
+        CalculateCellTypeSupplyLimits(cells, environmentalTolerances, sizePenalty);
 
         foreach (var button in cellTypeSelectionButtons.Values)
         {
@@ -2254,14 +2273,38 @@ public partial class CellBodyPlanEditorComponent :
             MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles, tempMemory3) *
             sizePenalty;
 
+        // Compounds shared in the organism are made by all of its cells. Cell types not in the body plan (spores and
+        // gametes) live on their own, so they can only use what they make themselves.
+        SelfSupplyLimits typeSupplyLimits;
+        if (cellTypeSupplyLimitGroups.TryGetValue(cellType, out var supplyGroup))
+        {
+            typeSupplyLimits =
+                cellTypeSupplyLimits.GetForAmountType(organismStatisticsPanel.CompoundAmountType, supplyGroup);
+        }
+        else
+        {
+            var solver = unplacedCellTypeSupplyLimits.BeginCalculation(Editor.CurrentPatch.Biome);
+            solver.AddOrganelles(cellType.ModifiableOrganelles,
+                environmentalTolerances.ProcessSpeedModifier * totalSpecializationBonus, 0);
+
+            var capacities = MicrobeInternalCalculations.GetTotalSpecificCapacity(cellType.ModifiableOrganelles,
+                totalSpecializationBonus, out var nominalCapacity);
+
+            unplacedCellTypeSupplyLimits.FinishCalculation(capacities, nominalCapacity,
+                Editor.CurrentGame.GameWorld.WorldSettings);
+
+            typeSupplyLimits = unplacedCellTypeSupplyLimits.GetForAmountType(
+                organismStatisticsPanel.CompoundAmountType, 0);
+        }
+
         ProcessSystem.ComputeEnergyBalanceFull(cellType.ModifiableOrganelles, Editor.CurrentPatch.Biome,
             environmentalTolerances, totalSpecializationBonus, cellType.MembraneType, maximumMovementDirection,
             moving, true, Editor.CurrentGame.GameWorld.WorldSettings,
-            organismStatisticsPanel.CompoundAmountType, null, energyBalanceInfo);
+            organismStatisticsPanel.CompoundAmountType, typeSupplyLimits, null, energyBalanceInfo);
 
         AddCellTypeCompoundBalance(balances, cellType.ModifiableOrganelles, organismStatisticsPanel.BalanceDisplayType,
             organismStatisticsPanel.CompoundAmountType, Editor.CurrentPatch.Biome, energyBalanceInfo,
-            environmentalTolerances, totalSpecializationBonus);
+            environmentalTolerances, totalSpecializationBonus, typeSupplyLimits);
 
         tooltip.DisplayName = cellType.CellTypeName;
         tooltip.MutationPointCost = Math.Min(cellType.MPCost * Editor.CurrentGame.GameWorld.WorldSettings.MPMultiplier *
@@ -2270,7 +2313,7 @@ public partial class CellBodyPlanEditorComponent :
         tempCompoundSources.Clear();
         ProcessSystem.CalculateInputCompoundsNeededForOutputs(cellType.ModifiableOrganelles, Editor.CurrentPatch.Biome,
             environmentalTolerances, totalSpecializationBonus,
-            organismStatisticsPanel.CompoundAmountType, true, tempCompoundSources);
+            organismStatisticsPanel.CompoundAmountType, true, typeSupplyLimits, tempCompoundSources);
 
         Editor.CurrentPatch.Biome.GetProducedCompoundsThatDependOnVarying(tempCompoundSources,
             compoundsThatDependOnDay);
@@ -2454,19 +2497,8 @@ public partial class CellBodyPlanEditorComponent :
 
         if (organismStatisticsPanel.ResourceLimitingMode != ResourceLimitingMode.AllResources)
         {
-            tempAllOrganelles.Clear();
-            foreach (var cell in cells)
-            {
-                foreach (var organelle in cell.Data!.CellType.Organelles)
-                {
-                    tempAllOrganelles.Add(organelle);
-                }
-            }
-
-            ProcessSystem.ComputeActiveProcessList(tempAllOrganelles, ref tempAllProcesses);
-
             conditionsData = new BiomeResourceLimiterAdapter(organismStatisticsPanel.ResourceLimitingMode,
-                conditionsData, tempAllProcesses);
+                conditionsData);
         }
 
         energyBalanceInfo = new EnergyBalanceInfoFull();
@@ -2484,6 +2516,16 @@ public partial class CellBodyPlanEditorComponent :
 
         var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
 
+        // Compounds that the environment doesn't have are limited by how much the whole organism makes of them (as
+        // cells share compounds)
+        var supplySolver = supplyLimits.BeginCalculation(conditionsData);
+        CellBodyPlanInternalCalculations.AddBodyPlanToSupplySolver(cells, environmentalTolerances.ProcessSpeedModifier,
+            sizePenalty, supplySolver, supplyLimitGroups, supplyCapacitiesWorkMemory, out var supplyNominalCapacity);
+        supplyLimits.FinishCalculation(supplyCapacitiesWorkMemory, supplyNominalCapacity,
+            Editor.CurrentGame.GameWorld.WorldSettings);
+
+        var amountType = organismStatisticsPanel.CompoundAmountType;
+
         cellEnergyWarnings.Clear();
 
         foreach (var hex in cells)
@@ -2497,10 +2539,12 @@ public partial class CellBodyPlanEditorComponent :
                 CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(hex.Data, specialization, cells,
                     sizePenalty);
 
+            var cellSupplyLimits = GetCellSupplyLimits(hex.Data.ModifiableCellType, amountType);
+
             ProcessSystem.ComputeEnergyBalanceFull(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
                 maximumMovementDirection, moving, true, Editor.CurrentGame.GameWorld.WorldSettings,
-                organismStatisticsPanel.CompoundAmountType, null, energyBalanceInfo);
+                amountType, cellSupplyLimits, null, energyBalanceInfo);
 
             // The above adds to the whole organism's balance, so the balance of just this cell needs to be calculated
             // separately to be able to warn about individual cells.
@@ -2512,13 +2556,13 @@ public partial class CellBodyPlanEditorComponent :
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
                 MicrobeInternalCalculations.MaximumSpeedDirection(hex.Data.ModifiableOrganelles), moving, true,
                 Editor.CurrentGame.GameWorld.WorldSettings,
-                organismStatisticsPanel.CompoundAmountType, null, singleCellEnergyBalance);
+                amountType, cellSupplyLimits, null, singleCellEnergyBalance);
 
             cellEnergyWarnings[hex.Position] = GetEnergyWarningForCell(singleCellEnergyBalance);
 
             ProcessSystem.CalculateInputCompoundsNeededForOutputs(hex.Data.ModifiableOrganelles, conditionsData,
                 environmentalTolerances, specialization,
-                organismStatisticsPanel.CompoundAmountType, true, tempCompoundSources);
+                amountType, true, cellSupplyLimits, tempCompoundSources);
         }
 
         // Passing those variables by refs to the following functions to reuse them
@@ -2537,6 +2581,7 @@ public partial class CellBodyPlanEditorComponent :
         UpdateCompoundBalances(compoundBalanceData, compoundsThatDependOnDay);
 
         // TODO: should this skip on being affected by the resource limited?
+        // The night limits assume compounds made during the day are stored, so this shows how fast those are used
         var nightBalanceData = CalculateCompoundBalanceWithMethod(organismStatisticsPanel.BalanceDisplayType,
             CompoundAmountType.Minimum, cells, conditionsData, energyBalanceInfo, ref specificStorages,
             ref nominalStorage, environmentalTolerances);
@@ -2598,7 +2643,8 @@ public partial class CellBodyPlanEditorComponent :
                     sizePenalty);
 
             AddCellTypeCompoundBalance(compoundBalanceData, organelles, calculationType,
-                amountType, biome, energyBalance, tolerances, totalSpecialization);
+                amountType, biome, energyBalance, tolerances, totalSpecialization,
+                GetCellSupplyLimits(cell.Data.ModifiableCellType, amountType));
         }
 
         specificStorages ??= CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(cells, out nominalStorage);
@@ -2609,22 +2655,50 @@ public partial class CellBodyPlanEditorComponent :
     private void AddCellTypeCompoundBalance(Dictionary<Compound, CompoundBalance> compoundBalanceData,
         IEnumerable<OrganelleTemplate> organelles, BalanceDisplayType calculationType, CompoundAmountType amountType,
         IBiomeConditions biome, EnergyBalanceInfoFull energyBalance, ResolvedMicrobeTolerances tolerances,
-        float specializationFactor)
+        float specializationFactor, SelfSupplyLimits cellSupplyLimits)
     {
         switch (calculationType)
         {
             case BalanceDisplayType.MaxSpeed:
                 ProcessSystem.ComputeCompoundBalance(organelles, biome, tolerances, specializationFactor,
-                    amountType, true, compoundBalanceData);
+                    amountType, true, cellSupplyLimits, compoundBalanceData);
                 break;
             case BalanceDisplayType.EnergyEquilibrium:
                 ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biome,
-                    tolerances, specializationFactor, amountType, energyBalance, compoundBalanceData);
+                    tolerances, specializationFactor, amountType, cellSupplyLimits, energyBalance,
+                    compoundBalanceData);
                 break;
             default:
                 GD.PrintErr("Unknown compound balance type: ", organismStatisticsPanel.BalanceDisplayType);
                 goto case BalanceDisplayType.EnergyEquilibrium;
         }
+    }
+
+    /// <summary>
+    ///   Gets the self-supply limits of a cell (type) in the latest calculation of <see cref="supplyLimits"/>
+    /// </summary>
+    private SelfSupplyLimits GetCellSupplyLimits(CellType cellType, CompoundAmountType amountType)
+    {
+        if (supplyLimitGroups.TryGetValue(cellType, out var group))
+            return supplyLimits.GetForAmountType(amountType, group);
+
+        // Shouldn't happen, but if it does, at least the compounds shared by the organism are correct
+        return supplyLimits.GetForAmountType(amountType);
+    }
+
+    /// <summary>
+    ///   Calculates <see cref="cellTypeSupplyLimits"/> for the cell types placed in the body plan
+    /// </summary>
+    private void CalculateCellTypeSupplyLimits(IReadOnlyList<HexWithData<CellTemplate>> cells,
+        in ResolvedMicrobeTolerances environmentalTolerances, float sizePenalty)
+    {
+        var solver = cellTypeSupplyLimits.BeginCalculation(Editor.CurrentPatch.Biome);
+
+        CellBodyPlanInternalCalculations.AddBodyPlanToSupplySolver(cells, environmentalTolerances.ProcessSpeedModifier,
+            sizePenalty, solver, cellTypeSupplyLimitGroups, supplyCapacitiesWorkMemory, out var nominalCapacity);
+
+        cellTypeSupplyLimits.FinishCalculation(supplyCapacitiesWorkMemory, nominalCapacity,
+            Editor.CurrentGame.GameWorld.WorldSettings);
     }
 
     private void UpdateCellTypesCounts()

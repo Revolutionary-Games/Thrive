@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using Arch.Core;
 using Arch.Core.Extensions;
@@ -66,18 +65,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
         int count = organelles.Count;
         for (int i = 0; i < count; ++i)
         {
-            var organelle = organelles[i];
-            var processes = organelle.Definition.RunnableProcesses;
-
-            // Organelle upgrades can change the processes of an organelle so that needs to be checked here
-            if (organelle.Upgrades != null)
-            {
-                var upgraded = organelle.Definition.GetUpgradeProcesses(organelle.Upgrades);
-                if (upgraded != null)
-                    processes = upgraded;
-            }
-
-            MergeProcessLists(result, processes);
+            MergeProcessLists(result, GetOrganelleProcesses(organelles[i]));
         }
 
         // Remove unmarked processes so that old processes aren't kept around
@@ -97,6 +85,24 @@ public partial class ProcessSystem : BaseSystem<World, float>
         // This if is not strictly necessary as RemoveRange works with also 0 items
         if (writeIndex < result.Count)
             result.RemoveRange(writeIndex, result.Count - writeIndex);
+    }
+
+    /// <summary>
+    ///   Gets the processes an organelle runs. Organelle upgrades can change the processes of an organelle, so this
+    ///   should be used instead of directly accessing <see cref="OrganelleDefinition.RunnableProcesses"/> when the
+    ///   organelle's upgrades are known.
+    /// </summary>
+    /// <returns>The processes, the returned list must not be modified</returns>
+    public static List<TweakedProcess> GetOrganelleProcesses(IReadOnlyPositionedOrganelle organelle)
+    {
+        if (organelle.Upgrades != null)
+        {
+            var upgraded = organelle.Definition.GetUpgradeProcesses(organelle.Upgrades);
+            if (upgraded != null)
+                return upgraded;
+        }
+
+        return organelle.Definition.RunnableProcesses;
     }
 
     /// <summary>
@@ -238,6 +244,10 @@ public partial class ProcessSystem : BaseSystem<World, float>
     /// <param name="isPlayerSpecies">Whether this microbe is a member of the player's species</param>
     /// <param name="worldSettings">The world generation settings for this game</param>
     /// <param name="amountType">Specifies how changes during an in-game day are taken into account</param>
+    /// <param name="supplyLimits">
+    ///   Limits for processes using compounds the organism produces itself. Should be calculated with the same
+    ///   <paramref name="amountType"/>. If null all process inputs need to be present in the biome.
+    /// </param>
     /// <param name="cache">Auto-Evo Cache for speeding up the function</param>
     /// <param name="result">
     ///   The resulting energy balance.
@@ -246,7 +256,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
         IBiomeConditions biome, in ResolvedMicrobeTolerances environmentTolerances, float totalSpecializationBonus,
         MembraneType membrane, Vector3 onlyMovementInDirection,
         bool includeMovementCost, bool isPlayerSpecies, WorldGenerationSettings worldSettings,
-        CompoundAmountType amountType, SimulationCache? cache, EnergyBalanceInfoSimple result)
+        CompoundAmountType amountType, SelfSupplyLimits? supplyLimits, SimulationCache? cache,
+        EnergyBalanceInfoSimple result)
     {
 #if DEBUG
         if (result is EnergyBalanceInfoFull)
@@ -260,7 +271,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
 #endif
 
         CalculateSimplePartOfEnergyBalance(organelles, biome, environmentTolerances, totalSpecializationBonus, membrane,
-            onlyMovementInDirection, includeMovementCost, isPlayerSpecies, worldSettings, amountType, cache, result);
+            onlyMovementInDirection, includeMovementCost, isPlayerSpecies, worldSettings, amountType, supplyLimits,
+            cache, result);
     }
 
     /// <summary>
@@ -288,6 +300,10 @@ public partial class ProcessSystem : BaseSystem<World, float>
     /// <param name="isPlayerSpecies">Whether this microbe is a member of the player's species</param>
     /// <param name="worldSettings">The world generation settings for this game</param>
     /// <param name="amountType">Specifies how changes during an in-game day are taken into account</param>
+    /// <param name="supplyLimits">
+    ///   Limits for processes using compounds the organism produces itself. Should be calculated with the same
+    ///   <paramref name="amountType"/>. If null all process inputs need to be present in the biome.
+    /// </param>
     /// <param name="cache">Auto-Evo Cache for speeding up the function</param>
     /// <param name="result">
     ///   The resulting energy balance.
@@ -296,7 +312,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
         IBiomeConditions biome, in ResolvedMicrobeTolerances environmentTolerances, float totalSpecializationBonus,
         MembraneType membrane, Vector3 onlyMovementInDirection,
         bool includeMovementCost, bool isPlayerSpecies, WorldGenerationSettings worldSettings,
-        CompoundAmountType amountType, SimulationCache? cache,
+        CompoundAmountType amountType, SelfSupplyLimits? supplyLimits, SimulationCache? cache,
         EnergyBalanceInfoSimple result)
     {
 #if DEBUG
@@ -311,7 +327,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
 #endif
 
         CalculateSimplePartOfEnergyBalance(organelles, biome, environmentTolerances, totalSpecializationBonus, membrane,
-            onlyMovementInDirection, includeMovementCost, isPlayerSpecies, worldSettings, amountType, cache, result);
+            onlyMovementInDirection, includeMovementCost, isPlayerSpecies, worldSettings, amountType, supplyLimits,
+            cache, result);
     }
 
     /// <summary>
@@ -335,16 +352,22 @@ public partial class ProcessSystem : BaseSystem<World, float>
     /// <param name="isPlayerSpecies">Whether this microbe is a member of the player's species</param>
     /// <param name="worldSettings">The world generation settings for this game</param>
     /// <param name="amountType">Specifies how changes during an in-game day are taken into account</param>
+    /// <param name="supplyLimits">
+    ///   Limits for processes using compounds the organism produces itself. Should be calculated with the same
+    ///   <paramref name="amountType"/>. If null all process inputs need to be present in the biome.
+    /// </param>
     /// <param name="cache">Auto-Evo Cache for speeding up the function</param>
     /// <param name="result">The resulting energy balance.</param>
     public static void ComputeEnergyBalanceFull(IReadOnlyList<OrganelleTemplate> organelles,
         IBiomeConditions biome, ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
         MembraneType membrane, Vector3 onlyMovementInDirection,
         bool includeMovementCost, bool isPlayerSpecies, WorldGenerationSettings worldSettings,
-        CompoundAmountType amountType, SimulationCache? cache, EnergyBalanceInfoFull result)
+        CompoundAmountType amountType, SelfSupplyLimits? supplyLimits, SimulationCache? cache,
+        EnergyBalanceInfoFull result)
     {
         CalculateSimplePartOfEnergyBalance(organelles, biome, environmentTolerances, specializationFactor, membrane,
-            onlyMovementInDirection, includeMovementCost, isPlayerSpecies, worldSettings, amountType, cache, result);
+            onlyMovementInDirection, includeMovementCost, isPlayerSpecies, worldSettings, amountType, supplyLimits,
+            cache, result);
 
         var energyCostMultiplier = 1.0f;
         if (isPlayerSpecies)
@@ -358,8 +381,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
         {
             var organelle = organelles[i];
 
-            AddOrganelleATPTracking(organelle, biome, environmentTolerances, specializationFactor, amountType, cache,
-                result);
+            AddOrganelleATPTracking(organelle, biome, environmentTolerances, specializationFactor, amountType,
+                supplyLimits, cache, result);
 
             // Take special cell components that take energy into account
             if (TryGetMovementCostForOrganelle(includeMovementCost, organelle, onlyMovementInDirection,
@@ -400,11 +423,14 @@ public partial class ProcessSystem : BaseSystem<World, float>
     ///     Assumes that all processes run at maximum speed but only if input compounds are present in
     ///     <see cref="biome"/> when <see cref="requireInputCompoundsInBiome"/> is true. If false processes can be
     ///     assumed to run at normal speed even without the input compounds being present in the given biome.
+    ///     When required input compounds are checked, <paramref name="supplyLimits"/> (if not null) allows processes
+    ///     to run with inputs the organism produces itself.
     ///   </para>
     /// </remarks>
-    public static void ComputeCompoundBalance(IEnumerable<OrganelleDefinition> organelles, IBiomeConditions biome,
-        ResolvedMicrobeTolerances environmentTolerances, float specializationFactor, CompoundAmountType amountType,
-        bool requireInputCompoundsInBiome, Dictionary<Compound, CompoundBalance> result)
+    public static void ComputeCompoundBalance(IEnumerable<IReadOnlyPositionedOrganelle> organelles,
+        IBiomeConditions biome, ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
+        CompoundAmountType amountType, bool requireInputCompoundsInBiome, SelfSupplyLimits? supplyLimits,
+        Dictionary<Compound, CompoundBalance> result)
     {
         if (specializationFactor <= 0)
             throw new ArgumentException("Specialization factor must be positive", nameof(specializationFactor));
@@ -421,22 +447,24 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
         foreach (var organelle in organelles)
         {
-            foreach (var process in organelle.RunnableProcesses)
+            var organelleName = organelle.Definition.InternalName;
+
+            foreach (var process in GetOrganelleProcesses(organelle))
             {
-                var speedAdjusted =
-                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType,
-                        requireInputCompoundsInBiome);
+                var speedAdjusted = requireInputCompoundsInBiome ?
+                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, supplyLimits) :
+                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, false);
 
                 foreach (var input in speedAdjusted.Inputs)
                 {
                     MakeSureResultExists(input.Key);
-                    result[input.Key].AddConsumption(organelle.InternalName, input.Value);
+                    result[input.Key].AddConsumption(organelleName, input.Value);
                 }
 
                 foreach (var output in speedAdjusted.Outputs)
                 {
                     MakeSureResultExists(output.Key);
-                    result[output.Key].AddProduction(organelle.InternalName, output.Value);
+                    result[output.Key].AddProduction(organelleName, output.Value);
                 }
             }
         }
@@ -448,7 +476,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
     /// </summary>
     public static void CalculateInputCompoundsNeededForOutputs(IReadOnlyList<OrganelleTemplate> organelles,
         IBiomeConditions biome, ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
-        CompoundAmountType amountType, bool requireInputCompoundsInBiome, Dictionary<Compound, List<Compound>> result)
+        CompoundAmountType amountType, bool requireInputCompoundsInBiome, SelfSupplyLimits? supplyLimits,
+        Dictionary<Compound, List<Compound>> result)
     {
         if (specializationFactor <= 0)
             throw new ArgumentException("Specialization factor must be positive", nameof(specializationFactor));
@@ -458,11 +487,11 @@ public partial class ProcessSystem : BaseSystem<World, float>
         var count = organelles.Count;
         for (int i = 0; i < count; ++i)
         {
-            foreach (var process in organelles[i].Definition.RunnableProcesses)
+            foreach (var process in GetOrganelleProcesses(organelles[i]))
             {
-                var speedAdjusted =
-                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType,
-                        requireInputCompoundsInBiome);
+                var speedAdjusted = requireInputCompoundsInBiome ?
+                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, supplyLimits) :
+                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, false);
 
                 if (speedAdjusted.CurrentSpeed <= MathUtils.EPSILON)
                     continue;
@@ -496,14 +525,6 @@ public partial class ProcessSystem : BaseSystem<World, float>
         }
     }
 
-    public static void ComputeCompoundBalance(IEnumerable<OrganelleTemplate> organelles, IBiomeConditions biome,
-        ResolvedMicrobeTolerances environmentTolerances, float specializationFactor, CompoundAmountType amountType,
-        bool requireInputCompoundsInBiome, Dictionary<Compound, CompoundBalance> result)
-    {
-        ComputeCompoundBalance(organelles.Select(o => o.Definition), biome, environmentTolerances, specializationFactor,
-            amountType, requireInputCompoundsInBiome, result);
-    }
-
     /// <summary>
     ///   Computes the compound balances for the given organelle list in a patch and at a given time during the day (or
     ///   using longer timespan values)
@@ -511,12 +532,13 @@ public partial class ProcessSystem : BaseSystem<World, float>
     /// <remarks>
     ///   <para>
     ///     Assumes that the cell produces at most as much ATP as it consumes (but can only run processes that have
-    ///     input compounds present in <see cref="biome"/>)
+    ///     input compounds present in <see cref="biome"/> or that are self-supplied according to
+    ///     <paramref name="supplyLimits"/>)
     ///   </para>
     /// </remarks>
-    public static void ComputeCompoundBalanceAtEquilibrium(IEnumerable<OrganelleDefinition> organelles,
+    public static void ComputeCompoundBalanceAtEquilibrium(IEnumerable<IReadOnlyPositionedOrganelle> organelles,
         IBiomeConditions biome, ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
-        CompoundAmountType amountType, EnergyBalanceInfoSimple energyBalance,
+        CompoundAmountType amountType, SelfSupplyLimits? supplyLimits, EnergyBalanceInfoSimple energyBalance,
         Dictionary<Compound, CompoundBalance> result)
     {
         if (specializationFactor <= 0)
@@ -535,9 +557,12 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
         foreach (var organelle in organelles)
         {
-            foreach (var process in organelle.RunnableProcesses)
+            var organelleName = organelle.Definition.InternalName;
+
+            foreach (var process in GetOrganelleProcesses(organelle))
             {
-                var speedAdjusted = CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, true);
+                var speedAdjusted =
+                    CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, supplyLimits);
 
                 // If the cell produces more ATP than it needs, its ATP producing processes need to be toned down
                 bool useRatio = speedAdjusted.WritableOutputs.ContainsKey(Compound.ATP)
@@ -554,7 +579,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
                         amount *= consumptionProductionRatio;
 
                     MakeSureResultExists(input.Key);
-                    result[input.Key].AddConsumption(organelle.InternalName, amount);
+                    result[input.Key].AddConsumption(organelleName, amount);
                 }
 
                 foreach (var output in speedAdjusted.Outputs)
@@ -568,19 +593,10 @@ public partial class ProcessSystem : BaseSystem<World, float>
                         amount *= consumptionProductionRatio;
 
                     MakeSureResultExists(output.Key);
-                    result[output.Key].AddProduction(organelle.InternalName, amount);
+                    result[output.Key].AddProduction(organelleName, amount);
                 }
             }
         }
-    }
-
-    public static void ComputeCompoundBalanceAtEquilibrium(IEnumerable<OrganelleTemplate> organelles,
-        IBiomeConditions biome, ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
-        CompoundAmountType amountType, EnergyBalanceInfoSimple energyBalance,
-        Dictionary<Compound, CompoundBalance> result)
-    {
-        ComputeCompoundBalanceAtEquilibrium(organelles.Select(o => o.Definition), biome, environmentTolerances,
-            specializationFactor, amountType, energyBalance, result);
     }
 
     /// <summary>
@@ -608,25 +624,26 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
     /// <summary>
     ///   Calculates ATP balance from processes with the given organelle in the given <see cref="biome"/> (so only
-    ///   processes with input compounds present in the biome can run)
+    ///   processes with input compounds present in the biome or self-supplied according to
+    ///   <paramref name="supplyLimits"/> can run)
     /// </summary>
     public static (float Production, float Consumption) CalculateOrganelleProcessATPBalance(
         IReadOnlyOrganelleTemplate organelle, IBiomeConditions biome, CompoundAmountType amountType,
-        float speedModifier, SimulationCache? cache)
+        float speedModifier, SelfSupplyLimits? supplyLimits, SimulationCache? cache)
     {
         float processATPProduction = 0.0f;
         float processATPConsumption = 0.0f;
 
-        foreach (var process in organelle.Definition.RunnableProcesses)
+        foreach (var process in GetOrganelleProcesses(organelle))
         {
             ProcessSpeedInformation processData;
             if (cache != null && amountType == CompoundAmountType.Average)
             {
-                processData = cache.GetProcessMaximumSpeed(process, speedModifier, biome);
+                processData = cache.GetProcessMaximumSpeed(process, speedModifier, biome, supplyLimits);
             }
             else
             {
-                processData = CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, true);
+                processData = CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, supplyLimits);
             }
 
             var amount = processData.ATPConsumption;
@@ -643,27 +660,29 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
     /// <summary>
     ///   Adds the ATP balance tracking to the <see cref="EnergyBalanceInfoFull"/> for the given organelle in the given
-    ///   <see cref="biome"/> (so only processes with input compounds present in the biome can run)
+    ///   <see cref="biome"/> (so only processes with input compounds present in the biome or self-supplied according
+    ///   to <paramref name="supplyLimits"/> can run)
     /// </summary>
     public static void AddOrganelleATPTracking(OrganelleTemplate organelle,
         IBiomeConditions biome, ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
-        CompoundAmountType amountType, SimulationCache? cache, EnergyBalanceInfoFull result)
+        CompoundAmountType amountType, SelfSupplyLimits? supplyLimits, SimulationCache? cache,
+        EnergyBalanceInfoFull result)
     {
         if (specializationFactor <= 0)
             throw new ArgumentException("Specialization factor must be positive", nameof(specializationFactor));
 
         var speedModifier = environmentTolerances.ProcessSpeedModifier * specializationFactor;
 
-        foreach (var process in organelle.Definition.RunnableProcesses)
+        foreach (var process in GetOrganelleProcesses(organelle))
         {
             ProcessSpeedInformation processData;
             if (cache != null && amountType == CompoundAmountType.Average)
             {
-                processData = cache.GetProcessMaximumSpeed(process, speedModifier, biome);
+                processData = cache.GetProcessMaximumSpeed(process, speedModifier, biome, supplyLimits);
             }
             else
             {
-                processData = CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, true);
+                processData = CalculateProcessMaximumSpeed(process, speedModifier, biome, amountType, supplyLimits);
             }
 
             var amount = processData.ATPConsumption;
@@ -703,39 +722,12 @@ public partial class ProcessSystem : BaseSystem<World, float>
             {
                 var inputCompound = input.Key.ID;
 
-                // TODO: maybe this check should be expanded to consider any input compounds that the cell can produce
-                // *itself* that way this will consider non-directly used compounds and calculate the speed correctly.
-                // Without this any compounds cells usually produce will need to be skipped here similarly to ATP.
+                // Compounds the cell produces itself are not considered here. For that see the overload of this
+                // method taking SelfSupplyLimits. ATP is always skipped as it is handled by the energy balance.
                 if (inputCompound == Compound.ATP)
                     continue;
 
-                // Quickly check all inputs to see if they are in the patch
-                var inPatch = false;
-                if (biome.TryGetCompound(inputCompound, CompoundAmountType.Average, out var neededCompound))
-                {
-                    if (neededCompound.Ambient > 0 || neededCompound.Amount > 0)
-                    {
-                        inPatch = true;
-                    }
-                }
-
-                if (!inPatch)
-                {
-                    foreach (var chunk in biome.Chunks.Values)
-                    {
-                        if (chunk.Density > 0 &&
-                            chunk.Compounds?.TryGetValue(inputCompound, out var chunkCompound) == true)
-                        {
-                            if (chunkCompound.Amount > 0)
-                            {
-                                inPatch = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                if (!inPatch)
+                if (!IsInputCompoundAvailableInBiome(inputCompound, biome))
                     speedFactor = 0;
             }
         }
@@ -757,9 +749,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
                 result.WritableLimitingCompounds.Add(input.Key.ID);
             }
 
-            var availableRate = inputCompound == Compound.Temperature ?
-                CalculateTemperatureEffect(availableInEnvironment) :
-                availableInEnvironment / input.Value;
+            var availableRate = CalculateEnvironmentalInputRate(inputCompound, input.Value, availableInEnvironment);
 
             result.AvailableAmounts[inputCompound] = availableInEnvironment;
 
@@ -837,14 +827,105 @@ public partial class ProcessSystem : BaseSystem<World, float>
     }
 
     /// <summary>
+    ///   Calculates the maximum speed of a process taking into account the compounds the organism produces itself.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     If <paramref name="supplyLimits"/> knows about the process, its limit is used instead of requiring all
+    ///     inputs to be present in the biome. Otherwise, this works the same as the other overload with
+    ///     <c>requireInputCompoundsInBiome</c> set to true. <paramref name="supplyLimits"/> should be calculated with
+    ///     the same <paramref name="pointInTimeType"/> as given here.
+    ///   </para>
+    /// </remarks>
+    public static ProcessSpeedInformation CalculateProcessMaximumSpeed(TweakedProcess process,
+        float speedModifier, IBiomeConditions biome, CompoundAmountType pointInTimeType,
+        SelfSupplyLimits? supplyLimits)
+    {
+        if (supplyLimits == null || !supplyLimits.TryGetProcessLimit(process.Process, out var limit))
+            return CalculateProcessMaximumSpeed(process, speedModifier, biome, pointInTimeType, true);
+
+        // Process speed is linear in relation to the speed modifier, so the limit can be applied through it
+        var result = CalculateProcessMaximumSpeed(process, speedModifier * limit.Limit, biome, pointInTimeType,
+            false);
+
+        // Mark the compound that the organism doesn't produce enough of as the limiting one to show it in the GUI
+        if (limit.Limit < 1 && limit.LimitingCompound != Compound.Invalid &&
+            !result.WritableLimitingCompounds.Contains(limit.LimitingCompound))
+        {
+            result.WritableLimitingCompounds.Add(limit.LimitingCompound);
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    ///   Checks if a process input compound is present in a biome (either as ambient, clouds or in chunks)
+    /// </summary>
+    public static bool IsInputCompoundAvailableInBiome(Compound compound, IBiomeConditions biome)
+    {
+        if (biome.TryGetCompound(compound, CompoundAmountType.Average, out var neededCompound))
+        {
+            if (neededCompound.Ambient > 0 || neededCompound.Amount > 0)
+                return true;
+        }
+
+        foreach (var chunk in biome.Chunks.Values)
+        {
+            if (chunk.Density > 0 && chunk.Compounds?.TryGetValue(compound, out var chunkCompound) == true)
+            {
+                if (chunkCompound.Amount > 0)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///   Calculates how much the environmental inputs of a process affect its speed. This is the same factor that
+    ///   <see cref="CalculateProcessMaximumSpeed(TweakedProcess,float,IBiomeConditions,CompoundAmountType,bool)"/>
+    ///   applies but without calculating any other process information.
+    /// </summary>
+    /// <returns>Multiplier to apply to the process rate</returns>
+    public static float CalculateEnvironmentalSpeedFactor(BioProcess process, IBiomeConditions biome,
+        CompoundAmountType pointInTimeType)
+    {
+        float speedFactor = 1.0f;
+
+        foreach (var input in process.Inputs)
+        {
+            if (!input.Key.IsEnvironmental)
+                continue;
+
+            var inputCompound = input.Key.ID;
+
+            speedFactor *= CalculateEnvironmentalInputRate(inputCompound, input.Value,
+                GetAmbientInBiome(inputCompound, biome, pointInTimeType));
+        }
+
+        return speedFactor;
+    }
+
+    /// <summary>
     ///   Calculates an active process list for a species for use in <see cref="IWorldEffect"/>. Note that this only
     ///   supports <see cref="MicrobeSpecies"/> currently.
     /// </summary>
+    /// <param name="species">The species to calculate for</param>
+    /// <param name="processesResult">Receives the active processes of the species</param>
+    /// <param name="supplyLimitsResult">
+    ///   Receives the self-supply limits of the species' processes, to be passed to
+    ///   <see cref="CalculateEffectiveProcessSpeedForEffect"/>
+    /// </param>
+    /// <param name="conditions">The environment the species is in</param>
+    /// <param name="environmentTolerances">The species' tolerances in the environment</param>
+    /// <param name="specializationFactor">Specialization of the species</param>
+    /// <param name="worldGenerationSettings">World settings</param>
+    /// <param name="cache">Optional auto-evo cache to speed up calculations</param>
     /// <returns>
     ///   Balance modifier that is to be passed to <see cref="CalculateEffectiveProcessSpeedForEffect"/>
     /// </returns>
     public static float CalculateSpeciesActiveProcessListForEffect(Species species,
-        List<TweakedProcess> processesResult, IBiomeConditions conditions,
+        List<TweakedProcess> processesResult, SelfSupplyLimits supplyLimitsResult, IBiomeConditions conditions,
         ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
         WorldGenerationSettings worldGenerationSettings, SimulationCache? cache = null)
     {
@@ -855,12 +936,17 @@ public partial class ProcessSystem : BaseSystem<World, float>
         if (specializationFactor <= 0)
             throw new ArgumentException("Specialization factor must be positive", nameof(specializationFactor));
 
+        var speedModifier = environmentTolerances.ProcessSpeedModifier * specializationFactor;
+
         var balance = new EnergyBalanceInfoSimple();
         var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(microbeSpecies.Organelles);
 
+        var averageSupplyLimits = SelfSupplySolver.CalculateForCell(microbeSpecies.Organelles, speedModifier,
+            conditions, CompoundAmountType.Average);
+
         ComputeEnergyBalanceSimple(microbeSpecies.Organelles, conditions, environmentTolerances, specializationFactor,
             microbeSpecies.MembraneType, maximumMovementDirection, false, false, worldGenerationSettings,
-            CompoundAmountType.Average, cache, balance);
+            CompoundAmountType.Average, averageSupplyLimits, cache, balance);
 
         float balanceModifier = 1;
 
@@ -875,17 +961,39 @@ public partial class ProcessSystem : BaseSystem<World, float>
         processesResult.Clear();
         ComputeActiveProcessList(microbeSpecies.Organelles, ref processesResult);
 
+        // The effect process speeds use biome amounts, so the limits need to match that
+        var solver = new SelfSupplySolver();
+        solver.Begin(conditions);
+        solver.AddProcesses(processesResult, speedModifier, 0);
+        solver.Solve(CompoundAmountType.Biome, supplyLimitsResult);
+
         return balanceModifier;
     }
 
+    /// <summary>
+    ///   Calculates the effective speed of a process for a world effect
+    /// </summary>
+    /// <param name="process">The process to calculate</param>
+    /// <param name="balanceModifier">
+    ///   Modifier from <see cref="CalculateSpeciesActiveProcessListForEffect"/> to apply to metabolism processes
+    /// </param>
+    /// <param name="conditions">The conditions the process happens in</param>
+    /// <param name="environmentalToleranceModifier">Speed modifier from environmental tolerances</param>
+    /// <param name="specializationFactor">Specialization of the species</param>
+    /// <param name="supplyLimits">
+    ///   Limits from <see cref="CalculateSpeciesActiveProcessListForEffect"/> for processes that need compounds the
+    ///   species makes itself
+    /// </param>
+    /// <returns>The effective speed of the process</returns>
     public static float CalculateEffectiveProcessSpeedForEffect(TweakedProcess process, float balanceModifier,
-        BiomeConditions conditions, float environmentalToleranceModifier, float specializationFactor)
+        BiomeConditions conditions, float environmentalToleranceModifier, float specializationFactor,
+        SelfSupplyLimits? supplyLimits)
     {
         if (specializationFactor < 0)
             throw new ArgumentException("Specialization factor must be positive", nameof(specializationFactor));
 
         var rate = CalculateProcessMaximumSpeed(process, environmentalToleranceModifier * specializationFactor,
-            conditions, CompoundAmountType.Biome, true);
+            conditions, CompoundAmountType.Biome, supplyLimits);
 
         // Skip checking processes that cannot run
         if (rate.CurrentSpeed <= 0)
@@ -950,7 +1058,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
     private static void CalculateSimplePartOfEnergyBalance(IReadOnlyList<OrganelleTemplate> organelles,
         IBiomeConditions biome, in ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
         MembraneType membrane, Vector3 onlyMovementInDirection, bool includeMovementCost, bool isPlayerSpecies,
-        WorldGenerationSettings worldSettings, CompoundAmountType amountType,
+        WorldGenerationSettings worldSettings, CompoundAmountType amountType, SelfSupplyLimits? supplyLimits,
         SimulationCache? cache, EnergyBalanceInfoSimple result)
     {
         if (specializationFactor <= 0)
@@ -969,8 +1077,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
         {
             var organelle = organelles[i];
 
-            AddOrganelleATPBalance(biome, onlyMovementInDirection, includeMovementCost, amountType, cache, result,
-                organelle, speedModifier, ref processATPProduction, ref processATPConsumption,
+            AddOrganelleATPBalance(biome, onlyMovementInDirection, includeMovementCost, amountType, supplyLimits,
+                cache, result, organelle, speedModifier, ref processATPProduction, ref processATPConsumption,
                 ref movementATPConsumption, ref hexCount);
         }
 
@@ -981,7 +1089,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
     private static void CalculateSimplePartOfEnergyBalance(IReadOnlyCollection<IReadOnlyOrganelleTemplate> organelles,
         IBiomeConditions biome, in ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
         MembraneType membrane, Vector3 onlyMovementInDirection, bool includeMovementCost, bool isPlayerSpecies,
-        WorldGenerationSettings worldSettings, CompoundAmountType amountType,
+        WorldGenerationSettings worldSettings, CompoundAmountType amountType, SelfSupplyLimits? supplyLimits,
         SimulationCache? cache, EnergyBalanceInfoSimple result)
     {
         if (specializationFactor <= 0)
@@ -997,8 +1105,8 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
         foreach (var organelle in organelles)
         {
-            AddOrganelleATPBalance(biome, onlyMovementInDirection, includeMovementCost, amountType, cache, result,
-                organelle, speedModifier, ref processATPProduction, ref processATPConsumption,
+            AddOrganelleATPBalance(biome, onlyMovementInDirection, includeMovementCost, amountType, supplyLimits,
+                cache, result, organelle, speedModifier, ref processATPProduction, ref processATPConsumption,
                 ref movementATPConsumption, ref hexCount);
         }
 
@@ -1007,12 +1115,13 @@ public partial class ProcessSystem : BaseSystem<World, float>
     }
 
     private static void AddOrganelleATPBalance(IBiomeConditions biome, Vector3 onlyMovementInDirection,
-        bool includeMovementCost, CompoundAmountType amountType, SimulationCache? cache, EnergyBalanceInfoSimple result,
+        bool includeMovementCost, CompoundAmountType amountType, SelfSupplyLimits? supplyLimits,
+        SimulationCache? cache, EnergyBalanceInfoSimple result,
         IReadOnlyOrganelleTemplate organelle, float speedModifier, ref float processATPProduction,
         ref float processATPConsumption, ref float movementATPConsumption, ref int hexCount)
     {
         var (production, consumption) = CalculateOrganelleProcessATPBalance(organelle, biome, amountType,
-            speedModifier, cache);
+            speedModifier, supplyLimits, cache);
 
         processATPProduction += production;
         processATPConsumption += consumption;
@@ -1158,6 +1267,14 @@ public partial class ProcessSystem : BaseSystem<World, float>
         }
 
         return false;
+    }
+
+    private static float CalculateEnvironmentalInputRate(Compound inputCompound, float inputAmount,
+        float availableInEnvironment)
+    {
+        return inputCompound == Compound.Temperature ?
+            CalculateTemperatureEffect(availableInEnvironment) :
+            availableInEnvironment / inputAmount;
     }
 
     private static float GetAmbientInBiome(Compound compound, IBiomeConditions biome, CompoundAmountType amountType)

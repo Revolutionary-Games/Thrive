@@ -7,12 +7,17 @@ using Newtonsoft.Json;
 ///   Note that this allocates a bit of memory, so this is mostly good to use for editor usage and not auto-evo or
 ///   realtime use.
 /// </summary>
+/// <remarks>
+///   <para>
+///     Compounds a cell produces itself are not allowed here (unless they are also ambient compounds) as those are
+///     handled by <see cref="SelfSupplySolver"/>, which limits their use to what the cell actually produces.
+///   </para>
+/// </remarks>
 public class BiomeResourceLimiterAdapter : IBiomeConditions
 {
     private readonly ResourceLimitingMode limitingMode;
     private readonly IBiomeConditions baseConditions;
     private readonly Lazy<Dictionary<string, ChunkConfiguration>> filteredChunks;
-    private readonly HashSet<Compound>? cellProducedCompounds;
 
     public BiomeResourceLimiterAdapter(ResourceLimitingMode limitingMode, IBiomeConditions baseConditions)
     {
@@ -20,19 +25,6 @@ public class BiomeResourceLimiterAdapter : IBiomeConditions
         this.baseConditions = baseConditions;
 
         filteredChunks = new Lazy<Dictionary<string, ChunkConfiguration>>(FilterChunks);
-    }
-
-    public BiomeResourceLimiterAdapter(ResourceLimitingMode limitingMode, IBiomeConditions baseConditions,
-        List<TweakedProcess> activeProcesses) : this(limitingMode, baseConditions)
-    {
-        cellProducedCompounds = new HashSet<Compound>();
-        foreach (var activeProcess in activeProcesses)
-        {
-            foreach (var output in activeProcess.Process.Outputs)
-            {
-                cellProducedCompounds.Add(output.Key.ID);
-            }
-        }
     }
 
     [JsonIgnore]
@@ -97,8 +89,7 @@ public class BiomeResourceLimiterAdapter : IBiomeConditions
             case ResourceLimitingMode.WithoutHydrogenSulfide:
                 return compound != Compound.Hydrogensulfide;
             case ResourceLimitingMode.NoExternalResources:
-                return IsAmbientCompound(compound) || (cellProducedCompounds != null &&
-                    cellProducedCompounds.Contains(compound));
+                return IsAmbientCompound(compound);
             default:
                 throw new ArgumentOutOfRangeException(nameof(limitingMode), "unimplemented limiting mode");
         }

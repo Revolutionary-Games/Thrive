@@ -80,4 +80,23 @@ public interface ICellEditorData : IHexEditor, IEditorWithPatches, IEditorWithAc
     /// <returns>False if the organism size penalty doesn't apply to the edited cell</returns>
     public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
         out int totalHexCount);
+
+    /// <summary>
+    ///   When the edited cell is a cell type of a multicellular organism, adds the whole organism to
+    ///   <paramref name="solver"/> (with cells of the edited type using <paramref name="editedOrganelles"/>) so that
+    ///   compounds shared within the organism are taken into account in the edited cell's balances.
+    /// </summary>
+    /// <param name="editedOrganelles">The latest organelles of the edited cell</param>
+    /// <param name="processSpeedModifier">Process speed modifier from the environmental tolerances</param>
+    /// <param name="solver">The solver to add the organism to</param>
+    /// <param name="specificCapacities">Receives the organism's compound specific storage capacities</param>
+    /// <param name="nominalCapacity">The organism's nominal storage capacity</param>
+    /// <param name="editedCellGroup">The solver group used for the edited cell type</param>
+    /// <returns>
+    ///   False if the edited cell is not part of a multicellular organism or the edited cell type is not in the body
+    ///   plan (like spores and gametes that live on their own), in which case nothing is added
+    /// </returns>
+    public bool TryAddOrganismToSupplySolver(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        float processSpeedModifier, SelfSupplySolver solver, Dictionary<Compound, float> specificCapacities,
+        out float nominalCapacity, out int editedCellGroup);
 }

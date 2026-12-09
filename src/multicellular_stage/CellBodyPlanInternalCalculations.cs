@@ -34,6 +34,70 @@ public static class CellBodyPlanInternalCalculations
     }
 
     /// <summary>
+    ///   Adds all cells of a body plan to a self-supply solver so that compounds shared within the organism are
+    ///   calculated for the whole organism. Also sums up the storage capacity of the cells, which is needed for
+    ///   storing self-made compounds for the night.
+    /// </summary>
+    /// <param name="cells">The body plan</param>
+    /// <param name="processSpeedModifier">Process speed modifier from the organism's environmental tolerances</param>
+    /// <param name="sizePenalty">The organism size penalty</param>
+    /// <param name="solver">Solver to add the cells to, needs to have been started already</param>
+    /// <param name="cellTypeGroups">
+    ///   Receives the solver group of each cell type (groups are given in the order cell types first appear)
+    /// </param>
+    /// <param name="specificCapacities">Receives the organism's compound specific capacities</param>
+    /// <param name="nominalCapacity">The organism's nominal capacity</param>
+    /// <param name="isReplacedCellType">
+    ///   If not null, cells with a type this returns true for use <paramref name="replacementOrganelles"/> instead
+    ///   of their cell type's organelles. Used for in-progress cell type edits.
+    /// </param>
+    /// <param name="replacementOrganelles">The organelles to use for the replaced cell type</param>
+    public static void AddBodyPlanToSupplySolver(IReadOnlyList<HexWithData<CellTemplate>> cells,
+        float processSpeedModifier, float sizePenalty, SelfSupplySolver solver,
+        Dictionary<CellType, int> cellTypeGroups, Dictionary<Compound, float> specificCapacities,
+        out float nominalCapacity, Func<CellType, bool>? isReplacedCellType = null,
+        IReadOnlyList<OrganelleTemplate>? replacementOrganelles = null)
+    {
+        cellTypeGroups.Clear();
+        specificCapacities.Clear();
+        nominalCapacity = 0;
+
+        var specializationWorkMemory = new Dictionary<OrganelleDefinition, int>();
+        var typeSpecializations = new Dictionary<CellType, float>();
+
+        foreach (var hex in cells)
+        {
+            var cell = hex.Data!;
+            var cellType = cell.ModifiableCellType;
+
+            IReadOnlyList<OrganelleTemplate> organelles = cellType.ModifiableOrganelles;
+            if (replacementOrganelles != null && isReplacedCellType != null && isReplacedCellType(cellType))
+                organelles = replacementOrganelles;
+
+            if (!cellTypeGroups.TryGetValue(cellType, out var group))
+            {
+                group = cellTypeGroups.Count;
+                cellTypeGroups[cellType] = group;
+            }
+
+            if (!typeSpecializations.TryGetValue(cellType, out var typeSpecialization))
+            {
+                typeSpecialization =
+                    MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, specializationWorkMemory);
+                typeSpecializations[cellType] = typeSpecialization;
+            }
+
+            // Same total specialization as the cells get in gameplay
+            var totalSpecialization = GetTotalSpecializationFromBodyPlan(cell, typeSpecialization, cells, sizePenalty);
+
+            solver.AddOrganelles(organelles, processSpeedModifier * totalSpecialization, group);
+
+            nominalCapacity += MicrobeInternalCalculations.GetTotalNominalCapacity(organelles, totalSpecialization);
+            MicrobeInternalCalculations.AddSpecificCapacity(organelles, specificCapacities, totalSpecialization, null);
+        }
+    }
+
+    /// <summary>
     ///   Calculates a colony's speed. The algorithm is an approximation but should be based on the one in
     ///   MicrobeMovementSystem.cs
     /// </summary>
