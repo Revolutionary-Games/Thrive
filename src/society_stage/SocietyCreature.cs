@@ -76,13 +76,24 @@ public partial class SocietyCreature : Node3D, IEntity
                 return;
             }
 
-            // Normalize with the already calculated distance
-            vectorToTarget /= distance;
-
             // TODO: speed from species
             float speed = 10;
 
-            vectorToTarget *= speed * delta;
+            var step = speed * delta;
+
+            // Snap to the target if this step would reach it, otherwise large time steps (low framerate or speed
+            // mode) could overshoot the target forever
+            if (step >= distance)
+            {
+                GlobalPosition = movementTarget.Value;
+                movementTarget = null;
+                return;
+            }
+
+            // Normalize with the already calculated distance
+            vectorToTarget /= distance;
+
+            vectorToTarget *= step;
 
             GlobalPosition += vectorToTarget;
         }
