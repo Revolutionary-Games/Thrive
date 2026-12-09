@@ -326,6 +326,61 @@ public class SelfSupplyLimitsTests
     }
 
     [TestCase]
+    public void NightEquilibrium_UsesNightEnergyBalanceForStoredCompoundDrain()
+    {
+        // During the day the little glucose that is made limits the respiration, but at night stored glucose lets
+        // all the mitochondria run, so the cell needs to throttle them much more to stay at ATP equilibrium
+        var organelles = CreateOrganelles(("chloroplast", 1), ("mitochondrion", 10));
+        AssertThat(GlucoseInput("respiration", "mitochondrion", 10))
+            .IsGreater(GlucoseOutput("photosynthesis", "chloroplast", 1) * 2);
+
+        var biome = CreateBiomeWithoutGlucose();
+        biome.CurrentCompoundAmounts[Compound.Sunlight] = default(BiomeCompoundProperties);
+        biome.MinimumCompounds[Compound.Sunlight] = default(BiomeCompoundProperties);
+
+        var settings = new WorldGenerationSettings();
+        var membrane = SimulationParameters.Instance.GetMembrane("single");
+        var tolerances = CreateTolerances();
+
+        var calculator = new CellEditorStatisticsCalculator();
+        var cell = calculator.PrepareCell(organelles, 1);
+
+        var editorLimits = new EditorSupplyLimits();
+        MicrobeInternalCalculations.CalculateCellSupplyLimits(organelles, membrane, cell.Specialization, tolerances,
+            false, true, biome, settings, editorLimits);
+        var limits = new CellEditorStatisticsCalculator.CellSupplyLimits(editorLimits, 0);
+
+        var dayEnergy = new EnergyBalanceInfoFull();
+        calculator.CalculateEnergyBalance(cell, membrane, biome, tolerances, false, settings,
+            CompoundAmountType.Biome, limits, dayEnergy);
+
+        var nightEnergy = new EnergyBalanceInfoFull();
+        calculator.CalculateEnergyBalance(cell, membrane, biome, tolerances, false, settings,
+            CompoundAmountType.Minimum, limits, nightEnergy);
+
+        AssertThat(nightEnergy.TotalProduction).IsGreater(dayEnergy.TotalProduction);
+        AssertThat(nightEnergy.TotalProduction).IsGreater(nightEnergy.TotalConsumption);
+
+        float nominal = 0;
+        Dictionary<Compound, float>? specific = null;
+
+        var withDayEnergy = calculator.CalculateCompoundBalance(cell, BalanceDisplayType.EnergyEquilibrium,
+            CompoundAmountType.Minimum, biome, dayEnergy, ref specific, ref nominal, tolerances, limits);
+        var withNightEnergy = calculator.CalculateCompoundBalance(cell, BalanceDisplayType.EnergyEquilibrium,
+            CompoundAmountType.Minimum, biome, nightEnergy, ref specific, ref nominal, tolerances, limits);
+
+        // At equilibrium the respiration makes exactly the needed ATP from the stored glucose
+        var respiration = SimulationParameters.Instance.GetBioProcess("respiration");
+        var glucosePerAtp = respiration.Inputs[SimulationParameters.GetCompound(Compound.Glucose)] /
+            respiration.Outputs[SimulationParameters.GetCompound(Compound.ATP)];
+
+        AssertThat(withNightEnergy[Compound.Glucose].Consumption)
+            .IsEqualApprox(nightEnergy.TotalConsumption * glucosePerAtp, TOLERANCE);
+        AssertThat(withDayEnergy[Compound.Glucose].Consumption)
+            .IsGreater(withNightEnergy[Compound.Glucose].Consumption * 1.5f);
+    }
+
+    [TestCase]
     public void SelfSupply_ProcessesNotKnownByLimitsRequireBiomeInputs()
     {
         var organelles = CreateOrganelles(("chloroplast", 1));

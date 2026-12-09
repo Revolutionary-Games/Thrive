@@ -2189,10 +2189,21 @@ public partial class CellEditorComponent :
 
         UpdateCompoundBalances(compoundBalanceData, dayDependentCompounds);
 
+        // At night the processes using stored compounds are not limited by how much is made, so the ATP equilibrium
+        // needs its own energy balance with the night limits (max speed display doesn't use the energy balance)
+        var nightEnergyBalance = energyBalanceInfo;
+        if (organismStatisticsPanel.BalanceDisplayType == BalanceDisplayType.EnergyEquilibrium)
+        {
+            nightEnergyBalance = new EnergyBalanceInfoFull();
+            statisticsCalculator.CalculateEnergyBalance(cell, membrane, conditionsData, tolerances, moving,
+                Editor.CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Minimum, supplyLimits,
+                nightEnergyBalance);
+        }
+
         // TODO: should this skip on being affected by the resource limited?
         // The night limits assume compounds made during the day are stored, so this shows how fast those are used
         var nightBalanceData = statisticsCalculator.CalculateCompoundBalance(cell,
-            organismStatisticsPanel.BalanceDisplayType, CompoundAmountType.Minimum, conditionsData, energyBalanceInfo,
+            organismStatisticsPanel.BalanceDisplayType, CompoundAmountType.Minimum, conditionsData, nightEnergyBalance,
             ref specificStorages, ref nominalStorage, tolerances, supplyLimits);
 
         UpdateCompoundLastingTimes(compoundBalanceData, nightBalanceData, nominalStorage,

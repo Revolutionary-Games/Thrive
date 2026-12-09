@@ -2516,6 +2516,12 @@ public partial class CellBodyPlanEditorComponent :
 
         var amountType = organismStatisticsPanel.CompoundAmountType;
 
+        // At night the processes using stored compounds are not limited by how much is made, so the ATP equilibrium
+        // needs its own energy balance with the night limits (max speed display doesn't use the energy balance)
+        EnergyBalanceInfoFull? nightEnergyBalance = null;
+        if (organismStatisticsPanel.BalanceDisplayType == BalanceDisplayType.EnergyEquilibrium)
+            nightEnergyBalance = new EnergyBalanceInfoFull();
+
         cellEnergyWarnings.Clear();
 
         foreach (var hex in cells)
@@ -2535,6 +2541,15 @@ public partial class CellBodyPlanEditorComponent :
                 environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
                 maximumMovementDirection, moving, true, Editor.CurrentGame.GameWorld.WorldSettings,
                 amountType, cellSupplyLimits, null, energyBalanceInfo);
+
+            if (nightEnergyBalance != null)
+            {
+                ProcessSystem.ComputeEnergyBalanceFull(hex.Data.ModifiableOrganelles, conditionsData,
+                    environmentalTolerances, totalSpecialization, hex.Data.MembraneType,
+                    maximumMovementDirection, moving, true, Editor.CurrentGame.GameWorld.WorldSettings,
+                    CompoundAmountType.Minimum, GetCellSupplyLimits(hex.Data.ModifiableCellType,
+                        CompoundAmountType.Minimum), null, nightEnergyBalance);
+            }
 
             // The above adds to the whole organism's balance, so the balance of just this cell needs to be calculated
             // separately to be able to warn about individual cells.
@@ -2573,8 +2588,8 @@ public partial class CellBodyPlanEditorComponent :
         // TODO: should this skip on being affected by the resource limited?
         // The night limits assume compounds made during the day are stored, so this shows how fast those are used
         var nightBalanceData = CalculateCompoundBalanceWithMethod(organismStatisticsPanel.BalanceDisplayType,
-            CompoundAmountType.Minimum, cells, conditionsData, energyBalanceInfo, ref specificStorages,
-            ref nominalStorage, environmentalTolerances);
+            CompoundAmountType.Minimum, cells, conditionsData, nightEnergyBalance ?? energyBalanceInfo,
+            ref specificStorages, ref nominalStorage, environmentalTolerances);
 
         UpdateCompoundLastingTimes(compoundBalanceData, nightBalanceData, nominalStorage,
             specificStorages ?? throw new Exception("Special storages should have been calculated"),
