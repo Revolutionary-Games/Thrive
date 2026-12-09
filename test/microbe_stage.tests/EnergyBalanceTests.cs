@@ -57,7 +57,7 @@ public class EnergyBalanceTests
         // The flagella on opposite sides of the cell can only contribute one at a time to this direction.
         var direction = -Hex.AxialToCartesian(new Hex(1, 0)).Normalized();
         ProcessSystem.ComputeEnergyBalanceFull(organelles, biome, tolerances, specialization, membrane, direction,
-            includeMovement, isPlayerSpecies, settings, CompoundAmountType.Current, null, result);
+            includeMovement, isPlayerSpecies, settings, CompoundAmountType.Current, null, null, result);
 
         var glycolysis = parameters.GetBioProcess("glycolysis_cytoplasm");
         var toxinSynthesis = parameters.GetBioProcess("cytotoxinSynthesis");
@@ -133,9 +133,9 @@ public class EnergyBalanceTests
         var cellTypeBalance = new EnergyBalanceInfoSimple();
 
         ProcessSystem.ComputeEnergyBalanceSimple(organelles, biome, tolerances, 1.0f, membrane, Vector3.Zero,
-            false, false, settings, amountType, null, microbeBalance);
+            false, false, settings, amountType, null, null, microbeBalance);
         ProcessSystem.ComputeEnergyBalanceSimple((IReadOnlyCollection<IReadOnlyOrganelleTemplate>)organelles, biome,
-            tolerances, 1.0f, membrane, Vector3.Zero, false, false, settings, amountType, null, cellTypeBalance);
+            tolerances, 1.0f, membrane, Vector3.Zero, false, false, settings, amountType, null, null, cellTypeBalance);
 
         var atp = SimulationParameters.GetCompound(Compound.ATP);
         var production = respiration.Outputs[atp] * mitochondrion.Processes![respiration.InternalName] *
