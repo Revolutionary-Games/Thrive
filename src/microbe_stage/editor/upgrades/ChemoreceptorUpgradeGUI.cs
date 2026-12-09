@@ -40,6 +40,9 @@ public partial class ChemoreceptorUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     private IReadOnlyList<CompoundDefinition>? shownCompoundChoices;
     private IReadOnlyList<Species>? shownSpeciesChoices;
 
+    /// <inheritdoc/>
+    public event Action? OnSettingsChanged;
+
     private enum TargetType
     {
         // Values here must match what is set in the Godot editor
@@ -148,6 +151,7 @@ public partial class ChemoreceptorUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     public void SelectionChanged(int index)
     {
         ApplySelectionColour();
+        OnSettingsChanged?.Invoke();
     }
 
     public void TypeChanged(int index)
@@ -181,11 +185,24 @@ public partial class ChemoreceptorUpgradeGUI : VBoxContainer, IOrganelleUpgrader
         }
 
         ApplySelectionColour();
+        OnSettingsChanged?.Invoke();
     }
 
     public Vector2 GetMinDialogSize()
     {
         return new Vector2(400, 320);
+    }
+
+    private void OnSliderValueChanged(float value)
+    {
+        _ = value;
+        OnSettingsChanged?.Invoke();
+    }
+
+    private void OnColourChanged(Color colour)
+    {
+        _ = colour;
+        OnSettingsChanged?.Invoke();
     }
 
     /// <summary>
