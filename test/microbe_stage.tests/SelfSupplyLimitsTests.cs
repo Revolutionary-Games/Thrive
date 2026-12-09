@@ -212,7 +212,7 @@ public class SelfSupplyLimitsTests
         var current = new SelfSupplyLimits();
 
         solver.SolveDayAndNightDrain(day, nightDrain);
-        solver.SolveCurrentWithStorage(day, new Dictionary<Compound, float>(), capacity, settings, current);
+        solver.SolveCurrentWithStorage(day, null, new Dictionary<Compound, float>(), capacity, settings, current);
 
         AssertThat(GetLimit(day, "glycolysis_cytoplasm").Limit).IsEqual(1.0f);
         AssertThat(GetLimit(current, "glycolysis_cytoplasm").Limit).IsEqualApprox(expectedLimit, TOLERANCE);
@@ -257,17 +257,72 @@ public class SelfSupplyLimitsTests
         solver.SolveDayAndNightDrain(day, nightDrain);
 
         var withoutSpecialized = new SelfSupplyLimits();
-        solver.SolveCurrentWithStorage(day, new Dictionary<Compound, float>(), nominalCapacity, settings,
+        solver.SolveCurrentWithStorage(day, null, new Dictionary<Compound, float>(), nominalCapacity, settings,
             withoutSpecialized);
 
         var withSpecialized = new SelfSupplyLimits();
-        solver.SolveCurrentWithStorage(day, new Dictionary<Compound, float> { [Compound.Glucose] = glucoseCapacity },
-            nominalCapacity, settings, withSpecialized);
+        solver.SolveCurrentWithStorage(day, null,
+            new Dictionary<Compound, float> { [Compound.Glucose] = glucoseCapacity }, nominalCapacity, settings,
+            withSpecialized);
 
         AssertThat(GetLimit(withoutSpecialized, "glycolysis_cytoplasm").Limit).IsEqualApprox(1.0f / 3, TOLERANCE);
 
         // Like in the real compound storage, the specialized storage is in addition to the normal storage
         AssertThat(GetLimit(withSpecialized, "glycolysis_cytoplasm").Limit).IsEqualApprox(0.5f, TOLERANCE);
+    }
+
+    [TestCase]
+    public void SelfSupply_StorageUsesSurplusLeftAtAtpEquilibrium()
+    {
+        // Enough mitochondria to use all the glucose at full speed (with one chloroplast and one mitochondrion
+        // production and full speed use are exactly equal), but the cell makes much more ATP than it needs, so at
+        // ATP equilibrium it has glucose left over to store for the night
+        var production = GlucoseOutput("photosynthesis", "chloroplast", 1);
+        var mitochondrionUse = GlucoseInput("respiration", "mitochondrion", 1);
+        var mitochondria = Math.Max(1, (int)MathF.Ceiling(production / mitochondrionUse - TOLERANCE));
+
+        var organelles = CreateOrganelles(("chloroplast", 1), ("mitochondrion", mitochondria));
+        AssertThat(GlucoseInput("respiration", "mitochondrion", mitochondria))
+            .IsGreaterEqual(production - TOLERANCE);
+
+        var biome = CreateBiomeWithoutGlucose();
+        biome.CurrentCompoundAmounts[Compound.Sunlight] = default(BiomeCompoundProperties);
+        biome.MinimumCompounds[Compound.Sunlight] = default(BiomeCompoundProperties);
+
+        var settings = new WorldGenerationSettings();
+        var membrane = SimulationParameters.Instance.GetMembrane("single");
+
+        // Using just the full speed demand there is no surplus to store
+        var solver = new SelfSupplySolver();
+        solver.Begin(biome);
+        solver.AddOrganelles(organelles, 1, 0);
+
+        var day = new SelfSupplyLimits();
+        var nightDrain = new SelfSupplyLimits();
+        var fullSpeedCurrent = new SelfSupplyLimits();
+        solver.SolveDayAndNightDrain(day, nightDrain);
+
+        var capacities = MicrobeInternalCalculations.GetTotalSpecificCapacity(organelles, 1, out var nominalCapacity);
+        solver.SolveCurrentWithStorage(day, null, capacities, nominalCapacity, settings, fullSpeedCurrent);
+
+        AssertThat(GetLimit(fullSpeedCurrent, "respiration").Limit).IsEqual(0.0f);
+
+        // But at ATP equilibrium there is
+        var dayBalances = new Dictionary<Compound, CompoundBalance>();
+        MicrobeInternalCalculations.AddDayEquilibriumBalance(organelles, membrane, 1, CreateTolerances(), false,
+            false, biome, settings, day.GetGroupLimits(0), dayBalances);
+        AssertThat(dayBalances[Compound.Glucose].Balance).IsGreater(0.0f);
+
+        var editorLimits = new EditorSupplyLimits();
+        MicrobeInternalCalculations.CalculateCellSupplyLimits(organelles, membrane, 1, CreateTolerances(), false,
+            false, biome, settings, editorLimits);
+
+        AssertThat(GetLimit(editorLimits.Current, "respiration").Limit).IsGreater(0.0f);
+
+        // The maximum speed allocation still uses the full speed demand
+        AssertThat(GetLimit(editorLimits.Day, "respiration").Limit)
+            .IsEqualApprox(MathF.Min(1, production / GlucoseInput("respiration", "mitochondrion", mitochondria)),
+                TOLERANCE);
     }
 
     [TestCase]

@@ -82,21 +82,21 @@ public interface ICellEditorData : IHexEditor, IEditorWithPatches, IEditorWithAc
         out int totalHexCount);
 
     /// <summary>
-    ///   When the edited cell is a cell type of a multicellular organism, adds the whole organism to
-    ///   <paramref name="solver"/> (with cells of the edited type using <paramref name="editedOrganelles"/>) so that
-    ///   compounds shared within the organism are taken into account in the edited cell's balances.
+    ///   When the edited cell is a cell type of a multicellular organism, calculates the self-supply limits for the
+    ///   whole organism (with cells of the edited type using <paramref name="editedOrganelles"/>) so that compounds
+    ///   shared within the organism are taken into account in the edited cell's balances.
     /// </summary>
     /// <param name="editedOrganelles">The latest organelles of the edited cell</param>
-    /// <param name="processSpeedModifier">Process speed modifier from the environmental tolerances</param>
-    /// <param name="solver">The solver to add the organism to</param>
-    /// <param name="specificCapacities">Receives the organism's compound specific storage capacities</param>
-    /// <param name="nominalCapacity">The organism's nominal storage capacity</param>
-    /// <param name="editedCellGroup">The solver group used for the edited cell type</param>
+    /// <param name="tolerances">The organism's environmental tolerances</param>
+    /// <param name="moving">If true, movement costs are taken into account</param>
+    /// <param name="biome">The environment</param>
+    /// <param name="target">Where to put the results</param>
+    /// <param name="editedCellGroup">The group of the edited cell type in the results</param>
     /// <returns>
     ///   False if the edited cell is not part of a multicellular organism or the edited cell type is not in the body
-    ///   plan (like spores and gametes that live on their own), in which case nothing is added
+    ///   plan (like spores and gametes that live on their own), in which case nothing is calculated
     /// </returns>
-    public bool TryAddOrganismToSupplySolver(IReadOnlyList<OrganelleTemplate> editedOrganelles,
-        float processSpeedModifier, SelfSupplySolver solver, Dictionary<Compound, float> specificCapacities,
-        out float nominalCapacity, out int editedCellGroup);
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup);
 }

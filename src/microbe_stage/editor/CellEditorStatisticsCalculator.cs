@@ -14,7 +14,6 @@ public class CellEditorStatisticsCalculator
     private readonly Dictionary<Compound, List<Compound>> compoundSources = new();
     private readonly HashSet<Compound> compoundsThatDependOnDay = new();
     private readonly EditorSupplyLimits supplyLimits = new();
-    private readonly Dictionary<Compound, float> supplyCapacitiesWorkMemory = new();
 
     /// <summary>
     ///   Prepares the cell data used by the other calculation methods
@@ -40,32 +39,26 @@ public class CellEditorStatisticsCalculator
     ///   itself. Returns working memory that is replaced by the next call.
     /// </summary>
     /// <param name="cell">The prepared cell data</param>
+    /// <param name="membrane">Membrane of the cell</param>
     /// <param name="biome">The environment</param>
     /// <param name="tolerances">Environmental tolerances of the cell</param>
+    /// <param name="moving">If true, movement costs are taken into account</param>
     /// <param name="worldSettings">World settings for the day length</param>
     /// <param name="editor">
     ///   Used to calculate compounds shared within the organism when editing a cell type of a multicellular species
     /// </param>
     /// <returns>The limits for the cell</returns>
-    public CellSupplyLimits CalculateSupplyLimits(in CellProperties cell, IBiomeConditions biome,
-        in ResolvedMicrobeTolerances tolerances, WorldGenerationSettings worldSettings, ICellEditorData editor)
+    public CellSupplyLimits CalculateSupplyLimits(in CellProperties cell, MembraneType membrane,
+        IBiomeConditions biome, in ResolvedMicrobeTolerances tolerances, bool moving,
+        WorldGenerationSettings worldSettings, ICellEditorData editor)
     {
-        var solver = supplyLimits.BeginCalculation(biome);
-
-        supplyCapacitiesWorkMemory.Clear();
-
-        if (!editor.TryAddOrganismToSupplySolver(cell.Organelles, tolerances.ProcessSpeedModifier, solver,
-                supplyCapacitiesWorkMemory, out var nominalCapacity, out var group))
+        if (!editor.TryCalculateOrganismSupplyLimits(cell.Organelles, tolerances, moving, biome, supplyLimits,
+                out var group))
         {
             group = 0;
-            solver.AddOrganelles(cell.Organelles, tolerances.ProcessSpeedModifier * cell.Specialization, group);
-
-            MicrobeInternalCalculations.AddSpecificCapacity(cell.Organelles, supplyCapacitiesWorkMemory,
-                cell.Specialization, null);
-            nominalCapacity = MicrobeInternalCalculations.GetTotalNominalCapacity(cell.Organelles, cell.Specialization);
+            MicrobeInternalCalculations.CalculateCellSupplyLimits(cell.Organelles, membrane, cell.Specialization,
+                tolerances, moving, true, biome, worldSettings, supplyLimits);
         }
-
-        supplyLimits.FinishCalculation(supplyCapacitiesWorkMemory, nominalCapacity, worldSettings);
 
         return new CellSupplyLimits(supplyLimits, group);
     }

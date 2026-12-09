@@ -250,6 +250,12 @@ public class SelfSupplySolver
     /// <param name="daySupply">
     ///   Results of a solve done with <see cref="CompoundAmountType.Biome"/> amounts (and no storage buffers)
     /// </param>
+    /// <param name="dayEquilibriumBalances">
+    ///   If not null, the daytime compound balances at ATP equilibrium (from
+    ///   <see cref="ProcessSystem.ComputeCompoundBalanceAtEquilibrium"/> calculated with the
+    ///   <paramref name="daySupply"/> limits). These are used for the surplus as an organism making more ATP than
+    ///   it needs uses less of its self-made compounds than the full speed demand in <paramref name="daySupply"/>.
+    /// </param>
     /// <param name="specificCapacities">
     ///   Organism's extra compound specific storage capacities (on top of the nominal capacity, like what
     ///   <see cref="MicrobeInternalCalculations.AddSpecificCapacity"/> calculates)
@@ -263,7 +269,8 @@ public class SelfSupplySolver
     ///   </para>
     /// </remarks>
     public void AddStorageBuffersFromDaySurplus(SelfSupplyLimits daySupply,
-        Dictionary<Compound, float> specificCapacities, float nominalCapacity, WorldGenerationSettings worldSettings)
+        Dictionary<Compound, CompoundBalance>? dayEquilibriumBalances, Dictionary<Compound, float> specificCapacities,
+        float nominalCapacity, WorldGenerationSettings worldSettings)
     {
         if (!worldSettings.DayNightCycleEnabled)
             return;
@@ -280,7 +287,17 @@ public class SelfSupplySolver
             if (!supply.Shared)
                 continue;
 
-            var surplus = supply.Production - supply.Demand;
+            // Supply fractions use the full speed demand, but the stored amount is what is actually left over
+            float surplus;
+            if (dayEquilibriumBalances != null && dayEquilibriumBalances.TryGetValue(entry.Key, out var dayBalance))
+            {
+                surplus = dayBalance.Balance;
+            }
+            else
+            {
+                surplus = supply.Production - supply.Demand;
+            }
+
             if (surplus <= 0)
                 continue;
 
@@ -342,6 +359,9 @@ public class SelfSupplySolver
     ///   it makes during the day to use during the night (limited by the storage capacity)
     /// </summary>
     /// <param name="daySupply">Daytime limits, for example from <see cref="SolveDayAndNightDrain"/></param>
+    /// <param name="dayEquilibriumBalances">
+    ///   Optional daytime balances at ATP equilibrium, see <see cref="AddStorageBuffersFromDaySurplus"/>
+    /// </param>
     /// <param name="specificCapacities">
     ///   Organism's extra compound specific storage capacities (on top of the nominal capacity, like what
     ///   <see cref="MicrobeInternalCalculations.AddSpecificCapacity"/> calculates)
@@ -349,11 +369,13 @@ public class SelfSupplySolver
     /// <param name="nominalCapacity">Organism's storage capacity for all compounds</param>
     /// <param name="worldSettings">Settings for the day length</param>
     /// <param name="result">Receives the limits</param>
-    public void SolveCurrentWithStorage(SelfSupplyLimits daySupply, Dictionary<Compound, float> specificCapacities,
+    public void SolveCurrentWithStorage(SelfSupplyLimits daySupply,
+        Dictionary<Compound, CompoundBalance>? dayEquilibriumBalances, Dictionary<Compound, float> specificCapacities,
         float nominalCapacity, WorldGenerationSettings worldSettings, SelfSupplyLimits result)
     {
         ClearStorageBuffers();
-        AddStorageBuffersFromDaySurplus(daySupply, specificCapacities, nominalCapacity, worldSettings);
+        AddStorageBuffersFromDaySurplus(daySupply, dayEquilibriumBalances, specificCapacities, nominalCapacity,
+            worldSettings);
         Solve(CompoundAmountType.Current, result);
 
         ClearStorageBuffers();

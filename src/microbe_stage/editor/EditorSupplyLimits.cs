@@ -29,7 +29,10 @@ public class EditorSupplyLimits
 
     /// <summary>
     ///   Starts calculating new limits. Processes need to be added to the returned solver after which
-    ///   <see cref="FinishCalculation"/> needs to be called.
+    ///   <see cref="SolveDay"/> and then <see cref="SolveCurrent"/> need to be called. Usually the helpers
+    ///   <see cref="MicrobeInternalCalculations.CalculateCellSupplyLimits"/> and
+    ///   <see cref="CellBodyPlanInternalCalculations.CalculateBodyPlanSupplyLimits"/> should be used instead of
+    ///   doing this manually.
     /// </summary>
     /// <param name="biome">The environment the organism is in</param>
     /// <returns>The solver to add processes to</returns>
@@ -40,19 +43,31 @@ public class EditorSupplyLimits
     }
 
     /// <summary>
-    ///   Calculates the limits after processes have been added
+    ///   Calculates <see cref="Day"/> and <see cref="NightDrain"/> after processes have been added
     /// </summary>
+    public void SolveDay()
+    {
+        solver.SolveDayAndNightDrain(Day, NightDrain);
+    }
+
+    /// <summary>
+    ///   Calculates <see cref="Current"/>. Needs to be called after <see cref="SolveDay"/>.
+    /// </summary>
+    /// <param name="dayEquilibriumBalances">
+    ///   The organism's daytime compound balances at ATP equilibrium calculated with the <see cref="Day"/> limits.
+    ///   Used to determine how much of the self-made compounds can be stored for the night.
+    /// </param>
     /// <param name="specificCapacities">
     ///   Organism's extra compound specific storage capacities (on top of the nominal capacity, like what
     ///   <see cref="MicrobeInternalCalculations.AddSpecificCapacity"/> calculates)
     /// </param>
     /// <param name="nominalCapacity">Organism's storage capacity for all compounds</param>
     /// <param name="worldSettings">World settings to get the day length from</param>
-    public void FinishCalculation(Dictionary<Compound, float> specificCapacities, float nominalCapacity,
-        WorldGenerationSettings worldSettings)
+    public void SolveCurrent(Dictionary<Compound, CompoundBalance>? dayEquilibriumBalances,
+        Dictionary<Compound, float> specificCapacities, float nominalCapacity, WorldGenerationSettings worldSettings)
     {
-        solver.SolveDayAndNightDrain(Day, NightDrain);
-        solver.SolveCurrentWithStorage(Day, specificCapacities, nominalCapacity, worldSettings, Current);
+        solver.SolveCurrentWithStorage(Day, dayEquilibriumBalances, specificCapacities, nominalCapacity,
+            worldSettings, Current);
     }
 
     /// <summary>

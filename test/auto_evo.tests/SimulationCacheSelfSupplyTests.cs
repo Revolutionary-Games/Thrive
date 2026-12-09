@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using AutoEvo;
 using GdUnit4;
 using static GdUnit4.Assertions;
 
@@ -70,6 +71,42 @@ public class SimulationCacheSelfSupplyTests
         AssertThat(cache.GetEnergyBalanceForCellType(spore, species, biome).TotalProduction).IsGreater(0.0f);
         AssertThat(cache.GetEnergyBalanceForCellType(body, species, biome).TotalProduction).IsEqual(0.0f);
         AssertThat(cache.GetEnergyBalanceForSpecies(species, biome).TotalProduction).IsEqual(0.0f);
+    }
+
+    [TestCase]
+    public void MaintainCompoundPressure_ComparesSelfMadeGlucoseToFullDemand()
+    {
+        // One chloroplast can't make enough glucose for many cytoplasm hexes
+        var organelles = new List<string> { "chloroplast" };
+        for (int i = 0; i < 20; ++i)
+            organelles.Add("cytoplasm");
+
+        var species = SimulationCacheTestFixtures.CreateMicrobe(1104, "Starving", "single", organelles.ToArray());
+
+        var parameters = SimulationParameters.Instance;
+        var glucose = SimulationParameters.GetCompound(Compound.Glucose);
+        var production = parameters.GetBioProcess("photosynthesis").Outputs[glucose] *
+            parameters.GetOrganelleType("chloroplast").RunnableProcesses[0].Rate;
+        var demand = 20 * parameters.GetBioProcess("glycolysis_cytoplasm").Inputs[glucose] *
+            parameters.GetOrganelleType("cytoplasm").RunnableProcesses[0].Rate;
+        AssertThat(production).IsLess(demand);
+
+        var pressure = new MaintainCompoundPressure(Compound.Glucose, 1);
+
+        // As the glycolysis is limited to what is made, the score must not just be the full score
+        var score = pressure.Score(species, CreatePatch(false), SimulationCacheTestFixtures.CreateCache());
+        AssertThat(score).IsEqualApprox(production / demand, 0.0001f);
+
+        // The environmental glucose path is unchanged
+        AssertThat(pressure.Score(species, CreatePatch(true), SimulationCacheTestFixtures.CreateCache()))
+            .IsEqualApprox(production / demand, 0.0001f);
+    }
+
+    private static Patch CreatePatch(bool withGlucose)
+    {
+        var template = SimulationParameters.Instance.GetBiome("aavolcanic_vent");
+        return new Patch(new LocalizedString("SelfSupply"), 1, template, BiomeType.Vents,
+            new PatchSnapshot(CreateBiome(withGlucose), template.Background), 1);
     }
 
     private static BiomeConditions CreateBiome(bool withGlucose)

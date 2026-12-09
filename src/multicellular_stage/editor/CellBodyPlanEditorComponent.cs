@@ -39,7 +39,6 @@ public partial class CellBodyPlanEditorComponent :
 
     private readonly Dictionary<CellType, int> supplyLimitGroups = new();
     private readonly Dictionary<CellType, int> cellTypeSupplyLimitGroups = new();
-    private readonly Dictionary<Compound, float> supplyCapacitiesWorkMemory = new();
 
     private readonly List<Hex> hexTemporaryMemory = [];
     private readonly List<Hex> hexTemporaryMemory2 = [];
@@ -2283,15 +2282,9 @@ public partial class CellBodyPlanEditorComponent :
         }
         else
         {
-            var solver = unplacedCellTypeSupplyLimits.BeginCalculation(Editor.CurrentPatch.Biome);
-            solver.AddOrganelles(cellType.ModifiableOrganelles,
-                environmentalTolerances.ProcessSpeedModifier * totalSpecializationBonus, 0);
-
-            var capacities = MicrobeInternalCalculations.GetTotalSpecificCapacity(cellType.ModifiableOrganelles,
-                totalSpecializationBonus, out var nominalCapacity);
-
-            unplacedCellTypeSupplyLimits.FinishCalculation(capacities, nominalCapacity,
-                Editor.CurrentGame.GameWorld.WorldSettings);
+            MicrobeInternalCalculations.CalculateCellSupplyLimits(cellType.ModifiableOrganelles,
+                cellType.MembraneType, totalSpecializationBonus, environmentalTolerances, moving, true,
+                Editor.CurrentPatch.Biome, Editor.CurrentGame.GameWorld.WorldSettings, unplacedCellTypeSupplyLimits);
 
             typeSupplyLimits = unplacedCellTypeSupplyLimits.GetForAmountType(
                 organismStatisticsPanel.CompoundAmountType, 0);
@@ -2518,11 +2511,8 @@ public partial class CellBodyPlanEditorComponent :
 
         // Compounds that the environment doesn't have are limited by how much the whole organism makes of them (as
         // cells share compounds)
-        var supplySolver = supplyLimits.BeginCalculation(conditionsData);
-        CellBodyPlanInternalCalculations.AddBodyPlanToSupplySolver(cells, environmentalTolerances.ProcessSpeedModifier,
-            sizePenalty, supplySolver, supplyLimitGroups, supplyCapacitiesWorkMemory, out var supplyNominalCapacity);
-        supplyLimits.FinishCalculation(supplyCapacitiesWorkMemory, supplyNominalCapacity,
-            Editor.CurrentGame.GameWorld.WorldSettings);
+        CellBodyPlanInternalCalculations.CalculateBodyPlanSupplyLimits(cells, environmentalTolerances, sizePenalty,
+            moving, true, conditionsData, Editor.CurrentGame.GameWorld.WorldSettings, supplyLimits, supplyLimitGroups);
 
         var amountType = organismStatisticsPanel.CompoundAmountType;
 
@@ -2692,13 +2682,9 @@ public partial class CellBodyPlanEditorComponent :
     private void CalculateCellTypeSupplyLimits(IReadOnlyList<HexWithData<CellTemplate>> cells,
         in ResolvedMicrobeTolerances environmentalTolerances, float sizePenalty)
     {
-        var solver = cellTypeSupplyLimits.BeginCalculation(Editor.CurrentPatch.Biome);
-
-        CellBodyPlanInternalCalculations.AddBodyPlanToSupplySolver(cells, environmentalTolerances.ProcessSpeedModifier,
-            sizePenalty, solver, cellTypeSupplyLimitGroups, supplyCapacitiesWorkMemory, out var nominalCapacity);
-
-        cellTypeSupplyLimits.FinishCalculation(supplyCapacitiesWorkMemory, nominalCapacity,
-            Editor.CurrentGame.GameWorld.WorldSettings);
+        CellBodyPlanInternalCalculations.CalculateBodyPlanSupplyLimits(cells, environmentalTolerances, sizePenalty,
+            organismStatisticsPanel.CalculateBalancesWhenMoving, true, Editor.CurrentPatch.Biome,
+            Editor.CurrentGame.GameWorld.WorldSettings, cellTypeSupplyLimits, cellTypeSupplyLimitGroups);
     }
 
     private void UpdateCellTypesCounts()

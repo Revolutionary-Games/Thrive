@@ -289,12 +289,11 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
         return false;
     }
 
-    public bool TryAddOrganismToSupplySolver(IReadOnlyList<OrganelleTemplate> editedOrganelles,
-        float processSpeedModifier, SelfSupplySolver solver, Dictionary<Compound, float> specificCapacities,
-        out float nominalCapacity, out int editedCellGroup)
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
     {
         // A single cell has no other cells to share compounds with
-        nominalCapacity = 0;
         editedCellGroup = 0;
         return false;
     }

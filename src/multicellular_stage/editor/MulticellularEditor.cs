@@ -436,11 +436,10 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         return true;
     }
 
-    public bool TryAddOrganismToSupplySolver(IReadOnlyList<OrganelleTemplate> editedOrganelles,
-        float processSpeedModifier, SelfSupplySolver solver, Dictionary<Compound, float> specificCapacities,
-        out float nominalCapacity, out int editedCellGroup)
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
     {
-        nominalCapacity = 0;
         editedCellGroup = 0;
 
         if (selectedCellTypeToEdit == null)
@@ -475,8 +474,8 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
         // Edits are only applied to the type when exiting the cell editor, so the in-progress organelles are used
         // for the edited type
-        CellBodyPlanInternalCalculations.AddBodyPlanToSupplySolver(cells, processSpeedModifier, sizePenalty, solver,
-            cellTypeGroups, specificCapacities, out nominalCapacity,
+        CellBodyPlanInternalCalculations.CalculateBodyPlanSupplyLimits(cells, tolerances, sizePenalty, moving, true,
+            biome, CurrentGame.GameWorld.WorldSettings, target, cellTypeGroups,
             t => ReferenceEquals(cellTypeEditsHolder.GetOriginalType(t), originalType), editedOrganelles);
 
         foreach (var entry in cellTypeGroups)

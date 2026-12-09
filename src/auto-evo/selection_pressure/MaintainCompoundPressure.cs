@@ -82,6 +82,11 @@ public class MaintainCompoundPressure : SelectionPressure
             }
         }
 
+        // When the patch doesn't have the compound, the processes using it are limited to what the species makes
+        // itself, so the used amount would always match the created amount. So the full demand is used instead.
+        if (supplyLimits != null && supplyLimits.TryGetCompoundSupply(compound.ID, out var selfSupply))
+            compoundUsed = selfSupply.Demand;
+
         if (compoundCreated <= 0 || compoundUsed <= 0)
             return 0.0f;
 

@@ -2161,8 +2161,8 @@ public partial class CellEditorComponent :
 
         // Processes using compounds the cell (or the organism it is part of) makes itself are limited by how much is
         // made
-        var supplyLimits = statisticsCalculator.CalculateSupplyLimits(cell, conditionsData, tolerances,
-            Editor.CurrentGame.GameWorld.WorldSettings, Editor);
+        var supplyLimits = statisticsCalculator.CalculateSupplyLimits(cell, membrane, conditionsData, tolerances,
+            moving, Editor.CurrentGame.GameWorld.WorldSettings, Editor);
 
         statisticsCalculator.CalculateEnergyBalance(cell, membrane, conditionsData, tolerances, moving,
             Editor.CurrentGame.GameWorld.WorldSettings, organismStatisticsPanel.CompoundAmountType, supplyLimits,

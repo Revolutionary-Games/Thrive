@@ -274,12 +274,11 @@ public partial class MacroscopicEditor : EditorBase<EditorAction, MacroscopicSta
         return false;
     }
 
-    public bool TryAddOrganismToSupplySolver(IReadOnlyList<OrganelleTemplate> editedOrganelles,
-        float processSpeedModifier, SelfSupplySolver solver, Dictionary<Compound, float> specificCapacities,
-        out float nominalCapacity, out int editedCellGroup)
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
     {
         // TODO: the macroscopic editor has no cell body plan, so cell types are calculated alone for now
-        nominalCapacity = 0;
         editedCellGroup = 0;
         return false;
     }
