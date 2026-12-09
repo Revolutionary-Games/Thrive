@@ -87,7 +87,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     private Vector2 cachedWorldPosition;
 
 #pragma warning disable CA2213
-    private ShaderMaterial material = null!;
+    private ShaderMaterial cachedMaterial = null!;
 #pragma warning restore CA2213
 
     public int CloudResolution { get; private set; }
@@ -99,6 +99,19 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     public ushort CurrentArchiveVersion => SERIALIZATION_VERSION;
     public ArchiveObjectType ArchiveObjectType => (ArchiveObjectType)ThriveArchiveObjectType.CompoundCloudPlane;
     public bool CanBeReferencedInArchive => false;
+
+    private ShaderMaterial material
+    {
+        get
+        {
+            if (cachedMaterial == null)
+            {
+                cachedMaterial = (ShaderMaterial)MaterialOverride;
+            }
+
+            return cachedMaterial;
+        }
+    }
 
     public static void WriteToArchive(ISArchiveWriter writer, ArchiveObjectType type, object obj)
     {
@@ -291,7 +304,6 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     {
         base._EnterTree();
 
-        material = (ShaderMaterial)MaterialOverride;
         Settings.Instance.ShaderQuality.OnChanged += OnShaderQualityChanged;
         OnShaderQualityChanged(Settings.Instance.ShaderQuality);
     }
