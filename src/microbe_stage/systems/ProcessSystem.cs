@@ -841,6 +841,15 @@ public partial class ProcessSystem : BaseSystem<World, float>
         float speedModifier, IBiomeConditions biome, CompoundAmountType pointInTimeType,
         SelfSupplyLimits? supplyLimits)
     {
+#if DEBUG
+        if (supplyLimits != null && supplyLimits.AmountType != pointInTimeType)
+        {
+            throw new ArgumentException(
+                $"Supply limits are for {supplyLimits.AmountType} but speed is calculated for {pointInTimeType}",
+                nameof(supplyLimits));
+        }
+#endif
+
         if (supplyLimits == null || !supplyLimits.TryGetProcessLimit(process.Process, out var limit))
             return CalculateProcessMaximumSpeed(process, speedModifier, biome, pointInTimeType, true);
 
@@ -912,9 +921,9 @@ public partial class ProcessSystem : BaseSystem<World, float>
     /// </summary>
     /// <param name="species">The species to calculate for</param>
     /// <param name="processesResult">Receives the active processes of the species</param>
-    /// <param name="supplyLimitsResult">
-    ///   Receives the self-supply limits of the species' processes, to be passed to
-    ///   <see cref="CalculateEffectiveProcessSpeedForEffect"/>
+    /// <param name="supplyLimits">
+    ///   Working memory for self-supply limits. Afterwards <see cref="WorldEffectSupplyLimits.Biome"/> has the
+    ///   limits to pass to <see cref="CalculateEffectiveProcessSpeedForEffect"/>.
     /// </param>
     /// <param name="conditions">The environment the species is in</param>
     /// <param name="environmentTolerances">The species' tolerances in the environment</param>
@@ -925,7 +934,7 @@ public partial class ProcessSystem : BaseSystem<World, float>
     ///   Balance modifier that is to be passed to <see cref="CalculateEffectiveProcessSpeedForEffect"/>
     /// </returns>
     public static float CalculateSpeciesActiveProcessListForEffect(Species species,
-        List<TweakedProcess> processesResult, SelfSupplyLimits supplyLimitsResult, IBiomeConditions conditions,
+        List<TweakedProcess> processesResult, WorldEffectSupplyLimits supplyLimits, IBiomeConditions conditions,
         ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
         WorldGenerationSettings worldGenerationSettings, SimulationCache? cache = null)
     {

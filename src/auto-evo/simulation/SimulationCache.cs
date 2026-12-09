@@ -507,10 +507,20 @@ public class SimulationCache
     public ProcessSpeedInformation GetProcessMaximumSpeed(TweakedProcess process, float speedModifier,
         IBiomeConditions biomeConditions, SelfSupplyLimits? supplyLimits)
     {
+#if DEBUG
+        if (supplyLimits != null && supplyLimits.AmountType != CompoundAmountType.Average)
+        {
+            throw new ArgumentException("Auto-evo supply limits must use average compound amounts",
+                nameof(supplyLimits));
+        }
+#endif
+
         bool requireInputs = true;
 
         // Process speed is linear in relation to the speed modifier, so a supply limit can be applied through it.
         // This then replaces the check for the process inputs being in the biome.
+        // Unlike the ProcessSystem version, this doesn't mark the limiting compound as the cached information is
+        // shared between all species with the same process speed (and auto-evo doesn't show the information).
         if (supplyLimits != null && supplyLimits.TryGetProcessLimit(process.Process, out var limit))
         {
             speedModifier *= limit.Limit;
