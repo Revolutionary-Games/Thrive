@@ -380,6 +380,46 @@ public class SelfSupplyLimitsTests
             .IsGreater(withNightEnergy[Compound.Glucose].Consumption * 1.5f);
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public void SelfSupply_StoredCompoundsOnlyReplaceMissingDaytimeProduction(bool night)
+    {
+        // A cell that has glucose to store at ATP equilibrium, but whose respiration is limited by glucose at full
+        // speed
+        var organelles = CreateOrganelles(("chloroplast", 1), ("mitochondrion", 10));
+        AssertThat(GlucoseInput("respiration", "mitochondrion", 10))
+            .IsGreater(GlucoseOutput("photosynthesis", "chloroplast", 1));
+
+        var biome = CreateBiomeWithoutGlucose();
+        if (night)
+        {
+            biome.CurrentCompoundAmounts[Compound.Sunlight] = default(BiomeCompoundProperties);
+            biome.MinimumCompounds[Compound.Sunlight] = default(BiomeCompoundProperties);
+        }
+
+        var editorLimits = new EditorSupplyLimits();
+        MicrobeInternalCalculations.CalculateCellSupplyLimits(organelles,
+            SimulationParameters.Instance.GetMembrane("single"), 1, CreateTolerances(), false, false, biome,
+            new WorldGenerationSettings(), editorLimits);
+
+        var dayLimit = GetLimit(editorLimits.Day, "respiration").Limit;
+        var currentLimit = GetLimit(editorLimits.Current, "respiration").Limit;
+
+        AssertThat(dayLimit).IsLess(1.0f);
+
+        if (night)
+        {
+            // Stored glucose is used at night, but not faster than it is made during the day
+            AssertThat(currentLimit).IsGreater(0.0f);
+            AssertThat(currentLimit).IsLessEqual(dayLimit + TOLERANCE);
+        }
+        else
+        {
+            // During the day nothing is taken from storage
+            AssertThat(currentLimit).IsEqualApprox(dayLimit, TOLERANCE);
+        }
+    }
+
     [TestCase]
     public void SelfSupply_ProcessesNotKnownByLimitsRequireBiomeInputs()
     {
