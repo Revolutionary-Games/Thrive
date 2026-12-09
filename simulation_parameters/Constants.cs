@@ -2423,6 +2423,12 @@ public static class Constants
     public const float UNIT_SCREEN_UPDATE_INTERVAL = 0.05f;
 
     public const float SPACE_STAGE_PLANET_PROCESS_INTERVAL = 0.1f;
+
+    /// <summary>
+    ///   How often (in game time) a planet can gain one population member when it has enough food
+    /// </summary>
+    public const float SPACE_STAGE_PLANET_POPULATION_GROWTH_INTERVAL = 0.1f;
+
     public const float SPACE_STAGE_STRUCTURE_PROCESS_INTERVAL = 0.1f;
 
     public const float SPACE_FLEET_MODEL_SCALE = 0.1f;
