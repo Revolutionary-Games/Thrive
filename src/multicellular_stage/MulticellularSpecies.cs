@@ -919,6 +919,40 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     }
 
     /// <summary>
+    ///   Gets the index of a cell type (by reference) in <see cref="CellTypes"/>
+    /// </summary>
+    /// <returns>The index or -1 if not found</returns>
+    public int GetCellTypeIndex(IReadOnlyCellTypeDefinition cellType)
+    {
+        var cellTypes = ModifiableCellTypes;
+        for (int i = 0; i < cellTypes.Count; ++i)
+        {
+            if (ReferenceEquals(cellTypes[i], cellType))
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    ///   Checks if the body plan has cells of the given type. Reproductive cell types (spores and gametes) are often
+    ///   not in the body plan.
+    /// </summary>
+    public bool HasCellsOfType(IReadOnlyCellTypeDefinition cellType)
+    {
+        // We use a count to avoid enumerator allocations
+        var cells = ModifiableEditorCells;
+        var count = cells.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            if (ReferenceEquals(cells[i].Data?.CellType, cellType))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     ///   Calculates the total specialization of a cell in the full body plan of this species, including the cell
     ///   type's bonus, the adjacency bonus and the organism size penalty
     /// </summary>

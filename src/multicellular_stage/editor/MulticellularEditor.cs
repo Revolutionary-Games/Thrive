@@ -1019,7 +1019,7 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
         foreach (var cell in editedSpecies.EditorCells)
         {
-            var group = cellTypes.FindIndex(t => t.CellTypeName == cell.Data!.CellType.CellTypeName);
+            var group = editedSpecies.GetCellTypeIndex(cell.Data!.CellType);
             if (group < 0)
                 continue;
 
@@ -1042,7 +1042,7 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
             // We could calculate the max specialization, but for simplicity we just find the first one
             var placedCell =
-                editedSpecies.EditorCells.FirstOrDefault(c => c.Data!.CellType.CellTypeName == cellType.CellTypeName);
+                editedSpecies.EditorCells.FirstOrDefault(c => ReferenceEquals(c.Data!.CellType, cellType));
 
             if (placedCell == null)
             {

@@ -289,7 +289,7 @@ public class SimulationCache
             totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier();
 
         SelfSupplyLimits? cellTypeSupplyLimits;
-        var cellTypeIndex = GetPlacedCellTypeIndex(species, celltype);
+        var cellTypeIndex = species.HasCellsOfType(celltype) ? species.GetCellTypeIndex(celltype) : -1;
 
         if (cellTypeIndex >= 0)
         {
@@ -300,13 +300,10 @@ public class SimulationCache
         {
             // Cell types not in the body plan (spores and gametes) live on their own, so they can only use what they
             // make themselves
-            supplySolver.Begin(biomeConditions);
-            supplySolver.AddOrganelles(celltype.Organelles,
-                GetEnvironmentalTolerances(species, biomeConditions).ProcessSpeedModifier * totalSpecializationBonus,
-                0);
-
             var result = new SelfSupplyLimits();
-            supplySolver.Solve(CompoundAmountType.Average, result);
+            supplySolver.SolveForCell(celltype.Organelles,
+                GetEnvironmentalTolerances(species, biomeConditions).ProcessSpeedModifier * totalSpecializationBonus,
+                biomeConditions, CompoundAmountType.Average, result);
             cellTypeSupplyLimits = result.HasSelfSuppliedCompounds ? result : null;
         }
 
@@ -588,7 +585,6 @@ public class SimulationCache
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             var cells = multicellularSpecies.EditorCells;
-            var cellTypes = multicellularSpecies.CellTypes;
             var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
 
             // This allocates an enumerator, but that's hard to avoid here.
@@ -596,16 +592,7 @@ public class SimulationCache
             {
                 var cell = hex.Data ?? throw new ArgumentException("editor cell does not have cell template set");
 
-                int group = -1;
-                for (int i = 0; i < cellTypes.Count; ++i)
-                {
-                    if (ReferenceEquals(cellTypes[i], cell.CellType))
-                    {
-                        group = i;
-                        break;
-                    }
-                }
-
+                var group = multicellularSpecies.GetCellTypeIndex(cell.CellType);
                 if (group < 0)
                     throw new ArgumentException($"editor cell has a cell type not in the {nameof(species)}");
 
@@ -1036,36 +1023,6 @@ public class SimulationCache
 
         cachedPredationToolsRawScores.Add(key, predationToolsRawScores);
         return predationToolsRawScores;
-    }
-
-    /// <summary>
-    ///   Gets the index of a cell type in <see cref="MulticellularSpecies.CellTypes"/> if there are cells of that type
-    ///   in the body plan
-    /// </summary>
-    /// <returns>The index or -1 if the type is not in the body plan</returns>
-    private static int GetPlacedCellTypeIndex(MulticellularSpecies species, IReadOnlyCellTypeDefinition cellType)
-    {
-        bool placed = false;
-        foreach (var hex in species.EditorCells)
-        {
-            if (ReferenceEquals(hex.Data?.CellType, cellType))
-            {
-                placed = true;
-                break;
-            }
-        }
-
-        if (!placed)
-            return -1;
-
-        var cellTypes = species.CellTypes;
-        for (int i = 0; i < cellTypes.Count; ++i)
-        {
-            if (ReferenceEquals(cellTypes[i], cellType))
-                return i;
-        }
-
-        return -1;
     }
 
     /// <summary>

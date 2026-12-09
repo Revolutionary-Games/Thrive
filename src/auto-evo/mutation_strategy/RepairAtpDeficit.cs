@@ -136,10 +136,8 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         energy.Clear();
 
         // The candidate changes after each placement, so its supply limits can't come from the cache
-        var supplySolver = workMemory.SupplySolver;
-        supplySolver.Begin(biome);
-        supplySolver.AddOrganelles(candidate.Organelles, resolved.ProcessSpeedModifier * specialization, 0);
-        supplySolver.Solve(CompoundAmountType.Average, workMemory.SupplyLimits);
+        workMemory.SupplySolver.SolveForCell(candidate.Organelles, resolved.ProcessSpeedModifier * specialization,
+            biome, CompoundAmountType.Average, workMemory.SupplyLimits);
 
         // Mutations are new non-player species, including when the parent belongs to the player.
         ProcessSystem.ComputeEnergyBalanceSimple(candidate.Organelles, biome, resolved, specialization,

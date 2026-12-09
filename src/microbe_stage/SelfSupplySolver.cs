@@ -74,12 +74,36 @@ public class SelfSupplySolver
     {
         result ??= new SelfSupplyLimits();
 
-        var solver = new SelfSupplySolver();
-        solver.Begin(biome);
-        solver.AddOrganelles(organelles, speedModifier, 0);
-        solver.Solve(amountType, result);
-
+        new SelfSupplySolver().SolveForCell(organelles, speedModifier, biome, amountType, result);
         return result;
+    }
+
+    /// <summary>
+    ///   Calculates limits for a single cell (or cell type that doesn't share compounds with other cells) reusing
+    ///   this solver's memory. Forgets all previously added data.
+    /// </summary>
+    /// <param name="organelles">Organelles of the cell</param>
+    /// <param name="speedModifier">Process speed modifier (tolerances and specialization)</param>
+    /// <param name="biomeConditions">The environment the cell is in</param>
+    /// <param name="amountType">How environmental compounds are sampled</param>
+    /// <param name="result">Where to put the result</param>
+    public void SolveForCell(IReadOnlyList<OrganelleTemplate> organelles, float speedModifier,
+        IBiomeConditions biomeConditions, CompoundAmountType amountType, SelfSupplyLimits result)
+    {
+        Begin(biomeConditions);
+        AddOrganelles(organelles, speedModifier, 0);
+        Solve(amountType, result);
+    }
+
+    /// <summary>
+    ///   Variant of the other <c>SolveForCell</c> overload for other organelle collection types
+    /// </summary>
+    public void SolveForCell(IEnumerable<IReadOnlyOrganelleTemplate> organelles, float speedModifier,
+        IBiomeConditions biomeConditions, CompoundAmountType amountType, SelfSupplyLimits result)
+    {
+        Begin(biomeConditions);
+        AddOrganelles(organelles, speedModifier, 0);
+        Solve(amountType, result);
     }
 
     /// <summary>
@@ -262,6 +286,11 @@ public class SelfSupplySolver
     /// </param>
     /// <param name="nominalCapacity">Organism's storage capacity for all compounds</param>
     /// <param name="worldSettings">Settings to get the day length from</param>
+    /// <param name="currentSupply">
+    ///   If not null, results of a solve at the time the buffers are for (without storage buffers). Stored
+    ///   compounds only make up for production that is missing compared to the day, so the buffer is limited by
+    ///   that (and is zero during the day).
+    /// </param>
     /// <remarks>
     ///   <para>
     ///     This slightly overestimates the stored amount as the day amounts are used for the whole day even though
@@ -270,7 +299,7 @@ public class SelfSupplySolver
     /// </remarks>
     public void AddStorageBuffersFromDaySurplus(SelfSupplyLimits daySupply,
         Dictionary<Compound, CompoundBalance>? dayEquilibriumBalances, Dictionary<Compound, float> specificCapacities,
-        float nominalCapacity, WorldGenerationSettings worldSettings)
+        float nominalCapacity, WorldGenerationSettings worldSettings, SelfSupplyLimits? currentSupply = null)
     {
         if (!worldSettings.DayNightCycleEnabled)
             return;
@@ -306,7 +335,16 @@ public class SelfSupplySolver
 
             var stored = MathF.Min(capacity, surplus * daySeconds);
 
-            AddStorageBuffer(entry.Key, stored / nightSeconds);
+            var bufferRate = stored / nightSeconds;
+
+            // Stored compounds can't make the organism use more than what it can make during the day
+            if (currentSupply != null)
+            {
+                currentSupply.TryGetCompoundSupply(entry.Key, out var current);
+                bufferRate = MathF.Min(bufferRate, supply.Production - current.Production);
+            }
+
+            AddStorageBuffer(entry.Key, bufferRate);
         }
     }
 
@@ -356,7 +394,8 @@ public class SelfSupplySolver
 
     /// <summary>
     ///   Solves the limits for the current time of day taking into account that the organism can store compounds
-    ///   it makes during the day to use during the night (limited by the storage capacity)
+    ///   it makes during the day to use during the night (limited by the storage capacity). Stored compounds are
+    ///   only used to make up for the production missing compared to the day.
     /// </summary>
     /// <param name="daySupply">Daytime limits, for example from <see cref="SolveDayAndNightDrain"/></param>
     /// <param name="dayEquilibriumBalances">
@@ -373,9 +412,12 @@ public class SelfSupplySolver
         Dictionary<Compound, CompoundBalance>? dayEquilibriumBalances, Dictionary<Compound, float> specificCapacities,
         float nominalCapacity, WorldGenerationSettings worldSettings, SelfSupplyLimits result)
     {
+        // First calculate without storage to know how much production is missing compared to the day
         ClearStorageBuffers();
+        Solve(CompoundAmountType.Current, result);
+
         AddStorageBuffersFromDaySurplus(daySupply, dayEquilibriumBalances, specificCapacities, nominalCapacity,
-            worldSettings);
+            worldSettings, result);
         Solve(CompoundAmountType.Current, result);
 
         ClearStorageBuffers();
