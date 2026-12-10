@@ -44,6 +44,12 @@ public partial class HexPopupMenu : CustomPopupMenu
     [Signal]
     public delegate void ModifyPressedEventHandler();
 
+    /// <summary>
+    ///   Right click menus are closed when any other popup opens so that they cannot get stuck open at the same time
+    ///   as another popup (for example the endosymbiosis popup)
+    /// </summary>
+    public override bool CloseWhenOtherModalOpens => true;
+
     public Func<IEnumerable<EditorCombinableActionData>, double>? GetActionPrice { get; set; }
 
     public bool ShowPopup

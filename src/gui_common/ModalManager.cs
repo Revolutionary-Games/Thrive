@@ -25,6 +25,8 @@ public partial class ModalManager : NodeWithInput
     private readonly Deque<TopLevelContainer> modalStack = new();
     private readonly Queue<TopLevelContainer> demotedModals = new();
 
+    private readonly List<TopLevelContainer> modalsToAutoClose = new();
+
     private readonly StringName modalConnectedMeta = "ModalManagerConnected";
 
 #pragma warning disable CA2213 // Disposable fields should be disposed
@@ -95,6 +97,8 @@ public partial class ModalManager : NodeWithInput
     {
         if (modalStack.Contains(popup))
             return;
+
+        CloseModalsThatShouldNotStayUnderOthers();
 
         var parent = popup.GetParent();
         originalParents[popup] = parent;
@@ -200,6 +204,27 @@ public partial class ModalManager : NodeWithInput
         }
 
         base.Dispose(disposing);
+    }
+
+    /// <summary>
+    ///   Closes open modals that have <see cref="TopLevelContainer.CloseWhenOtherModalOpens"/> set. Used when a new
+    ///   modal is opened so that, for example, right-click menus don't stay open behind other popups.
+    /// </summary>
+    private void CloseModalsThatShouldNotStayUnderOthers()
+    {
+        // Closing can modify the modal stack, so the targets are collected first
+        foreach (var modal in modalStack)
+        {
+            if (modal.CloseWhenOtherModalOpens)
+                modalsToAutoClose.Add(modal);
+        }
+
+        foreach (var modal in modalsToAutoClose)
+        {
+            ClosePopupDialog(modal);
+        }
+
+        modalsToAutoClose.Clear();
     }
 
     private void ClosePopupDialog(TopLevelContainer popup)
