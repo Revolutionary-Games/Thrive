@@ -396,8 +396,11 @@ public class GameWorld : IArchivable
         }
 
         var generation = PlayerSpecies.Generation - 1;
-        GenerationHistory.Add(generation, new GenerationRecord(TotalPassedTime,
-            autoEvo.Results.GetSpeciesRecords()));
+        var records = autoEvo.Results.GetSpeciesRecords();
+
+        AddExtinctionRecordsForObsoleteSpecies(records, generation);
+
+        GenerationHistory.Add(generation, new GenerationRecord(TotalPassedTime, records));
     }
 
     /// <summary>
@@ -1160,6 +1163,35 @@ public class GameWorld : IArchivable
 #endif
 
         return speciesId;
+    }
+
+    /// <summary>
+    ///   Species made obsolete by the player switching species (on extinction) have all their populations removed so
+    ///   they are not part of auto-evo results. This adds a zero population record for such species so that the
+    ///   generation history (and the evolutionary tree) shows them as having gone extinct.
+    /// </summary>
+    /// <param name="records">The records of the new generation to add missing extinction records to</param>
+    /// <param name="generation">The generation the records are for</param>
+    private void AddExtinctionRecordsForObsoleteSpecies(Dictionary<uint, SpeciesRecordLite> records, int generation)
+    {
+        if (!GenerationHistory.TryGetValue(generation - 1, out var previousGeneration))
+            return;
+
+        foreach (var species in worldSpecies.Values)
+        {
+            if (!species.Obsolete || records.ContainsKey(species.ID))
+                continue;
+
+            // Only species that were still alive in the previous generation need to be marked as extinct now, this
+            // also prevents adding a new extinction record each generation
+            if (!previousGeneration.AllSpeciesData.TryGetValue(species.ID, out var previousRecord) ||
+                previousRecord.Population <= 0)
+            {
+                continue;
+            }
+
+            records.Add(species.ID, new SpeciesRecordLite(0, null, null, null));
+        }
     }
 
     private void SwitchSpecies(Species old, Species newSpecies)
