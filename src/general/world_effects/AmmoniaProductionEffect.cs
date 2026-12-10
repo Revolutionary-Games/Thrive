@@ -158,6 +158,12 @@ public class AmmoniaProductionEffect : IWorldEffect
 
             ammonia.Density += ammoniaBalance;
 
+            // A patch without ammonia clouds (for example when ammonia is set to none in the world settings) has a
+            // cloud size of zero, so it needs to be set for the produced ammonia to form clouds. Other events adding
+            // compounds do a similar safety check.
+            if (ammonia.Density > 0 && ammonia.Amount <= 0)
+                ammonia.Amount = Constants.AMMONIA_PRODUCTION_DEFAULT_CLOUD_AMOUNT;
+
             patch.Biome.ModifyLongTermCondition(Compound.Ammonia, ammonia);
         }
     }
