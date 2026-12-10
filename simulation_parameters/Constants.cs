@@ -2155,6 +2155,12 @@ public static class Constants
 
     public const float COMPOUND_BAR_VALUE_ANIMATION_TIME = 0.10f;
 
+    /// <summary>
+    ///   How much a compound bar's fill fraction (range 0-1) needs to change before the visual bar is updated. This
+    ///   is to avoid creating new tweens each frame for changes that are too small to be visible.
+    /// </summary>
+    public const float COMPOUND_BAR_MIN_VISIBLE_FILL_CHANGE = 0.001f;
+
     public const float COMPOUND_BAR_COMPACT_WIDTH = 64;
     public const float COMPOUND_BAR_NORMAL_WIDTH = 220;
     public const float COMPOUND_BAR_NARROW_COMPACT_WIDTH = 73;
@@ -2577,8 +2583,8 @@ public static class Constants
 
     // ReSharper disable UnreachableCode HeuristicUnreachableCode
     private const uint MinimumMovePopIsHigherThanMinimumViable =
-        (AUTO_EVO_MINIMUM_MOVE_POPULATION * AUTO_EVO_MINIMUM_MOVE_POPULATION_FRACTION >=
-            AUTO_EVO_MINIMUM_VIABLE_POPULATION) ?
+        AUTO_EVO_MINIMUM_MOVE_POPULATION * AUTO_EVO_MINIMUM_MOVE_POPULATION_FRACTION >=
+        AUTO_EVO_MINIMUM_VIABLE_POPULATION ?
             0 :
             -42;
 
