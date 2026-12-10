@@ -329,6 +329,7 @@ public partial class ToolTipManager : CanvasLayer
                 groupNode.DetachAndQueueFree();
 
             tooltips.Remove(groupNode);
+            groupsByName.Remove(group);
         }
     }
 
