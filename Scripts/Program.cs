@@ -140,6 +140,7 @@ public class Program
                 startInfo.ArgumentList.Add("--verbosity");
                 startInfo.ArgumentList.Add(TestRunningHelpers.TEST_RUN_VERBOSITY);
                 startInfo.ArgumentList.Add("test/code_tests/ThriveTest.csproj");
+                AddTestFilter(startInfo, options);
 
                 result = ProcessRunHelpers.RunProcessAsync(startInfo, tokenSource.Token, false)
                     .Result.ExitCode;
@@ -179,6 +180,7 @@ public class Program
                 startInfo.ArgumentList.Add("--verbosity");
                 startInfo.ArgumentList.Add(TestRunningHelpers.TEST_RUN_VERBOSITY);
                 startInfo.ArgumentList.Add("Thrive.csproj");
+                AddTestFilter(startInfo, options);
 
                 ColourConsole.WriteNormalLine($"Starting gdUnit tests (attempt {i + 1}/{maxTries})...");
                 result = ProcessRunHelpers.RunProcessAsync(startInfo, tokenSource.Token, false)
@@ -202,6 +204,15 @@ public class Program
             TestRunningHelpers.EnsureStartsWithPragmaSuppression("gdunit4_testadapter_v5/GdUnit4TestRunnerScene.cs");
 
         return result;
+    }
+
+    private static void AddTestFilter(ProcessStartInfo startInfo, TestOptions options)
+    {
+        if (string.IsNullOrWhiteSpace(options.Filter))
+            return;
+
+        startInfo.ArgumentList.Add("--filter");
+        startInfo.ArgumentList.Add(options.Filter);
     }
 
     private static int RunChangesFinding(ChangesOptions options)
@@ -576,6 +587,11 @@ public class Program
         [Option("godot-reruns", Required = false, Default = 0, MetaValue = "COUNT",
             HelpText = "How many times to rerun failed Godot tests")]
         public int GodotReruns { get; set; }
+
+        [Option('f', "filter", Required = false, Default = null, MetaValue = "FILTER",
+            HelpText = "Filter expression passed to 'dotnet test' to only run some tests, for example: " +
+                "\"FullyQualifiedName~MicrobeSpeciesTests\"")]
+        public string? Filter { get; set; }
     }
 
     public class ChangesOptions : ChangesOptionsBase
