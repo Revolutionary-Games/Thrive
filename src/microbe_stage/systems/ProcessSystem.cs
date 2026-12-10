@@ -953,10 +953,6 @@ public partial class ProcessSystem : BaseSystem<World, float>
 
         var speedModifier = environmentTolerances.ProcessSpeedModifier * specializationFactor;
 
-        // Cleared for efficiency (not strictly required before calling ComputeActiveProcessList, but the way this is
-        // called time would be wasted on trying to match up processes between different species, which is unlikely to
-        // work)
-        processesResult.Clear();
         ComputeActiveProcessList(microbeSpecies.Organelles, ref processesResult);
 
         // The energy balance uses average amounts but the effect process speeds use biome amounts, so limits are
