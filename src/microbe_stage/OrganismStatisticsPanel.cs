@@ -268,7 +268,8 @@ public partial class OrganismStatisticsPanel : PanelContainer
     ///   Updates the organism-wide size penalty display
     /// </summary>
     /// <param name="sizePenaltyMultiplier">
-    ///   The penalty multiplier, see <see cref="CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(int)"/>
+    ///   The penalty multiplier, see
+    ///   <see cref="CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(int, float)"/>
     /// </param>
     /// <param name="totalHexCount">The total hex count of the organism the penalty is from</param>
     public void UpdateSizePenalty(float sizePenaltyMultiplier, int totalHexCount)

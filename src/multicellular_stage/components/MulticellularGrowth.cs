@@ -609,13 +609,13 @@ public static class MulticellularGrowthHelpers
 
         var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
             MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpeciesType.Species,
-                microbeSpawnEnvironment.CurrentBiome));
+                microbeSpawnEnvironment.CurrentBiome, microbeSpawnEnvironment.WorldSettings));
 
         ref var environmentalEffects = ref entity.Get<MicrobeEnvironmentalEffects>();
 
         // Now that this is no longer a spore, the organism size penalty also applies
         var totalSpecializationBonus = multicellularSpeciesType.Species.GetTotalSpecializationBonus(0,
-            multicellularSpeciesType.MulticellularCellType);
+            multicellularSpeciesType.MulticellularCellType, microbeSpawnEnvironment.WorldSettings);
 
         environmentalEffects.ApplyEffects(resolvedTolerances, totalSpecializationBonus, ref entity.Get<BioProcesses>());
 

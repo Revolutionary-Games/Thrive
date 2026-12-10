@@ -463,6 +463,12 @@ public partial class CellBodyPlanEditorComponent :
 
     protected override bool ForceHideHover => false;
 
+    /// <summary>
+    ///   Size cost multiplier for the edited species
+    /// </summary>
+    private float SizeCostMultiplier =>
+        Editor.EditedBaseSpecies.GetSizeCostMultiplier(Editor.CurrentGame.GameWorld.WorldSettings);
+
     public override void _Ready()
     {
         base._Ready();
@@ -1479,8 +1485,8 @@ public partial class CellBodyPlanEditorComponent :
     public Dictionary<Compound, float> GetAdditionalCapacities(IReadOnlyList<HexWithData<CellTemplate>> cells,
         out float nominalCapacity, StorageValueBreakdown? breakdown = null)
     {
-        return CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(cells, out nominalCapacity,
-            breakdown);
+        return CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(cells, SizeCostMultiplier,
+            out nominalCapacity, breakdown);
     }
 
     public void OnCurrentPatchUpdated(Patch patch)
@@ -1514,7 +1520,7 @@ public partial class CellBodyPlanEditorComponent :
     public ToleranceResult CalculateRawTolerances(bool excludePositiveBuffs = false)
     {
         return MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(tolerancesEditor.CurrentTolerances,
-            GetCurrentCellsWithLatestTypes(), Editor.CurrentPatch.Biome, excludePositiveBuffs);
+            GetCurrentCellsWithLatestTypes(), SizeCostMultiplier, Editor.CurrentPatch.Biome, excludePositiveBuffs);
     }
 
     public override void OnLightLevelChanged(float dayLightFraction)
@@ -2202,7 +2208,8 @@ public partial class CellBodyPlanEditorComponent :
         var environmentalTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
         var sizePenalty =
-            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(GetCurrentCellsWithLatestTypes());
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(GetCurrentCellsWithLatestTypes(),
+                SizeCostMultiplier);
 
         foreach (var button in cellTypeSelectionButtons.Values)
         {
@@ -2428,9 +2435,10 @@ public partial class CellBodyPlanEditorComponent :
 
         GetAdditionalCapacities(latestTypes, out _, storageValueBreakdown);
         organismStatisticsPanel.UpdateStorage(storageValueBreakdown);
-        organismStatisticsPanel.UpdateSpeed(CellBodyPlanInternalCalculations.CalculateSpeed(latestTypes));
+        organismStatisticsPanel.UpdateSpeed(
+            CellBodyPlanInternalCalculations.CalculateSpeed(latestTypes, SizeCostMultiplier));
         organismStatisticsPanel.UpdateRotationSpeed(
-            CellBodyPlanInternalCalculations.CalculateRotationSpeed(latestTypes));
+            CellBodyPlanInternalCalculations.CalculateRotationSpeed(latestTypes, SizeCostMultiplier));
         var (ammoniaCost, phosphatesCost) =
             CellBodyPlanInternalCalculations.CalculateOrganellesCost(latestTypes);
         organismStatisticsPanel.UpdateOrganellesCost(ammoniaCost, phosphatesCost);
@@ -2482,7 +2490,7 @@ public partial class CellBodyPlanEditorComponent :
 
         tempCompoundSources.Clear();
 
-        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells, SizeCostMultiplier);
 
         cellEnergyWarnings.Clear();
 
@@ -2585,7 +2593,7 @@ public partial class CellBodyPlanEditorComponent :
     {
         Dictionary<Compound, CompoundBalance> compoundBalanceData = new();
 
-        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells, SizeCostMultiplier);
 
         foreach (var cell in cells)
         {
@@ -2601,7 +2609,8 @@ public partial class CellBodyPlanEditorComponent :
                 amountType, biome, energyBalance, tolerances, totalSpecialization);
         }
 
-        specificStorages ??= CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(cells, out nominalStorage);
+        specificStorages ??=
+            CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(cells, SizeCostMultiplier, out nominalStorage);
 
         return ProcessSystem.ComputeCompoundFillTimes(compoundBalanceData, nominalStorage, specificStorages);
     }

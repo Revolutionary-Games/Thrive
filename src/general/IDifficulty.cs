@@ -37,6 +37,13 @@ public interface IDifficulty : IRegistryAssignable, IArchivable
     public float EnergyCostMultiplier { get; }
 
     /// <summary>
+    ///   Multiplier for organism size related costs (the size penalty on specialization). Unlike
+    ///   <see cref="EnergyCostMultiplier"/> this applies to all species (not just the player) so that auto-evo can
+    ///   still make effective species similar to the player's species.
+    /// </summary>
+    public float SizeCostMultiplier { get; }
+
+    /// <summary>
     ///   Multiplier on how strong of an effect the auto-evo has on the player population (0-1).
     ///   Easier difficulties have this lower as players might struggle in keeping their species in a state that
     ///   auto-evo likes it.
@@ -111,8 +118,11 @@ public static class DifficultyHelpers
             PlayerDeathPopulationPenalty = difficulty.PlayerDeathPopulationPenalty,
             GlucoseDecay = difficulty.GlucoseDecay,
             EnergyCostMultiplier = difficulty.EnergyCostMultiplier,
+            SizeCostMultiplier = difficulty.SizeCostMultiplier,
             PlayerAutoEvoStrength = difficulty.PlayerAutoEvoStrength,
+            PlayerSpeciesAIPopulationStrength = difficulty.PlayerSpeciesAIPopulationStrength,
             FreeGlucoseCloud = difficulty.FreeGlucoseCloud,
+            ReproductionCompounds = difficulty.ReproductionCompounds,
             SwitchSpeciesOnExtinction = difficulty.SwitchSpeciesOnExtinction,
             LimitGrowthRate = difficulty.LimitGrowthRate,
             FogOfWarMode = difficulty.FogOfWarMode,
@@ -134,6 +144,7 @@ public static class DifficultyHelpers
             $", Player death population penalty: {difficulty.PlayerDeathPopulationPenalty}" +
             $", Glucose decay: {difficulty.GlucoseDecay}" +
             $", Energy cost multiplier: {difficulty.EnergyCostMultiplier}" +
+            $", Size cost multiplier: {difficulty.SizeCostMultiplier}" +
             $", auto-evo strength: {difficulty.PlayerAutoEvoStrength}" +
             $", AI dying strength: {difficulty.PlayerSpeciesAIPopulationStrength}" +
             $", Free glucose cloud: {difficulty.FreeGlucoseCloud}" +

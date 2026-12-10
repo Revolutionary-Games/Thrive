@@ -137,7 +137,7 @@ public class CellBodyPlanInternalCalculationsTests
     [InlineData(Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES)]
     public void SizePenalty_NoPenaltyUpToFreeHexes(int totalHexCount)
     {
-        Assert.Equal(1.0f, CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount));
+        Assert.Equal(1.0f, CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, 1));
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public class CellBodyPlanInternalCalculationsTests
     {
         var multiplier =
             CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES +
-                1);
+                1, 1);
 
         Assert.Equal(1 - Constants.ORGANISM_SIZE_PENALTY_PER_HEX, multiplier, 4);
     }
@@ -160,7 +160,7 @@ public class CellBodyPlanInternalCalculationsTests
              extraHexes += 50)
         {
             var multiplier = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(
-                Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES + extraHexes);
+                Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES + extraHexes, 1);
 
             Assert.True(multiplier <= previousMultiplier);
             Assert.True(multiplier >= Constants.ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER);
@@ -206,8 +206,39 @@ public class CellBodyPlanInternalCalculationsTests
         AddCell(layout, type, new Hex(-1, 0));
 
         Assert.Equal(9, CellBodyPlanInternalCalculations.CalculateTotalHexCount(layout));
-        Assert.Equal(CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(9),
-            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(layout));
+        Assert.Equal(CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(9, 1),
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(layout, 1));
+    }
+
+    [Theory]
+    [InlineData(0.1f)]
+    [InlineData(0.5f)]
+    [InlineData(1.25f)]
+    [InlineData(1.5f)]
+    public void SizePenalty_CostMultiplierScalesPenaltyStrength(float sizeCostMultiplier)
+    {
+        const int totalHexCount = Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES + 200;
+
+        var basePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, 1);
+        var scaledPenalty =
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, sizeCostMultiplier);
+
+        // The multiplier works on the strength (the exponent) of the penalty
+        Assert.Equal(MathF.Pow(basePenalty, sizeCostMultiplier), scaledPenalty, 5);
+
+        if (sizeCostMultiplier < 1)
+        {
+            Assert.True(scaledPenalty > basePenalty);
+        }
+        else
+        {
+            Assert.True(scaledPenalty < basePenalty);
+        }
+
+        // No penalty is still no penalty with any multiplier
+        Assert.Equal(1.0f,
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(Constants.ORGANISM_SIZE_PENALTY_FREE_HEXES,
+                sizeCostMultiplier));
     }
 
     [Fact]

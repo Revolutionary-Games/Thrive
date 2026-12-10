@@ -124,6 +124,11 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
     protected override bool HasInProgressAction => CanCancelAction;
 
+    /// <summary>
+    ///   Size cost multiplier for the edited species
+    /// </summary>
+    private float SizeCostMultiplier => EditedBaseSpecies.GetSizeCostMultiplier(CurrentGame.GameWorld.WorldSettings);
+
     public static void WriteToArchive(ISArchiveWriter writer, ArchiveObjectType type, object obj)
     {
         if (type != (ArchiveObjectType)ThriveArchiveObjectType.MulticellularEditor)
@@ -375,13 +380,14 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
     public EnvironmentalTolerances GetOptimalTolerancesForCurrentPatch()
     {
-        return CurrentPatch.GenerateTolerancesForMicrobe(bodyPlanEditorTab.GetCurrentCellsWithLatestTypes());
+        return CurrentPatch.GenerateTolerancesForMicrobe(bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(),
+            SizeCostMultiplier);
     }
 
     public ToleranceResult CalculateCurrentTolerances(EnvironmentalTolerances calculationTolerances)
     {
         return MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(calculationTolerances,
-            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), CurrentPatch.Biome);
+            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), SizeCostMultiplier, CurrentPatch.Biome);
     }
 
     public void GetCurrentToleranceSummaryByElement(ToleranceModifier toleranceCategory,
@@ -395,7 +401,7 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         ref MicrobeEnvironmentalToleranceCalculations.ToleranceValues modifiedTolerances)
     {
         MicrobeEnvironmentalToleranceCalculations.ApplyCellEffectsOnTolerances(
-            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), ref modifiedTolerances);
+            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), SizeCostMultiplier, ref modifiedTolerances);
     }
 
     public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
@@ -952,9 +958,10 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         var energyBalance = new EnergyBalanceInfoSimple();
 
         var tolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
-            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(editedSpecies, CurrentPatch.Biome));
+            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(editedSpecies, CurrentPatch.Biome,
+                CurrentGame.GameWorld.WorldSettings));
 
-        var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier();
+        var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier(CurrentGame.GameWorld.WorldSettings);
 
         foreach (var cellType in editedSpecies.ModifiableCellTypes)
         {
@@ -984,7 +991,8 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
             GetBestEnergyBalanceProperties(energyBalance, cellEnergyBalance);
         }
 
-        return new MulticellularUnlocksData(editedSpecies.ModifiableEditorCells, energyBalance);
+        return new MulticellularUnlocksData(editedSpecies.ModifiableEditorCells, energyBalance,
+            editedSpecies.GetSizeCostMultiplier(CurrentGame.GameWorld.WorldSettings));
     }
 
     private void GetBestEnergyBalanceProperties(EnergyBalanceInfoSimple energyBalance, EnergyBalanceInfoSimple toAdd)
@@ -1013,10 +1021,11 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         public IReadOnlyList<HexWithData<CellTemplate>>? CellLayout;
 
         public MulticellularUnlocksData(IReadOnlyList<HexWithData<CellTemplate>>? cellLayout,
-            EnergyBalanceInfoSimple? energyBalance)
+            EnergyBalanceInfoSimple? energyBalance, float sizeCostMultiplier)
         {
             CellLayout = cellLayout;
             EnergyBalance = energyBalance;
+            Speed = sizeCostMultiplier;
         }
 
         public EnergyBalanceInfoSimple? EnergyBalance { get; set; }
@@ -1029,7 +1038,7 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
                     return 0;
 
                 return MicrobeInternalCalculations.SpeedToUserReadableNumber(
-                    CellBodyPlanInternalCalculations.CalculateSpeed(CellLayout));
+                    CellBodyPlanInternalCalculations.CalculateSpeed(CellLayout, field));
             }
         }
     }

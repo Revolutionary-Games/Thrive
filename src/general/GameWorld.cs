@@ -156,7 +156,7 @@ public class GameWorld : IArchivable
         if (applyInitialTolerances)
         {
             // Make player species tolerant to the patch conditions they are starting in
-            SetSpeciesInitialTolerances(PlayerSpecies, Map, null);
+            SetSpeciesInitialTolerances(PlayerSpecies, Map, null, settings);
         }
 
         // Create the initial generation by adding only the player species
@@ -258,7 +258,8 @@ public class GameWorld : IArchivable
         species.OnEdited();
     }
 
-    public static void SetSpeciesInitialTolerances(Species species, PatchMap map, Patch? patch)
+    public static void SetSpeciesInitialTolerances(Species species, PatchMap map, Patch? patch,
+        WorldGenerationSettings worldSettings)
     {
         // The fallback shouldn't be necessary except in very special cases, so it is fine to allocate a lambda
         patch ??= map.CurrentPatch ??
@@ -277,8 +278,9 @@ public class GameWorld : IArchivable
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
-            species.ModifiableTolerances.CopyFrom(
-                patch.GenerateTolerancesForMicrobe(multicellularSpecies.ModifiableEditorCells));
+            species.ModifiableTolerances.CopyFrom(patch.GenerateTolerancesForMicrobe(
+                multicellularSpecies.ModifiableEditorCells,
+                multicellularSpecies.GetSizeCostMultiplier(worldSettings)));
         }
         else
         {
