@@ -1723,6 +1723,12 @@ public static class Constants
     public const float AMMONIA_ENVIRONMENT_SPEED_MULTIPLIER = 0.9f;
 
     /// <summary>
+    ///   Ammonia cloud size to use when ammonia production adds ammonia to a patch that has no ammonia clouds.
+    ///   at the time of writing, matches the ammonia cloud size the runoff event uses in the same situation.
+    /// </summary>
+    public const float AMMONIA_PRODUCTION_DEFAULT_CLOUD_AMOUNT = 90000;
+
+    /// <summary>
     ///   Below this value oxygen doesn't cause iron chunks to become less common
     /// </summary>
     public const float MIN_OXYGEN_BEFORE_OXIDATION = 0.01f;
