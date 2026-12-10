@@ -52,14 +52,43 @@ public class PlayerSpeciesSwitchHistoryTests
         var run = world.GetAutoEvoRun();
         world.FinishAutoEvoRunAtFullSpeed();
 
-        AssertThat(SpinWait.SpinUntil(() => run.Finished, TimeSpan.FromSeconds(60))).IsTrue();
-        AssertThat(run.WasSuccessful).IsTrue();
+        Exception? runFailure = null;
+        try
+        {
+            AssertThat(SpinWait.SpinUntil(() => run.Finished, TimeSpan.FromSeconds(60))).IsTrue();
+            AssertThat(run.WasSuccessful).IsTrue();
 
-        run.ApplyAllResults(false);
+            run.ApplyAllResults(false);
 
-        // Matches what the editor does to the player species before saving the history
-        world.PlayerSpecies.Generation += 1;
-        world.AddCurrentGenerationToHistory();
-        world.ResetAutoEvoRun();
+            // Matches what the editor does to the player species before saving the history
+            world.PlayerSpecies.Generation += 1;
+            world.AddCurrentGenerationToHistory();
+        }
+        catch (Exception e)
+        {
+            runFailure = e;
+            throw;
+        }
+        finally
+        {
+            // Requests cancellation (if still running) and forgets the run
+            world.ResetAutoEvoRun();
+
+            // Finished is only set once all accepted work has stopped, so the world is no longer accessed after this
+            if (!SpinWait.SpinUntil(() => run.Finished, TimeSpan.FromSeconds(10)))
+            {
+                var cleanupError = new TimeoutException("Auto-evo run did not stop after being cancelled");
+
+                if (runFailure != null)
+                {
+                    // GdUnit unwraps nested exceptions to their first cause, so report both errors as text to keep
+                    // the original assertion failure visible
+                    AssertThat(false).OverrideFailureMessage(
+                        $"Auto-evo run and its cleanup failed:\n{runFailure}\n{cleanupError}").IsTrue();
+                }
+
+                throw cleanupError;
+            }
+        }
     }
 }
