@@ -87,7 +87,10 @@ public class PlayerSpeciesSwitchHistoryTests
                         $"Auto-evo run and its cleanup failed:\n{runFailure}\n{cleanupError}").IsTrue();
                 }
 
+                // The original failure is included above, so throwing here doesn't hide it
+#pragma warning disable S1163
                 throw cleanupError;
+#pragma warning restore S1163
             }
         }
     }
