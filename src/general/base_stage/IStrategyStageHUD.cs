@@ -7,6 +7,13 @@ public interface IStrategyStageHUD : IStageHUD
 
     public void PauseButtonPressed(bool paused);
 
+    /// <summary>
+    ///   Sets the fast (speed) mode state, the stage uses this state to determine how fast the game should run
+    /// </summary>
+    public void ApplySpeedMode(bool fastModeEnabled);
+
+    public bool GetCurrentSpeedMode();
+
     public void UpdateResourceDisplay(SocietyResourceStorage resourceStorage);
 
     public void OpenResearchScreen();

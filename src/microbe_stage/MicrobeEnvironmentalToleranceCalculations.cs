@@ -25,9 +25,10 @@ public static class MicrobeEnvironmentalToleranceCalculations
         return score.OverallScore;
     }
 
-    public static double CalculateTotalToleranceScore(MulticellularSpecies species, BiomeConditions environment)
+    public static double CalculateTotalToleranceScore(MulticellularSpecies species, BiomeConditions environment,
+        WorldGenerationSettings worldSettings)
     {
-        var score = CalculateTolerances(species, environment);
+        var score = CalculateTolerances(species, environment, worldSettings);
         return score.OverallScore;
     }
 
@@ -37,9 +38,11 @@ public static class MicrobeEnvironmentalToleranceCalculations
             environment);
     }
 
-    public static ToleranceResult CalculateTolerances(MulticellularSpecies species, IBiomeConditions environment)
+    public static ToleranceResult CalculateTolerances(MulticellularSpecies species, IBiomeConditions environment,
+        WorldGenerationSettings worldSettings)
     {
-        return CalculateTolerances(species.Tolerances, species.ModifiableEditorCells, environment);
+        return CalculateTolerances(species.Tolerances, species.ModifiableEditorCells,
+            species.GetSizeCostMultiplier(worldSettings), environment);
     }
 
     /// <summary>
@@ -286,6 +289,9 @@ public static class MicrobeEnvironmentalToleranceCalculations
     /// </summary>
     /// <param name="speciesTolerances">Configured tolerances</param>
     /// <param name="cells">Organelles that may affect the tolerances</param>
+    /// <param name="sizeCostMultiplier">
+    ///   Difficulty size cost multiplier, see <see cref="WorldGenerationSettings.GetSizeCostMultiplier"/>
+    /// </param>
     /// <param name="environment">Environment that the tolerances need to match to not get debuffs</param>
     /// <param name="excludePositiveBuffs">
     ///   If true, excludes perfect adaptation bonuses. This is used to show debuffs in a way that no buffs can get
@@ -295,7 +301,8 @@ public static class MicrobeEnvironmentalToleranceCalculations
     /// </param>
     /// <returns>Calculated tolerance result</returns>
     public static ToleranceResult CalculateTolerances(IReadOnlyEnvironmentalTolerances speciesTolerances,
-        IndividualHexLayout<CellTemplate> cells, IBiomeConditions environment, bool excludePositiveBuffs = false)
+        IndividualHexLayout<CellTemplate> cells, float sizeCostMultiplier, IBiomeConditions environment,
+        bool excludePositiveBuffs = false)
     {
         var resolvedTolerances = new ToleranceValues
         {
@@ -309,7 +316,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
 
         var noExtraEffects = resolvedTolerances;
 
-        ApplyCellEffectsOnTolerances(cells, ref resolvedTolerances);
+        ApplyCellEffectsOnTolerances(cells, sizeCostMultiplier, ref resolvedTolerances);
 
         ApplyResultMinimums(ref resolvedTolerances);
 
@@ -317,7 +324,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
             excludePositiveBuffs);
     }
 
-    public static void ApplyCellEffectsOnTolerances(IndividualHexLayout<CellTemplate> cells,
+    public static void ApplyCellEffectsOnTolerances(IndividualHexLayout<CellTemplate> cells, float sizeCostMultiplier,
         ref ToleranceValues tolerances)
     {
         // For averaging we need to divide by the total count, but for float speed we calculate an inverse factor
@@ -329,7 +336,7 @@ public static class MicrobeEnvironmentalToleranceCalculations
         // These tolerances are for the whole organism and are also used by spores. So spores are affected by the
         // size penalty here even though they are otherwise exempt from it. This is a small inaccuracy that is
         // accepted for now to not need separate spore tolerances.
-        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells);
+        var sizePenalty = CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(cells, sizeCostMultiplier);
 
         // For now in multicellular we just apply each cell's organelles one by one to the tolerance results
         int cellCount = cells.Count;

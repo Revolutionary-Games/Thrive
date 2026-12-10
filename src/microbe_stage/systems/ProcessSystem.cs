@@ -938,6 +938,12 @@ public partial class ProcessSystem : BaseSystem<World, float>
         ResolvedMicrobeTolerances environmentTolerances, float specializationFactor,
         WorldGenerationSettings worldGenerationSettings, SimulationCache? cache = null)
     {
+        // Cleared first so that the result list doesn't contain processes from a previously handled species if this
+        // species cannot be handled. Also cleared for efficiency (not strictly required before calling
+        // ComputeActiveProcessList, but the way this is called time would be wasted on trying to match up processes
+        // between different species, which is unlikely to work)
+        processesResult.Clear();
+
         // Only microbial species can currently be handled
         if (species is not MicrobeSpecies microbeSpecies)
             return 0;

@@ -218,7 +218,7 @@ public class SimulationCache
             // so we need to add up from a temporary balance per cell.
             var cellBalance = new EnergyBalanceInfoSimple();
 
-            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
 
             var supplyLimits = GetSelfSupplyLimits(species, biomeConditions);
 
@@ -286,7 +286,7 @@ public class SimulationCache
         // reproductive types) so that is included
         var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
         if (!species.IsReproductiveCellType(celltype))
-            totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier();
+            totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier(worldSettings);
 
         SelfSupplyLimits? cellTypeSupplyLimits;
         var cellTypeIndex = species.HasCellsOfType(celltype) ? species.GetCellTypeIndex(celltype) : -1;
@@ -340,7 +340,7 @@ public class SimulationCache
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             cached = CellBodyPlanInternalCalculations.CalculateSpeed(multicellularSpecies.ModifiableEditorCells,
-                true, multicellularSpecies.CellTypes.Count);
+                multicellularSpecies.GetSizeCostMultiplier(worldSettings), true, multicellularSpecies.CellTypes.Count);
         }
         else
         {
@@ -408,7 +408,8 @@ public class SimulationCache
 
         if (species is MulticellularSpecies multicellularSpecies)
         {
-            return CellBodyPlanInternalCalculations.CalculateRotationSpeed(multicellularSpecies.ModifiableEditorCells);
+            return CellBodyPlanInternalCalculations.CalculateRotationSpeed(multicellularSpecies.ModifiableEditorCells,
+                multicellularSpecies.GetSizeCostMultiplier(worldSettings));
         }
 
         throw new ArgumentException("Incompatible species type given");
@@ -595,7 +596,7 @@ public class SimulationCache
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             var cells = multicellularSpecies.EditorCells;
-            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
 
             // This allocates an enumerator, but that's hard to avoid here.
             foreach (var hex in cells)
@@ -910,7 +911,7 @@ public class SimulationCache
             List<TweakedProcess>? cellProcesses = null;
             var cellOrganelles = new List<IReadOnlyOrganelleTemplate>();
             var cells = multicellularSpecies.EditorCells;
-            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
 
             foreach (var hex in cells)
             {
@@ -938,7 +939,7 @@ public class SimulationCache
     public float GetEnzymesScore(MulticellularSpecies multicellularSpecies, string dissolverEnzyme, float preyHexSize,
         float enzymesScore)
     {
-        var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier();
+        var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
 
         // Needs to be modifiable type for now to be able to use the enzyme get function.
         // TODO: refactor this in the future to work with readonly data
@@ -992,7 +993,8 @@ public class SimulationCache
         if (species is MulticellularSpecies multicellularSpecies)
         {
             var tolerances =
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biomeConditions);
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biomeConditions,
+                    worldSettings);
 
             return MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
         }
@@ -1306,7 +1308,7 @@ public class SimulationCache
         var mucocystsCount = 0;
         var pullingCiliasCount = 0.0f;
 
-        var sizePenalty = species.CalculateSizePenaltyMultiplier();
+        var sizePenalty = species.CalculateSizePenaltyMultiplier(worldSettings);
 
         var cellTypes = species.CellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
@@ -2128,7 +2130,7 @@ public class SimulationCache
             preyToolScores = GetPredationToolsRawScores(multicellularPrey);
             smallestPreyHexSize = preyHexSize;
             var hasSelectedSmallestPreyCell = false;
-            preyStorageNominal = multicellularPrey.StorageCapacities.Nominal;
+            preyStorageNominal = multicellularPrey.GetStorageCapacities(worldSettings).Nominal;
 
             var totalToxinResistance = 0.0f;
             var totalPhysicalResistance = 0.0f;
@@ -2257,13 +2259,13 @@ public class SimulationCache
         }
         else if (predatorSpecies is MulticellularSpecies multicellularPredator)
         {
-            predatorStorageNominal = multicellularPredator.StorageCapacities.Nominal;
+            predatorStorageNominal = multicellularPredator.GetStorageCapacities(worldSettings).Nominal;
 
             var totalToxinResistance = 0.0f;
             var totalPhysicalResistance = 0.0f;
             var cells = multicellularPredator.EditorCells;
             var totalCellCount = cells.Count;
-            var sizePenalty = multicellularPredator.CalculateSizePenaltyMultiplier();
+            var sizePenalty = multicellularPredator.CalculateSizePenaltyMultiplier(worldSettings);
 
             // TODO: using modifiable cell types here for enzyme calculations
             var cellTypes = multicellularPredator.ModifiableCellTypes;

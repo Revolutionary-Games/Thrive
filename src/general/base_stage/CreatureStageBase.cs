@@ -594,9 +594,10 @@ public partial class CreatureStageBase<TPlayer, TSimulation> : StageBase, ICreat
 
             case MulticellularSpecies multicellularSpecies:
             {
-                optimal = currentPatch.GenerateTolerancesForMicrobe(multicellularSpecies.ModifiableEditorCells);
+                optimal = currentPatch.GenerateTolerancesForMicrobe(multicellularSpecies.ModifiableEditorCells,
+                    multicellularSpecies.GetSizeCostMultiplier(GameWorld.WorldSettings));
                 current = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies,
-                    currentPatch.Biome);
+                    currentPatch.Biome, GameWorld.WorldSettings);
                 break;
             }
 

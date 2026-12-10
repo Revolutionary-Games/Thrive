@@ -2233,6 +2233,8 @@ public static class Constants
     public const float MAX_GLUCOSE_DECAY = 0.95f;
     public const float MIN_ENERGYCOST_MULTIPLIER = 0.2f;
     public const float MAX_ENERGYCOST_MULTIPLIER = 2;
+    public const float MIN_SIZE_COST_MULTIPLIER = 0.1f;
+    public const float MAX_SIZE_COST_MULTIPLIER = 1.5f;
     public const float MIN_AUTO_EVO_STRENGTH_MULTIPLIER = 0.01f;
     public const float MAX_AUTO_EVO_STRENGTH_MULTIPLIER = 1.0f;
 
@@ -2423,6 +2425,12 @@ public static class Constants
     public const float UNIT_SCREEN_UPDATE_INTERVAL = 0.05f;
 
     public const float SPACE_STAGE_PLANET_PROCESS_INTERVAL = 0.1f;
+
+    /// <summary>
+    ///   How often (in game time) a planet can gain one population member when it has enough food
+    /// </summary>
+    public const float SPACE_STAGE_PLANET_POPULATION_GROWTH_INTERVAL = 0.1f;
+
     public const float SPACE_STAGE_STRUCTURE_PROCESS_INTERVAL = 0.1f;
 
     public const float SPACE_FLEET_MODEL_SCALE = 0.1f;

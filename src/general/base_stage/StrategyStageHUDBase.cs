@@ -98,6 +98,17 @@ public partial class StrategyStageHUDBase<TStage> : HUDWithPausing, IStrategySta
         researchScreen.DisplayProgress(currentResearch);
     }
 
+    public void ApplySpeedMode(bool fastModeEnabled)
+    {
+        // The stage reads this state to determine its time multiplier
+        bottomLeftBar.SpeedModePressed = fastModeEnabled;
+    }
+
+    public bool GetCurrentSpeedMode()
+    {
+        return bottomLeftBar.SpeedModePressed;
+    }
+
     public override void PauseButtonPressed(bool buttonState)
     {
         base.PauseButtonPressed(buttonState);
@@ -108,6 +119,11 @@ public partial class StrategyStageHUDBase<TStage> : HUDWithPausing, IStrategySta
         // {
         //     // TODO: fossilisation if still wanted in this stage
         // }
+    }
+
+    private void SpeedModeButtonPressed(bool pressed)
+    {
+        ApplySpeedMode(pressed);
     }
 
     private void ResearchScreenClosed()

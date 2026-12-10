@@ -75,6 +75,11 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
         BaseHUD.UpdateResourceDisplay(resourceStorage);
     }
 
+    public override float GetWorldTimeMultiplier()
+    {
+        return BaseHUD.GetCurrentSpeedMode() ? Settings.Instance.AlternativeTimescale.Value : 1;
+    }
+
     public Vector3 GetPlayerCursorPointedWorldPosition()
     {
         return strategicCamera.CursorWorldPos;
@@ -103,6 +108,12 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
         {
             BaseHUD.PauseButtonPressed(!BaseHUD.Paused);
         }
+    }
+
+    [RunOnKeyDown("g_toggle_speed_mode")]
+    public void ToggleSpeedMode()
+    {
+        BaseHUD.ApplySpeedMode(!BaseHUD.GetCurrentSpeedMode());
     }
 
     public void ToggleResearchScreen()

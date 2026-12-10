@@ -29,10 +29,10 @@ public class MulticellularRotationTests
             new(leader, leader.Position, 0),
             new(member, member.Position, 0),
         };
-        var speedWithOrdinaryCells = CellBodyPlanInternalCalculations.CalculateSpeed(cells, useEstimate);
+        var speedWithOrdinaryCells = CellBodyPlanInternalCalculations.CalculateSpeed(cells, 1, useEstimate);
 
         member.IsCavity = true;
-        var speedWithCavity = CellBodyPlanInternalCalculations.CalculateSpeed(cells, useEstimate);
+        var speedWithCavity = CellBodyPlanInternalCalculations.CalculateSpeed(cells, 1, useEstimate);
 
         AssertThat(speedWithOrdinaryCells).IsGreater(0.0f);
         AssertThat(speedWithCavity).IsEqual(speedWithOrdinaryCells);
