@@ -56,6 +56,7 @@ public class MaintainCompoundPressure : SelectionPressure
         var activeProcessList = cache.GetActiveProcessList(species);
         var biomeConditions = patch.Biome;
         var resolvedTolerances = cache.GetEnvironmentalTolerances(species, biomeConditions);
+        var supplyLimits = cache.GetSelfSupplyLimits(species, biomeConditions);
 
         var compoundUsed = 0.0f;
         var compoundCreated = 0.0f;
@@ -65,8 +66,8 @@ public class MaintainCompoundPressure : SelectionPressure
             if (process.Process.Inputs.TryGetValue(compound, out var inputAmount))
             {
                 var processSpeed = cache
-                    .GetProcessMaximumSpeed(process, resolvedTolerances.ProcessSpeedModifier, biomeConditions)
-                    .CurrentSpeed;
+                    .GetProcessMaximumSpeed(process, resolvedTolerances.ProcessSpeedModifier, biomeConditions,
+                        supplyLimits).CurrentSpeed;
 
                 compoundUsed += inputAmount * processSpeed;
             }
@@ -74,12 +75,17 @@ public class MaintainCompoundPressure : SelectionPressure
             if (process.Process.Outputs.TryGetValue(compound, out var outputAmount))
             {
                 var processSpeed = cache
-                    .GetProcessMaximumSpeed(process, resolvedTolerances.ProcessSpeedModifier, biomeConditions)
-                    .CurrentSpeed;
+                    .GetProcessMaximumSpeed(process, resolvedTolerances.ProcessSpeedModifier, biomeConditions,
+                        supplyLimits).CurrentSpeed;
 
                 compoundCreated += outputAmount * processSpeed;
             }
         }
+
+        // When the patch doesn't have the compound, the processes using it are limited to what the species makes
+        // itself, so the used amount would always match the created amount. So the full demand is used instead.
+        if (supplyLimits != null && supplyLimits.TryGetCompoundSupply(compound.ID, out var selfSupply))
+            compoundUsed = selfSupply.Demand;
 
         if (compoundCreated <= 0 || compoundUsed <= 0)
             return 0.0f;

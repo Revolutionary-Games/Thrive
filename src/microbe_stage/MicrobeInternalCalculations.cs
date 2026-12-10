@@ -563,21 +563,24 @@ public static class MicrobeInternalCalculations
     {
         var energyBalance = new EnergyBalanceInfoSimple();
 
+        var (daySupply, nightDrainSupply) = CalculateDayAndNightDrainSupplyLimits(organelles,
+            environmentalTolerances.ProcessSpeedModifier * totalSpecializationBonus, biomeConditions);
+
         var maximumMovementDirection = MaximumSpeedDirection(organelles);
         ProcessSystem.ComputeEnergyBalanceSimple(organelles, biomeConditions, environmentalTolerances,
             totalSpecializationBonus, membraneType, maximumMovementDirection, moving, playerSpecies,
-            worldSettings, CompoundAmountType.Biome, null, energyBalance);
+            worldSettings, CompoundAmountType.Biome, daySupply, null, energyBalance);
 
         var compoundBalances = new Dictionary<Compound, CompoundBalance>();
 
         ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-            totalSpecializationBonus, CompoundAmountType.Biome, energyBalance, compoundBalances);
+            totalSpecializationBonus, CompoundAmountType.Biome, daySupply, energyBalance, compoundBalances);
 
         // TODO: is it fine to use energy balance calculated with the biome numbers here?
         var minimums = new Dictionary<Compound, CompoundBalance>();
 
         ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-            totalSpecializationBonus, CompoundAmountType.Minimum, energyBalance, minimums);
+            totalSpecializationBonus, CompoundAmountType.Minimum, nightDrainSupply, energyBalance, minimums);
 
         var cachedCapacities =
             GetTotalSpecificCapacity(organelles, totalSpecializationBonus, out var cachedCapacity);
@@ -629,7 +632,7 @@ public static class MicrobeInternalCalculations
 
         foreach (var organelle in organelles)
         {
-            foreach (var tweakedProcess in organelle.Definition.RunnableProcesses)
+            foreach (var tweakedProcess in ProcessSystem.GetOrganelleProcesses(organelle))
             {
                 usedProcessesCache.Add(tweakedProcess.Process);
             }
@@ -661,7 +664,7 @@ public static class MicrobeInternalCalculations
 
         foreach (var organelle in organelles)
         {
-            foreach (var tweakedProcess in organelle.Definition.RunnableProcesses)
+            foreach (var tweakedProcess in ProcessSystem.GetOrganelleProcesses(organelle))
             {
                 usedProcessesCache.Add(tweakedProcess.Process);
             }
@@ -692,31 +695,37 @@ public static class MicrobeInternalCalculations
         ResolvedMicrobeTolerances environmentalTolerances, WorldGenerationSettings worldSettings,
         ref Dictionary<Compound, CompoundBalance>? dayCompoundBalances)
     {
+        var (daySupply, nightDrainSupply) = CalculateDayAndNightDrainSupplyLimits(organelles,
+            environmentalTolerances.ProcessSpeedModifier * totalSpecializationBonus, biomeConditions);
+
         if (dayCompoundBalances == null)
         {
             var energyBalance = new EnergyBalanceInfoSimple();
 
             ProcessSystem.ComputeEnergyBalanceSimple(organelles, biomeConditions, environmentalTolerances,
                 totalSpecializationBonus, membraneType, Vector3.Forward, moving, playerSpecies, worldSettings,
-                CompoundAmountType.Biome, null, energyBalance);
+                CompoundAmountType.Biome, daySupply, null, energyBalance);
 
             dayCompoundBalances = new Dictionary<Compound, CompoundBalance>();
 
             ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-                totalSpecializationBonus, CompoundAmountType.Biome, energyBalance, dayCompoundBalances);
+                totalSpecializationBonus, CompoundAmountType.Biome, daySupply, energyBalance, dayCompoundBalances);
         }
 
+        // The night calculations assume compounds made during the day are stored. Otherwise, processes using them
+        // would be calculated to stop during the night and stored compounds would seem to not get used at all.
         var energyBalanceAtMinimum = new EnergyBalanceInfoSimple();
 
         ProcessSystem.ComputeEnergyBalanceSimple(organelles, biomeConditions, environmentalTolerances,
             totalSpecializationBonus, membraneType, Vector3.Forward, moving, playerSpecies,
-            worldSettings, CompoundAmountType.Minimum, null,
+            worldSettings, CompoundAmountType.Minimum, nightDrainSupply, null,
             energyBalanceAtMinimum);
 
         var minimums = new Dictionary<Compound, CompoundBalance>();
 
         ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-            totalSpecializationBonus, CompoundAmountType.Minimum, energyBalanceAtMinimum, minimums);
+            totalSpecializationBonus, CompoundAmountType.Minimum, nightDrainSupply, energyBalanceAtMinimum,
+            minimums);
 
         var cachedCapacities =
             GetTotalSpecificCapacity(organelles, totalSpecializationBonus, out var cachedCapacity);
@@ -760,6 +769,71 @@ public static class MicrobeInternalCalculations
         }
 
         return (enoughStorage, requiredCapacities);
+    }
+
+    /// <summary>
+    ///   Calculates the self-supply limits for a cell during the day and for draining stored compounds during the
+    ///   night. See <see cref="SelfSupplySolver.SolveDayAndNightDrain"/>.
+    /// </summary>
+    public static (SelfSupplyLimits Day, SelfSupplyLimits NightDrain) CalculateDayAndNightDrainSupplyLimits(
+        IReadOnlyList<OrganelleTemplate> organelles, float speedModifier, IBiomeConditions biomeConditions)
+    {
+        var day = new SelfSupplyLimits();
+        var nightDrain = new SelfSupplyLimits();
+
+        var solver = new SelfSupplySolver();
+        solver.Begin(biomeConditions);
+        solver.AddOrganelles(organelles, speedModifier, 0);
+        solver.SolveDayAndNightDrain(day, nightDrain);
+
+        return (day, nightDrain);
+    }
+
+    /// <summary>
+    ///   Calculates the editor self-supply limits for a single cell (that doesn't share compounds with other cells)
+    /// </summary>
+    /// <param name="organelles">Organelles of the cell</param>
+    /// <param name="membrane">Membrane of the cell</param>
+    /// <param name="totalSpecialization">Total specialization of the cell</param>
+    /// <param name="tolerances">Environmental tolerances of the cell</param>
+    /// <param name="moving">If true, movement costs are taken into account when calculating the ATP equilibrium</param>
+    /// <param name="playerSpecies">True when this is for the player's species</param>
+    /// <param name="biome">The environment</param>
+    /// <param name="worldSettings">World settings</param>
+    /// <param name="target">Where to put the results</param>
+    public static void CalculateCellSupplyLimits(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membrane,
+        float totalSpecialization, in ResolvedMicrobeTolerances tolerances, bool moving, bool playerSpecies,
+        IBiomeConditions biome, WorldGenerationSettings worldSettings, EditorSupplyLimits target)
+    {
+        var solver = target.BeginCalculation(biome);
+        solver.AddOrganelles(organelles, tolerances.ProcessSpeedModifier * totalSpecialization, 0);
+        target.SolveDay();
+
+        var dayBalances = new Dictionary<Compound, CompoundBalance>();
+        AddDayEquilibriumBalance(organelles, membrane, totalSpecialization, tolerances, moving, playerSpecies,
+            biome, worldSettings, target.Day.GetGroupLimits(0), dayBalances);
+
+        var capacities = GetTotalSpecificCapacity(organelles, totalSpecialization, out var nominalCapacity);
+
+        target.SolveCurrent(dayBalances, capacities, nominalCapacity, worldSettings);
+    }
+
+    /// <summary>
+    ///   Adds a cell's daytime compound balance at ATP equilibrium to <paramref name="result"/>. Used for
+    ///   calculating how much of self-made compounds a cell can store for the night.
+    /// </summary>
+    public static void AddDayEquilibriumBalance(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membrane,
+        float totalSpecialization, in ResolvedMicrobeTolerances tolerances, bool moving, bool playerSpecies,
+        IBiomeConditions biome, WorldGenerationSettings worldSettings, SelfSupplyLimits daySupplyLimits,
+        Dictionary<Compound, CompoundBalance> result)
+    {
+        var energyBalance = new EnergyBalanceInfoSimple();
+        ProcessSystem.ComputeEnergyBalanceSimple(organelles, biome, tolerances, totalSpecialization, membrane,
+            MaximumSpeedDirection(organelles), moving, playerSpecies, worldSettings, CompoundAmountType.Biome,
+            daySupplyLimits, null, energyBalance);
+
+        ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biome, tolerances, totalSpecialization,
+            CompoundAmountType.Biome, daySupplyLimits, energyBalance, result);
     }
 
     /// <summary>

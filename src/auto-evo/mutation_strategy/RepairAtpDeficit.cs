@@ -90,7 +90,7 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
             if (moving && definition.HasMovementComponent)
                 movementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(organelles);
 
-            float balance = CalculateBalance(candidate, moving, movementDirection, biome, cache, workMemory.Energy);
+            float balance = CalculateBalance(candidate, moving, movementDirection, biome, cache, workMemory);
             if (balance > 0)
             {
                 mutant = new Mutant(candidate, remainingMp);
@@ -125,18 +125,24 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
     }
 
     private static float CalculateBalance(MicrobeSpecies candidate, bool moving, Vector3 movementDirection,
-        BiomeConditions biome, SimulationCache cache, EnergyBalanceInfoSimple energy)
+        BiomeConditions biome, SimulationCache cache, RepairWorkMemory workMemory)
     {
         var specialization = candidate.CellTypeSpecializationBonus;
         var tolerances = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(candidate.Tolerances,
             candidate.Organelles, specialization, biome);
         var resolved = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
+
+        var energy = workMemory.Energy;
         energy.Clear();
+
+        // The candidate changes after each placement, so its supply limits can't come from the cache
+        workMemory.SupplySolver.SolveForCell(candidate.Organelles, resolved.ProcessSpeedModifier * specialization,
+            biome, CompoundAmountType.Average, workMemory.SupplyLimits);
 
         // Mutations are new non-player species, including when the parent belongs to the player.
         ProcessSystem.ComputeEnergyBalanceSimple(candidate.Organelles, biome, resolved, specialization,
             candidate.MembraneType, movementDirection, moving, false, cache.WorldSettings, CompoundAmountType.Average,
-            cache, energy);
+            workMemory.SupplyLimits, cache, energy);
         return moving ? energy.FinalBalance : energy.FinalBalanceStationary;
     }
 
@@ -150,6 +156,10 @@ public class RepairAtpDeficit : IMutationStrategy<Species>
         public Dictionary<OrganelleDefinition, int> SpecializationCounts { get; } = new();
 
         public EnergyBalanceInfoSimple Energy { get; } = new();
+
+        public SelfSupplySolver SupplySolver { get; } = new();
+
+        public SelfSupplyLimits SupplyLimits { get; } = new();
 
         /// <summary>
         ///   Rotated hex offsets of one organelle, refilled when the layout examines another organelle.

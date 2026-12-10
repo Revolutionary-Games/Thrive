@@ -604,7 +604,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                     throw new ArgumentException("editor layout hex does not contain cell template");
 
                 ProcessSystem.ComputeCompoundBalance(cellTemplate.ModifiableOrganelles,
-                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, compoundBalances);
+                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, null,
+                    compoundBalances);
 
                 storageCapacity += MicrobeInternalCalculations.CalculateCapacity(cellTemplate.ModifiableOrganelles);
             }
@@ -614,7 +615,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             for (int i = 0; i < initialCellCount; ++i)
             {
                 ProcessSystem.ComputeCompoundBalance(ModifiableGameplayCells[i].ModifiableOrganelles,
-                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, compoundBalances);
+                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, null,
+                    compoundBalances);
 
                 storageCapacity +=
                     MicrobeInternalCalculations.CalculateCapacity(ModifiableGameplayCells[i].ModifiableOrganelles);
@@ -875,6 +877,40 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         // TODO: should this allow checking by name as well?
         return ReferenceEquals(cellType, ModifiableSporeCellType) || ReferenceEquals(cellType, ModifiableGameteTypeA) ||
             ReferenceEquals(cellType, ModifiableGameteTypeB);
+    }
+
+    /// <summary>
+    ///   Gets the index of a cell type (by reference) in <see cref="CellTypes"/>
+    /// </summary>
+    /// <returns>The index or -1 if not found</returns>
+    public int GetCellTypeIndex(IReadOnlyCellTypeDefinition cellType)
+    {
+        var cellTypes = ModifiableCellTypes;
+        for (int i = 0; i < cellTypes.Count; ++i)
+        {
+            if (ReferenceEquals(cellTypes[i], cellType))
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    ///   Checks if the body plan has cells of the given type. Reproductive cell types (spores and gametes) are often
+    ///   not in the body plan.
+    /// </summary>
+    public bool HasCellsOfType(IReadOnlyCellTypeDefinition cellType)
+    {
+        // We use a count to avoid enumerator allocations
+        var cells = ModifiableEditorCells;
+        var count = cells.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            if (ReferenceEquals(cells[i].Data?.CellType, cellType))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>

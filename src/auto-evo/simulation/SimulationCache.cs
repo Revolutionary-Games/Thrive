@@ -70,6 +70,14 @@ public class SimulationCache
 
     private readonly Dictionary<(int, BiomeConditions), bool> cachedUsesVaryingCompounds = new();
 
+    /// <summary>
+    ///   Self-supply limits of species. Null values mean that the species doesn't need to supply itself with
+    ///   anything.
+    /// </summary>
+    private readonly Dictionary<(int, BiomeConditions), SelfSupplyLimits?> cachedSupplyLimits = new();
+
+    private readonly SelfSupplySolver supplySolver = new();
+
     private readonly Dictionary<OrganelleDefinition, int> workMemory1 = new();
 
 #if CHECK_HASH_CODE_REUSED_INSTANCES
@@ -202,7 +210,7 @@ public class SimulationCache
             ProcessSystem.ComputeEnergyBalanceSimple(microbeSpecies.Organelles, biomeConditions,
                 environmentalTolerances, totalSpecializationBonus, microbeSpecies.MembraneType,
                 maximumMovementDirection, true, species.PlayerSpecies, worldSettings,
-                CompoundAmountType.Average, this, cached);
+                CompoundAmountType.Average, GetSelfSupplyLimits(species, biomeConditions), this, cached);
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
@@ -212,10 +220,19 @@ public class SimulationCache
 
             var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
 
+            var supplyLimits = GetSelfSupplyLimits(species, biomeConditions);
+
             var cellTypes = multicellularSpecies.CellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
                 var cellType = cellTypes[i];
+
+                // Shared compounds are made by the whole organism, so the limits come from the organism-wide solve.
+                // Cell types not in the body plan (spores and gametes) may not have a group, but they also have no
+                // cells to calculate below.
+                var cellTypeSupplyLimits = supplyLimits != null && i < supplyLimits.GroupCount ?
+                    supplyLimits.GetGroupLimits(i) :
+                    null;
 
                 // Perhaps this should instead take a MaximumSpeedDirection of the organism as a whole?
                 var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(cellType.Organelles);
@@ -242,7 +259,7 @@ public class SimulationCache
                     ProcessSystem.ComputeEnergyBalanceSimple(cellType.Organelles, biomeConditions,
                         environmentalTolerances, totalSpecializationBonus, cellType.MembraneType,
                         maximumMovementDirection, true, species.PlayerSpecies, worldSettings,
-                        CompoundAmountType.Average, this, cellBalance);
+                        CompoundAmountType.Average, cellTypeSupplyLimits, this, cellBalance);
 
                     cached.Add(cellBalance);
                 }
@@ -271,11 +288,30 @@ public class SimulationCache
         if (!species.IsReproductiveCellType(celltype))
             totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier(worldSettings);
 
+        SelfSupplyLimits? cellTypeSupplyLimits;
+        var cellTypeIndex = species.HasCellsOfType(celltype) ? species.GetCellTypeIndex(celltype) : -1;
+
+        if (cellTypeIndex >= 0)
+        {
+            // Shared compounds are made by the whole organism, so the limits come from the organism-wide solve
+            cellTypeSupplyLimits = GetSelfSupplyLimits(species, biomeConditions)?.GetGroupLimits(cellTypeIndex);
+        }
+        else
+        {
+            // Cell types not in the body plan (spores and gametes) live on their own, so they can only use what they
+            // make themselves
+            var result = new SelfSupplyLimits();
+            supplySolver.SolveForCell(celltype.Organelles,
+                GetEnvironmentalTolerances(species, biomeConditions).ProcessSpeedModifier * totalSpecializationBonus,
+                biomeConditions, CompoundAmountType.Average, result);
+            cellTypeSupplyLimits = result.HasSelfSuppliedCompounds ? result : null;
+        }
+
         // Auto-evo uses the average values of compound during the course of a simulated day
         ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
             GetEnvironmentalTolerances(species, biomeConditions), totalSpecializationBonus, celltype.MembraneType,
-            maximumMovementDirection, true, species.PlayerSpecies, worldSettings, CompoundAmountType.Average, this,
-            cached);
+            maximumMovementDirection, true, species.PlayerSpecies, worldSettings, CompoundAmountType.Average,
+            cellTypeSupplyLimits, this, cached);
 
         return cached;
     }
@@ -429,6 +465,7 @@ public class SimulationCache
         var activeProcessList = GetActiveProcessList(species);
 
         var tolerances = GetEnvironmentalTolerances(species, biomeConditions);
+        var supplyLimits = GetSelfSupplyLimits(species, biomeConditions);
 
         foreach (var process in activeProcessList)
         {
@@ -437,8 +474,8 @@ public class SimulationCache
                 if (process.Process.Outputs.TryGetValue(toCompound, out var outputAmount))
                 {
                     var processSpeed =
-                        GetProcessMaximumSpeed(process, tolerances.ProcessSpeedModifier, biomeConditions)
-                            .CurrentSpeed;
+                        GetProcessMaximumSpeed(process, tolerances.ProcessSpeedModifier, biomeConditions,
+                            supplyLimits).CurrentSpeed;
 
                     cached += outputAmount * processSpeed;
                 }
@@ -457,6 +494,10 @@ public class SimulationCache
     ///   Process speed modifier from <see cref="ResolvedMicrobeTolerances.ProcessSpeedModifier"/>
     /// </param>
     /// <param name="biomeConditions">The biome conditions to use</param>
+    /// <param name="supplyLimits">
+    ///   Limits for processes using compounds the species makes itself (from <see cref="GetSelfSupplyLimits"/>).
+    ///   If null, all process inputs need to be present in the biome.
+    /// </param>
     /// <returns>The speed information for the process</returns>
     /// <remarks>
     ///   <para>
@@ -465,13 +506,38 @@ public class SimulationCache
     ///   </para>
     /// </remarks>
     public ProcessSpeedInformation GetProcessMaximumSpeed(TweakedProcess process, float speedModifier,
-        IBiomeConditions biomeConditions)
+        IBiomeConditions biomeConditions, SelfSupplyLimits? supplyLimits)
     {
+#if DEBUG
+        if (supplyLimits != null && supplyLimits.AmountType != CompoundAmountType.Average)
+        {
+            throw new ArgumentException("Auto-evo supply limits must use average compound amounts",
+                nameof(supplyLimits));
+        }
+#endif
+
+        bool requireInputs = true;
+
+        // Process speed is linear in relation to the speed modifier, so a supply limit can be applied through it.
+        // This then replaces the check for the process inputs being in the biome.
+        // Unlike the ProcessSystem version, this doesn't mark the limiting compound as the cached information is
+        // shared between all species with the same process speed (and auto-evo doesn't show the information).
+        if (supplyLimits != null && supplyLimits.TryGetProcessLimit(process.Process, out var limit))
+        {
+            speedModifier *= limit.Limit;
+            requireInputs = false;
+        }
+
         // For caching resolve some data already to have better cache hits
         var effectiveMultiplier = process.Rate * speedModifier;
 
         // 16 low bits of the key (as process amounts are limited, we save bits on them)
         ulong key = process.Process.ProcessId;
+
+        // The highest bit of the process ID is used to separate the results not requiring inputs being present.
+        // There are nowhere near enough processes for the bit to be used by the process ID.
+        if (!requireInputs)
+            key |= 1UL << 15;
 
         // These slightly overlap, but hopefully this doesn't lead to collisions (the most significant effect would be
         // just a process or two running at the wrong speed)
@@ -496,9 +562,70 @@ public class SimulationCache
 
         // TODO: cache process speed information objects?
         var cached = ProcessSystem.CalculateProcessMaximumSpeed(process, speedModifier, biomeConditions,
-            CompoundAmountType.Average, true);
+            CompoundAmountType.Average, requireInputs);
 
         cachedProcessSpeeds.Add(key, cached);
+        return cached;
+    }
+
+    /// <summary>
+    ///   Gets the limits for processes of a species that use compounds the species makes itself (as the compounds
+    ///   are not present in the biome). Calculated with average compound amounts.
+    /// </summary>
+    /// <returns>
+    ///   The limits or null if the species doesn't need to supply itself with anything (in which case all processes
+    ///   can run with just the biome compounds). For multicellular species the groups are the indexes in
+    ///   <see cref="MulticellularSpecies.CellTypes"/>.
+    /// </returns>
+    public SelfSupplyLimits? GetSelfSupplyLimits(Species species, BiomeConditions biomeConditions)
+    {
+        var key = (GetSpeciesCacheKey(species), biomeConditions);
+
+        if (cachedSupplyLimits.TryGetValue(key, out var cached))
+            return cached;
+
+        var speedModifier = GetEnvironmentalTolerances(species, biomeConditions).ProcessSpeedModifier;
+
+        supplySolver.Begin(biomeConditions);
+
+        if (species is MicrobeSpecies)
+        {
+            // Specialization is already applied to the cached process list
+            supplySolver.AddProcesses(GetActiveProcessList(species), speedModifier, 0);
+        }
+        else if (species is MulticellularSpecies multicellularSpecies)
+        {
+            var cells = multicellularSpecies.EditorCells;
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
+
+            // This allocates an enumerator, but that's hard to avoid here.
+            foreach (var hex in cells)
+            {
+                var cell = hex.Data ?? throw new ArgumentException("editor cell does not have cell template set");
+
+                var group = multicellularSpecies.GetCellTypeIndex(cell.CellType);
+                if (group < 0)
+                    throw new ArgumentException($"editor cell has a cell type not in the {nameof(species)}");
+
+                var specialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                    cell.CellType.CellTypeSpecializationBonus, cells, sizePenalty);
+
+                supplySolver.AddOrganelles(cell.CellType.Organelles, speedModifier * specialization, group);
+            }
+        }
+        else
+        {
+            throw new ArgumentException("Incompatible species type given");
+        }
+
+        var result = new SelfSupplyLimits();
+        supplySolver.Solve(CompoundAmountType.Average, result);
+
+        // When nothing needs to be self-supplied, the limits would just be the same as checking the biome, so null
+        // is returned to skip the extra work
+        cached = result.HasSelfSuppliedCompounds ? result : null;
+
+        cachedSupplyLimits.Add(key, cached);
         return cached;
     }
 
@@ -746,6 +873,7 @@ public class SimulationCache
         cachedPredationToolsRawScores.Clear();
         cachedUsesVaryingCompounds.Clear();
         cachedProcessLists.Clear();
+        cachedSupplyLimits.Clear();
     }
 
     /// <summary>

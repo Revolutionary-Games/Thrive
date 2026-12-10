@@ -289,6 +289,15 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
         return false;
     }
 
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
+    {
+        // A single cell has no other cells to share compounds with
+        editedCellGroup = 0;
+        return false;
+    }
+
     protected override void ResolveDerivedTypeNodeReferences()
     {
         tutorialGUI = GetNode<MicrobeEditorTutorialGUI>("TutorialGUI");
@@ -672,9 +681,12 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
             MicrobeInternalCalculations.CalculateSpecializationBonus(editedSpecies.ModifiableOrganelles.Organelles,
                 tempMemory1);
 
+        var supplyLimits = SelfSupplySolver.CalculateForCell(editedSpecies.ModifiableOrganelles.Organelles,
+            tolerances.ProcessSpeedModifier * specialization, CurrentPatch.Biome, CompoundAmountType.Maximum);
+
         ProcessSystem.ComputeEnergyBalanceSimple(editedSpecies.ModifiableOrganelles.Organelles,
             CurrentPatch.Biome, in tolerances, specialization, editedSpecies.MembraneType, Vector3.Zero, false, true,
-            CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, null, energyBalance);
+            CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, supplyLimits, null, energyBalance);
 
         return new MicrobeUnlocksData(editedSpecies, energyBalance);
     }

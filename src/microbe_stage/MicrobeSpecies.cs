@@ -312,7 +312,7 @@ public class MicrobeSpecies : Species, IReadOnlyMicrobeSpecies, ICellDefinition
         // False is passed here until we can make the initial compounds patch specific
         // We don't take specialization into account here, so we overestimate how much stuff is needed
         ProcessSystem.ComputeCompoundBalance(Organelles, biomeConditions, environmentalTolerances, 1,
-            CompoundAmountType.Biome, false, compoundBalances);
+            CompoundAmountType.Biome, false, null, compoundBalances);
 
         bool giveBonusGlucose = Organelles.Count <= Constants.FULL_INITIAL_GLUCOSE_SMALL_SIZE_LIMIT && IsBacteria;
 

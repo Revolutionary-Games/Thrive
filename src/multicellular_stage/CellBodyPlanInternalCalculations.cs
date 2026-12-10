@@ -34,6 +34,90 @@ public static class CellBodyPlanInternalCalculations
     }
 
     /// <summary>
+    ///   Calculates the editor self-supply limits for a body plan. Compounds shared within the organism are
+    ///   calculated for the whole organism. The storage of all cells is used for storing self-made compounds for
+    ///   the night.
+    /// </summary>
+    /// <param name="cells">The body plan</param>
+    /// <param name="tolerances">The organism's environmental tolerances</param>
+    /// <param name="sizePenalty">The organism size penalty</param>
+    /// <param name="moving">If true, movement costs are taken into account when calculating the ATP equilibrium</param>
+    /// <param name="playerSpecies">True when this is for the player's species</param>
+    /// <param name="biome">The environment</param>
+    /// <param name="worldSettings">World settings</param>
+    /// <param name="target">Where to put the results</param>
+    /// <param name="cellTypeGroups">
+    ///   Receives the group of each cell type in the results (groups are given in the order cell types first appear)
+    /// </param>
+    /// <param name="isReplacedCellType">
+    ///   If not null, cells with a type this returns true for use <paramref name="replacementOrganelles"/> instead
+    ///   of their cell type's organelles. Used for in-progress cell type edits.
+    /// </param>
+    /// <param name="replacementOrganelles">The organelles to use for the replaced cell type</param>
+    public static void CalculateBodyPlanSupplyLimits(IReadOnlyList<HexWithData<CellTemplate>> cells,
+        in ResolvedMicrobeTolerances tolerances, float sizePenalty, bool moving, bool playerSpecies,
+        IBiomeConditions biome, WorldGenerationSettings worldSettings, EditorSupplyLimits target,
+        Dictionary<CellType, int> cellTypeGroups, Func<CellType, bool>? isReplacedCellType = null,
+        IReadOnlyList<OrganelleTemplate>? replacementOrganelles = null)
+    {
+        cellTypeGroups.Clear();
+
+        var specificCapacities = new Dictionary<Compound, float>();
+        float nominalCapacity = 0;
+
+        var specializationWorkMemory = new Dictionary<OrganelleDefinition, int>();
+        var typeSpecializations = new Dictionary<CellType, float>();
+        var cellData = new List<(IReadOnlyList<OrganelleTemplate> Organelles, MembraneType Membrane,
+            float Specialization, int Group)>(cells.Count);
+
+        var solver = target.BeginCalculation(biome);
+
+        foreach (var hex in cells)
+        {
+            var cell = hex.Data!;
+            var cellType = cell.ModifiableCellType;
+
+            IReadOnlyList<OrganelleTemplate> organelles = cellType.ModifiableOrganelles;
+            if (replacementOrganelles != null && isReplacedCellType != null && isReplacedCellType(cellType))
+                organelles = replacementOrganelles;
+
+            if (!cellTypeGroups.TryGetValue(cellType, out var group))
+            {
+                group = cellTypeGroups.Count;
+                cellTypeGroups[cellType] = group;
+            }
+
+            if (!typeSpecializations.TryGetValue(cellType, out var typeSpecialization))
+            {
+                typeSpecialization =
+                    MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, specializationWorkMemory);
+                typeSpecializations[cellType] = typeSpecialization;
+            }
+
+            // Same total specialization as the cells get in gameplay
+            var totalSpecialization = GetTotalSpecializationFromBodyPlan(cell, typeSpecialization, cells, sizePenalty);
+
+            solver.AddOrganelles(organelles, tolerances.ProcessSpeedModifier * totalSpecialization, group);
+            cellData.Add((organelles, cell.MembraneType, totalSpecialization, group));
+
+            nominalCapacity += MicrobeInternalCalculations.GetTotalNominalCapacity(organelles, totalSpecialization);
+            MicrobeInternalCalculations.AddSpecificCapacity(organelles, specificCapacities, totalSpecialization, null);
+        }
+
+        target.SolveDay();
+
+        // ATP is not shared, so the equilibrium is per cell, but the resulting balances are summed for the organism
+        var dayBalances = new Dictionary<Compound, CompoundBalance>();
+        foreach (var (organelles, membrane, specialization, group) in cellData)
+        {
+            MicrobeInternalCalculations.AddDayEquilibriumBalance(organelles, membrane, specialization, tolerances,
+                moving, playerSpecies, biome, worldSettings, target.Day.GetGroupLimits(group), dayBalances);
+        }
+
+        target.SolveCurrent(dayBalances, specificCapacities, nominalCapacity, worldSettings);
+    }
+
+    /// <summary>
     ///   Calculates a colony's speed. The algorithm is an approximation but should be based on the one in
     ///   MicrobeMovementSystem.cs
     /// </summary>
