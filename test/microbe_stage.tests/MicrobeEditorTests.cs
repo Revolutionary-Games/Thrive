@@ -247,6 +247,43 @@ public class MicrobeEditorTests
         fixture.AssertLayout(fixture.Template("cytoplasm", 0), fixture.Template("cytoplasm", 9, rotation: 4));
     }
 
+    /// <summary>
+    ///   Regression test for https://github.com/Revolutionary-Games/Thrive/issues/4781 where redoing a second
+    ///   placement replacing the starting cytoplasm after a new cell action failed to find the cytoplasm to remove
+    /// </summary>
+    [TestCase(false)]
+    [TestCase(true)]
+    public void RedoingCytoplasmReplacementAfterNewCellFindsTheRecreatedCytoplasm(bool multicellular)
+    {
+        using var fixture = new MicrobeEditorTestFixture(multicellular);
+        fixture.Seed(fixture.Template("cytoplasm", 0));
+        fixture.Perform(fixture.PlayerPlacement("metabolosome", 0));
+        fixture.AssertLayout(fixture.Template("metabolosome", 0));
+        fixture.Perform(fixture.NewCell());
+        fixture.AssertLayout(fixture.Template("cytoplasm", 0));
+        fixture.Perform(fixture.PlayerPlacement("metabolosome", 0));
+        fixture.AssertLayout(fixture.Template("metabolosome", 0));
+
+        for (int cycle = 0; cycle < 2; ++cycle)
+        {
+            fixture.Undo();
+            fixture.AssertLayout(fixture.Template("cytoplasm", 0));
+            fixture.Undo();
+            fixture.AssertLayout(fixture.Template("metabolosome", 0));
+            fixture.Undo();
+            fixture.AssertLayout(fixture.Template("cytoplasm", 0));
+            AssertThat(fixture.History.CanUndo()).IsFalse();
+
+            fixture.Redo();
+            fixture.AssertLayout(fixture.Template("metabolosome", 0));
+            fixture.Redo();
+            fixture.AssertLayout(fixture.Template("cytoplasm", 0));
+            fixture.Redo();
+            fixture.AssertLayout(fixture.Template("metabolosome", 0));
+            AssertThat(fixture.History.CanRedo()).IsFalse();
+        }
+    }
+
     [TestCase]
     public void UndoAndRedoAcrossCellTypesKeepTheirLayoutsAndActionContextsSeparate()
     {
