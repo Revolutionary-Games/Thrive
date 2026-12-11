@@ -401,17 +401,26 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
     /// </summary>
     /// <remarks>
     ///   <para>
-    ///     Also changes GUI focus to another close button so that the focus doesn't default elsewhere
+    ///     If this has GUI focus, the action row moves the focus to a nearby control in the same row so that the
+    ///     focus doesn't default elsewhere
     ///   </para>
     /// </remarks>
     public void Delete()
     {
-        var path = BestNodeToSwitchFocusTo();
-
-        if (!path.IsEmpty)
-            GetNode<Control>(path).GrabFocus();
-
         EmitSignal(SignalName.RemovalRequested, this);
+    }
+
+    /// <summary>
+    ///   True if the GUI focus is on this binding or any of its child controls
+    /// </summary>
+    public bool ContainsFocus()
+    {
+        if (!IsInsideTree())
+            return false;
+
+        var focused = GetViewport().GuiGetFocusOwner();
+
+        return focused != null && (ReferenceEquals(focused, this) || IsAncestorOf(focused));
     }
 
     public override bool Equals(object? obj)
@@ -447,39 +456,6 @@ public partial class InputBindingControl : MarginContainer, IInputBindingContext
         }
 
         base.Dispose(disposing);
-    }
-
-    /// <summary>
-    ///   Finds a good neighbooring node to switch focus to. Returns an empty path if no such node is found.
-    /// </summary>
-    private NodePath BestNodeToSwitchFocusTo()
-    {
-        NodePath root = ".";
-
-        if (!button.FocusNeighborLeft.IsEmpty && button.FocusNeighborLeft != root)
-        {
-            return button.FocusNeighborLeft;
-        }
-
-        if (!button.FocusNeighborRight.IsEmpty && button.FocusNeighborRight != root)
-        {
-            return button.FocusNeighborRight;
-        }
-
-        if (Action != null)
-        {
-            if (!Action.FocusNeighborTop.IsEmpty && Action.FocusNeighborTop != root)
-            {
-                return Action.FocusNeighborTop;
-            }
-
-            if (!Action.FocusNeighborBottom.IsEmpty && Action.FocusNeighborBottom != root)
-            {
-                return Action.FocusNeighborBottom;
-            }
-        }
-
-        return new NodePath();
     }
 
     private bool CheckNewKeyConflicts(InputEvent @event, InputBindingEditor editor, SpecifiedInputKey? old)
