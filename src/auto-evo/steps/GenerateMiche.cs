@@ -3,6 +3,18 @@
 /// <summary>
 ///   Dynamically generates the <see cref="Miche"/> tree for each <see cref="Patch"/>
 /// </summary>
+/// <remarks>
+///   <para>
+///     When ran as a step, this creates the miche tree for a patch and adds it to the results. This must run before
+///     any other step that uses the miche tree of the patch. This can only be ran once per patch for a run's results,
+///     as adding a second tree for the same patch is an error. The steps aren't concurrent as all of the generation
+///     steps share the same <see cref="SimulationCache"/>, which isn't thread safe.
+///   </para>
+///   <para>
+///     <see cref="GenerateMicheTree"/> and <see cref="PopulateMiche"/> can also be used without running this as a
+///     step to create a separate tree that is not part of any auto-evo run.
+///   </para>
+/// </remarks>
 public class GenerateMiche : IRunStep
 {
     private readonly Patch patch;

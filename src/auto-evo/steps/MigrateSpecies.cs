@@ -7,6 +7,13 @@ using Xoshiro.PRNG32;
 /// <summary>
 ///   Step that generates species migrations for each species
 /// </summary>
+/// <remarks>
+///   <para>
+///     This doesn't change the miche trees as this only uses the readonly miche trees (with dry run insertions).
+///     That's why this can run concurrently with <see cref="ModifyExistingSpecies"/>. This also means that
+///     migrations are determined based on the miche trees before mutations were added to them.
+///   </para>
+/// </remarks>
 public class MigrateSpecies : IRunStep
 {
     private readonly Species species;
