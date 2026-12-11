@@ -3,20 +3,22 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wrkpoyug6a3j"
-path="res://.godot/imported/Thrive_bathy0.png-a2867af9efdeb7ac966158da146d7556.ctex"
+path.bptc="res://.godot/imported/Thrive_bathy0.png-a2867af9efdeb7ac966158da146d7556.bptc.ctex"
+path.astc="res://.godot/imported/Thrive_bathy0.png-a2867af9efdeb7ac966158da146d7556.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/background/Thrive_bathy0.png"
-dest_files=["res://.godot/imported/Thrive_bathy0.png-a2867af9efdeb7ac966158da146d7556.ctex"]
+dest_files=["res://.godot/imported/Thrive_bathy0.png-a2867af9efdeb7ac966158da146d7556.bptc.ctex", "res://.godot/imported/Thrive_bathy0.png-a2867af9efdeb7ac966158da146d7556.astc.ctex"]
 
 [params]
 
-compress/mode=3
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
