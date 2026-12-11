@@ -1773,3 +1773,102 @@
     - "Removed languages that were added a long time ago but never started by the community translators: aeb and frm"
     - Fixed some text formatting in English using excess escape characters
     - Updated translations
+
+
+2.0.0:
+  IntroductionText: |
+    With this release the multicellular stage is now completed. The only big new feature in this release is the size related costs that makes big multicellular colonies get a debuff so that specialization and body planning is needed to be effective. Other than that this release just has a long list of various fixes to old issues we decided to finally take care of to celebrate this milestone.
+  ReleaseLink: https://github.com/Revolutionary-Games/Thrive/releases/tag/v2.0.0
+  PatchNotes:
+    - Added size related costs to multicellular species
+    - Added a "none" compound option to new game to remove some compounds from the game if the player wants to
+    - Added a set of new concept art by Bolsa for the multicellular and macroscopic stages
+    - Made cells with ATP-deficit flash red in the multicellular body plan
+    - Engulfed objects ejected from colonies now try to pick an unobstructed direction so that ejected objects don't get stuck inside the colony
+    - Made different editor tabs remember the camera zoom level separately
+    - Added taking of self-produced compounds into account when calculating runnable processes. This affects both the editor ATP bar and auto-evo calculations, but mostly only in patches that don't have glucose available.
+    - Wrote a new more accurate speed estimation algorithm for auto-evo
+    - Added a basic condition for microbe AI spore germination rather than immediately germinating (the cell needs to have collected some reproduction compounds)
+    - Mate calling signal now checks closest cells rather than colony leaders and fixed a bug where a cell could immediately stop moving once receiving it
+    - 2D MSAA is now controlled by the AA settings and automatically disabled in OpenGL mode where it is unsupported
+    - Added previewing of MP cost of organelle upgrades to the MP bar
+    - Inputs with a modifier are now higher priority to allow separate bindings to use shift+A and A, for example
+    - Added back the old removed microbe turning sound but tuned it to be low in volume to be not very noticeable
+    - Added an image generation priority queue where newer batches are processed first
+    - Added simple fading animations to going to the submenus in the pause menu
+    - Made floating toxins not despawn on a timer and introduced a new permanent chunk mode they share with ice chunks now
+    - Made saves list only load a few items per game frame to reduce lag spike from opening the saves list with a lot of saves
+    - Switched the editor background texture load to use multithreading to remove the lag spike that occurred on switching patches
+    - External organelles at origin now use the editor rotation to decide which way they point to
+    - Added explanation text to the process panel in general
+    - Added a notification text after taking a screenshot
+    - Implemented a system to automatically suppress most keybindings while the game is paused
+    - Fixed the layout tab contents becoming visible on cell type undo
+    - Fixed some data mismatches on organelle moves related to undo and redo which could cause errors in specific sequences of actions
+    - Fixed gametes not dying when running out of health
+    - Fixed gametes spawned from cavity cells not being on the normal gameplay plane and being unable to interact
+    - Fixed the glucose and engulfing tutorial lines sometimes pointing to nothing. Now they instead get disabled and an alternative explanation text is shown.
+    - Fixed the unbinding mode causing uncontrollable spinning
+    - Fixed auto-evo not properly using replacement species in miche tree building
+    - Fixed changing patches in multicellular due to extinction not setting correct tolerances for the target patch
+    - Fixed a major processing system data conflict that could cause errors on missing attached components in colonies
+    - Fixed panning hotkeys not working in the multicellular editor and removed default arrow key rotation bindings as they conflicted
+    - Fixed bug in species process list calculation for world events which could cause double counting of a microbe species processes if it is "next to" unhandleable species type
+    - Fixed a GUI alignment issues in cell type tooltip ATP bars
+    - Fixed the previous player species not getting marked as extinct if swapping species
+    - Fixed the fossilization dialog not using platform button order
+    - Fixed vent eruption event calculation math
+    - Fixed our custom modals staying open if navigating the GUI outside it. This affects the organelle right click menu, for example.
+    - Fixed the editor button not immediately going back to unfilled when losing a colony member
+    - Fixed offspring compound capacities not being set immediately on spawn
+    - Fixed the stage start console commands not all setting the game cheated flag
+    - Fixed compiling Thrive native libs for ARM Linux
+    - Fixed compiling the native libraries with GCC
+    - Fixed native code shutdown happening while the stage object still existed if quitting the game from the editor
+    - Hid command context from console help text as it was not useful to see
+    - Fixed potential bug with specialization display when there were no cells
+    - Added a warning when loading mods that contain resources that can execute code
+    - Added incompatible mod version check and added tooltips for all new mod form fields
+    - Added extra search term feature for Thriveopedia and the lysosome now appears when searching for enzyme names
+    - Made mod file loading case-sensitive to ensure no mod is made accidentally that works only on Windows
+    - Added atmosphere lighting to the cloud renderer prototype
+    - Snap placed buildings in awakening stage to the ground
+    - The fast mode speed button now works in the strategy stage prototypes
+    - Reworked how the miche viewer shows the miches to make it not need to modify them
+    - Updated the multicellular auto-evo speed calculation to use per-cell mass
+    - Switched chemoreceptor targets to use ID numbers in auto-evo
+    - Calculate mass just once for each cell type in speed calculation
+    - Refactored enzyme calculation in auto-evo to make it simpler
+    - Refactored auto-evo code related to toxin scoring
+    - Refactored auto-evo code related to process list to share more code
+    - Skip rebuilding miche tree GUI in the exploring tool if selected patch didn't change
+    - Improved GUI focus handling when deleting keybindings
+    - Fixed debug entity labels being constantly recreated
+    - Added an exception catch around all of MicrobeVisualsSystem to hopefully in the future be able to track down some rare bugs originating from it
+    - Fully prevented game settings from applying in the Godot Editor and causing issues
+    - Improved the number of memory allocations the compound bar updates cause, especially if the displayed number has not changed
+    - Added skipping of removing already deleted tooltips as exiting the game when certain menus were open caused errors due to tooltip deletion order
+    - Converted our last remaining script from ruby to C#
+    - Added some unit tests for the compound balance calculations
+    - Simplified the code loading the credits
+    - Removed some unnecessary auto-evo tests
+    - Added a new regression test for editor undo and redo to catch hex equality check problems if they return
+    - Added some more automatic code order checks and updated documentation
+    - Added info on cursor handling to our input system documentation
+    - Added documentation for Thrive programmers on how to suppress CA1001 warnings correctly
+    - Added documentation on fixing translation conflicts
+    - Added documentation on working with our physics engine integration
+    - Added code comments for which auto-evo steps modify the miche tree
+    - Added documentation on running the unit tests
+    - Added a new unit test flag to run tests based on a name filter
+    - Refactored the code of the inputs menu to improve it
+    - Added code documentation on asset reimport and bumping caches
+    - Improved some code duplication with default interface implementations
+    - Updated instructions on adding a new language to the game
+    - Updated Sugiyama from 0.17.0 to 0.19.0
+    - Updated AngelSharp from 1.10.5 to 1.11.1
+    - Updated System.IO.Hashing from 11.0.0 to 11.0.1
+    - Updated YamlDotNet from 18.1.0 to 18.1.1
+    - Updated code checking tools
+    - Added away to run code checks only on changed files outside the pre-commit hook
+    - Updated translations
