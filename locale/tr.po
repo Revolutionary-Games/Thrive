@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-09 16:48+0200\n"
-"PO-Revision-Date: 2026-12-04 11:25+0000\n"
+"PO-Revision-Date: 2026-12-10 17:21+0000\n"
 "Last-Translator: punctdan <yunusemredilek@hotmail.com>\n"
 "Language-Team: Turkish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/tr/>\n"
 "Language: tr\n"
@@ -346,7 +346,7 @@ msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Demir olmadan"
 
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
-msgstr "Bütün gerekli bileşikler ile"
+msgstr "Bu arazideki tüm bileşikler ile"
 
 msgid "ATP_PRODUCTION"
 msgstr "ATP Üretimi"
@@ -806,14 +806,14 @@ msgstr ""
 "Ancak bir boşluk hücresinin düzgün bir şekilde bağlı olması için birçok taraftan yeterli desteğe ihtiyacı vardır.\n"
 "İlk hücre, beden boşluğu olamaz."
 
-#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Çok hücrelilerde, yakınlık bonusları dahil, bu bölüm bütün hücrelerin özelleşme bonusunun ortalamasını gösterir.\n"
 "Mevcut bonus, {1} adet hücreden gelmekte olup %{0} değerindedir.\n"
 "En çok özelleşmiş hücre türü, %{2} değerindeki bonus ile {3} hücresidir.\n"
 "Bu bonusu arttırmak için hücre türlerini daha özelleşmiş hale getirin, en çok özelleşmiş hücre türünden daha fazla ekleyin\n"
-"ya da aynı tür hücreleri birbirine bitişik halde yerleştirin."
+"ya da aynı tür hücreleri birbirine bitişik halde yerleştirin.\n"
+"Bu ortalama, ayrı olarak gösterilen ve son bonusu azaltan organizma büyüklüğü cezasını içermez."
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr "Lütfen bekleyin, beden düzeni hesaplanıyor"
@@ -1887,18 +1887,8 @@ msgstr "Geliştirme Sürümü Destekçileri"
 msgid "DIFFICULTY"
 msgstr "Zorluk"
 
-#, fuzzy
 msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
-msgstr ""
-"Zorluk önayarı: {0}\n"
-"Mutasyon maliyet çarpanı: {1}\n"
-"AI mutasyon hızı: {2}\n"
-"Bileşik bulutu sıklığı: {3}\n"
-"Oyuncu ölümünden kaynaklanan popülasyon kaybı: {4}\n"
-"Çevresel glukoz tutulma payı: {5}\n"
-"Ozmoregülasyon maliyet çarpanı: {6}\n"
-"Editörden ayrıldığında bedava glukoz bulutu: {7}\n"
-"Büyümeyi sağlayan bileşiklerin kullanımını sınırlandır: {8}"
+msgstr "Büyüklük maliyeti çarpanı: {0}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr ""
@@ -2288,13 +2278,14 @@ msgstr ""
 "\n"
 "Şimdi, türünüzün ne yaptığını görmek için sağdaki panelin altındaki [u]gereksinimler butonuna basın[/u]."
 
-#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Özelleşmeyi arttırmak için hücre türlerinizden [u]gereksiz organelleri kaldırabilirsiniz[/u]. Yakınlık bonuslarını arttırmak için aynı türdeki hücreleri birbirine bitişik bir şekilde de gruplayabilirsiniz.\n"
 "Son olarak, ayrıca, yakınlık bonuslarını arttırmak için hücreleri beden boşluğuna dönüştürebilirsiniz.\n"
 "\n"
-"Özelleşme istatistiği, beden planınızdaki yerleştirilmiş tüm hücrelerin [u]genel özelleşmesi[/u] düzeyidir ve makroskopik evreye ulaşmada önem arz eden de bu kısımdır."
+"Özelleşme istatistiği, beden planınızdaki yerleştirilmiş tüm hücrelerin [u]genel özelleşmesi[/u] düzeyidir ve makroskopik evreye ulaşmada önem arz eden de bu kısımdır.\n"
+"\n"
+"Unutmayın, çok büyük organizmalar bütün hücrelerin etkinliğini azaltan [u]büyüklük cezası[/u] alır. Bu ceza, birlikte olan bütün hücrelerin toplam büyüklüğünün yeterince büyük hale gelmesi ile başlar ve bu büyüklükten sonra hızla büyür."
 
 msgid "EDIT_MICROBE_FIRST_TIME"
 msgstr "Mikrobunu ilk kez düzenle"
@@ -4420,13 +4411,11 @@ msgstr "Tespit Edilecek Minimum Miktar:"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum:"
 
-#, fuzzy
 msgid "MINUS_FROM_SPECIALIZATION_VALUE"
-msgstr "+{0} Özelleşmede"
+msgstr "-{0} Özelleşmeden Giden (büyüklük cezası)"
 
-#, fuzzy
 msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
-msgstr "  +{0} Özelleşmeden Gelen"
+msgstr "  -{0} Özelleşmeden Giden (büyüklük cezası)"
 
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "{0} veri kümesinden daha az gösterilemez!"
@@ -5274,9 +5263,12 @@ msgstr "Organellerin kilidini açma etkin"
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(bazı organelleri yerleştirmek için gerekli olan kilit açma koşulları sağlanmalıdır)"
 
-#, fuzzy
 msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
-msgstr "Dünya oluşturmak için kullanılan değer pozitif bir tam sayı olmalıdır"
+msgstr ""
+"Büyük organizmaları verimli şekilde çalışır durumda tutmak daha zordur. Bu durum, tüm hücreler için olumsuz bir özelleşme bonusu gibi işler.\n"
+"Organizma, tüm hücrelerinde toplam {1} altıgenlik alana sahip olduğu için mevcut ceza {0} değerindedir.\n"
+"Ceza, {2} altıgenlik alandan sonra başlar ve hızla büyür. Organizma büyüdükçe, ceza giderek daha da hızlı artar.\n"
+"Bu ceza, işlem hızlarını ve özelleşme bonusunun etkilediği diğer her şeyi azaltır. Sporlar, çevresel toleranslar hariç, bu cezadan muaftır."
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organizma İstatistikleri"
@@ -6434,17 +6426,14 @@ msgstr "16x"
 msgid "SIZE_COLON"
 msgstr "Büyüklük:"
 
-#, fuzzy
 msgid "SIZE_COST_MULTIPLIER"
-msgstr "Enerji maliyet çarpanı"
+msgstr "Büyüklük maliyet çarpanı"
 
-#, fuzzy
 msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
-msgstr "(oyuncu hücresinin enerji maliyetlerindeki çarpan)"
+msgstr "(organizmadaki büyüklük ile ilgili maliyetlerin çarpanı, yani büyüklük cezası, daha düşük değerler daha büyük türleri oynamayı kolaylaştırır)"
 
-#, fuzzy
 msgid "SIZE_PENALTY_COLON"
-msgstr "Büyüklük:"
+msgstr "Büyüklük cezası:"
 
 msgid "SLIDESHOW"
 msgstr "Slayt Gösterisi"
