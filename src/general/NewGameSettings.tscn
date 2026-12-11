@@ -2,11 +2,11 @@
 
 [ext_resource type="Theme" uid="uid://b4cx0o110g4b6" path="res://src/gui_common/thrive_theme.tres" id="1"]
 [ext_resource type="Script" uid="uid://c2fgxgloa4ura" path="res://src/general/NewGameSettings.cs" id="2"]
-[ext_resource type="Texture2D" uid="uid://c8qyts61c8a0y" path="res://assets/textures/gui/bevel/randomizeButtonActive.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dbjkv3t1yy778" path="res://assets/textures/gui/bevel/randomizeButton.svg" id="4_bvwwn"]
+[ext_resource type="Texture2D" uid="uid://dfc26ac5i7u76" path="res://assets/textures/gui/bevel/randomizeButtonActive.svg" id="5_c256y"]
 [ext_resource type="LabelSettings" uid="uid://uxdd8vb4xedn" path="res://src/gui_common/fonts/Body-Regular-AlmostTiny.tres" id="5_rnvau"]
-[ext_resource type="Texture2D" uid="uid://baqkntjn5ng0y" path="res://assets/textures/gui/bevel/randomizeButton.png" id="6"]
-[ext_resource type="Texture2D" uid="uid://ch76ktrn1xy7r" path="res://assets/textures/gui/bevel/randomizeButtonDisabled.png" id="7"]
-[ext_resource type="Texture2D" uid="uid://jm2munbr7078" path="res://assets/textures/gui/bevel/randomizeButtonHover.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cmmk1vl3d1540" path="res://assets/textures/gui/bevel/randomizeButtonHover.svg" id="6_whkuu"]
+[ext_resource type="Texture2D" uid="uid://d358tca4qu0ne" path="res://assets/textures/gui/bevel/randomizeButtonDisabled.svg" id="7_r1n30"]
 [ext_resource type="PackedScene" uid="uid://bhpjtbtaeunat" path="res://src/gui_common/CustomRichTextLabel.tscn" id="11"]
 [ext_resource type="PackedScene" uid="uid://b3rrmtcvwufb" path="res://src/gui_common/menus/PlanetSettings.tscn" id="11_ra08r"]
 [ext_resource type="PackedScene" uid="uid://bgeijgq7runaw" path="res://src/gui_common/FocusGrabber.tscn" id="12"]
@@ -232,10 +232,10 @@ custom_minimum_size = Vector2(31, 31)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-texture_normal = ExtResource("6")
-texture_pressed = ExtResource("5")
-texture_hover = ExtResource("8")
-texture_disabled = ExtResource("7")
+texture_normal = ExtResource("4_bvwwn")
+texture_pressed = ExtResource("5_c256y")
+texture_hover = ExtResource("6_whkuu")
+texture_disabled = ExtResource("7_r1n30")
 ignore_texture_size = true
 stretch_mode = 5
 
