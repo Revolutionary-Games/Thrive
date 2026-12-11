@@ -1814,7 +1814,7 @@
     - Fixed a major processing system data conflict that could cause errors on missing attached components in colonies
     - Fixed panning hotkeys not working in the multicellular editor and removed default arrow key rotation bindings as they conflicted
     - Fixed bug in species process list calculation for world events which could cause double counting of a microbe species processes if it is "next to" unhandleable species type
-    - Fixed a GUI alignment issues in cell type tooltip ATP bars
+    - Fixed a GUI alignment issue in cell type tooltip ATP bars
     - Fixed the previous player species not getting marked as extinct if swapping species
     - Fixed the fossilization dialog not using platform button order
     - Fixed vent eruption event calculation math
@@ -1866,9 +1866,9 @@
     - Improved some code duplication with default interface implementations
     - Updated instructions on adding a new language to the game
     - Updated Sugiyama from 0.17.0 to 0.19.0
-    - Updated AngelSharp from 1.10.5 to 1.11.1
+    - Updated AngleSharp from 1.10.5 to 1.11.1
     - Updated System.IO.Hashing from 11.0.0 to 11.0.1
     - Updated YamlDotNet from 18.1.0 to 18.1.1
     - Updated code checking tools
-    - Added away to run code checks only on changed files outside the pre-commit hook
+    - Added a way to run code checks only on changed files outside the pre-commit hook
     - Updated translations
