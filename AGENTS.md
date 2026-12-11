@@ -72,6 +72,8 @@ imported Godot resources, and vendored dependencies.
   Use project localization APIs, extract keys, and update the English translation
   as described in the guide.
 - **Auto-Evo algorithms or tuning** — [Auto-Evo](doc/auto_evo.md).
+- **Writing, changing, or running tests** — [Writing tests](doc/style_guide.md#writing-tests)
+  and [Testing](doc/testing.md).
 - **Native C++ or the C#/C++ boundary** —
   [Native Code](doc/architecture.md#native-code), including `C# Interop (P/Invoke)`.
   Follow `.clang-format` and nearby code.
@@ -107,6 +109,7 @@ Report which checks ran and which could not be run.
 | Compile the solution | `dotnet build` |
 | Code-only xUnit tests | `dotnet run --project Scripts -- test --godot false` |
 | Godot tests | `dotnet run --project Scripts -- test --godot true` |
+| Only matching tests | `dotnet run --project Scripts -- test --filter "FullyQualifiedName~ClassName"` |
 | Checks on pending changes, recommended for verifying work | `dotnet run --project Scripts -- check --diff-only` |
 | Full repository checks | `dotnet run --project Scripts -- check` |
 | Checks subset | `dotnet run --project Scripts -- check compile files localization rewrite` |

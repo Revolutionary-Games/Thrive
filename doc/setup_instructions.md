@@ -589,6 +589,34 @@ so you need to do the merge from the command line. If for some reason the merge 
 doesn't work, make sure the `merge_drivers/merge-po-smart.sh` file is executable
 (`chmod +x merge_drivers/merge-po-smart.sh`).
 
+## Running Tests
+
+The Godot tests need the Godot assets to be imported, so open the
+project in the Godot editor once (after cloning or after pulling
+asset changes) before running them. They also need Godot .NET to be
+in `PATH` as `godot-mono` or `godot`, and the [native
+libraries](#native-libraries) to be installed.
+
+To run all tests:
+
+```sh
+dotnet run --project Scripts -- test
+```
+
+To run only the code-only tests (which don't need Godot) or only the
+Godot tests:
+
+```sh
+dotnet run --project Scripts -- test --godot false
+dotnet run --project Scripts -- test --godot true
+```
+
+To only run some tests, add a filter, for example: `--filter
+"FullyQualifiedName~MicrobeSpeciesTests"`.
+
+For more details, including running the tests from an IDE or the
+Godot editor and troubleshooting, see [testing.md](testing.md).
+
 ## Running the Format Checks
 
 When you are getting ready to commit you should run `dotnet run

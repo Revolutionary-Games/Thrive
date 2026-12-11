@@ -716,6 +716,46 @@ Other recommended approaches
   entries: `<s:Boolean
   x:Key="/Default/UserDictionary/Words/=florbing/@EntryIndexedValue">True</s:Boolean>`
 
+Writing tests
+-------------
+
+For how to run the tests see [testing.md](testing.md).
+
+- Tests that don't need any Godot features should be code-only tests
+  in `test/code_tests`. These use xUnit, so use the standard xUnit
+  attributes (`[Fact]`, `[Theory]`) and the `Assert` class from
+  `Xunit` in them. Prefer these when possible as they are faster and
+  more reliable to run.
+
+- Tests that need Godot (Godot types, `SimulationParameters`, the
+  native libraries, scenes, etc.) should be gdUnit4 tests placed in
+  the `test/*.tests` folder matching the code area being tested, for
+  example `test/microbe_stage.tests`. Mark the test class with
+  `[TestSuite]` and each test method with `[TestCase]` (with
+  parameters for parameterized tests). Add `[RequireGodotRuntime]`
+  when the tests need the Godot runtime, which is almost always the
+  case for tests in these folders.
+
+- In gdUnit4 tests use the gdUnit4 assertions and not the xUnit
+  ones. Add `using static GdUnit4.Assertions;` and use the fluent
+  `AssertThat` API, for example:
+  `AssertThat(species.Population).IsEqual(120);` or
+  `AssertThat(text).IsNotEmpty().Contains("cytoplasm");`. Multiple
+  checks on the same value should be chained in a single
+  `AssertThat` call. `AppendFailureMessage` can be used to add extra
+  information to a failure. See the [gdUnit4 assertion
+  documentation](https://godot-gdunit-labs.github.io/gdUnit4/latest/testing/assert/)
+  for all the available assertions.
+
+- gdUnit4 setup and cleanup methods are marked with `[Before]` and
+  `[After]` (once per test suite) or `[BeforeTest]` and `[AfterTest]`
+  (around each test). Restore any global state (for example static
+  settings) changed by a test so that it doesn't affect other tests.
+
+- Tests that verify a fix for a GitHub issue should mention the issue
+  number in a comment or the test name so that it is clear why the
+  test exists.
+
 Other files
 -----------
 
