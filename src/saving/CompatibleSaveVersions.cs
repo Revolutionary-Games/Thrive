@@ -14,7 +14,7 @@ public static class CompatibleSaveVersions
         KnownVersionCompatibilityMapping = new()
         {
             {
-                "2.0.0.0-rc1", [
+                "2.0.0.0", [
                     ("0.9.0.0", false), ("0.9.0.1", false),
                     ("0.9.1.0", false), ("0.9.1.1", false),
                     ("0.9.2.0", false), ("1.0.0.0", false),
@@ -27,7 +27,7 @@ public static class CompatibleSaveVersions
 
                     ("1.6.0.0", false), ("1.7.0.0-rc1", false),
                     ("1.7.0.0", false), ("1.9.0.0-rc1", true),
-                    ("1.9.0.0", true),
+                    ("1.9.0.0", true), ("2.0.0.0-rc1", true),
                 ]
             },
         };
