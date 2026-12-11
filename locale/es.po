@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-09 16:48+0200\n"
-"PO-Revision-Date: 2026-12-04 11:25+0000\n"
-"Last-Translator: Frank <fsanchezflorido@gmail.com>\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
+"Last-Translator: Pedri17 <pedrojalda@gmail.com>\n"
 "Language-Team: Spanish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -111,7 +111,7 @@ msgid "ACTOMYOSIN"
 msgstr "Actomiosina"
 
 msgid "ACTOMYOSIN_DESCRIPTION"
-msgstr "La actomyosinas son estructuras musculares simples que las colonias celulares pueden usar para arrastrarse o girar con mayor eficacia. No están disponibles para membranas de tipo pared, ya que dependen de la flexión de la colonia para funcionar. Como resultado, son más efectivas cuando hay solo una por célula, pero muchas células de la colonia tienen este orgánulo."
+msgstr "Las actomiosinas son estructuras musculares simples que las colonias celulares pueden emplear para desplazarse de forma más eficaz en una dirección o para rotar. No están disponibles para membranas de tipo pared, ya que dependen de la flexión de la colonia para funcionar. Como resultado de ello, son más efectivas cuando hay una sola por célula, pero muchas células de la colonia tienen este orgánulo."
 
 msgid "ACTOMYOSIN_PROCESSES_DESCRIPTION"
 msgstr "Aumenta la velocidad de movimiento base y la tasa de rotación de la colonia celular."
@@ -245,7 +245,7 @@ msgid "ANTI_ALIASING_MODE"
 msgstr "Modo de suavizado:"
 
 msgid "ANTI_ALIASING_MSAA"
-msgstr "MSAA:"
+msgstr "MSAA"
 
 msgid "ANTI_ALIASING_TAA"
 msgstr "TAA"
@@ -347,6 +347,7 @@ msgstr "Sin sulfuro de hidrógeno"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Sin hierro"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Con todos los compuestos requeridos"
 
@@ -712,7 +713,7 @@ msgid "CANNOT_WRITE_SAVE"
 msgstr "No se puede escribir el guardado"
 
 msgid "CANT_LOAD_INCOMPATIBLE_MOD"
-msgstr ""
+msgstr "No se puede cargar el mod porque es incompatible con esta versión de Thrive: {0}"
 
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "No fue posible cargar la información del mod {0}"
@@ -745,7 +746,7 @@ msgid "CAUTIOUS"
 msgstr "Cautelosa"
 
 msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
-msgstr ""
+msgstr "Cada célula de cavidad necesita al menos {0} posiciones vecinas ocupadas por células de la estructura principal."
 
 msgid "CELL"
 msgstr "Célula"
@@ -802,31 +803,28 @@ msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr "Haz clic en una célula para empezar a moverla. Mueve las células a las posiciones que prefieras. Todas las células deben seguir conectadas y permanecer cerca de donde se supone que deben estar en la estructura. Editar los orgánulos puede causar superposiciones que también deben corregirse antes de que la disposición manual sea válida. Salir del modo de disposición manual descarta todos los cambios realizados en ella."
 
 msgid "CELL_IS_CAVITY"
-msgstr ""
+msgstr "Es Cavidad"
 
-#, fuzzy
 msgid "CELL_IS_CAVITY_TOOLTIP"
 msgstr ""
-"Especializar una célula para que use menos tipos de orgánulos otorga un bono a la eficacia de todos los orgánulos de esa célula.\n"
-"El bono actual es {0}% (la fuerza máxima del bono aumenta con el tamaño de la célula hasta {3} hexágonos)\n"
-"El bono actual se otorga porque hay {1} hexágonos de {2}.\n"
-"El bono aumenta a medida que se colocan más orgánulos del tipo más común y se eliminan orgánulos de otros tipos."
+"Cuando una célula es una cavidad, permite que otras células pasen a través de ella y proporciona bonificaciones por adyacencia.\n"
+"Sin embargo, una célula de cavidad necesita suficiente soporte en la mayoría de sus lados para estar correctamente unida.\n"
+"Además, la primera célula no puede ser una célula de cavidad."
 
-#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "En multicelular, esto muestra el bono de especialización promedio de todas las células, incluidos los bonos de adyacencia.\n"
 "El bono actual es {0}% de {1} células.\n"
 "El tipo más especializado es {3} con un bono de {2}%.\n"
 "Para aumentar esto, haz que los tipos de célula estén más especializados, añade más del tipo de célula más especializada\n"
-"o coloca células del mismo tipo adyacentes entre sí."
+"o coloca células del mismo tipo adyacentes entre sí.\n"
+"Esto no incluye la penalización por tamaño del organismo, que se muestra por separado y reduce la bonificación final."
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr "Por favor, espera, se está calculando la disposición del cuerpo"
 
-#, fuzzy
 msgid "CELL_SIZE"
-msgstr "Célula"
+msgstr "Tamaño de célula"
 
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
@@ -863,7 +861,7 @@ msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Las notas de cambios son demasiado largas"
 
 msgid "CHANGE_GPU_IN_LAUNCHER"
-msgstr ""
+msgstr "La GPU empleada se puede cambiar desde el Laucher de Thrive"
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "Cambiar tipo de Membrana"
@@ -1073,13 +1071,11 @@ msgstr "Propulsión base de la colonia"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Esta pestaña permite establecer el orden en que crecen las células de la colonia, siendo la primera célula del orden la célula raíz (o célula brote). Puedes usar esto para priorizar el crecimiento de células más cruciales o para asegurar que la producción y el consumo de la colonia estén adecuadamente equilibrados."
 
-#, fuzzy
 msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
-msgstr "Rotación base de la colonia"
+msgstr "Rotación de la colonia por Orgánulos"
 
-#, fuzzy
 msgid "COLONY_ORGANELLE_SPEED_INCREASE"
-msgstr "Propulsión base de la colonia"
+msgstr "Propulsión de la colonia por Orgánulos"
 
 msgid "COLOUR"
 msgstr "Color"
@@ -1642,17 +1638,14 @@ msgstr "Pelaje"
 msgid "CREATURE_SKIN_TYPE_PEPPER"
 msgstr ""
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_PLAIN"
-msgstr "Puedes crear nuevos tipos de células duplicando un tipo existente con un nuevo nombre. Los tipos de célula pueden modificarse para especializarse en diferentes roles. Cuando modificas un tipo de célula, todas las células de ese tipo se verán afectadas."
+msgstr "Uniforme"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_SCALES"
-msgstr "Crear Nueva Partida"
+msgstr "Escamas"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_SKIN"
-msgstr "Puedes crear nuevos tipos de células duplicando un tipo existente con un nuevo nombre. Los tipos de célula pueden modificarse para especializarse en diferentes roles. Cuando modificas un tipo de célula, todas las células de ese tipo se verán afectadas."
+msgstr "Piel"
 
 msgid "CREDITS"
 msgstr "Créditos"
@@ -1671,24 +1664,22 @@ msgstr ""
 msgid "CURRENT_DEVELOPERS"
 msgstr "Desarrolladores actuales"
 
-#, fuzzy
 msgid "CURRENT_DILUTION"
-msgstr "POSICIÓN ACTUAL"
+msgstr "Evento actual de dilución"
 
-#, fuzzy
 msgid "CURRENT_DILUTION_TOOLTIP"
-msgstr "POSICIÓN ACTUAL"
+msgstr ""
+"Compuestos han sido diluidos.\n"
+"Se disminuye la concentración de:"
 
 msgid "CURRENT_LOCATION_CAPITAL"
 msgstr "POSICIÓN ACTUAL"
 
-#, fuzzy
 msgid "CURRENT_PARTICLES_ALL"
-msgstr "POSICIÓN ACTUAL"
+msgstr "Todas"
 
-#, fuzzy
 msgid "CURRENT_PARTICLES_CIRCLES_ONLY"
-msgstr "Nada en investigación"
+msgstr "Solo círculos"
 
 #, fuzzy
 msgid "CURRENT_PARTICLES_NONE"
@@ -1802,17 +1793,14 @@ msgstr "Reducir el tamaño del objeto"
 msgid "DEFAULT_AUDIO_OUTPUT_DEVICE"
 msgstr "Dispositivo de salida predeterminado"
 
-#, fuzzy
 msgid "DEFAULT_GAMETE_B_CELL_TYPE_NAME"
-msgstr "Crea un nuevo tipo de célula"
+msgstr "Gameto B"
 
-#, fuzzy
 msgid "DEFAULT_GAMETE_CELL_TYPE_NAME"
-msgstr "Crea un nuevo tipo de célula"
+msgstr "Gameto"
 
-#, fuzzy
 msgid "DEFAULT_SPORE_CELL_TYPE_NAME"
-msgstr "Crea un nuevo tipo de célula"
+msgstr "Espora"
 
 msgid "DELETE"
 msgstr "Eliminar"
@@ -1925,19 +1913,17 @@ msgstr ""
 "Ganar progreso de reproducción pasivamente: {8}\n"
 "Limitar el crecimiento del uso de compuestos: {9}"
 
-#, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr ""
 "Dificultad: {0}\n"
-"Multiplicador de coste de mutación: {1}\n"
-"Velocidad de mutación de IA: {2}\n"
+"Multiplicador del coste de mutación: {1}\n"
+"Velocidad de mutación de la IA: {2}\n"
 "Densidad de nubes de compuestos: {3}\n"
 "Penalización de población tras muerte del jugador: {4}\n"
 "Retención ambiental de la glucosa: {5}\n"
 "Multiplicador de coste de la osmorregulación: {6}\n"
 "Nube de glucosa de regalo al salir del editor: {7}\n"
-"Ganar progreso de reproducción pasivamente: {8}\n"
-"Limitar el crecimiento del uso de compuestos: {9}"
+"Ganar progreso de reproducción pasivamente: {8}"
 
 msgid "DIFFICULTY_PRESET"
 msgstr "Dificultad predeterminada"
@@ -1954,9 +1940,8 @@ msgstr "Difícil"
 msgid "DIFFICULTY_PRESET_NORMAL"
 msgstr "Normal"
 
-#, fuzzy
 msgid "DIFFICULTY_PRESET_VERY_EASY"
-msgstr "Fácil"
+msgstr "Muy fácil"
 
 msgid "DIGESTION_EFFICIENCY"
 msgstr "Eficiencia de digestion"
@@ -2046,9 +2031,8 @@ msgstr "Aplicar distorsión a los fondos Microbio"
 msgid "DISPLAY_BACKGROUND_PARTICLES"
 msgstr "Mostrar particular de fondo"
 
-#, fuzzy
 msgid "DISPLAY_DRIVER_DIRECT3D"
-msgstr "OpenGL"
+msgstr "DirectX"
 
 #, fuzzy
 msgid "DISPLAY_DRIVER_METAL"
@@ -2067,9 +2051,8 @@ msgstr "Modo de visualización:"
 msgid "DISPLAY_PART_NAMES"
 msgstr "Mostrar nombre de botones durante selección de partes"
 
-#, fuzzy
 msgid "DISPLAY_SELECTION"
-msgstr "La lipasa permite que la célula disuelva varios tipos de membranas. Tu célula ya produce algunas de las enzimas necesarias, pero el Lisosoma hace que este proceso sea mas efectivo."
+msgstr "Monitor:"
 
 msgid "DISSOLVED_COMPOUND_FOOD_SOURCE"
 msgstr "Fuente de alimento ambiental distribuida uniformemente de {0}"
