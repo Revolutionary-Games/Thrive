@@ -1106,6 +1106,18 @@ public static class Constants
     public const float ENGULF_EJECTION_VELOCITY = 3.0f;
 
     /// <summary>
+    ///   How many directions around an engulfer that is part of a colony are checked when looking for a direction to
+    ///   eject things in that doesn't point at other colony members
+    /// </summary>
+    public const int ENGULF_EJECTION_COLONY_DIRECTION_CANDIDATES = 24;
+
+    /// <summary>
+    ///   Extra distance added to the radius of other colony members when checking if an ejection direction would
+    ///   send the ejected object into them
+    /// </summary>
+    public const float ENGULF_EJECTION_COLONY_CLEARANCE = 0.5f;
+
+    /// <summary>
     ///   Offsets how far should the chunks for expelled partially digested objects be spawned from the membrane.
     ///   0 means no offset and chunks are spawned directly on the membrane point.
     /// </summary>
