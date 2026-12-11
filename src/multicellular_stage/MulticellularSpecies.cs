@@ -1324,8 +1324,12 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     protected override Dictionary<Compound, float> CalculateTotalReproductionCost()
     {
         var result = base.CalculateTotalReproductionCost();
+        CellType? firstType = null;
+        Dictionary<Compound, float>? firstComposition = null;
+        Dictionary<CellType, Dictionary<Compound, float>>? compositions = null;
 
         // For auto-evo purposes, check if Editor cells can be used.
+        // Merge in body order to preserve floating-point results.
         if (modifiableEditorCells != null)
         {
             int count = ModifiableEditorCells.Count;
@@ -1335,7 +1339,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                 if (cellTemplate == null)
                     throw new ArgumentException("editor layout hex does not contain cell template");
 
-                result.Merge(cellTemplate.CalculateTotalComposition());
+                result.Merge(Composition(cellTemplate.ModifiableCellType));
             }
         }
         else
@@ -1343,11 +1347,32 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             int count = ModifiableGameplayCells.Count;
             for (int i = 0; i < count; ++i)
             {
-                result.Merge(ModifiableGameplayCells[i].CalculateTotalComposition());
+                result.Merge(Composition(ModifiableGameplayCells[i].ModifiableCellType));
             }
         }
 
         return result;
+
+        Dictionary<Compound, float> Composition(CellType type)
+        {
+            // Avoid a lookup table for single-type bodies.
+            if (ReferenceEquals(type, firstType))
+                return firstComposition!;
+
+            if (firstType == null)
+            {
+                firstType = type;
+                return firstComposition = type.CalculateTotalComposition();
+            }
+
+            compositions ??= new Dictionary<CellType, Dictionary<Compound, float>>(ReferenceEqualityComparer.Instance);
+            if (compositions.TryGetValue(type, out var composition))
+                return composition;
+
+            composition = type.CalculateTotalComposition();
+            compositions.Add(type, composition);
+            return composition;
+        }
     }
 
     private bool RepositionGameplayCells()
