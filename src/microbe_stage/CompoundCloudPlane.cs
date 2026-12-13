@@ -87,7 +87,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     private Vector2 cachedWorldPosition;
 
 #pragma warning disable CA2213
-    private ShaderMaterial material = null!;
+    private ShaderMaterial? material;
 #pragma warning restore CA2213
 
     public int CloudResolution { get; private set; }
