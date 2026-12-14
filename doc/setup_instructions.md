@@ -373,6 +373,26 @@ To compile inside a container the native libraries:
 dotnet run --project Scripts -- native Package
 ```
 
+To create the release (distributable) versions of the libraries,
+[podman](https://podman.io/) is required to be installed and the
+builder images to be built locally first. The images only need to be
+rebuilt when the builder Dockerfile (`podman/native_builder/Dockerfile`)
+changes. To build the Linux builder image run:
+```sh
+dotnet run --project Scripts -- container --image NativeBuilder
+```
+
+And to build the image used to cross compile the Windows libraries:
+```sh
+dotnet run --project Scripts -- container --image NativeBuilderCross
+```
+
+These build and tag the images as `thrive/native-builder:latest` and
+`thrive/native-builder-cross:latest`, which is what the package
+command uses. Building the images takes a long time (and quite a lot
+of RAM, the build is tuned for a 64 GB system) as they compile a
+custom version of LLVM.
+
 For a non-container, local compile install the native libraries for the Godot Editor
 in the Thrive folder with the following script:
 ```sh
