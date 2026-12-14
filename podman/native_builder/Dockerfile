@@ -1,9 +1,9 @@
 # If the image version is updated here also Scripts/ContainerTool.cs needs to be updated
-FROM almalinux:9 as llvm-builder
+FROM almalinux:10 as llvm-builder
 
 RUN dnf install -y --setopt=deltarpm=false \
     cmake gcc-c++ clang lld git unzip \
-    zlib-devel libxml2-devel libedit-devel ncurses-devel && dnf clean all
+    zlib-devel libxml2-devel libedit-devel ncurses-devel python3-pyyaml && dnf clean all
 
 ENV LLVM_VERSION "23.1.7"
 ENV NINJA_BUILD_VERSION "1.13.1"
@@ -42,6 +42,8 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     # "all" runtimes is not used as it includes libclc which only supports GPU targets \
     -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt;openmp" \
     -DLLVM_TARGETS_TO_BUILD="X86" \
+    # stage1 replaces the system clang on install, which then breaks rebuilding with existing PCH files \
+    -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
     # configuring the built libc++ \
     -DLIBCXXABI_USE_LLVM_UNWINDER=ON -DLIBCXX_USE_COMPILER_RT=OFF \
     # build fails due to non-relocatable .a files without this \
@@ -49,7 +51,7 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     # first stage must be installed system-wide for it to work \
     -DCMAKE_INSTALL_PREFIX=/ \
     -DCLANG_BOOTSTRAP_PASSTHROUGH="CMAKE_BUILD_TYPE;LLVM_PARALLEL_LINK_JOBS;LLVM_ENABLE_LLD;LLVM_LIBDIR_SUFFIX;LIBCXXABI_USE_LLVM_UNWINDER;LIBCXX_USE_COMPILER_RT;LLVM_ENABLE_PIC;CMAKE_INSTALL_PREFIX" \
-    -DBOOTSTRAP_LLVM_ENABLE_PROJECTS="clang;clang-tools-extra;libc;lld;polly;pstl" \
+    -DBOOTSTRAP_LLVM_ENABLE_PROJECTS="clang;clang-tools-extra;libc;lld;polly" \
     -DBOOTSTRAP_LLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt;openmp" \
     -DBOOTSTRAP_LLVM_TARGETS_TO_BUILD="X86;WebAssembly" \
     -DBOOTSTRAP_LLVM_ENABLE_LLVM_LIBC=OFF -DBOOTSTRAP_LLVM_ENABLE_LIBCXX=ON \
@@ -76,7 +78,7 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     rm -rf /build
 
 # pe-util tool builder
-FROM almalinux:9 as pe-tools
+FROM almalinux:10 as pe-tools
 
 RUN dnf install -y --setopt=deltarpm=false \
     git unzip xz gcc-c++ cmake && dnf clean all
@@ -87,7 +89,7 @@ RUN cd /pe-util && git submodule update --init && mkdir build && cd build && \
 
 
 # Cross compiler image
-FROM almalinux:9 as llvm-cross
+FROM almalinux:10 as llvm-cross
 
 RUN dnf install -y --setopt=deltarpm=false \
     git unzip xz && dnf clean all
@@ -119,7 +121,7 @@ RUN curl -L https://github.com/ninja-build/ninja/releases/download/v${NINJA_BUIL
 
 # Use a binary release of LLVM-MINGW
 RUN curl -L \
-    https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-20.04-x86_64.tar.xz \
+    https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-22.04-x86_64.tar.xz \
     -o /llvm-mingw.tar.gz && tar xf /llvm-mingw.tar.gz && \
     cp -R /llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-22.04-x86_64/* /usr/ && \
     rm -rf /llvm-mingw.tar.gz /llvm-mingw-*
@@ -130,7 +132,7 @@ RUN curl -L \
 COPY --from=pe-tools /pe-util/build/peldd /usr/bin/
 
 # Final build image without temporary build artifacts and extra tools
-FROM almalinux:9
+FROM almalinux:10
 
 # gcc-c++ is needed on top of libstdc++-devel to get all standard headers
 RUN dnf update -y && dnf install -y --setopt=deltarpm=false \

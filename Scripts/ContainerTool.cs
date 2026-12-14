@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -20,13 +21,22 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
 
     private const string GLibCReference = "libc.so.6 => /lib64/libc.so.6";
 
+    /// <summary>
+    ///   Image used to run the cross compiled test executable with wine (wine is not available for EL 10)
+    /// </summary>
+    private const string WineTestImage = "fedora:44";
+
+    private const string ContainerSharedFolder = "/out";
+    private const string CrossCompiledExecutable = ContainerSharedFolder + "/out.exe";
+
     private readonly Regex clangVersionRegex = new(@"clang version ([\d\.]+\s*\(.+\))$\s*target:\s*([\w-]+)$",
         RegexOptions.Multiline | RegexOptions.IgnoreCase);
 
     private readonly Regex gccReference = new("gcc[^/]", RegexOptions.Multiline);
 
     /// <summary>
-    ///   Tries to match references to gcc but not matching packages needed to be installed for wine
+    ///   Tries to match references to gcc but not matching packages from a dnf install (originally needed to not
+    ///   match packages installed for wine)
     /// </summary>
     private readonly Regex gccReferenceButNoWineFalsePositive = new(
         @"[^(mingw64)-b]+-?(lib)?gcc(?![\d-\.]+el\d+\.alma)(?!\s+i686)",
@@ -143,10 +153,11 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
         {
             // To update the image the relevant Dockerfile must also be updated
             // ReSharper disable once StringLiteralTypo
-            yield return "almalinux:9";
+            yield return "almalinux:10";
         }
 
-        // For now the CI uses the Fedora images so they can never be that old
+        // For now the CI uses the Fedora images so they can never be that old (this also applies to the Fedora
+        // image used to test the cross compiler with wine)
     }
 
     /// <summary>
@@ -287,9 +298,35 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
 
     private async Task<bool> CheckClangCanCrossCompileToWindows(string tagOrId, bool testExecute = true)
     {
+        // Folder shared with the containers to get the compiled executable out of the image to test it with wine
+        var sharedFolder = Directory.CreateTempSubdirectory("thrive-cross-compile-check-");
+
+        try
+        {
+            return await CheckClangCanCrossCompileToWindows(tagOrId, sharedFolder.FullName, testExecute);
+        }
+        finally
+        {
+            try
+            {
+                sharedFolder.Delete(true);
+            }
+            catch (Exception e)
+            {
+                ColourConsole.WriteWarningLine(
+                    $"Failed to delete temporary check folder ({sharedFolder.FullName}): {e.Message}");
+            }
+        }
+    }
+
+    private async Task<bool> CheckClangCanCrossCompileToWindows(string tagOrId, string sharedFolder,
+        bool testExecute)
+    {
         var startInfo = new ProcessStartInfo("podman");
         startInfo.ArgumentList.Add("run");
         startInfo.ArgumentList.Add("--rm");
+        startInfo.ArgumentList.Add("-v");
+        startInfo.ArgumentList.Add($"{sharedFolder}:{ContainerSharedFolder}:Z");
         startInfo.ArgumentList.Add(tagOrId);
         startInfo.ArgumentList.Add("bash");
         startInfo.ArgumentList.Add("-c");
@@ -308,33 +345,16 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
         // Link statically, and need to mention the standard libraries (unwind is automatically specified)
         command.Append(" -static -lc++ -lc++abi  ");
 
-        command.Append("-std=c++20 -v /main.cpp -o /out.exe && ");
+        command.Append($"-std=c++20 -v /main.cpp -o {CrossCompiledExecutable} && ");
 
         // This is a simple tool to list windows dependencies: https://github.com/gsauthof/pe-util
         // -a parameter fails when not statically linking (and when trying to resolve the whitelist skipped libraries
         // with error:
         // No such file or directory [/usr/x86_64-w64-mingw32/sys-root/mingw/bin])
         // ReSharper disable StringLiteralTypo
-        command.Append("echo 'peldd:' && peldd --no-wlist /out.exe && echo 'peldd ended' ");
+        command.Append($"echo 'peldd:' && peldd --no-wlist {CrossCompiledExecutable} && echo 'peldd ended' ");
 
         // ReSharper restore StringLiteralTypo
-
-        if (testExecute)
-        {
-            // A bit silly to install wine just to test this, but the other option would be to not test this at all...
-            // This is just about 250MB download, so it is relatively fine.
-
-            // Default repos don't have wine so need to enable EPEL first
-            command.Append(" && dnf install yum-utils -y && dnf config-manager --set-enabled crb && ");
-            command.Append("dnf install epel-release -y && ");
-
-            command.Append("dnf install wine -y && ");
-
-            command.Append("wine /out.exe");
-
-            ColourConsole.WriteInfoLine("Will install wine to test that generated executable works, " +
-                "this might take a bit of time to download...");
-        }
 
         ColourConsole.WriteDebugLine("In container check command (cross compile):");
         ColourConsole.WriteDebugLine(command.ToString());
@@ -357,7 +377,7 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
         ColourConsole.WriteDebugLine(fullOutput);
 
         // Detect bad stuff in the output (of the ldd equivalent, presumably)
-        // Using plain "gcc" fails as that's output by dnf when installing wine
+        // Using plain "gcc" could cause false positives so a more specific regex is used
         var match = gccReferenceButNoWineFalsePositive.Match(fullOutput);
         if (match.Success)
         {
@@ -370,12 +390,8 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
 
         if (testExecute)
         {
-            // Just in case the program compiled but could not run
-            if (!fullOutput.Contains(programPrintedText))
-            {
-                ColourConsole.WriteErrorLine($"Expected test program didn't run with wine, full output:\n{fullOutput}");
+            if (!await CheckCrossCompiledExecutableRuns(sharedFolder))
                 return false;
-            }
         }
         else
         {
@@ -383,6 +399,40 @@ public class ContainerTool : ContainerToolBase<Program.ContainerOptions>
         }
 
         ColourConsole.WriteInfoLine("Verified image has clang that can cross compile to windows");
+        return true;
+    }
+
+    /// <summary>
+    ///   Runs the cross compiled test executable with wine. As the builder image base (AlmaLinux / EPEL) doesn't
+    ///   have wine available, this uses a separate Fedora container.
+    /// </summary>
+    private async Task<bool> CheckCrossCompiledExecutableRuns(string sharedFolder)
+    {
+        // A bit silly to install wine just to test this, but the other option would be to not test this at all...
+        ColourConsole.WriteInfoLine("Will install wine to test that generated executable works, " +
+            "this might take a bit of time to download...");
+
+        var startInfo = new ProcessStartInfo("podman");
+        startInfo.ArgumentList.Add("run");
+        startInfo.ArgumentList.Add("--rm");
+        startInfo.ArgumentList.Add("-v");
+        startInfo.ArgumentList.Add($"{sharedFolder}:{ContainerSharedFolder}:Z");
+        startInfo.ArgumentList.Add(WineTestImage);
+        startInfo.ArgumentList.Add("bash");
+        startInfo.ArgumentList.Add("-c");
+        startInfo.ArgumentList.Add($"dnf install wine-core -y && wine {CrossCompiledExecutable}");
+
+        var result = await ProcessRunHelpers.RunProcessAsync(startInfo, CancellationToken.None, true);
+
+        var fullOutput = result.FullOutput;
+
+        // Just in case the program compiled but could not run
+        if (result.ExitCode != 0 || !fullOutput.Contains(programPrintedText))
+        {
+            ColourConsole.WriteErrorLine($"Expected test program didn't run with wine, full output:\n{fullOutput}");
+            return false;
+        }
+
         return true;
     }
 }
