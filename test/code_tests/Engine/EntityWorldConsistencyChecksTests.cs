@@ -38,6 +38,7 @@ public class EntityWorldConsistencyChecksTests
         data.Slot = data.Slot with { Index = data.Slot.Index + 1 };
 
         Assert.True(EntityWorldConsistencyChecks.CheckWorld(world, "test", 0) > 0);
+        Assert.False(EntityWorldConsistencyChecks.IsEntityAccessible(world, entity1));
 
         var description = EntityWorldConsistencyChecks.DescribeEntityState(world, entity1);
         Assert.Contains("found in archetype data at", description);

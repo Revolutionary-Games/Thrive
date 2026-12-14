@@ -42,7 +42,27 @@ public static class EntityWorldConsistencyChecks
         if (entity.WorldId != world.Id)
             return false;
 
-        return world.IsAlive(entity) && world.GetEntityData(entity).Archetype != null!;
+        if (!world.IsAlive(entity))
+            return false;
+
+        ref var data = ref world.GetEntityData(entity);
+        var archetype = data.Archetype;
+
+        if (archetype == null!)
+            return false;
+
+        // Make sure the slot the entity info points to actually contains this entity, otherwise component access
+        // would read some other entity's data
+        var slot = data.Slot;
+        if (slot.ChunkIndex < 0 || slot.ChunkIndex >= archetype.ChunkCount)
+            return false;
+
+        ref var chunk = ref archetype.GetChunk(slot.ChunkIndex);
+
+        if (slot.Index < 0 || slot.Index >= chunk.Count)
+            return false;
+
+        return chunk.Entities[slot.Index] == entity;
     }
 
     /// <summary>
@@ -235,8 +255,9 @@ public static class EntityWorldConsistencyChecks
                         }
                         else if (data.Slot.ChunkIndex != chunkIndex || data.Slot.Index != entityIndex)
                         {
-                            problem = $"entity info slot ({data.Slot.ChunkIndex}:{data.Slot.Index}) doesn't " +
-                                $"match actual location ({chunkIndex}:{entityIndex})";
+                            // The printed entity state description includes both the info slot and actual location.
+                            // This is a constant to not allocate memory when the problems are not printed.
+                            problem = "entity info slot doesn't match actual location";
                         }
                     }
 

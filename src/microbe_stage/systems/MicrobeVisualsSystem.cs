@@ -218,8 +218,9 @@ public partial class MicrobeVisualsSystem : BaseSystem<World, float>
     private void OnInaccessibleEntity(in Entity entity)
     {
         // Turn on world checks at each game update stage to hopefully find what code causes this if this happens
-        // again
-        EntityWorldConsistencyChecks.PerUpdateChecksEnabled = true;
+        // again. Only done on the first detection to not override the checks being turned off with a console command.
+        if (reportedInaccessibleEntities == 0)
+            EntityWorldConsistencyChecks.PerUpdateChecksEnabled = true;
 
         ++reportedInaccessibleEntities;
 
