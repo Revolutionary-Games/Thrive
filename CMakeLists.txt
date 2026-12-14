@@ -19,10 +19,10 @@ option(THRIVE_AVX "Create faster code that needs AVX2" ON)
 
 option(THRIVE_LTO "Use LTO when linking Thrive libraries" ON)
 
-# Empty uses the compiler's default linker, which should be able to handle that compiler's
-# LTO objects (for example lld can't handle GCC LTO objects)
+# Empty uses lld with Clang (as its default linker may not be able to handle LTO without
+# LLVMgold.so) and the compiler's default linker otherwise (lld can't handle GCC LTO objects)
 set(THRIVE_LINKER "" CACHE STRING
-  "Linker to force with -fuse-ld (for example lld), empty uses the compiler default")
+  "Linker to force with -fuse-ld (for example lld), empty picks automatically")
 
 option(USE_OBJECT_POOLS
   "Use object pools instead of direct memory allocation (can be turned off for memory debugging)"
@@ -163,10 +163,15 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
 endif()
 
 # Linker selection, the native library build container sets this to lld
-if(THRIVE_LINKER AND NOT MSVC)
-  message(STATUS "Forcing linker: ${THRIVE_LINKER}")
+set(THRIVE_USED_LINKER "${THRIVE_LINKER}")
+if(NOT THRIVE_USED_LINKER AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  set(THRIVE_USED_LINKER "lld")
+endif()
+
+if(THRIVE_USED_LINKER AND NOT MSVC)
+  message(STATUS "Forcing linker: ${THRIVE_USED_LINKER}")
   set(CMAKE_SHARED_LINKER_FLAGS
-    "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=${THRIVE_LINKER}")
+    "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=${THRIVE_USED_LINKER}")
 endif()
 
 # Make better loading Linux binaries
