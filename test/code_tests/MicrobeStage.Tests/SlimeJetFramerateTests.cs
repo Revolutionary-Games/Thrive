@@ -1,6 +1,7 @@
 ﻿namespace ThriveTest.MicrobeStage;
 
 using System;
+using System.Collections.Generic;
 using Godot;
 using Xunit;
 
@@ -16,6 +17,8 @@ public class SlimeJetFramerateTests
         {
             Active = true,
         };
+
+        jet.OnAttachToCell(CreateTestOrganelle(new Hex(0, 1)));
 
         // 10 units of slime per second
         float emissionRate = 10.0f;
@@ -61,5 +64,34 @@ public class SlimeJetFramerateTests
         const int requiredMatchingDecimals = 5;
         Assert.Equal(Math.Round(slimeUsed60, requiredMatchingDecimals),
             Math.Round(slimeUsed10, requiredMatchingDecimals));
+    }
+
+    [Fact]
+    public void SlimeJet_DirectionFollowsOrganellePlacementChanges()
+    {
+        // Duplicated organelles are first created at the origin and only then moved to a free position
+        var organelle = CreateTestOrganelle(new Hex(0, 0));
+
+        var jet = new SlimeJetComponent();
+        jet.OnAttachToCell(organelle);
+
+        organelle.Position = new Hex(1, 0);
+        organelle.Orientation = 2;
+
+        var expected = -Hex.AxialToCartesian(organelle.Position).Normalized();
+        Assert.True(expected.IsEqualApprox(jet.GetDirection()), $"Expected {expected} but got {jet.GetDirection()}");
+    }
+
+    private static PlacedOrganelle CreateTestOrganelle(Hex position)
+    {
+        var definition = new OrganelleDefinition
+        {
+            Name = "SlimeJet",
+            InternalName = "slimeJet",
+            Hexes = [new Hex(0, 0)],
+            InitialComposition = new Dictionary<Compound, float>(),
+        };
+
+        return new PlacedOrganelle(definition, position, 0, null);
     }
 }

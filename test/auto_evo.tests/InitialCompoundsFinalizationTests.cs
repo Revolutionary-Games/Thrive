@@ -316,7 +316,7 @@ public class InitialCompoundsFinalizationTests
         public bool Repeatable => false;
 
         public List<Mutant> MutationsOf(Species baseSpecies, double mp, bool lawk, Random random,
-            BiomeConditions biomeToConsider)
+            BiomeConditions biomeToConsider, SimulationCache cache)
         {
             var candidate = baseSpecies is MulticellularSpecies multicellular ?
                 multicellular.Clone(true, false) :

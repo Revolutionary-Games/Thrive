@@ -63,6 +63,7 @@ public partial class PlanetCustomizerTool : Node
             AmmoniaLevel = planetGenerationSettings.AmmoniaLevel,
             PhosphatesLevel = planetGenerationSettings.PhosphatesLevel,
             RadiationLevel = planetGenerationSettings.RadiationLevel,
+            CompoundLevelEffect = planetGenerationSettings.CompoundLevelEffect,
             Origin = planetGenerationSettings.Origin,
             DayNightCycleEnabled = planetGenerationSettings.DayNightCycleEnabled,
             DayLength = planetGenerationSettings.DayLength,

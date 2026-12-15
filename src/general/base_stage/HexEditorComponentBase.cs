@@ -14,7 +14,7 @@ using SharedBase.Archive;
 /// <typeparam name="TContext">Extra action context data this manages on actions</typeparam>
 [GodotAbstract]
 public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, THexMove, TContext> :
-    EditorComponentWithActionsBase<TEditor, TCombinedAction>
+    EditorComponentWithActionsBase<TEditor, TCombinedAction>, IConditionalInputReceiver
     where TEditor : class, IHexEditor, IEditorWithActions
     where TCombinedAction : CombinedEditorAction
     where TAction : EditorAction
@@ -172,7 +172,7 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
         }
     }
 
-    public float CameraHeight { get; private set; } = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
+    public float CameraHeight { get; protected set; } = Constants.EDITOR_DEFAULT_CAMERA_HEIGHT;
 
     public IEnumerable<(Hex Hex, int Orientation)>? MouseHoverPositions
     {
@@ -218,6 +218,12 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
     public override bool CanCancelAction => CanCancelMove;
 
     public virtual bool HasIslands => throw new GodotAbstractPropertyNotOverriddenException();
+
+    /// <summary>
+    ///   Editors can have multiple hex editor components where all but one are hidden. Hidden components must not
+    ///   consume key presses as otherwise, for example, the key camera panning stops working in the visible one.
+    /// </summary>
+    public bool ReceivesKeyPresses => Visible;
 
     protected virtual bool ShowFloatingLabels => false;
 
@@ -1439,7 +1445,9 @@ public partial class HexEditorComponentBase<TEditor, TCombinedAction, TAction, T
 
     private void OnZoomChanged(float zoom)
     {
-        CameraHeight = zoom;
+        // The camera is shared between hex editor tabs. Only the active tab should remember its changes.
+        if (Visible)
+            CameraHeight = zoom;
     }
 
     // TODO: make this method trigger automatically on Symmetry assignment

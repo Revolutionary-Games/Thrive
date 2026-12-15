@@ -96,14 +96,21 @@ public struct CellProperties : IArchivableComponent
 public static class CellPropertiesHelpers
 {
     /// <summary>
-    ///   The default visual position if the organelle is on the microbe's center
-    ///   TODO: this should be made organelle type specific, chemoreceptors and pilus should point backward
-    ///   (in Godot coordinates to point forwards by default, and flagella should keep this current default value).
-    ///   Actually latest issue describing how this could be solved is:
-    ///   https://github.com/Revolutionary-Games/Thrive/issues/3620 and
-    ///   https://github.com/Revolutionary-Games/Thrive/issues/3109
+    ///   Exact direction to the middle for external organelles at the cell origin for each editor rotation. This is
+    ///   <c>MathUtils.CreateRotationForOrganelle(rotation) * Vector3.Back</c> but without floating point error from
+    ///   the quaternion rotation. That error would otherwise leave a tiny sideways component (for example, rotation 3
+    ///   would not point exactly forward), which makes flagella use ATP when moving sideways while giving basically
+    ///   no thrust, and makes opposing flagella not cancel out exactly.
     /// </summary>
-    public static readonly Vector3 DefaultVisualPos = Vector3.Forward;
+    private static readonly Vector3[] OriginExternalOrganelleDirections =
+    [
+        new(0, 0, 1),
+        new(-MathUtils.SQRT_3 * 0.5f, 0, 0.5f),
+        new(-MathUtils.SQRT_3 * 0.5f, 0, -0.5f),
+        new(0, 0, -1),
+        new(MathUtils.SQRT_3 * 0.5f, 0, -0.5f),
+        new(MathUtils.SQRT_3 * 0.5f, 0, 0.5f),
+    ];
 
     public delegate void ModifyDividedCellCallback(ref Entity entity, CommandBuffer commandBuffer);
 
@@ -435,32 +442,65 @@ public static class CellPropertiesHelpers
         return result;
     }
 
+    /// <summary>
+    ///   Calculates the (not normalized) direction from an externally positioned organelle towards the cell middle.
+    ///   This determines where on the membrane the organelle is placed, which way it points, and which way it
+    ///   applies force (for example, flagella).
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     For organelles at the cell origin, the direction cannot be calculated from the position. In that case the
+    ///     editor rotation of the organelle is used so that the organelle points the same way in the game as it
+    ///     does in the editor. Organelle models (with no rotation) point outwards towards Godot forward (negative
+    ///     Z), so the direction to the middle is the rotated backwards direction. That is precalculated in
+    ///     <see cref="OriginExternalOrganelleDirections"/> to avoid floating point inaccuracies.
+    ///   </para>
+    /// </remarks>
+    /// <param name="hexPosition">Organelle position in the cell layout</param>
+    /// <param name="orientation">Organelle rotation in the editor</param>
+    /// <returns>Direction towards the cell middle, never zero</returns>
+    public static Vector3 CalculateExternalOrganelleDirectionToMiddle(Hex hexPosition, int orientation)
+    {
+        Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
+        var delta = middle - Hex.AxialToCartesian(hexPosition);
+
+        if (delta == Vector3.Zero)
+        {
+            // Lookup table is used instead of rotating a vector to get exact axis-aligned directions
+            return OriginExternalOrganelleDirections[
+                orientation.PositiveModulo(OriginExternalOrganelleDirections.Length)];
+        }
+
+        return delta;
+    }
+
+    /// <summary>
+    ///   Calculates the rotation of an externally positioned organelle
+    /// </summary>
+    /// <param name="directionToMiddle">
+    ///   Direction towards the cell middle, see <see cref="CalculateExternalOrganelleDirectionToMiddle"/>
+    /// </param>
+    public static Quaternion CalculateExternalOrganelleRotation(Vector3 directionToMiddle)
+    {
+        return MathUtils.CreateRotationForExternal(GetExternalOrganelleAngle(directionToMiddle));
+    }
+
     public static Vector3 CalculateExternalOrganellePosition(this ref CellProperties cellProperties,
         Hex hexPosition, int orientation, out Quaternion rotation)
     {
-        // TODO: https://github.com/Revolutionary-Games/Thrive/issues/3109
-        _ = orientation;
-
         var membrane = cellProperties.CreatedMembrane;
         if (membrane == null)
         {
             throw new InvalidOperationException("Membrane is missing for cell properties, can't get external position");
         }
 
-        var organellePos = Hex.AxialToCartesian(hexPosition);
+        var relativeOrganellePosition = CalculateExternalOrganelleDirectionToMiddle(hexPosition, orientation);
 
         Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
-        var relativeOrganellePosition = middle - organellePos;
-
-        if (relativeOrganellePosition == Vector3.Zero)
-            relativeOrganellePosition = DefaultVisualPos;
-
         Vector3 exit = middle - relativeOrganellePosition;
         var membraneCoords = membrane.GetVectorTowardsNearestPointOfMembrane(exit.X, exit.Z);
 
-        var calculatedNewAngle = GetExternalOrganelleAngle(relativeOrganellePosition);
-
-        rotation = MathUtils.CreateRotationForExternal(calculatedNewAngle);
+        rotation = CalculateExternalOrganelleRotation(relativeOrganellePosition);
 
         return membraneCoords;
     }

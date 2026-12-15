@@ -88,7 +88,10 @@ public partial class SocietyStage : StrategyStageBase, ISocietyStructureDataAcce
 
         if (!IsGameOver())
         {
-            structureSystem.Process((float)delta, this);
+            // Gameplay time runs faster in speed mode, but the camera animation doesn't
+            var gameplayDelta = (float)delta * GetWorldTimeMultiplier();
+
+            structureSystem.Process(gameplayDelta, this);
 
             // This doesn't really need to update all that often, but for now this is fine performance-wise and is
             // easier to program
@@ -109,7 +112,7 @@ public partial class SocietyStage : StrategyStageBase, ISocietyStructureDataAcce
 
             HandlePopulationGrowth();
 
-            citizenMovingSystem.Process((float)delta, population);
+            citizenMovingSystem.Process(gameplayDelta, population);
 
             if (movingToSocietyStage)
             {

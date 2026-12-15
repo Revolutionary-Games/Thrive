@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:33+0200\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
 "PO-Revision-Date: 2026-11-14 12:20+0000\n"
 "Last-Translator: Henri Hyyryläinen <henri.hyyrylainen@gmail.com>\n"
 "Language-Team: Catalan <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ca/>\n"
@@ -745,6 +745,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "No pot Escriure Guardat"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "No es pot carregar la informació del mod per {0}"
 
@@ -1263,6 +1266,22 @@ msgstr "Equilibri de Compostos"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Núvols de Compostos"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Núvols de Compostos"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -1933,6 +1952,10 @@ msgstr "Partidaris Devbuilds"
 
 msgid "DIFFICULTY"
 msgstr "Dificultat"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr "Dificultat predeterminada"
 
 #, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
@@ -4766,6 +4789,14 @@ msgstr "Quantitat mínima a detectar:"
 msgid "MINIMUM_VERSION"
 msgstr "Mínim:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "població:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "població:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "No està permès mostrar menys de {0} dataset(s)!"
 
@@ -4846,6 +4877,9 @@ msgstr "{0}: el mètode de descàrrega de l'ensamblatge del mod ha fallat"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: classe de mod especificada \"{1}\" no s'ha trobat a l'ensamblatge del mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: mètode d'inicialització d'ensamblatge del mod ha fallat"
 
@@ -4854,6 +4888,9 @@ msgstr "{0}: el mètode d'inicialització d'ensamblatge del mod ha fallat amb un
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: la càrrega de l'ensamblatge ha fallat amb una excepció: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: el mètode de descàrrega de l'ensamblatge del mod ha fallat"
@@ -4864,14 +4901,32 @@ msgstr "{0}: el mètode de descàrrega d'ensamblatge del mod ha fallat amb una e
 msgid "MOD_AUTHOR"
 msgstr "Autor del Mod:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Creació de Mod Fallida"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Descripció del Mod:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Descripció Llarga del Mod:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: la càrrega del mod Harmony ha fallat amb una excepció: {1}"
@@ -4885,14 +4940,29 @@ msgstr "{0}: no té recursos que es puguin carregar"
 msgid "MOD_ICON_FILE"
 msgstr "Icona de l'Arxiu:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL d'Informació del Mod:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nom Intern (de Carpeta):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Llicència del Mod:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Errors en Carregar el Mod"
@@ -4912,17 +4982,32 @@ msgstr "Un o més mods requereixen reiniciar el joc per a carregar-se o descarre
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Versió Màxima de Thrive Suportada:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Versió de Thrive Mínima Requerida:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nom del Mod:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Arxiu de Mod .pck:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Versió de Thrive Recomanada:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod a Carregar:"
@@ -4932,6 +5017,9 @@ msgstr "Carregador de Mods"
 
 msgid "MOD_VERSION"
 msgstr "Versió del Mod:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5361,6 +5449,9 @@ msgstr "Novembre"
 msgid "NO_AI"
 msgstr "No IA"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "No hi ha dades a mostrar"
 
@@ -5640,6 +5731,10 @@ msgstr "Orgànuls"
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(comença cada generació amb un núvol de glucosa gratuït proper)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "El valor utilitzat per generar el món, que ha de ser un nombre enter positiu"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Estadístiques de la Cèl·lula"
@@ -6615,6 +6710,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr ""
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Fer una captura de pantalla"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Acció de guardat fallida"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Efectes externs:"
 
@@ -6916,6 +7019,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Mida:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Multiplicador del cost de mutació"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(cost d'orgànuls, membranes i altres elements a l'editor)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Mida:"
 
 msgid "SLIDESHOW"

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:33+0200\n"
-"PO-Revision-Date: 2026-11-20 13:38+0000\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: KaeTuuN <KaeTuuN@mailbox.org>\n"
 "Language-Team: German <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/de/>\n"
 "Language: de\n"
@@ -346,6 +346,7 @@ msgstr "Ohne Schwefelwasserstoff"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Ohne Eisen"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Mit allen erforderlichen Substanzen"
 
@@ -710,6 +711,9 @@ msgstr "Die Gehirnleistung kann nicht reduziert werden um Stufen zurückzugehen"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kann nicht speichern"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Informationen zum Mod {0} konnten nicht geladen werden"
 
@@ -806,6 +810,7 @@ msgstr ""
 "Allerdings benötigt eine Hohlraumzelle an den meisten Seiten ausreichend Stützen, um richtig befestigt zu sein.\n"
 "Die erste Zelle darf zudem kein Hohlraum sein."
 
+#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Im Mehrzellenmodus wird hier der durchschnittliche Spezialisierungsbonus aller Zellen angezeigt, einschließlich der Nachbarschaftsboni.\n"
@@ -1220,6 +1225,22 @@ msgstr "häufig"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "selten"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "selten"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "reichlich"
@@ -1871,6 +1892,19 @@ msgstr "Entwicklungsversions Unterstützer"
 
 msgid "DIFFICULTY"
 msgstr "Schwierigkeitsgrad"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr ""
+"Schwierigkeitsgrad: {0}\n"
+"Mutationskostenmultiplikator: {1}\n"
+"KI Mutationsrate: {2}\n"
+"Wolkendichte: {3}\n"
+"Bevölkerungsstrafe bei Spielertod: {4}\n"
+"Glukoseerhalt in der Umwelt: {5}\n"
+"Osmoregulationskostenmultiplikator: {6}\n"
+"Verfügbare Glukosewolke beim Verlassen des Editors: {7}\n"
+"Beschränke die Nutzung von Wachstums-Substanzen: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr ""
@@ -4416,6 +4450,14 @@ msgstr "Mindestmenge zur Erkennung:"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "Gesamtbevölkerung:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "Gesamtbevölkerung:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Nicht erlaubt, weniger als {0} Datensatz(e) anzuzeigen!"
 
@@ -4495,6 +4537,9 @@ msgstr "{0}: Die Instanziierung der Assembly-Klasse von „mod“ ist fehlgeschl
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Die angegebene Klasse \"{1}\" wurde nicht im Mod gefunden"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Aufrufen der Initialisierungsmethode des Mods schlug fehl"
 
@@ -4503,6 +4548,9 @@ msgstr "{0}: Aufrufen der Initialisierungsmethode des Mods schlug mit folgenden 
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: Laden der Assembly schlug mit folgenden Fehler fehl: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: Fehler beim Aufrufen der \"unload\"-Methode des Mods"
@@ -4513,14 +4561,32 @@ msgstr "{0}: Aufruf der \"unload\"-Methode schlug mit folgendem Fehler fehl: {1}
 msgid "MOD_AUTHOR"
 msgstr "Modauthor:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Moderstellung fehlgeschlagen"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Modbeschreibung:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Modbeschreibung:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: Aufrufen der Initialisierungsmethode des Mods schlug mit folgenden Fehler fehl: {1}"
@@ -4534,14 +4600,29 @@ msgstr "{0}: besitzt keinerlei Resourcen, die geladen werden können"
 msgid "MOD_ICON_FILE"
 msgstr "Icon-Datei:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod-Info-URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interner (Ordner-)Name:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod-Lizenz:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Fehler beim Laden der Mods"
@@ -4561,17 +4642,32 @@ msgstr "Einer oder mehrere Mods benötigen einen Programmneustart um korrekt gel
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximal unterstütze Thrive Version:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Mindestens erforderliche Thrive Version:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Modname:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Datei:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Empfohlene Thrive-Version:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod zum Hochladen:"
@@ -4581,6 +4677,9 @@ msgstr "Mod-Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Modversion:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -4974,6 +5073,9 @@ msgstr "November"
 msgid "NO_AI"
 msgstr "Keine KI"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Keine Daten zu zeigen"
 
@@ -5237,6 +5339,10 @@ msgstr ""
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(WARNUNG: Photosynthese wird wesentlich weniger effizient)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Der Zahlenwert zum Generieren der Zufallswelt. (Muss eine positive ganze Zahl sein.)"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organismus-Statistik"
@@ -6184,6 +6290,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr "invers skaliert"
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Screenshot aufnehmen"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Speichern fehlgeschlagen"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Externe Effekte:"
 
@@ -6472,6 +6586,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Größe:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Energiekostenmultiplikator"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(Multiplikator der Energiekosten für die Spielerspezies)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Größe:"
 
 msgid "SLIDESHOW"

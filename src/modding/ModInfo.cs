@@ -104,4 +104,26 @@ public class ModInfo
     ///   If true, the mod specifies that the game needs to be restarted for the mod to properly load / unload
     /// </summary>
     public bool RequiresRestart { get; set; }
+
+    /// <summary>
+    ///   Checks the inclusive game version bounds. Blank bounds are unspecified.
+    /// </summary>
+    public bool IsCompatibleWithThriveVersion(string thriveVersion)
+    {
+        if (!string.IsNullOrWhiteSpace(MinimumThriveVersion) &&
+            VersionUtils.Compare(MinimumThriveVersion.Trim(), thriveVersion) > 0)
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(MaximumThriveVersion))
+        {
+            var comparison = VersionUtils.Compare(MaximumThriveVersion.Trim(), thriveVersion);
+
+            if (comparison is < 0 or int.MaxValue)
+                return false;
+        }
+
+        return true;
+    }
 }

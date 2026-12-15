@@ -111,6 +111,12 @@ bigger compatibility issues a save upgrader may need to be considered.
 If your PR requires new translations or touches a part that uses translations,
 please read the translations documentation linked in the next section.
 
+Merging `master` into your PR branch often causes merge conflicts in the
+translation (`.po` and `.pot`) files. Don't try to fix those by hand line by line;
+instead follow the [procedure for fixing translation
+conflicts](doc/quick_fix_translations.md), which is the quickest way to get them
+resolved.
+
 ## Translating the game
 
 You can find the necessary information about how to translate the game [here](doc/working_with_translations.md).
@@ -208,9 +214,27 @@ an existing asset, if you just added a new one, you don't need to do
 this), or adding new C# dependencies, you should update the cache
 versions for CI. To do this you need to increment the relevant numbers
 by 1 in `CIConfiguration.yml`. When updating the caches you must also
-remember to update the `writeTo` cache. Otherwise caching will not
+remember to update the `writeTo` cache. Otherwise, caching will not
 work correctly. If you are unsure which cache names to increment,
 please ask.
+
+Godot does not reimport an asset just because its `.import` file
+changed, so without a cache update the CI keeps using the old imported
+version. The imported assets are stored in the `.godot/imported`
+folder, which uses a shared cache on CI. So for import setting
+changes, increment the version of that shared cache. The line
+appears in multiple jobs (`build` and `format_test`) and all of them
+must be updated to the same new version, for example change:
+
+```yaml
+        .godot/imported: v20-import
+```
+
+to:
+
+```yaml
+        .godot/imported: v21-import
+```
 
 ## Getting help
 

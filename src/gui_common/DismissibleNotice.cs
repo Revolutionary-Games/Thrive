@@ -8,4 +8,5 @@ public enum DismissibleNotice
     ThanksForBuying,
     LowPerformanceWarning,
     MicrobeMovementMode,
+    ModContainsCode,
 }

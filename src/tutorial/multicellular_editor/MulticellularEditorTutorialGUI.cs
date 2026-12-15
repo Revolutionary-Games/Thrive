@@ -61,7 +61,7 @@ public partial class MulticellularEditorTutorialGUI : Control, ITutorialGUI
             if (value)
             {
                 specializationTutorial.Show();
-                RightPanelScrollContainer.ScrollVertical = 100;
+                RightPanelScrollContainer.ScrollVertical = 82;
             }
             else
             {
@@ -199,7 +199,7 @@ public partial class MulticellularEditorTutorialGUI : Control, ITutorialGUI
             if (value)
             {
                 specializationTipsTutorial.Show();
-                RightPanelScrollContainer.ScrollVertical = 100;
+                RightPanelScrollContainer.ScrollVertical = 90;
             }
             else
             {

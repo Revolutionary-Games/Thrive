@@ -474,6 +474,22 @@ public partial class CellEditorComponent
 
     private void UpdateSpecializationDisplay()
     {
+        // When editing a multicellular cell type, also show the size penalty as it affects the shown stats
+        if (Editor.TryCalculateOrganismHexCountWithEditedCell(editedMicrobeOrganelles.Organelles,
+                out var totalHexCount))
+        {
+            var sizeCostMultiplier =
+                Editor.EditedBaseSpecies.GetSizeCostMultiplier(Editor.CurrentGame.GameWorld.WorldSettings);
+
+            organismStatisticsPanel.UpdateSizePenalty(
+                CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, sizeCostMultiplier),
+                totalHexCount);
+        }
+        else
+        {
+            organismStatisticsPanel.HideSizePenalty();
+        }
+
         var specializationBonus =
             MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles, tempMemory3);
 

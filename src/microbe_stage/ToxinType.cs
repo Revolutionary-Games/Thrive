@@ -7,6 +7,11 @@
 ///   <para>
 ///     Don't reorder the values here as that will cause save compatibility to break
 ///   </para>
+///   <para>
+///     When adding a toxin type, update the upper bound in
+///     <see cref="AutoEvo.SimulationCache.ToxinProcessAccumulator.Record"/>
+///     and add scoring for the new type in <see cref="AutoEvo.SimulationCache.CalculateToxinToolScores"/>.
+///   </para>
 /// </remarks>
 public enum ToxinType
 {

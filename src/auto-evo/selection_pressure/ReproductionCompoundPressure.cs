@@ -83,7 +83,7 @@ public class ReproductionCompoundPressure : SelectionPressure
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
-            nominalStorageCapacity = multicellularSpecies.StorageCapacities.Nominal;
+            nominalStorageCapacity = multicellularSpecies.GetStorageCapacities(cache.WorldSettings).Nominal;
         }
         else
         {

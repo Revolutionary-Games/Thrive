@@ -467,7 +467,9 @@ public class AutoEvoRun
             }
         }
 
-        // Start with concurrent steps. No two steps may modify the same miche tree at the same time
+        // Start with concurrent steps. No two steps may modify the same miche tree at the same time. Each
+        // ModifyExistingSpecies step changes the miche tree of its own patch, and MigrateSpecies only uses the
+        // readonly miche trees, so these can all run at the same time. See IRunStep remarks for more info.
 
         foreach (var entry in map.Patches)
         {

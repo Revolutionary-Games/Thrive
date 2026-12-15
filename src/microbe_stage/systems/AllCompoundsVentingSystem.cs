@@ -79,6 +79,10 @@ public partial class AllCompoundsVentingSystem : BaseSystem<World, float>
         venter.VentingPrevented = true;
         venter.RanOutOfVentableCompounds = true;
 
+        // Venters that don't destroy their entity when empty (for example permanent chunks) just stop venting
+        if (!venter.DestroyOnEmpty)
+            return;
+
         if (venter.UsesMicrobialDissolveEffect)
         {
             // Disable physics to stop collisions
@@ -93,7 +97,7 @@ public partial class AllCompoundsVentingSystem : BaseSystem<World, float>
             // This entity is no longer important to save
             worldSimulation.ReportEntityDyingSoon(entity);
         }
-        else if (venter.DestroyOnEmpty)
+        else
         {
             worldSimulation.DestroyEntity(entity);
         }

@@ -221,6 +221,7 @@ layout_mode = 2
 
 [connection signal="OnPausePressed" from="HUDBottomBar" to="." method="PauseButtonPressed"]
 [connection signal="OnProcessesPressed" from="HUDBottomBar" to="." method="OpenResearchScreen"]
+[connection signal="OnSpeedModeToggled" from="HUDBottomBar" to="." method="SpeedModeButtonPressed"]
 [connection signal="pressed" from="ScrollContainer/HotBar/Build" to="." method="ForwardBuildingPlacingRequest"]
 [connection signal="pressed" from="ScrollContainer/HotBar/Research" to="." method="OpenResearchScreen"]
 [connection signal="Closed" from="ResearchScreen" to="." method="ResearchScreenClosed"]

@@ -17,6 +17,12 @@ public partial class PlacedPlanet : Node3D, IEntityWithNameLabel
     private TechWeb? availableTechnology;
 
     /// <summary>
+    ///   Game time accumulated towards the next population growth step
+    /// </summary>
+    [JsonProperty]
+    private float populationGrowthElapsed;
+
+    /// <summary>
     ///   Emitted when this planet is selected by the player
     /// </summary>
     [Signal]
@@ -91,7 +97,7 @@ public partial class PlacedPlanet : Node3D, IEntityWithNameLabel
 
         HandleProduction(elapsed, globalResourceHack);
         HandleResourceConsumption(elapsed, globalResourceHack);
-        HandlePopulationGrowth(globalResourceHack);
+        HandlePopulationGrowth(elapsed, globalResourceHack);
 
         // TODO: building stuff on planets
         // ProcessBuildQueue();
@@ -144,8 +150,10 @@ public partial class PlacedPlanet : Node3D, IEntityWithNameLabel
         }
     }
 
-    private void HandlePopulationGrowth(IResourceContainer globalResourceHack)
+    private void HandlePopulationGrowth(float elapsed, IResourceContainer globalResourceHack)
     {
+        populationGrowthElapsed += elapsed;
+
         // TODO: housing calculation
         var housing = 10000;
 
@@ -156,12 +164,20 @@ public partial class PlacedPlanet : Node3D, IEntityWithNameLabel
         // properties
         requiredForNewMember *= 10;
 
-        // Don't grow if not enough housing
-        if (Population >= housing)
-            return;
-
-        if (globalResourceHack.Take(foodResource, requiredForNewMember) > 0)
+        // Grow once per elapsed growth interval so that the growth rate doesn't depend on the framerate or game
+        // speed
+        while (populationGrowthElapsed >= Constants.SPACE_STAGE_PLANET_POPULATION_GROWTH_INTERVAL)
         {
+            populationGrowthElapsed -= Constants.SPACE_STAGE_PLANET_POPULATION_GROWTH_INTERVAL;
+
+            // Don't grow if not enough housing or food. In that case growth time is not banked up to not cause a
+            // sudden burst of growth once the limitation goes away.
+            if (Population >= housing || globalResourceHack.Take(foodResource, requiredForNewMember) <= 0)
+            {
+                populationGrowthElapsed %= Constants.SPACE_STAGE_PLANET_POPULATION_GROWTH_INTERVAL;
+                return;
+            }
+
             // Took some food to grow
             ++Population;
         }

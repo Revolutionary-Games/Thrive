@@ -90,7 +90,7 @@ public static class CommonMutationFunctions
 
         while (mp > 0)
         {
-            var mutations = mutationStrategy.MutationsOf(mutated, mp, true, random, forPatch.Biome);
+            var mutations = mutationStrategy.GenerateOrganelleAdditionMutants(mutated, mp, true, random);
 
             if (mutations == null || mutations.Count == 0)
                 break;
@@ -366,6 +366,16 @@ public static class CommonMutationFunctions
         }
 
         return true;
+    }
+
+    /// <summary>
+    ///   Checks whether Auto-Evo can place this organelle during the microbe stage.
+    /// </summary>
+    internal static bool CanPlaceInMicrobeStage(OrganelleDefinition organelle)
+    {
+        return organelle.AutoEvoCanPlace &&
+            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Multicellular &&
+            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Macroscopic;
     }
 
     /// <summary>

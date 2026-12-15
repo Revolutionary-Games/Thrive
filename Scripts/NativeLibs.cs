@@ -1035,6 +1035,9 @@ public class NativeLibs
         // (_xgetbv)
         shCommandBuilder.Append("-DCMAKE_CXX_FLAGS=-march=sandybridge ");
 
+        // The container only has lld (and the compiler is clang so LTO works with it)
+        shCommandBuilder.Append("-DTHRIVE_LINKER=lld ");
+
         switch (platform)
         {
             case PackagePlatform.Linux:

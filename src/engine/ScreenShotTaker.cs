@@ -14,6 +14,20 @@ public partial class ScreenShotTaker : NodeWithInput
     private bool isCurrentlyTakingScreenshot;
     private Step step;
 
+    /// <summary>
+    ///   True when the colourblind filter was hidden for taking a screenshot and needs to be shown again
+    /// </summary>
+    private bool restoreColourblindFilter;
+
+    /// <summary>
+    ///   Time left until the screenshot result notification can be shown. This is reset each time a new screenshot
+    ///   is taken so that the notification doesn't end up in screenshots taken in quick succession.
+    /// </summary>
+    private double notificationTimer;
+
+    private bool notificationPending;
+    private bool notificationReportsFailure;
+
     private ScreenShotTaker()
     {
         instance = this;
@@ -40,6 +54,20 @@ public partial class ScreenShotTaker : NodeWithInput
 
         if (instance == this)
             instance = null;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!notificationPending)
+            return;
+
+        notificationTimer -= delta;
+
+        // Only show the result once all in-progress screenshots are done
+        if (notificationTimer > 0 || isCurrentlyTakingScreenshot)
+            return;
+
+        ShowResultNotification();
     }
 
     [RunOnKeyDown("screenshot", OnlyUnhandled = false, RunWhilePaused = true)]
@@ -77,17 +105,44 @@ public partial class ScreenShotTaker : NodeWithInput
         var path = Path.Combine(Constants.SCREENSHOT_FOLDER, filename);
 
         var error = image.SavePng(path);
+        image.Dispose();
 
-        if (error != Error.Ok)
+        bool success = error == Error.Ok;
+
+        if (success)
+        {
+            GD.Print("Saved screenshot: ", path);
+        }
+        else
         {
             GD.PrintErr("Saving screenshot failed ", error);
-            return;
         }
 
-        GD.Print("Saved screenshot: ", path);
+        // This is running in a background task, so the result needs to be handled on the main thread
+        Invoke.Instance.Queue(() => OnScreenshotSaveFinished(success));
+    }
 
-        image.Dispose();
+    private void OnScreenshotSaveFinished(bool success)
+    {
         isCurrentlyTakingScreenshot = false;
+        notificationPending = true;
+
+        // A failure is remembered until shown so that a later success doesn't hide it
+        if (!success)
+            notificationReportsFailure = true;
+    }
+
+    private void ShowResultNotification()
+    {
+        notificationPending = false;
+
+        var message = notificationReportsFailure ?
+            Localization.Translate("SCREENSHOT_SAVE_FAILED") :
+            Localization.Translate("SCREENSHOT_SAVED");
+
+        notificationReportsFailure = false;
+
+        SaveStatusOverlay.Instance.ShowMessage(message, Constants.SCREENSHOT_NOTIFICATION_VISIBLE_TIME);
     }
 
     /// <summary>
@@ -112,8 +167,15 @@ public partial class ScreenShotTaker : NodeWithInput
 
         isCurrentlyTakingScreenshot = true;
 
-        // If ScreenFilter is active, turn it off before taking a screenshot.
-        if (ColourblindScreenFilter.Instance.Visible)
+        // Postpone the notification for any previous screenshots so that it doesn't show up when taking screenshots
+        // in quick succession
+        notificationTimer = Constants.SCREENSHOT_NOTIFICATION_DELAY;
+
+        restoreColourblindFilter = ColourblindScreenFilter.Instance.Visible;
+
+        // If ScreenFilter or a status message (for example from a previous screenshot) is visible, turn it off
+        // before taking a screenshot.
+        if (restoreColourblindFilter || SaveStatusOverlay.Instance.IsShowingMessage)
         {
             step = Step.Start;
             ScreenFilterScreenshotStepper();
@@ -125,25 +187,40 @@ public partial class ScreenShotTaker : NodeWithInput
 
     /// <summary>
     ///   Invokes itself to:
-    ///   1: Hide the ScreenFilter and wait a frame.
+    ///   1: Hide the ScreenFilter and status message overlay and wait a frame.
     ///   2: Wait another frame.
-    ///   3: Take the screenshot, show the filter and then save the screenshot in a task to not block the game.
+    ///   3: Take the screenshot, show the filter (if it was hidden) and then save the screenshot in a task to not
+    ///   block the game.
     /// </summary>
     private void ScreenFilterScreenshotStepper()
     {
         switch (step)
         {
             case Step.Start:
-                ColourblindScreenFilter.Instance.Hide();
+            {
+                if (restoreColourblindFilter)
+                    ColourblindScreenFilter.Instance.Hide();
+
+                if (SaveStatusOverlay.Instance.IsShowingMessage)
+                    SaveStatusOverlay.Instance.HideMessageImmediately();
+
                 step = Step.Wait;
                 break;
+            }
+
             case Step.Wait:
                 step = Step.TakeAndSaveScreenshot;
                 break;
             case Step.TakeAndSaveScreenshot:
+            {
                 SaveScreenshotInBackground(GetViewportTextureAsImage());
-                ColourblindScreenFilter.Instance.Show();
+
+                if (restoreColourblindFilter)
+                    ColourblindScreenFilter.Instance.Show();
+
                 return;
+            }
+
             default:
                 throw new InvalidOperationException("invalid step for ScreenShotTaker");
         }

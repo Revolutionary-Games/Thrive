@@ -135,7 +135,7 @@ inline void ReleaseWithGlobalPool(const ObjectT* obj)
 }
 
 template<class ObjectT>
-FORCE_INLINE inline void ReleaseWithGlobalPool(const ObjectT* obj)
+FORCE_INLINE void ReleaseWithGlobalPool(const ObjectT* obj)
 {
     ReleaseWithGlobalPool<ObjectT, sizeof(ObjectT)>(obj);
 }
@@ -152,7 +152,7 @@ inline ObjectT* ConstructFromGlobalPoolRaw(ArgT&& arg)
 }
 
 template<class ObjectT, class ArgT>
-FORCE_INLINE inline ObjectT* ConstructFromGlobalPoolRaw(ArgT&& arg)
+FORCE_INLINE ObjectT* ConstructFromGlobalPoolRaw(ArgT&& arg)
 {
     return ConstructFromGlobalPoolRaw<ObjectT, sizeof(ObjectT), ArgT>(std::forward<ArgT>(arg));
 }
@@ -166,7 +166,7 @@ inline ObjectT* ConstructFromGlobalPoolRaw(ArgT&&... arg)
 }
 
 template<class ObjectT, class... ArgT>
-FORCE_INLINE inline ObjectT* ConstructFromGlobalPoolRaw(ArgT&&... arg)
+FORCE_INLINE ObjectT* ConstructFromGlobalPoolRaw(ArgT&&... arg)
 {
     return ConstructFromGlobalPoolRaw<ObjectT, sizeof(ObjectT), ArgT...>(std::forward<ArgT>(arg)...);
 }
@@ -180,7 +180,7 @@ inline Ref<ObjectT> ConstructFromGlobalPool(ArgT&& arg)
 }
 
 template<class ObjectT, class ArgT>
-FORCE_INLINE inline Ref<ObjectT> ConstructFromGlobalPool(ArgT&& arg)
+FORCE_INLINE Ref<ObjectT> ConstructFromGlobalPool(ArgT&& arg)
 {
     return ConstructFromGlobalPool<ObjectT, sizeof(ObjectT), ArgT>(std::forward<ArgT>(arg));
 }
@@ -193,7 +193,7 @@ inline Ref<ObjectT> ConstructFromGlobalPool(ArgT&&... arg)
 }
 
 template<class ObjectT, class... ArgT>
-FORCE_INLINE inline Ref<ObjectT> ConstructFromGlobalPool(ArgT&&... arg)
+FORCE_INLINE Ref<ObjectT> ConstructFromGlobalPool(ArgT&&... arg)
 {
     return ConstructFromGlobalPool<ObjectT, sizeof(ObjectT), ArgT...>(std::forward<ArgT>(arg)...);
 }

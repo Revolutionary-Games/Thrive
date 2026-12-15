@@ -29,10 +29,10 @@ public class MulticellularRotationTests
             new(leader, leader.Position, 0),
             new(member, member.Position, 0),
         };
-        var speedWithOrdinaryCells = CellBodyPlanInternalCalculations.CalculateSpeed(cells, useEstimate);
+        var speedWithOrdinaryCells = CellBodyPlanInternalCalculations.CalculateSpeed(cells, 1, useEstimate);
 
         member.IsCavity = true;
-        var speedWithCavity = CellBodyPlanInternalCalculations.CalculateSpeed(cells, useEstimate);
+        var speedWithCavity = CellBodyPlanInternalCalculations.CalculateSpeed(cells, 1, useEstimate);
 
         AssertThat(speedWithOrdinaryCells).IsGreater(0.0f);
         AssertThat(speedWithCavity).IsEqual(speedWithOrdinaryCells);
@@ -73,11 +73,11 @@ public class MulticellularRotationTests
             new Hex(1, 0), 0));
 
         ref var leaderOrganelles = ref leader.Get<OrganelleContainer>();
-        leaderOrganelles.CreateOrganelleLayout(cellType, workMemory1, workMemory2);
+        leaderOrganelles.CreateOrganelleLayout(cellType, 1, workMemory1, workMemory2);
         leaderOrganelles.FetchLayoutOrganelleComponents();
 
         ref var memberOrganelles = ref member.Get<OrganelleContainer>();
-        memberOrganelles.CreateOrganelleLayout(cellType, workMemory1, workMemory2);
+        memberOrganelles.CreateOrganelleLayout(cellType, 1, workMemory1, workMemory2);
         memberOrganelles.FetchLayoutOrganelleComponents();
 
         colony.CalculateRotationSpeed();
@@ -90,7 +90,7 @@ public class MulticellularRotationTests
         List<Hex> workMemory2)
     {
         var result = default(OrganelleContainer);
-        result.CreateOrganelleLayout(cellType, workMemory1, workMemory2);
+        result.CreateOrganelleLayout(cellType, 1, workMemory1, workMemory2);
         result.FetchLayoutOrganelleComponents();
         return result;
     }

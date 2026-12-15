@@ -18,7 +18,7 @@ using Xoshiro.PRNG64;
 /// </remarks>
 public class GameWorld : IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 3;
+    public const ushort SERIALIZATION_VERSION = 4;
 
     /// <summary>
     ///   Stores some instances to be used between many different auto-evo runs
@@ -46,6 +46,8 @@ public class GameWorld : IArchivable
     private Dictionary<uint, Species> worldSpecies = new();
 
     private Dictionary<double, List<GameEventDescription>> eventsLog = new();
+
+    private Dictionary<Compound, float> eventCompoundModifiers = new();
 
     /// <summary>
     ///   This world's auto-evo run
@@ -105,6 +107,14 @@ public class GameWorld : IArchivable
             TimedEffects.RegisterEffect("reduce_glucose", new GlucoseReductionEffect(this));
         }
 
+        ApplyCompoundLevelToEvents(Compound.Hydrogensulfide, settings.HydrogenSulfideLevel,
+            settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Glucose, settings.GlucoseLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Iron, settings.IronLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Ammonia, settings.AmmoniaLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Phosphates, settings.PhosphatesLevel, settings.CompoundLevelEffect);
+        ApplyCompoundLevelToEvents(Compound.Radiation, settings.RadiationLevel, settings.CompoundLevelEffect);
+
         LightCycle.ApplyWorldSettings(settings);
 
         bool applyInitialTolerances = false;
@@ -146,7 +156,7 @@ public class GameWorld : IArchivable
         if (applyInitialTolerances)
         {
             // Make player species tolerant to the patch conditions they are starting in
-            SetSpeciesInitialTolerances(PlayerSpecies, Map, null);
+            SetSpeciesInitialTolerances(PlayerSpecies, Map, null, settings);
         }
 
         // Create the initial generation by adding only the player species
@@ -248,7 +258,8 @@ public class GameWorld : IArchivable
         species.OnEdited();
     }
 
-    public static void SetSpeciesInitialTolerances(Species species, PatchMap map, Patch? patch)
+    public static void SetSpeciesInitialTolerances(Species species, PatchMap map, Patch? patch,
+        WorldGenerationSettings worldSettings)
     {
         // The fallback shouldn't be necessary except in very special cases, so it is fine to allocate a lambda
         patch ??= map.CurrentPatch ??
@@ -267,8 +278,9 @@ public class GameWorld : IArchivable
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
-            species.ModifiableTolerances.CopyFrom(
-                patch.GenerateTolerancesForMicrobe(multicellularSpecies.ModifiableEditorCells));
+            species.ModifiableTolerances.CopyFrom(patch.GenerateTolerancesForMicrobe(
+                multicellularSpecies.ModifiableEditorCells,
+                multicellularSpecies.GetSizeCostMultiplier(worldSettings)));
         }
         else
         {
@@ -331,6 +343,11 @@ public class GameWorld : IArchivable
                 false);
         }
 
+        if (version >= 4)
+        {
+            instance.eventCompoundModifiers = reader.ReadObject<Dictionary<Compound, float>>();
+        }
+
         return instance;
     }
 
@@ -355,6 +372,8 @@ public class GameWorld : IArchivable
         writer.Write(TotalPassedTime);
 
         writer.WriteObjectOrNull(CurrentExternalEffects);
+
+        writer.WriteObject(eventCompoundModifiers);
     }
 
     /// <summary>
@@ -377,8 +396,11 @@ public class GameWorld : IArchivable
         }
 
         var generation = PlayerSpecies.Generation - 1;
-        GenerationHistory.Add(generation, new GenerationRecord(TotalPassedTime,
-            autoEvo.Results.GetSpeciesRecords()));
+        var records = autoEvo.Results.GetSpeciesRecords();
+
+        AddExtinctionRecordsForObsoleteSpecies(records, generation);
+
+        GenerationHistory.Add(generation, new GenerationRecord(TotalPassedTime, records));
     }
 
     /// <summary>
@@ -1094,6 +1116,17 @@ public class GameWorld : IArchivable
         }
     }
 
+    /// <summary>
+    ///   Returns the modifier that should be applied to events' compound production
+    /// </summary>
+    public float GetEventCompoundProductionCoefficient(Compound compound)
+    {
+        if (eventCompoundModifiers.TryGetValue(compound, out var coefficient))
+            return coefficient;
+
+        return 1.0f;
+    }
+
     private void CreateRunIfMissing()
     {
         if (autoEvo != null)
@@ -1132,6 +1165,35 @@ public class GameWorld : IArchivable
         return speciesId;
     }
 
+    /// <summary>
+    ///   Species made obsolete by the player switching species (on extinction) have all their populations removed so
+    ///   they are not part of auto-evo results. This adds a zero population record for such species so that the
+    ///   generation history (and the evolutionary tree) shows them as having gone extinct.
+    /// </summary>
+    /// <param name="records">The records of the new generation to add missing extinction records to</param>
+    /// <param name="generation">The generation the records are for</param>
+    private void AddExtinctionRecordsForObsoleteSpecies(Dictionary<uint, SpeciesRecordLite> records, int generation)
+    {
+        if (!GenerationHistory.TryGetValue(generation - 1, out var previousGeneration))
+            return;
+
+        foreach (var species in worldSpecies.Values)
+        {
+            if (!species.Obsolete || records.ContainsKey(species.ID))
+                continue;
+
+            // Only species that were still alive in the previous generation need to be marked as extinct now, this
+            // also prevents adding a new extinction record each generation
+            if (!previousGeneration.AllSpeciesData.TryGetValue(species.ID, out var previousRecord) ||
+                previousRecord.Population <= 0)
+            {
+                continue;
+            }
+
+            records.Add(species.ID, new SpeciesRecordLite(0, null, null, null));
+        }
+    }
+
     private void SwitchSpecies(Species old, Species newSpecies)
     {
         GD.Print("Moving species ", old.FormattedIdentifier, " from ", old.GetType().Name, " to ",
@@ -1162,5 +1224,30 @@ public class GameWorld : IArchivable
         }
 
         list.Add(metaball);
+    }
+
+    private void ApplyCompoundLevelToEvents(Compound compound, WorldGenerationSettings.CompoundLevel level,
+        WorldGenerationSettings.CompoundOptionsEffectOnEvents effect)
+    {
+        float modifier = level switch
+        {
+            WorldGenerationSettings.CompoundLevel.None => 0.0f,
+            WorldGenerationSettings.CompoundLevel.VeryLow => 0.25f,
+            WorldGenerationSettings.CompoundLevel.Low => 0.5f,
+            WorldGenerationSettings.CompoundLevel.Average => 1.0f,
+            WorldGenerationSettings.CompoundLevel.High => 1.5f,
+            WorldGenerationSettings.CompoundLevel.VeryHigh => 3.0f,
+            _ => throw new ArgumentOutOfRangeException($"Unexpected compound level option: {level}"),
+        };
+
+        modifier = 1.0f + (modifier - 1.0f) * effect switch
+        {
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.None => 0.0f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.Medium => 0.5f,
+            WorldGenerationSettings.CompoundOptionsEffectOnEvents.Full => 1.0f,
+            _ => throw new ArgumentOutOfRangeException($"Unexpected compound level effect option: {effect}"),
+        };
+
+        eventCompoundModifiers.Add(compound, modifier);
     }
 }

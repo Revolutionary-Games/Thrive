@@ -10,8 +10,9 @@ This is the code repository for Thrive. For more information, visit
 [![Thrive on Steam](https://img.shields.io/badge/-Thrive%20on%20Steam-blue)](https://store.steampowered.com/app/1779200/Thrive/) [<img height='20' alt='Thrive on Itch.io' src='https://static.itch.io/images/badge-color.svg'>](https://revolutionarygames.itch.io/thrive)
 
 [![Community Forums](https://img.shields.io/badge/-Community%20Forums-%239cf)](https://community.revolutionarygamesstudio.com/)
-<a href="https://translate.revolutionarygamesstudio.com/engage/thrive/">
-<img alt="Weblate project translated" src="https://img.shields.io/weblate/progress/thrive?server=https%3A%2F%2Ftranslate.revolutionarygamesstudio.com&logo=weblate"></a>
+<a href="https://dev.revolutionarygamesstudio.com/translations/engage/thrive">
+<img alt="ThriveDevCenter project translated" 
+src="https://dev.revolutionarygamesstudio.com/widgets/thrive/badge.webp"></a>
 [![Developer Wiki](https://img.shields.io/badge/-Developer%20Wiki-red)](https://wiki.revolutionarygamesstudio.com/)
 [![Discord](https://discord.com/api/guilds/228300288023461893/widget.png)](https://discord.gg/FZxDQ4H)
 

@@ -103,7 +103,8 @@ public partial class IndustrialStage : StrategyStageBase, ISocietyStructureDataA
 
         if (!IsGameOver())
         {
-            citySystem.Process((float)delta, this);
+            // Gameplay time runs faster in speed mode, but the stage transition animation doesn't
+            citySystem.Process((float)delta * GetWorldTimeMultiplier(), this);
 
             resourceStorage.Capacity = citySystem.CachedTotalStorage;
 

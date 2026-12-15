@@ -241,7 +241,11 @@ public partial class MacroscopicCreature : RigidBody3D, ICharacterInventory, IEn
         if (IsPlacingStructure && buildingToPlaceGhost != null)
         {
             // Position the preview
-            buildingToPlaceGhost.GlobalTransform = GetStructurePlacementLocation();
+            var canPlace = TryGetStructurePlacementLocation(out var location);
+            buildingToPlaceGhost.Visible = canPlace;
+
+            if (canPlace)
+                buildingToPlaceGhost.GlobalTransform = location;
         }
     }
 
@@ -759,7 +763,8 @@ public partial class MacroscopicCreature : RigidBody3D, ICharacterInventory, IEn
         // TODO: should we add the ghost to our child or keep it in the world?
         GetParent().AddChild(buildingToPlaceGhost);
 
-        buildingToPlaceGhost.GlobalTransform = GetStructurePlacementLocation();
+        if (TryGetStructurePlacementLocation(out var location))
+            buildingToPlaceGhost.GlobalTransform = location;
 
         // TODO: disallow placing when overlaps with physics objects (and show ghost with red tint)
     }
@@ -769,8 +774,14 @@ public partial class MacroscopicCreature : RigidBody3D, ICharacterInventory, IEn
         if (buildingTypeToPlace == null)
             return;
 
-        // TODO: check placement location being valid
-        var location = GetStructurePlacementLocation();
+        if (!TryGetStructurePlacementLocation(out var location))
+        {
+            GD.Print("No ground found to place on");
+
+            // TODO: play invalid placement sound when cannot be placed
+
+            return;
+        }
 
         // Take the resources the construction takes
         var usedResources = this.FindRequiredResources(buildingTypeToPlace.ScaffoldingCost);
@@ -977,22 +988,49 @@ public partial class MacroscopicCreature : RigidBody3D, ICharacterInventory, IEn
         }
     }
 
-    private Transform3D GetStructurePlacementLocation()
+    /// <summary>
+    ///   Get where the structure being placed would go
+    /// </summary>
+    /// <returns>True if there is ground to place it on</returns>
+    private bool TryGetStructurePlacementLocation(out Transform3D location)
     {
         if (buildingTypeToPlace == null)
             throw new InvalidOperationException("No structure type selected");
 
         var relative = new Vector3(0, 0, -1) * buildingTypeToPlace.WorldSize.Z * 1.3f;
 
-        // TODO: a raycast to get the structure on the ground
         // Also for player creature, taking the camera direction into account instead of the creature rotation would
         // be better
         var transform = GlobalTransform;
         var rotation = transform.Basis.GetRotationQuaternion();
 
-        var worldTransform = new Transform3D(new Basis(rotation).Rotated(Vector3.Up, MathF.PI), transform.Origin +
+        location = new Transform3D(new Basis(rotation).Rotated(Vector3.Up, MathF.PI), transform.Origin +
             rotation * relative);
 
-        return worldTransform;
+        if (!TryGetGroundPosition(location.Origin, out var groundPosition))
+            return false;
+
+        location.Origin = groundPosition;
+        return true;
+    }
+
+    /// <summary>
+    ///   Finds the ground below a position
+    /// </summary>
+    /// <returns>True if ground was found</returns>
+    private bool TryGetGroundPosition(Vector3 above, out Vector3 groundPosition)
+    {
+        groundPosition = above;
+
+        var query = PhysicsRayQueryParameters3D.Create(above + Vector3.Up * 10, above + Vector3.Down * 200);
+        query.CollisionMask = Constants.GROUND_COLLISION_MASK;
+
+        var hit = GetWorld3D().DirectSpaceState.IntersectRay(query);
+
+        if (hit.Count < 1)
+            return false;
+
+        groundPosition = hit["position"].AsVector3();
+        return true;
     }
 }

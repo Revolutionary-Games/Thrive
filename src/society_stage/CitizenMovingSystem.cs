@@ -42,6 +42,12 @@ public class CitizenMovingSystem
         elapsedSinceSpawn += delta;
         elapsed += delta;
 
+        // Movement is processed each frame so that it is smooth
+        foreach (var citizen in worldRoot.GetChildrenToProcess<SocietyCreature>(Constants.CITIZEN_GROUP))
+        {
+            citizen.ProcessMovement(delta);
+        }
+
         if (elapsedSinceSpawn > Constants.SOCIETY_STAGE_CITIZEN_SPAWN_INTERVAL)
         {
             elapsedSinceSpawn = 0;

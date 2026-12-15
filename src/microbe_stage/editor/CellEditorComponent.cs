@@ -166,7 +166,6 @@ public partial class CellEditorComponent :
 
     private StorageValueBreakdown? storageValueBreakdown;
 
-    private List<TweakedProcess> tempAllProcesses = new();
     private Dictionary<OrganelleDefinition, int> tempMemory3 = new();
 
     private Dictionary<OrganelleDefinition, MicrobePartSelection> placeablePartSelectionElements = new();
@@ -222,6 +221,16 @@ public partial class CellEditorComponent :
 
     private bool lightLevelChangeQueued;
     private float queuedLightFraction;
+
+    /// <summary>
+    ///   True when an organelle upgrade GUI is open and its cost is being previewed in the MP bar
+    /// </summary>
+    private bool organelleUpgradeCostPreviewActive;
+
+    /// <summary>
+    ///   The upgrade action that would be performed with the current settings in the organelle upgrade GUI
+    /// </summary>
+    private OrganelleUpgradeActionData? organelleUpgradeCostPreview;
 
     public CellEditorComponent()
     {
@@ -425,6 +434,8 @@ public partial class CellEditorComponent :
     protected override bool ShowFloatingLabels => ShowGrowthOrder;
 
     protected override bool ForceHideHover => MicrobePreviewMode;
+
+    protected override bool ShowActionCostWithoutHover => organelleUpgradeCostPreviewActive;
 
     private float CostMultiplier =>
         (IsMulticellularEditor ? Constants.MULTICELLULAR_EDITOR_COST_FACTOR : 1.0f) *
@@ -1510,9 +1521,7 @@ public partial class CellEditorComponent :
 
     public float CalculateSpeed()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(
-            editedMicrobeOrganelles.Organelles, tempMemory3);
+        var specialization = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateSpeed(editedMicrobeOrganelles.Organelles, Membrane, Rigidity,
             !HasNucleus, specialization);
@@ -1520,9 +1529,7 @@ public partial class CellEditorComponent :
 
     public float CalculateRotationSpeed()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var specialization = MicrobeInternalCalculations.CalculateSpecializationBonus(
-            editedMicrobeOrganelles.Organelles, tempMemory3);
+        var specialization = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateRotationSpeed(editedMicrobeOrganelles.Organelles, specialization);
     }
@@ -1535,9 +1542,7 @@ public partial class CellEditorComponent :
     public Dictionary<Compound, float> GetAdditionalCapacities(out float nominalCapacity,
         StorageValueBreakdown? breakdown = null)
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var totalSpecializationBonus =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles.Organelles, tempMemory3);
+        var totalSpecializationBonus = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.GetTotalSpecificCapacity(editedMicrobeOrganelles,
             totalSpecializationBonus, out nominalCapacity, breakdown);
@@ -1545,9 +1550,7 @@ public partial class CellEditorComponent :
 
     public float CalculateTotalDigestionSpeed()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var totalSpecializationBonus =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles.Organelles, tempMemory3);
+        var totalSpecializationBonus = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateTotalDigestionSpeed(editedMicrobeOrganelles,
             totalSpecializationBonus);
@@ -1555,9 +1558,7 @@ public partial class CellEditorComponent :
 
     public Dictionary<Enzyme, float> CalculateDigestionEfficiencies()
     {
-        // Treats cellTypeSpecializationBonus as totalSpecializationBonus, because adjacency is ignored in this editor.
-        var specialization =
-            MicrobeInternalCalculations.CalculateSpecializationBonus(editedMicrobeOrganelles.Organelles, tempMemory3);
+        var specialization = CalculateEditedCellTotalSpecialization(editedMicrobeOrganelles.Organelles);
 
         return MicrobeInternalCalculations.CalculateDigestionEfficiencies(editedMicrobeOrganelles, specialization);
     }
@@ -1592,8 +1593,34 @@ public partial class CellEditorComponent :
             actionData)));
     }
 
+    public void ShowOrganelleUpgradeCostPreview(OrganelleUpgradeActionData? previewAction)
+    {
+        organelleUpgradeCostPreviewActive = true;
+        organelleUpgradeCostPreview = previewAction;
+        UpdateMutationPointsBar();
+    }
+
+    public void EndOrganelleUpgradeCostPreview()
+    {
+        if (!organelleUpgradeCostPreviewActive)
+            return;
+
+        organelleUpgradeCostPreviewActive = false;
+        organelleUpgradeCostPreview = null;
+        UpdateMutationPointsBar();
+    }
+
     protected override double CalculateCurrentActionCost()
     {
+        // An open upgrade GUI takes priority as other actions can't be performed while it is open
+        if (organelleUpgradeCostPreviewActive)
+        {
+            if (organelleUpgradeCostPreview == null)
+                return 0;
+
+            return Editor.WhatWouldActionsCost([organelleUpgradeCostPreview]);
+        }
+
         if (string.IsNullOrEmpty(ActiveActionName) || !Editor.ShowHover)
             return 0;
 
@@ -2122,19 +2149,24 @@ public partial class CellEditorComponent :
 
         if (organismStatisticsPanel.ResourceLimitingMode != ResourceLimitingMode.AllResources)
         {
-            ProcessSystem.ComputeActiveProcessList(organelles, ref tempAllProcesses);
-
             conditionsData = new BiomeResourceLimiterAdapter(organismStatisticsPanel.ResourceLimitingMode,
-                conditionsData, tempAllProcesses);
+                conditionsData);
         }
 
         energyBalanceInfo = new EnergyBalanceInfoFull();
         energyBalanceInfo.SetupTrackingForRequiredCompounds();
 
-        var cell = statisticsCalculator.PrepareCell(organelles);
+        var cell = statisticsCalculator.PrepareCell(organelles, CalculateEditedCellSizePenalty(organelles));
         var tolerances = CalculateLatestTolerances();
+
+        // Processes using compounds the cell (or the organism it is part of) makes itself are limited by how much is
+        // made
+        var supplyLimits = statisticsCalculator.CalculateSupplyLimits(cell, membrane, conditionsData, tolerances,
+            moving, Editor.CurrentGame.GameWorld.WorldSettings, Editor);
+
         statisticsCalculator.CalculateEnergyBalance(cell, membrane, conditionsData, tolerances, moving,
-            Editor.CurrentGame.GameWorld.WorldSettings, organismStatisticsPanel.CompoundAmountType, energyBalanceInfo);
+            Editor.CurrentGame.GameWorld.WorldSettings, organismStatisticsPanel.CompoundAmountType, supplyLimits,
+            energyBalanceInfo);
 
         organismStatisticsPanel.UpdateEnergyBalance(energyBalanceInfo);
 
@@ -2150,33 +2182,69 @@ public partial class CellEditorComponent :
         // This takes balanceType into account as well, https://github.com/Revolutionary-Games/Thrive/issues/2068
         var compoundBalanceData = statisticsCalculator.CalculateCompoundBalance(cell,
             organismStatisticsPanel.BalanceDisplayType, organismStatisticsPanel.CompoundAmountType, conditionsData,
-            energyBalanceInfo, ref specificStorages, ref nominalStorage, tolerances);
+            energyBalanceInfo, ref specificStorages, ref nominalStorage, tolerances, supplyLimits);
 
         var dayDependentCompounds = statisticsCalculator.CalculateDayDependentCompounds(cell, conditionsData,
-            tolerances, organismStatisticsPanel.CompoundAmountType);
+            tolerances, organismStatisticsPanel.CompoundAmountType, supplyLimits);
 
         UpdateCompoundBalances(compoundBalanceData, dayDependentCompounds);
 
+        // At night the processes using stored compounds are not limited by how much is made, so the ATP equilibrium
+        // needs its own energy balance with the night limits (max speed display doesn't use the energy balance)
+        var nightEnergyBalance = energyBalanceInfo;
+        if (organismStatisticsPanel.BalanceDisplayType == BalanceDisplayType.EnergyEquilibrium)
+        {
+            nightEnergyBalance = new EnergyBalanceInfoFull();
+            statisticsCalculator.CalculateEnergyBalance(cell, membrane, conditionsData, tolerances, moving,
+                Editor.CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Minimum, supplyLimits,
+                nightEnergyBalance);
+        }
+
         // TODO: should this skip on being affected by the resource limited?
+        // The night limits assume compounds made during the day are stored, so this shows how fast those are used
         var nightBalanceData = statisticsCalculator.CalculateCompoundBalance(cell,
-            organismStatisticsPanel.BalanceDisplayType, CompoundAmountType.Minimum, conditionsData, energyBalanceInfo,
-            ref specificStorages, ref nominalStorage, tolerances);
+            organismStatisticsPanel.BalanceDisplayType, CompoundAmountType.Minimum, conditionsData, nightEnergyBalance,
+            ref specificStorages, ref nominalStorage, tolerances, supplyLimits);
 
         UpdateCompoundLastingTimes(compoundBalanceData, nightBalanceData, nominalStorage,
             specificStorages ?? throw new Exception("Special storages should have been calculated"),
             dayDependentCompounds);
 
-        HandleProcessList(energyBalanceInfo, conditionsData);
+        HandleProcessList(energyBalanceInfo, conditionsData, supplyLimits);
     }
 
-    private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome)
+    /// <summary>
+    ///   Calculates the total specialization of the edited cell. Adjacency is ignored as this editor doesn't know
+    ///   about cell positions, but the organism size penalty is included when editing a multicellular cell type.
+    /// </summary>
+    private float CalculateEditedCellTotalSpecialization(IReadOnlyList<OrganelleTemplate> organelles)
+    {
+        return MicrobeInternalCalculations.CalculateSpecializationBonus(organelles, tempMemory3) *
+            CalculateEditedCellSizePenalty(organelles);
+    }
+
+    /// <summary>
+    ///   Calculates the organism size penalty for the edited cell, 1 if the penalty doesn't apply
+    /// </summary>
+    private float CalculateEditedCellSizePenalty(IReadOnlyList<OrganelleTemplate> organelles)
+    {
+        if (!Editor.TryCalculateOrganismHexCountWithEditedCell(organelles, out var totalHexCount))
+            return 1;
+
+        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount,
+            Editor.EditedBaseSpecies.GetSizeCostMultiplier(Editor.CurrentGame.GameWorld.WorldSettings));
+    }
+
+    private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome,
+        in CellEditorStatisticsCalculator.CellSupplyLimits supplyLimits)
     {
         var processes = new List<TweakedProcess>();
         ProcessSystem.ComputeActiveProcessList(editedMicrobeOrganelles, ref processes);
 
         var tolerances = CalculateLatestTolerances();
         var processStatistics = statisticsCalculator.CalculateProcessStatistics(editedMicrobeOrganelles,
-            processes, tolerances, energyBalance, biome);
+            processes, tolerances, energyBalance, biome,
+            CalculateEditedCellSizePenalty(editedMicrobeOrganelles.Organelles), supplyLimits);
 
         organismStatisticsPanel.UpdateProcessList(processStatistics);
     }
@@ -3282,13 +3350,17 @@ public partial class CellEditorComponent :
         /// </summary>
         public void CheckProgress()
         {
+            // There seems to be a rare bug where the run is changed while we are checking it, so store in local
+            // variable
+            var checkedRun = currentRun;
+
             // When no run is in progress need to start the next one
-            if (currentRun != null && !currentRun.Finished)
+            if (checkedRun != null && !checkedRun.Finished)
                 return;
 
-            if (currentRun != null)
+            if (checkedRun != null)
             {
-                if (currentRun.Results == null)
+                if (checkedRun.Results == null)
                     throw new InvalidOperationException("Auto-evo suggestion doesn't have results object");
 
                 if (biome == null)
@@ -3297,7 +3369,7 @@ public partial class CellEditorComponent :
                 double score;
                 if (UsePurePopulationScore)
                 {
-                    score = currentRun.Results.GetGlobalPopulation(calculationSpecies);
+                    score = checkedRun.Results.GetGlobalPopulation(calculationSpecies);
                 }
                 else
                 {
@@ -3307,7 +3379,7 @@ public partial class CellEditorComponent :
                     var individualCost =
                         MichePopulation.CalculateIndividualCost(calculationSpecies, biome, simulationCache);
 
-                    score = currentRun.Results.GetGlobalPopulation(calculationSpecies) * individualCost;
+                    score = checkedRun.Results.GetGlobalPopulation(calculationSpecies) * individualCost;
                 }
 
                 // Store result of run
@@ -3334,7 +3406,10 @@ public partial class CellEditorComponent :
                     }
                 }
 
-                currentRun = null;
+                // Clear run if the reference is still the same we got (this is not exact but we don't have a lock
+                // that is held when editing this)
+                if (ReferenceEquals(currentRun, checkedRun))
+                    currentRun = null;
             }
 
             if (!StartNextRun())

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Godot;
+using BitOperations = System.Numerics.BitOperations;
 
 /// <summary>
 ///   A handler for inputs. Listens for inputs and notifies the input attributes.
@@ -29,6 +30,9 @@ public partial class InputManager : Node
     private readonly Dictionary<int, bool> deadzonedControllerAxes = new();
 
     private readonly List<WeakReference> temporaryItemsToDelete = new();
+
+    private readonly Dictionary<StringName,
+        List<(InputEventWithModifiers Event, KeyModifierMask Modifiers, int Count)>> modifiedBindings = new();
 
     /// <summary>
     ///   A list of all loaded attributes
@@ -69,6 +73,12 @@ public partial class InputManager : Node
     ///   </para>
     /// </remarks>
     private string? lastUsedControllerName;
+
+    /// <summary>
+    ///   Instance ID of the last key press event an attribute blocked by a pause took. Used to give a press to only
+    ///   one blocked attribute across the handled and unhandled input phases.
+    /// </summary>
+    private ulong blockedPressEventId;
 
     public InputManager()
     {
@@ -250,7 +260,9 @@ public partial class InputManager : Node
         if (Engine.IsEditorHint())
             return;
 
-        PauseManager.Instance.Resumed += ResetPausedInputs;
+        PauseManager.Instance.Resumed += OnPauseResumed;
+        InputDataList.InputsRemapped += RefreshModifiedKeyBindings;
+        RefreshModifiedKeyBindings(this, EventArgs.Empty);
 
         Input.Singleton.Connect(Input.SignalName.JoyConnectionChanged,
             new Callable(this, nameof(OnConnectedControllersChanged)));
@@ -289,7 +301,10 @@ public partial class InputManager : Node
         base._ExitTree();
 
         if (!Engine.IsEditorHint())
-            PauseManager.Instance.Resumed -= ResetPausedInputs;
+        {
+            PauseManager.Instance.Resumed -= OnPauseResumed;
+            InputDataList.InputsRemapped -= RefreshModifiedKeyBindings;
+        }
 
         if (staticInstance == this)
             staticInstance = null;
@@ -381,6 +396,11 @@ public partial class InputManager : Node
         // Do nothing if no method is associated
         // TODO: it would be safer against mistakes to make it so that only specific attributes can have null method
         if (method == null)
+            return true;
+
+        // Blocked attributes only track input state. As the method can't be asked if it would consume the input,
+        // the input is assumed to be consumed to keep the routing between blocked attributes predictable.
+        if (attribute.InputBlocked)
             return true;
 
         if (staticInstance == null)
@@ -486,6 +506,70 @@ public partial class InputManager : Node
         return result;
     }
 
+    internal static (KeyModifierMask Modifiers, int Count) GetMatchingModifiers(StringName action,
+        InputEventWithModifiers input, KeyModifierMask modifiers)
+    {
+        if (modifiers == 0 || staticInstance == null ||
+            !staticInstance.modifiedBindings.TryGetValue(action, out var bindings))
+        {
+            return default;
+        }
+
+        (KeyModifierMask Modifiers, int Count) match = default;
+        foreach (var binding in bindings)
+        {
+            // A binding requiring a subset of the held modifiers still matches the press in Godot.
+            if (binding.Count > match.Count && (modifiers & binding.Modifiers) == binding.Modifiers &&
+                (binding.Event.Device == -1 || binding.Event.Device == input.Device) &&
+                binding.Event.IsMatch(input, false))
+            {
+                match = (binding.Modifiers, binding.Count);
+            }
+        }
+
+        return match;
+    }
+
+    /// <summary>
+    ///   Checks if any of the listeners would currently accept a key press
+    /// </summary>
+    /// <param name="listeners">The listener instances of an input attribute</param>
+    /// <returns>
+    ///   True if there's at least one listener that is not an inactive <see cref="IConditionalInputReceiver"/>
+    /// </returns>
+    private static bool HasListenerReceivingKeyPresses(List<WeakReference> listeners)
+    {
+        foreach (var listener in listeners)
+        {
+            var target = listener.Target;
+
+            // Dead references are only removed by CallMethod, so they are counted as listeners here as before
+            if (target is not IConditionalInputReceiver conditionalReceiver || conditionalReceiver.ReceivesKeyPresses)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///   Gives an input event to an attribute that is blocked by the pause, so that it can update its input state
+    /// </summary>
+    /// <returns>True if the attribute would have consumed the input</returns>
+    private static bool OnBlockedInput(InputAttribute attribute, InputEvent @event, KeyModifierMask modifiers,
+        int modifierCount)
+    {
+        attribute.SetInputBlocked(true);
+
+        try
+        {
+            return attribute.OnInput(@event, modifiers, modifierCount);
+        }
+        finally
+        {
+            attribute.SetInputBlocked(false);
+        }
+    }
+
     private static void PrintConsumeAttemptDelayedError(MethodBase method)
     {
         GD.PrintErr("A method with delayed call from input manager tried to control input consuming: ",
@@ -587,35 +671,81 @@ public partial class InputManager : Node
             isDown = @event.IsPressed();
         }
 
+        var input = isDown ? @event as InputEventWithModifiers : null;
+        var modifiers = input != null ? input.GetModifiersMask() : 0;
+        int highestModifierCount = 0;
+        Span<int> modifierCounts = modifiers != 0 ? stackalloc int[attributes.Count] : default;
+
+        if (input != null && !modifierCounts.IsEmpty)
+        {
+            int index = 0;
+            foreach (var attribute in attributes.Keys)
+            {
+                int count = attribute.GetMatchingModifierCount(input, modifiers);
+                modifierCounts[index++] = count;
+                highestModifierCount = Math.Max(highestModifierCount, count);
+            }
+        }
+
         bool handled = false;
 
-        foreach (var entry in attributes)
+        // Blocked attributes only track state. A press one of them takes is not given to other blocked attributes
+        // (like it wouldn't be without a pause), but it still continues to the active attributes and the GUI as
+        // a blocked attribute must not change how the game works while paused. The event is remembered so that the
+        // other input phase (handled / unhandled) also doesn't give it to a second blocked attribute.
+        bool blockedTookPress = isDown && blockedPressEventId != 0 && @event.GetInstanceId() == blockedPressEventId;
+
+        // The attributes are already ordered by explicit priority within each modifier count.
+        for (int modifierCount = highestModifierCount; modifierCount >= 0; --modifierCount)
         {
-            var attribute = entry.Key;
-
-            // An earlier handler may change the pause state while dispatching this event
-            if (!attribute.RunWhilePaused && (wasPaused || pauseManager.Paused))
-                continue;
-
-            // Skip instance methods that have no active listener objects (if this is a key down)
-            // TODO: only CallMethod currently removes the invalid references from the list so the object might be dead
-            // already and we don't know that yet
-            // TODO: for efficiency causing a removed listener to trigger the key up once before being unregistered
-            // would be optimal
-            if (isDown && entry.Value.Count < 1 && attribute.Method?.IsStatic != true)
-                continue;
-
-            // Active attributes also receive consumed releases so a key can't get stuck in the down state
-            if (unhandledInput || !attribute.OnlyUnhandled || !isDown)
+            int index = 0;
+            foreach (var entry in attributes)
             {
-                if (attribute.OnInput(@event))
+                if (!modifierCounts.IsEmpty && modifierCounts[index++] != modifierCount)
+                    continue;
+
+                var attribute = entry.Key;
+
+                // An earlier handler may change the pause state while dispatching this event
+                bool blocked = !attribute.RunWhilePaused && (wasPaused || pauseManager.Paused);
+
+                if (blocked && blockedTookPress)
+                    continue;
+
+                // Skip instance methods that have no active listener objects (if this is a key down)
+                // TODO: only CallMethod currently removes the invalid references from the list so the object might be
+                // dead already and we don't know that yet
+                // TODO: for efficiency causing a removed listener to trigger the key up once before being
+                // unregistered would be optimal
+                if (isDown && attribute.Method?.IsStatic != true && !HasListenerReceivingKeyPresses(entry.Value))
+                    continue;
+
+                // Active attributes also receive consumed releases so a key can't get stuck in the down state
+                if (!unhandledInput && attribute.OnlyUnhandled && isDown)
+                    continue;
+
+                if (blocked)
+                {
+                    if (OnBlockedInput(attribute, @event, modifiers, modifierCount) && isDown)
+                    {
+                        blockedTookPress = true;
+                        blockedPressEventId = @event.GetInstanceId();
+                    }
+
+                    continue;
+                }
+
+                if (attribute.OnInput(@event, modifiers, modifierCount))
                 {
                     handled = true;
 
                     // Key releases are passed along to all input listeners, key down is passed to only the first one
                     // that consumes it
                     if (isDown)
-                        break;
+                    {
+                        GetViewport().SetInputAsHandled();
+                        return;
+                    }
                 }
             }
         }
@@ -625,13 +755,44 @@ public partial class InputManager : Node
             GetViewport().SetInputAsHandled();
     }
 
-    private void ResetPausedInputs()
+    private void RefreshModifiedKeyBindings(object? sender, EventArgs args)
     {
-        // Discard held and buffered input for attributes that could not see releases while paused
+        modifiedBindings.Clear();
+
+        foreach (var action in InputMap.GetActions())
+        {
+            foreach (var binding in InputMap.ActionGetEvents(action))
+            {
+                if (binding is not (InputEventWithModifiers input and (InputEventKey or InputEventMouseButton)))
+                {
+                    continue;
+                }
+
+                var modifiers = input.GetModifiersMask();
+                if (modifiers == 0)
+                    continue;
+
+                if (!modifiedBindings.TryGetValue(action, out var actionBindings))
+                {
+                    actionBindings = new List<(InputEventWithModifiers Event, KeyModifierMask Modifiers, int Count)>();
+                    modifiedBindings.Add(action, actionBindings);
+                }
+
+                actionBindings.Add((input, modifiers, BitOperations.PopCount((ulong)modifiers)));
+            }
+        }
+    }
+
+    private void OnPauseResumed()
+    {
+        blockedPressEventId = 0;
+
+        // Attributes blocked by the pause saw the key events, so held keys continue to work, but anything buffered
+        // for the skipped callbacks needs to be handled
         foreach (var attribute in attributes.Keys)
         {
             if (!attribute.RunWhilePaused)
-                attribute.FocusLost();
+                attribute.OnUnblockedAfterPause();
         }
     }
 

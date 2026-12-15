@@ -15,7 +15,7 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
 
     public AddOrganelleAnywhere(Func<OrganelleDefinition, bool> criteria, Direction direction = Direction.Neutral)
     {
-        allOrganelles = SimulationParameters.Instance.GetAllOrganelles().Where(criteria).Where(IsOrganelleValid)
+        allOrganelles = SimulationParameters.Instance.GetAllOrganelles().Where(criteria).Where(CanPlaceInMicrobeStage)
             .ToArray();
 
         this.direction = direction;
@@ -44,9 +44,7 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
     public static AddOrganelleAnywhere ThatCreateCompound(CompoundDefinition compound,
         Direction direction = Direction.Neutral)
     {
-        return new AddOrganelleAnywhere(organelle =>
-                Enumerable.Any(organelle.RunnableProcesses, proc => proc.Process.Outputs.ContainsKey(compound)),
-            direction);
+        return new AddOrganelleAnywhere(organelle => organelle.HasDefaultProcessOutput(compound), direction);
     }
 
     public static AddOrganelleAnywhere ThatCreateCompound(Compound compound,
@@ -78,7 +76,12 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
     }
 
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-        Random random, BiomeConditions biomeToConsider)
+        Random random, BiomeConditions biomeToConsider, SimulationCache cache)
+    {
+        return GenerateOrganelleAdditionMutants(baseSpecies, mp, lawk, random);
+    }
+
+    internal List<Mutant>? GenerateOrganelleAdditionMutants(Species baseSpecies, double mp, bool lawk, Random random)
     {
         if (baseSpecies is not MicrobeSpecies baseMicrobeSpecies)
             return null;
@@ -130,16 +133,5 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
         }
 
         return mutated;
-    }
-
-    /// <summary>
-    ///   Macroscopic, multicellular, and non-placeable organelles are invalid and so won't be considered.
-    /// </summary>
-    private static bool IsOrganelleValid(OrganelleDefinition organelle)
-    {
-        // TODO: allow placement of multicellular organelles in the appropriate stages.
-        return organelle.AutoEvoCanPlace &&
-            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Multicellular &&
-            organelle.EditorButtonGroup != OrganelleDefinition.OrganelleGroup.Macroscopic;
     }
 }
