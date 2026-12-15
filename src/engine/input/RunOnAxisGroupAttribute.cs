@@ -148,6 +148,22 @@ public class RunOnAxisGroupAttribute : InputAttribute
         return wasUsed;
     }
 
+    internal override void SetInputBlocked(bool blocked)
+    {
+        base.SetInputBlocked(blocked);
+
+        foreach (var axis in axes)
+            axis.SetInputBlocked(blocked);
+    }
+
+    internal override void OnUnblockedAfterPause()
+    {
+        base.OnUnblockedAfterPause();
+
+        foreach (var axis in axes)
+            axis.OnUnblockedAfterPause();
+    }
+
     internal override void OnPostLoad()
     {
         base.OnPostLoad();

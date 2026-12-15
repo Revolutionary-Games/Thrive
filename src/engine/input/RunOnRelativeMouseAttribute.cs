@@ -41,6 +41,10 @@ public class RunOnRelativeMouseAttribute : RunOnInputWithStrengthAttribute
         if (input is not InputEventMouseMotion mouseMotion)
             return false;
 
+        // Mouse movement while blocked must not be applied all at once when unblocked
+        if (InputBlocked)
+            return false;
+
         // Ignore if mouse is not captured
         if (!MouseCaptureManager.Captured)
             return false;
@@ -119,5 +123,12 @@ public class RunOnRelativeMouseAttribute : RunOnInputWithStrengthAttribute
         // purpose
         HeldDown = false;
         Strength = 0;
+    }
+
+    internal override void OnUnblockedAfterPause()
+    {
+        base.OnUnblockedAfterPause();
+
+        MarkMouseMotionRead();
     }
 }

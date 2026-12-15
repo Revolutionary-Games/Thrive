@@ -87,15 +87,26 @@ This property defines if the method should be called even if the Input was alrea
 RunWhilePaused
 --------------
 
-Input attributes ignore events and skip per-frame callbacks while the game is paused.
+Input attribute callbacks don't run while the game is paused.
 Set `RunWhilePaused = true` on a binding that needs to work during a pause.
 
 ```csharp
 [RunOnKeyDown("g_pause", RunWhilePaused = true)]
 ```
 
-For grouped axes, set this property on `RunOnAxisGroup`. When the game resumes,
-bindings blocked by the pause discard held and buffered input.
+For grouped axes, set this property on `RunOnAxisGroup`.
+
+Bindings blocked by the pause still track which keys are held. A key that is held
+when the game resumes works right away, whether it was held through the whole pause
+or pressed during it. One-time callbacks, such as `RunOnKeyDown`, `RunOnKeyUp` and
+`RunOnKeyToggle`, are not run later for presses or releases that happened during the
+pause, and a key that is pressed and released during the pause does nothing.
+A `RunOnKeyChange` binding gets one callback on resume if the key state is different
+from what it last reported.
+
+A blocked binding never consumes input. A key press it takes is not given to other
+blocked bindings (the same as without a pause), but it still reaches the bindings
+that run while paused and the GUI.
 
 Priority
 --------

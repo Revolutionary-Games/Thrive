@@ -74,6 +74,12 @@ public partial class InputManager : Node
     /// </remarks>
     private string? lastUsedControllerName;
 
+    /// <summary>
+    ///   Instance ID of the last key press event an attribute blocked by a pause took. Used to give a press to only
+    ///   one blocked attribute across the handled and unhandled input phases.
+    /// </summary>
+    private ulong blockedPressEventId;
+
     public InputManager()
     {
         staticInstance = this;
@@ -254,7 +260,7 @@ public partial class InputManager : Node
         if (Engine.IsEditorHint())
             return;
 
-        PauseManager.Instance.Resumed += ResetPausedInputs;
+        PauseManager.Instance.Resumed += OnPauseResumed;
         InputDataList.InputsRemapped += RefreshModifiedKeyBindings;
         RefreshModifiedKeyBindings(this, EventArgs.Empty);
 
@@ -296,7 +302,7 @@ public partial class InputManager : Node
 
         if (!Engine.IsEditorHint())
         {
-            PauseManager.Instance.Resumed -= ResetPausedInputs;
+            PauseManager.Instance.Resumed -= OnPauseResumed;
             InputDataList.InputsRemapped -= RefreshModifiedKeyBindings;
         }
 
@@ -390,6 +396,11 @@ public partial class InputManager : Node
         // Do nothing if no method is associated
         // TODO: it would be safer against mistakes to make it so that only specific attributes can have null method
         if (method == null)
+            return true;
+
+        // Blocked attributes only track input state. As the method can't be asked if it would consume the input,
+        // the input is assumed to be consumed to keep the routing between blocked attributes predictable.
+        if (attribute.InputBlocked)
             return true;
 
         if (staticInstance == null)
@@ -540,6 +551,25 @@ public partial class InputManager : Node
         return false;
     }
 
+    /// <summary>
+    ///   Gives an input event to an attribute that is blocked by the pause, so that it can update its input state
+    /// </summary>
+    /// <returns>True if the attribute would have consumed the input</returns>
+    private static bool OnBlockedInput(InputAttribute attribute, InputEvent @event, KeyModifierMask modifiers,
+        int modifierCount)
+    {
+        attribute.SetInputBlocked(true);
+
+        try
+        {
+            return attribute.OnInput(@event, modifiers, modifierCount);
+        }
+        finally
+        {
+            attribute.SetInputBlocked(false);
+        }
+    }
+
     private static void PrintConsumeAttemptDelayedError(MethodBase method)
     {
         GD.PrintErr("A method with delayed call from input manager tried to control input consuming: ",
@@ -659,6 +689,12 @@ public partial class InputManager : Node
 
         bool handled = false;
 
+        // Blocked attributes only track state. A press one of them takes is not given to other blocked attributes
+        // (like it wouldn't be without a pause), but it still continues to the active attributes and the GUI as
+        // a blocked attribute must not change how the game works while paused. The event is remembered so that the
+        // other input phase (handled / unhandled) also doesn't give it to a second blocked attribute.
+        bool blockedTookPress = isDown && blockedPressEventId != 0 && @event.GetInstanceId() == blockedPressEventId;
+
         // The attributes are already ordered by explicit priority within each modifier count.
         for (int modifierCount = highestModifierCount; modifierCount >= 0; --modifierCount)
         {
@@ -671,7 +707,9 @@ public partial class InputManager : Node
                 var attribute = entry.Key;
 
                 // An earlier handler may change the pause state while dispatching this event
-                if (!attribute.RunWhilePaused && (wasPaused || pauseManager.Paused))
+                bool blocked = !attribute.RunWhilePaused && (wasPaused || pauseManager.Paused);
+
+                if (blocked && blockedTookPress)
                     continue;
 
                 // Skip instance methods that have no active listener objects (if this is a key down)
@@ -685,6 +723,17 @@ public partial class InputManager : Node
                 // Active attributes also receive consumed releases so a key can't get stuck in the down state
                 if (!unhandledInput && attribute.OnlyUnhandled && isDown)
                     continue;
+
+                if (blocked)
+                {
+                    if (OnBlockedInput(attribute, @event, modifiers, modifierCount) && isDown)
+                    {
+                        blockedTookPress = true;
+                        blockedPressEventId = @event.GetInstanceId();
+                    }
+
+                    continue;
+                }
 
                 if (attribute.OnInput(@event, modifiers, modifierCount))
                 {
@@ -734,13 +783,16 @@ public partial class InputManager : Node
         }
     }
 
-    private void ResetPausedInputs()
+    private void OnPauseResumed()
     {
-        // Discard held and buffered input for attributes that could not see releases while paused
+        blockedPressEventId = 0;
+
+        // Attributes blocked by the pause saw the key events, so held keys continue to work, but anything buffered
+        // for the skipped callbacks needs to be handled
         foreach (var attribute in attributes.Keys)
         {
             if (!attribute.RunWhilePaused)
-                attribute.FocusLost();
+                attribute.OnUnblockedAfterPause();
         }
     }
 
