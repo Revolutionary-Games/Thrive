@@ -27,7 +27,6 @@ public partial class CustomConfirmationDialog : CustomWindow
 
 #pragma warning disable CA2213
     private CustomRichTextLabel? dialogLabel;
-    private HBoxContainer buttonsContainer = null!;
     private Button? confirmButton;
     private Button? cancelButton;
     private Control cancelEndSpacer = null!;
@@ -107,20 +106,14 @@ public partial class CustomConfirmationDialog : CustomWindow
     public override void _Ready()
     {
         dialogLabel = GetNode<CustomRichTextLabel>("VBoxContainer/Label");
-        buttonsContainer = GetNode<HBoxContainer>("VBoxContainer/HBoxContainer");
         confirmButton = GetNode<Button>("VBoxContainer/HBoxContainer/ConfirmButton");
         cancelButton = GetNode<Button>("VBoxContainer/HBoxContainer/CancelButton");
         cancelEndSpacer = GetNode<Control>("VBoxContainer/HBoxContainer/Spacer");
         focusGrabber = GetNode<FocusGrabber>("VBoxContainer/FocusGrabber");
 
-        // Only move the buttons when run outside of the editor to avoid messing up
-        // the predefined button order placement in the scene when it's opened
-        if (DisplayServer.GetSwapCancelOk() && !Engine.IsEditorHint())
-        {
-            buttonsContainer.MoveChild(confirmButton, 1);
-            buttonsContainer.MoveChild(cancelButton, 3);
+        // When the buttons are swapped, the spacer at the cancel button end is the last one
+        if (GUICommon.ApplyPlatformButtonOrder(cancelButton, confirmButton))
             cancelEndSpacer = GetNode<Control>("VBoxContainer/HBoxContainer/Spacer3");
-        }
 
         UpdateLabel();
         UpdateButtons();

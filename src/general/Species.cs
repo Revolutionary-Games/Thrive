@@ -337,6 +337,15 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
     }
 
     /// <summary>
+    ///   Gets the size cost multiplier from the difficulty that applies to this species (player and AI species can
+    ///   have different values)
+    /// </summary>
+    public float GetSizeCostMultiplier(WorldGenerationSettings worldSettings)
+    {
+        return worldSettings.GetSizeCostMultiplier(PlayerSpecies);
+    }
+
+    /// <summary>
     ///   Gets info specific to the species for storing into a new container class.
     ///   Used for patch snapshots, but could be expanded
     /// </summary>

@@ -14,6 +14,7 @@ public class MetabolicStabilityPressure : SelectionPressure
     // ReSharper restore ArrangeObjectCreationWhenTypeEvident
 
     public MetabolicStabilityPressure(float weight) : base(weight, [
+        new RepairAtpDeficit(),
         RemoveOrganelle.ThatUseCompound(Compound.ATP),
         new UpgradeOrganelle(organelle => organelle.HasMovementComponent, new FlagellumUpgrades(-1.0f)),
         new ChangeBehaviorScore(ChangeBehaviorScore.BehaviorAttribute.Activity, -150.0f),

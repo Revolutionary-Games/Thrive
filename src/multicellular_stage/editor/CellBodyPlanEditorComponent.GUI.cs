@@ -147,7 +147,7 @@ public partial class CellBodyPlanEditorComponent
     ///   selectable.
     ///   https://github.com/Revolutionary-Games/Thrive/issues/5863
     /// </summary>
-    private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome)
+    private void HandleProcessList(EnergyBalanceInfoFull energyBalance, IBiomeConditions biome, float sizePenalty)
     {
         // TODO: this used to have an unused "cells" parameter so figure out why it was added and if it should have
         // done something
@@ -167,7 +167,7 @@ public partial class CellBodyPlanEditorComponent
 
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.Key.ModifiableOrganelles,
-                    tempMemory3);
+                    tempMemory3) * sizePenalty;
 
             for (int i = 0; i < newProcesses.Count; ++i)
             {
@@ -187,13 +187,16 @@ public partial class CellBodyPlanEditorComponent
         var environmentalTolerances =
             MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(Editor.CalculateRawTolerances());
 
+        // The processes of all cells are combined, so the organism level limits are used
+        var currentSupplyLimits = supplyLimits.GetForAmountType(CompoundAmountType.Current);
+
         foreach (var process in processes)
         {
-            // This requires the inputs to be in the biome to give a realistic prediction of how fast the processes
-            // *might* run once swimming around in the stage.
+            // This requires the inputs to be in the biome (or made by the organism itself) to give a realistic
+            // prediction of how fast the processes *might* run once swimming around in the stage.
             // This uses just environmental factors as we put the specialization into the above loop.
             var singleProcess = ProcessSystem.CalculateProcessMaximumSpeed(process,
-                environmentalTolerances.ProcessSpeedModifier, biome, CompoundAmountType.Current, true);
+                environmentalTolerances.ProcessSpeedModifier, biome, CompoundAmountType.Current, currentSupplyLimits);
 
             // If produces more ATP than consumes, lower down production for inputs and for outputs,
             // otherwise use maximum production values (this matches the equilibrium display mode and what happens
@@ -439,19 +442,32 @@ public partial class CellBodyPlanEditorComponent
         float maxSpecialization = -1;
         string mostSpecializedCellName = Localization.Translate("NONE");
 
-        var cells = editedMicrobeCells;
+        // Uses the same cells (with pending cell type edits applied) as the stats calculations so that the shown
+        // values match each other
+        var cells = GetCurrentCellsWithLatestTypes();
 
         var count = cells.Count;
+
+        // The layout can be empty, for example while the last cell is picked up to be moved, so this avoids dividing
+        // by zero below
+        if (count == 0)
+        {
+            organismStatisticsPanel.UpdateCellBodyPlanSpecialization(1, 0, 1, mostSpecializedCellName);
+            return;
+        }
+
         for (int i = 0; i < count; ++i)
         {
             var cell = cells[i].Data!;
-            var type = GetEditedCellDataIfEdited(cell.ModifiableCellType);
+            var type = cell.ModifiableCellType;
 
             var specialization =
                 MicrobeInternalCalculations.CalculateSpecializationBonus(type.ModifiableOrganelles, tempMemory3);
             var adjacencySpecialization =
                 CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
 
+            // The size penalty is intentionally not included here as it is shown separately (and the same way
+            // as MulticellularSpecies.CalculateAverageSpecialization and the macroscopic conditions)
             totalSpecialization += specialization * adjacencySpecialization;
 
             if (specialization > maxSpecialization)
@@ -463,6 +479,11 @@ public partial class CellBodyPlanEditorComponent
 
         organismStatisticsPanel.UpdateCellBodyPlanSpecialization((float)(totalSpecialization / count), count,
             maxSpecialization, mostSpecializedCellName);
+
+        var totalHexCount = CellBodyPlanInternalCalculations.CalculateTotalHexCount(cells);
+        organismStatisticsPanel.UpdateSizePenalty(
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, SizeCostMultiplier),
+            totalHexCount);
     }
 
     private void UpdateReproductionMethodChoice()

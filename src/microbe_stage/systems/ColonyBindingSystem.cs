@@ -23,6 +23,7 @@ using World = Arch.Core.World;
 [ReadsComponent(typeof(MicrobePhysicsExtraData))]
 [ReadsComponent(typeof(WorldPosition))]
 [ReadsComponent(typeof(AttachedToEntity))]
+[ReadsComponent(typeof(Engulfable))]
 [ReadsComponent(typeof(MicrobeEventCallbacks))]
 [ReadsComponent(typeof(SpeciesMember))]
 [WritesToComponent(typeof(Spawned))]
@@ -143,12 +144,21 @@ public partial class ColonyBindingSystem : BaseSystem<World, float>
             if (!organelles.CanBindWith(ourSpecies.Species, collision.SecondEntity))
                 continue;
 
-            // TODO: to ensure no engulf can start on the same frame as a bind, maybe we need a cache of touched
-            // entities in AttachedToEntityHelpers that gets cleared each world update?
             // Can't bind with an attached entity (engulfed entity for example)
             // The above check already checks against binding to something that is in a colony
             if (collision.SecondEntity.Has<AttachedToEntity>())
                 continue;
+
+            // Can't bind with something that is being engulfed. This needs to be checked separately from the
+            // attached component, as when engulfing starts on the same update as this runs, the attached component
+            // is only queued to be added. Binding such a cell would leave it in both the engulfer and the colony,
+            // and once the engulfer ejects it, the colony would have a member without the attached component.
+            // Engulfing runs before this system, so the phagocytosis step is already up to date here.
+            if (collision.SecondEntity.Has<Engulfable>() &&
+                collision.SecondEntity.Get<Engulfable>().PhagocytosisStep != PhagocytosisPhase.None)
+            {
+                continue;
+            }
 
             // The second entity is not a full microbe (this shouldn't happen, but for safety this check is here)
             if (!collision.SecondEntity.Has<MicrobePhysicsExtraData>())

@@ -268,3 +268,51 @@ mangled and not very clear from a C# viewpoint.
 P/Invoke can be learned more about by reading the Microsoft
 documentation on that C# feature:
 https://learn.microsoft.com/en-us/dotnet/standard/native-interop/pinvoke
+
+### Working with Physics
+
+The physics simulation is done by Jolt on the native side and only
+wrapped from C# (for example `PhysicsShape` and `PhysicalWorld`). Jolt
+does very little error checking in release builds, so invalid shapes
+or parameters usually don't cause an immediate error. Instead they
+cause objects to behave weirdly, fall through things, or a crash
+somewhere later that is very hard to trace back to the actual cause.
+For that reason, when adding new physics objects or shapes, or when
+tweaking existing physics values, follow these rules:
+
+- Always run the game with the **debug version of the native
+  libraries** when working on physics. The debug libraries have Jolt
+  asserts enabled, which catch invalid shapes and other physics
+  errors where they happen. Both the debug and release versions are
+  installed by default by the native library script (see the [setup
+  instructions](setup_instructions.md#native-libraries)). Don't use
+  `--debug false` when working on physics. A debug build of the C# code
+  (which is what running through the Godot editor uses) automatically
+  prefers the debug native library when it is installed.
+
+- Watch the game output for lines like `[NATIVE] ... Jolt assert
+  failed in ...`. These are always bugs that need fixing, even if the
+  game seems to keep running fine. If a debugger is attached, the C#
+  side automatically breaks when a native assert fails, so you can
+  see which C# call caused it.
+
+- Make sure physics shapes are not too small. All shape
+  dimensions (radius, half extents, half height, etc.) must be
+  greater than 0, but only some of the C# shape creation methods check
+  that. Convex hull shapes (which are used for example for microbe
+  membranes and shapes converted from Godot resources) need points
+  that form an actual 3D volume. Too few points, points that are all on
+  the same plane, or a shape that is tiny compared to the hull
+  tolerance (1 mm by default) makes creating the hull fail. In debug
+  mode that triggers an assert, but in release mode it results in an
+  invalid shape. If a shape size is calculated from game data (for
+  example scaled based on a cell or organelle size), clamp it to a
+  reasonable minimum size instead of assuming the data is always
+  valid.
+
+- Visually check that the new shapes match the visuals by enabling the
+  "Show physics debug shapes" option in the debug panel, or by
+  cycling the physics debug draw level with the debug key (F7 by
+  default). This is another reason to use the debug native library as
+  physics debug drawing is not included in the distributed release
+  libraries.

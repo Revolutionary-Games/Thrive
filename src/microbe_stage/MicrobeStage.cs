@@ -856,7 +856,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
                 return cached;
 
             var tolerances =
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, CurrentBiome);
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, CurrentBiome,
+                    WorldSettings);
 
             cached = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
@@ -1304,12 +1305,15 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
             var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
                 MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpeciesType.Species,
-                    CurrentBiome));
+                    CurrentBiome, WorldSettings));
 
             // Allow updating the first cell type to reproduce (reproduction order changed)
             multicellularSpeciesType.MulticellularCellType = multicellularSpeciesType.Species.FirstCellTypeToSpawn();
 
             float adjacencyBonus = 1.0f;
+
+            // Spores are exempt from the organism size penalty
+            float sizePenalty = 1.0f;
 
             ref var growth = ref Player.Get<MulticellularGrowth>();
 
@@ -1324,6 +1328,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             else
             {
                 growth.IsASpore = false;
+
+                sizePenalty = multicellularSpeciesType.Species.GetSizePenaltyMultiplier(WorldSettings);
 
                 if (multicellularSpeciesType.Species.ReproductionMethod is MulticellularReproductionMethod.Budding
                     or MulticellularReproductionMethod.MassBudding)
@@ -1345,7 +1351,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             }
 
             var totalSpecializationBonus = multicellularSpeciesType.MulticellularCellType.CellTypeSpecializationBonus *
-                adjacencyBonus;
+                adjacencyBonus * sizePenalty;
 
             environmentalEffects.ApplyEffects(resolvedTolerances, totalSpecializationBonus, ref bioProcesses);
 

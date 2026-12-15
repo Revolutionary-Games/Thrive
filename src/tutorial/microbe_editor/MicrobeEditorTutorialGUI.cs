@@ -558,6 +558,7 @@ public partial class MicrobeEditorTutorialGUI : Control, ITutorialGUI
             if (value)
             {
                 specializationTutorial.Show();
+                RightPanelScrollContainer.ScrollVertical = 0;
             }
             else
             {

@@ -70,6 +70,14 @@ public class SimulationCache
 
     private readonly Dictionary<(int, BiomeConditions), bool> cachedUsesVaryingCompounds = new();
 
+    /// <summary>
+    ///   Self-supply limits of species. Null values mean that the species doesn't need to supply itself with
+    ///   anything.
+    /// </summary>
+    private readonly Dictionary<(int, BiomeConditions), SelfSupplyLimits?> cachedSupplyLimits = new();
+
+    private readonly SelfSupplySolver supplySolver = new();
+
     private readonly Dictionary<OrganelleDefinition, int> workMemory1 = new();
 
 #if CHECK_HASH_CODE_REUSED_INSTANCES
@@ -90,6 +98,8 @@ public class SimulationCache
     {
         this.worldSettings = worldSettings;
     }
+
+    internal WorldGenerationSettings WorldSettings => worldSettings;
 
     /// <summary>
     ///   Applies simulation replacements to indirect species reads as well as the species being scored.
@@ -200,7 +210,7 @@ public class SimulationCache
             ProcessSystem.ComputeEnergyBalanceSimple(microbeSpecies.Organelles, biomeConditions,
                 environmentalTolerances, totalSpecializationBonus, microbeSpecies.MembraneType,
                 maximumMovementDirection, true, species.PlayerSpecies, worldSettings,
-                CompoundAmountType.Average, this, cached);
+                CompoundAmountType.Average, GetSelfSupplyLimits(species, biomeConditions), this, cached);
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
@@ -208,10 +218,21 @@ public class SimulationCache
             // so we need to add up from a temporary balance per cell.
             var cellBalance = new EnergyBalanceInfoSimple();
 
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
+
+            var supplyLimits = GetSelfSupplyLimits(species, biomeConditions);
+
             var cellTypes = multicellularSpecies.CellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
                 var cellType = cellTypes[i];
+
+                // Shared compounds are made by the whole organism, so the limits come from the organism-wide solve.
+                // Cell types not in the body plan (spores and gametes) may not have a group, but they also have no
+                // cells to calculate below.
+                var cellTypeSupplyLimits = supplyLimits != null && i < supplyLimits.GroupCount ?
+                    supplyLimits.GetGroupLimits(i) :
+                    null;
 
                 // Perhaps this should instead take a MaximumSpeedDirection of the organism as a whole?
                 var maximumMovementDirection = MicrobeInternalCalculations.MaximumSpeedDirection(cellType.Organelles);
@@ -230,15 +251,15 @@ public class SimulationCache
 
                     cellBalance.Clear();
 
-                    var totalSpecializationBonus = cellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell,
-                            multicellularSpecies.EditorCells);
+                    var totalSpecializationBonus =
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellTypeSpecializationBonus, multicellularSpecies.EditorCells, sizePenalty);
 
                     // Auto-evo uses the average values of compound during the course of a simulated day
                     ProcessSystem.ComputeEnergyBalanceSimple(cellType.Organelles, biomeConditions,
                         environmentalTolerances, totalSpecializationBonus, cellType.MembraneType,
                         maximumMovementDirection, true, species.PlayerSpecies, worldSettings,
-                        CompoundAmountType.Average, this, cellBalance);
+                        CompoundAmountType.Average, cellTypeSupplyLimits, this, cellBalance);
 
                     cached.Add(cellBalance);
                 }
@@ -261,13 +282,36 @@ public class SimulationCache
         // TODO: check if caching instances of these objects would be better than always recreating
         var cached = new EnergyBalanceInfoSimple();
 
+        // Adjacency is ignored as this is per type, but the organism size penalty applies to all cells (except the
+        // reproductive types) so that is included
         var totalSpecializationBonus = celltype.CellTypeSpecializationBonus;
+        if (!species.IsReproductiveCellType(celltype))
+            totalSpecializationBonus *= species.CalculateSizePenaltyMultiplier(worldSettings);
+
+        SelfSupplyLimits? cellTypeSupplyLimits;
+        var cellTypeIndex = species.HasCellsOfType(celltype) ? species.GetCellTypeIndex(celltype) : -1;
+
+        if (cellTypeIndex >= 0)
+        {
+            // Shared compounds are made by the whole organism, so the limits come from the organism-wide solve
+            cellTypeSupplyLimits = GetSelfSupplyLimits(species, biomeConditions)?.GetGroupLimits(cellTypeIndex);
+        }
+        else
+        {
+            // Cell types not in the body plan (spores and gametes) live on their own, so they can only use what they
+            // make themselves
+            var result = new SelfSupplyLimits();
+            supplySolver.SolveForCell(celltype.Organelles,
+                GetEnvironmentalTolerances(species, biomeConditions).ProcessSpeedModifier * totalSpecializationBonus,
+                biomeConditions, CompoundAmountType.Average, result);
+            cellTypeSupplyLimits = result.HasSelfSuppliedCompounds ? result : null;
+        }
 
         // Auto-evo uses the average values of compound during the course of a simulated day
         ProcessSystem.ComputeEnergyBalanceSimple(celltype.Organelles, biomeConditions,
             GetEnvironmentalTolerances(species, biomeConditions), totalSpecializationBonus, celltype.MembraneType,
-            maximumMovementDirection, true, species.PlayerSpecies, worldSettings, CompoundAmountType.Average, this,
-            cached);
+            maximumMovementDirection, true, species.PlayerSpecies, worldSettings, CompoundAmountType.Average,
+            cellTypeSupplyLimits, this, cached);
 
         return cached;
     }
@@ -296,7 +340,7 @@ public class SimulationCache
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             cached = CellBodyPlanInternalCalculations.CalculateSpeed(multicellularSpecies.ModifiableEditorCells,
-                true, multicellularSpecies.CellTypes.Count);
+                multicellularSpecies.GetSizeCostMultiplier(worldSettings), true, multicellularSpecies.CellTypes.Count);
         }
         else
         {
@@ -364,7 +408,8 @@ public class SimulationCache
 
         if (species is MulticellularSpecies multicellularSpecies)
         {
-            return CellBodyPlanInternalCalculations.CalculateRotationSpeed(multicellularSpecies.ModifiableEditorCells);
+            return CellBodyPlanInternalCalculations.CalculateRotationSpeed(multicellularSpecies.ModifiableEditorCells,
+                multicellularSpecies.GetSizeCostMultiplier(worldSettings));
         }
 
         throw new ArgumentException("Incompatible species type given");
@@ -420,6 +465,7 @@ public class SimulationCache
         var activeProcessList = GetActiveProcessList(species);
 
         var tolerances = GetEnvironmentalTolerances(species, biomeConditions);
+        var supplyLimits = GetSelfSupplyLimits(species, biomeConditions);
 
         foreach (var process in activeProcessList)
         {
@@ -428,8 +474,8 @@ public class SimulationCache
                 if (process.Process.Outputs.TryGetValue(toCompound, out var outputAmount))
                 {
                     var processSpeed =
-                        GetProcessMaximumSpeed(process, tolerances.ProcessSpeedModifier, biomeConditions)
-                            .CurrentSpeed;
+                        GetProcessMaximumSpeed(process, tolerances.ProcessSpeedModifier, biomeConditions,
+                            supplyLimits).CurrentSpeed;
 
                     cached += outputAmount * processSpeed;
                 }
@@ -448,6 +494,10 @@ public class SimulationCache
     ///   Process speed modifier from <see cref="ResolvedMicrobeTolerances.ProcessSpeedModifier"/>
     /// </param>
     /// <param name="biomeConditions">The biome conditions to use</param>
+    /// <param name="supplyLimits">
+    ///   Limits for processes using compounds the species makes itself (from <see cref="GetSelfSupplyLimits"/>).
+    ///   If null, all process inputs need to be present in the biome.
+    /// </param>
     /// <returns>The speed information for the process</returns>
     /// <remarks>
     ///   <para>
@@ -456,13 +506,38 @@ public class SimulationCache
     ///   </para>
     /// </remarks>
     public ProcessSpeedInformation GetProcessMaximumSpeed(TweakedProcess process, float speedModifier,
-        IBiomeConditions biomeConditions)
+        IBiomeConditions biomeConditions, SelfSupplyLimits? supplyLimits)
     {
+#if DEBUG
+        if (supplyLimits != null && supplyLimits.AmountType != CompoundAmountType.Average)
+        {
+            throw new ArgumentException("Auto-evo supply limits must use average compound amounts",
+                nameof(supplyLimits));
+        }
+#endif
+
+        bool requireInputs = true;
+
+        // Process speed is linear in relation to the speed modifier, so a supply limit can be applied through it.
+        // This then replaces the check for the process inputs being in the biome.
+        // Unlike the ProcessSystem version, this doesn't mark the limiting compound as the cached information is
+        // shared between all species with the same process speed (and auto-evo doesn't show the information).
+        if (supplyLimits != null && supplyLimits.TryGetProcessLimit(process.Process, out var limit))
+        {
+            speedModifier *= limit.Limit;
+            requireInputs = false;
+        }
+
         // For caching resolve some data already to have better cache hits
         var effectiveMultiplier = process.Rate * speedModifier;
 
         // 16 low bits of the key (as process amounts are limited, we save bits on them)
         ulong key = process.Process.ProcessId;
+
+        // The highest bit of the process ID is used to separate the results not requiring inputs being present.
+        // There are nowhere near enough processes for the bit to be used by the process ID.
+        if (!requireInputs)
+            key |= 1UL << 15;
 
         // These slightly overlap, but hopefully this doesn't lead to collisions (the most significant effect would be
         // just a process or two running at the wrong speed)
@@ -487,9 +562,70 @@ public class SimulationCache
 
         // TODO: cache process speed information objects?
         var cached = ProcessSystem.CalculateProcessMaximumSpeed(process, speedModifier, biomeConditions,
-            CompoundAmountType.Average, true);
+            CompoundAmountType.Average, requireInputs);
 
         cachedProcessSpeeds.Add(key, cached);
+        return cached;
+    }
+
+    /// <summary>
+    ///   Gets the limits for processes of a species that use compounds the species makes itself (as the compounds
+    ///   are not present in the biome). Calculated with average compound amounts.
+    /// </summary>
+    /// <returns>
+    ///   The limits or null if the species doesn't need to supply itself with anything (in which case all processes
+    ///   can run with just the biome compounds). For multicellular species the groups are the indexes in
+    ///   <see cref="MulticellularSpecies.CellTypes"/>.
+    /// </returns>
+    public SelfSupplyLimits? GetSelfSupplyLimits(Species species, BiomeConditions biomeConditions)
+    {
+        var key = (GetSpeciesCacheKey(species), biomeConditions);
+
+        if (cachedSupplyLimits.TryGetValue(key, out var cached))
+            return cached;
+
+        var speedModifier = GetEnvironmentalTolerances(species, biomeConditions).ProcessSpeedModifier;
+
+        supplySolver.Begin(biomeConditions);
+
+        if (species is MicrobeSpecies)
+        {
+            // Specialization is already applied to the cached process list
+            supplySolver.AddProcesses(GetActiveProcessList(species), speedModifier, 0);
+        }
+        else if (species is MulticellularSpecies multicellularSpecies)
+        {
+            var cells = multicellularSpecies.EditorCells;
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
+
+            // This allocates an enumerator, but that's hard to avoid here.
+            foreach (var hex in cells)
+            {
+                var cell = hex.Data ?? throw new ArgumentException("editor cell does not have cell template set");
+
+                var group = multicellularSpecies.GetCellTypeIndex(cell.CellType);
+                if (group < 0)
+                    throw new ArgumentException($"editor cell has a cell type not in the {nameof(species)}");
+
+                var specialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                    cell.CellType.CellTypeSpecializationBonus, cells, sizePenalty);
+
+                supplySolver.AddOrganelles(cell.CellType.Organelles, speedModifier * specialization, group);
+            }
+        }
+        else
+        {
+            throw new ArgumentException("Incompatible species type given");
+        }
+
+        var result = new SelfSupplyLimits();
+        supplySolver.Solve(CompoundAmountType.Average, result);
+
+        // When nothing needs to be self-supplied, the limits would just be the same as checking the biome, so null
+        // is returned to skip the extra work
+        cached = result.HasSelfSuppliedCompounds ? result : null;
+
+        cachedSupplyLimits.Add(key, cached);
         return cached;
     }
 
@@ -737,6 +873,7 @@ public class SimulationCache
         cachedPredationToolsRawScores.Clear();
         cachedUsesVaryingCompounds.Clear();
         cachedProcessLists.Clear();
+        cachedSupplyLimits.Clear();
     }
 
     /// <summary>
@@ -774,6 +911,7 @@ public class SimulationCache
             List<TweakedProcess>? cellProcesses = null;
             var cellOrganelles = new List<IReadOnlyOrganelleTemplate>();
             var cells = multicellularSpecies.EditorCells;
+            var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
 
             foreach (var hex in cells)
             {
@@ -782,8 +920,9 @@ public class SimulationCache
                 cellOrganelles.Clear();
                 cellOrganelles.AddRange(cell.CellType.Organelles);
                 ProcessSystem.ComputeActiveProcessList(cellOrganelles, ref cellProcesses);
-                var specialization = cell.CellType.CellTypeSpecializationBonus *
-                    CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                var specialization =
+                    CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                        cell.CellType.CellTypeSpecializationBonus, cells, sizePenalty);
                 ApplySpecializationToProcessRates(cellProcesses, specialization);
                 ProcessSystem.MergeProcessLists(cached, cellProcesses);
             }
@@ -800,7 +939,11 @@ public class SimulationCache
     public float GetEnzymesScore(MulticellularSpecies multicellularSpecies, string dissolverEnzyme, float preyHexSize,
         float enzymesScore)
     {
-        var cellTypes = multicellularSpecies.CellTypes;
+        var sizePenalty = multicellularSpecies.CalculateSizePenaltyMultiplier(worldSettings);
+
+        // Needs to be modifiable type for now to be able to use the enzyme get function.
+        // TODO: refactor this in the future to work with readonly data
+        var cellTypes = multicellularSpecies.ModifiableCellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
             var cellType = cellTypes[i];
@@ -820,8 +963,8 @@ public class SimulationCache
                 if (cell != null && ReferenceEquals(cell.CellType, cellType))
                 {
                     var cellEnzymesScore = GetEnzymesScore(cellType, dissolverEnzyme,
-                        cellTypeSpecializationBonus * CellBodyPlanInternalCalculations
-                            .GetAdjacencySpecializationBonusFromBodyPlan(cell, cells));
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellTypeSpecializationBonus, cells, sizePenalty));
                     if (cellEnzymesScore > enzymesScore)
                         enzymesScore = cellEnzymesScore;
                 }
@@ -850,7 +993,8 @@ public class SimulationCache
         if (species is MulticellularSpecies multicellularSpecies)
         {
             var tolerances =
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biomeConditions);
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biomeConditions,
+                    worldSettings);
 
             return MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
         }
@@ -907,7 +1051,7 @@ public class SimulationCache
     }
 
     private static ToxinToolScores CalculateToxinToolScores(float averageToxicity, float scorePerToxinType,
-        in ToxinProcessSamples samples)
+        in ToxinProcessAccumulator toxinAccumulator)
     {
         var oxytoxyScore = 0.0f;
         var cytotoxinScore = 0.0f;
@@ -915,23 +1059,23 @@ public class SimulationCache
         var channelInhibitorScore = 0.0f;
         var oxygenMetabolismInhibitorScore = 0.0f;
 
-        if (samples.HasType(ToxinType.Oxytoxy))
+        if (toxinAccumulator.HasType(ToxinType.Oxytoxy))
         {
             oxytoxyScore = scorePerToxinType * (Constants.OXYTOXY_DAMAGE / Constants.CYTOTOXIN_DAMAGE) *
                 MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(averageToxicity, ToxinType.Oxytoxy);
         }
 
-        if (samples.HasType(ToxinType.Cytotoxin))
+        if (toxinAccumulator.HasType(ToxinType.Cytotoxin))
         {
             cytotoxinScore = scorePerToxinType *
                 MicrobeEmissionSystem.ToxinAmountMultiplierFromToxicity(averageToxicity, ToxinType.Cytotoxin);
         }
 
-        if (samples.HasType(ToxinType.Macrolide))
+        if (toxinAccumulator.HasType(ToxinType.Macrolide))
             macrolideScore = scorePerToxinType;
-        if (samples.HasType(ToxinType.ChannelInhibitor))
+        if (toxinAccumulator.HasType(ToxinType.ChannelInhibitor))
             channelInhibitorScore = scorePerToxinType;
-        if (samples.HasType(ToxinType.OxygenMetabolismInhibitor))
+        if (toxinAccumulator.HasType(ToxinType.OxygenMetabolismInhibitor))
         {
             oxygenMetabolismInhibitorScore = scorePerToxinType *
                 (Constants.OXYGEN_INHIBITOR_DAMAGE / Constants.CYTOTOXIN_DAMAGE) *
@@ -1055,9 +1199,34 @@ public class SimulationCache
         return 0.0f;
     }
 
+    private static float GetEnzymesScore(MicrobeSpecies species, string dissolverEnzyme, float specializationBonus)
+    {
+        var organelles = species.Organelles.Organelles;
+        return GetEnzymesScore(organelles, dissolverEnzyme, specializationBonus);
+    }
+
+    private static float GetEnzymesScore(CellType cellType, string dissolverEnzyme, float specializationBonus)
+    {
+        var organelles = cellType.ModifiableOrganelles.Organelles;
+        return GetEnzymesScore(organelles, dissolverEnzyme, specializationBonus);
+    }
+
+    private static float GetEnzymesScore(IReadOnlyList<OrganelleTemplate> organelles, string dissolverEnzyme,
+        float specializationBonus)
+    {
+        // This is not cached as it is not useful at the present time (as this is only called from places that cache
+        // stuff)
+        var score = new EnzymeScoreAccumulator(dissolverEnzyme);
+        var count = organelles.Count;
+        for (var i = 0; i < count; ++i)
+            score.Add(organelles[i].GetActiveTargetEnzyme(dissolverEnzyme));
+
+        return score.GetScore(specializationBonus);
+    }
+
     private PredationToolsRawScores CalculateMicrobePredationToolsRawScores(MicrobeSpecies species)
     {
-        ToxinProcessSamples samples = default;
+        ToxinProcessAccumulator toxinAccumulator = default;
         var totalToxinScore = 0.0f;
         var slimeJetScore = Constants.AUTO_EVO_SLIME_JET_SCORE;
         var mucocystsScore = Constants.AUTO_EVO_MUCOCYST_SCORE;
@@ -1127,17 +1296,17 @@ public class SimulationCache
             {
                 if (process.Process.Outputs.TryGetValue(oxytoxy, out var toxinAmount))
                 {
-                    samples.Record(organelle);
+                    toxinAccumulator.Record(organelle);
                     totalToxinScore += toxinAmount * Constants.AUTO_EVO_TOXIN_PREDATION_SCORE;
                 }
             }
         }
 
         // Pooled production is distributed equally among the available toxin types (firing in sequence).
-        var typeCount = samples.TypeCount;
+        var typeCount = toxinAccumulator.TypeCount;
         var scorePerToxinType = typeCount > 0 ? totalToxinScore / typeCount : 0;
-        var averageToxicity = samples.AverageToxicity;
-        var toxinScores = CalculateToxinToolScores(averageToxicity, scorePerToxinType, in samples);
+        var averageToxicity = toxinAccumulator.AverageToxicity;
+        var toxinScores = CalculateToxinToolScores(averageToxicity, scorePerToxinType, in toxinAccumulator);
 
         // Having lots of mucocysts and pulling cilias doesn't really help much
         mucocystsScore *= MathF.Sqrt(mucocystsCount);
@@ -1183,6 +1352,8 @@ public class SimulationCache
         var mucocystsCount = 0;
         var pullingCiliasCount = 0.0f;
 
+        var sizePenalty = species.CalculateSizePenaltyMultiplier(worldSettings);
+
         var cellTypes = species.CellTypes;
         for (var i = 0; i < cellTypes.Count; ++i)
         {
@@ -1204,7 +1375,7 @@ public class SimulationCache
                 continue;
 
             var cellTypeToxinAmount = 0.0f;
-            ToxinProcessSamples samples = default;
+            ToxinProcessAccumulator cellTypeToxinAccumulator = default;
             var cellTypePilusCount = 0.0f;
             var cellTypeInjectisomeCount = 0.0f;
             var cellTypeDefensivePilusCount = 0.0f;
@@ -1266,22 +1437,22 @@ public class SimulationCache
                 {
                     if (process.Process.Outputs.TryGetValue(oxytoxy, out var toxinAmount))
                     {
-                        samples.Record(organelle);
+                        cellTypeToxinAccumulator.Record(organelle);
                         cellTypeToxinAmount += toxinAmount;
                     }
                 }
             }
 
-            var cellTypeAverageToxicity = samples.AverageToxicity;
-            var cellTypeToxinTypesCount = samples.TypeCount;
+            var cellTypeAverageToxicity = cellTypeToxinAccumulator.AverageToxicity;
+            var cellTypeToxinTypesCount = cellTypeToxinAccumulator.TypeCount;
 
             foreach (var hex in cells)
             {
                 var cell = hex.Data;
                 if (cell != null && ReferenceEquals(cell.CellType, cellType))
                 {
-                    toxinProcessCount += samples.ProcessCount;
-                    totalToxicity += samples.TotalToxicity;
+                    toxinProcessCount += cellTypeToxinAccumulator.ProcessCount;
+                    totalToxicity += cellTypeToxinAccumulator.TotalToxicity;
                     pilusCount += cellTypePilusCount;
                     injectisomeCount += cellTypeInjectisomeCount;
                     defensivePilusCount += cellTypeDefensivePilusCount;
@@ -1289,8 +1460,9 @@ public class SimulationCache
                     mucocystsCount += cellTypeMucocystsCount;
 
                     // application of specializationBonus to appropriate scores
-                    var specializationBonus = cellType.CellTypeSpecializationBonus *
-                        CellBodyPlanInternalCalculations.GetAdjacencySpecializationBonusFromBodyPlan(cell, cells);
+                    var specializationBonus =
+                        CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                            cellType.CellTypeSpecializationBonus, cells, sizePenalty);
 
                     if (cellTypeToxinTypesCount > 0)
                     {
@@ -1298,7 +1470,8 @@ public class SimulationCache
                             Constants.AUTO_EVO_TOXIN_PREDATION_SCORE / cellTypeToxinTypesCount;
 
                         // Each cell cycles through its own toxin types using its own average toxicity.
-                        toxinScores += CalculateToxinToolScores(cellTypeAverageToxicity, cellToxinScore, in samples);
+                        toxinScores = toxinScores.Add(CalculateToxinToolScores(cellTypeAverageToxicity,
+                            cellToxinScore, in cellTypeToxinAccumulator));
                     }
 
                     slimeJetsCount += cellTypeSlimeJetsCount * specializationBonus * cellTypeSlimeJetsMultiplier;
@@ -1324,96 +1497,6 @@ public class SimulationCache
 
         return CreatePredationToolsRawScores(in pilusScores, averageToxicity, in toxinScores, slimeJetScore,
             mucocystsScore, pullingCiliaModifier);
-    }
-
-    private float GetEnzymesScore(MicrobeSpecies predator, string dissolverEnzyme, float specializationBonus)
-    {
-        // This is not cached as it is not useful at the present time (as this is only called from places that cache
-        // stuff)
-        var organelles = predator.Organelles.Organelles;
-        var isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
-        var enzymesScore = 0.0f;
-
-        if (isMembraneDigestible)
-        {
-            // Add the base digestion score that works even without any organelles added
-            enzymesScore += Constants.AUTO_EVO_BASE_DIGESTION_SCORE;
-        }
-
-        var scoreInfo = Constants.AutoEvoLysosomeEnzymesScores;
-
-        var count = organelles.Count;
-        for (var i = 0; i < count; ++i)
-        {
-            var placedOrganelle = organelles[i];
-
-            var enzyme = placedOrganelle.GetActiveTargetEnzyme(dissolverEnzyme);
-            if (enzyme != null)
-            {
-                // No need to check the amount here as organelle data validates enzyme amounts are above 0
-
-                isMembraneDigestible = true;
-
-                // This doesn't use safety as it will be otherwise masking very subtle bugs with some enzyme not
-                // working in auto-evo
-                ref var individualScore =
-                    ref CollectionsMarshal.GetValueRefOrNullRef(scoreInfo, enzyme.InternalName);
-                if (Unsafe.IsNullRef(ref individualScore))
-                    throw new InvalidOperationException("Missing enzyme score for: " + enzyme.InternalName);
-
-                enzymesScore += individualScore;
-            }
-        }
-
-        // If not digestible, mark that as a 0 score
-        if (!isMembraneDigestible)
-            return 0;
-
-        return enzymesScore * specializationBonus;
-    }
-
-    private float GetEnzymesScore(IReadOnlyCellTypeDefinition cellType, string dissolverEnzyme,
-        float specializationBonus)
-    {
-        // This is not cached as it is not useful at the present time (as this is only called from places that cache
-        // stuff)
-        var organelles = cellType.Organelles;
-        var isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
-        var enzymesScore = 0.0f;
-
-        if (isMembraneDigestible)
-        {
-            // Add the base digestion score that works even without any organelles added
-            enzymesScore += Constants.AUTO_EVO_BASE_DIGESTION_SCORE;
-        }
-
-        var scoreInfo = Constants.AutoEvoLysosomeEnzymesScores;
-
-        foreach (var organelle in organelles)
-        {
-            var enzyme = organelle.GetActiveTargetEnzyme(dissolverEnzyme);
-            if (enzyme != null)
-            {
-                // No need to check the amount here as organelle data validates enzyme amounts are above 0
-
-                isMembraneDigestible = true;
-
-                // This doesn't use safety as it will be otherwise masking very subtle bugs with some enzyme not
-                // working in auto-evo
-                ref var individualScore =
-                    ref CollectionsMarshal.GetValueRefOrNullRef(scoreInfo, enzyme.InternalName);
-                if (Unsafe.IsNullRef(ref individualScore))
-                    throw new InvalidOperationException("Missing enzyme score for: " + enzyme.InternalName);
-
-                enzymesScore += individualScore;
-            }
-        }
-
-        // If not digestible, mark that as a 0 score
-        if (!isMembraneDigestible)
-            return 0;
-
-        return enzymesScore * specializationBonus;
     }
 
     private float CalculatePredationScore(Species predatorSpecies, Species preySpecies, BiomeConditions biomeConditions)
@@ -1989,7 +2072,7 @@ public class SimulationCache
             preyToolScores = GetPredationToolsRawScores(multicellularPrey);
             smallestPreyHexSize = preyHexSize;
             var hasSelectedSmallestPreyCell = false;
-            preyStorageNominal = multicellularPrey.StorageCapacities.Nominal;
+            preyStorageNominal = multicellularPrey.GetStorageCapacities(worldSettings).Nominal;
 
             var totalToxinResistance = 0.0f;
             var totalPhysicalResistance = 0.0f;
@@ -2118,14 +2201,16 @@ public class SimulationCache
         }
         else if (predatorSpecies is MulticellularSpecies multicellularPredator)
         {
-            predatorStorageNominal = multicellularPredator.StorageCapacities.Nominal;
+            predatorStorageNominal = multicellularPredator.GetStorageCapacities(worldSettings).Nominal;
 
             var totalToxinResistance = 0.0f;
             var totalPhysicalResistance = 0.0f;
             var cells = multicellularPredator.EditorCells;
             var totalCellCount = cells.Count;
+            var sizePenalty = multicellularPredator.CalculateSizePenaltyMultiplier(worldSettings);
 
-            var cellTypes = multicellularPredator.CellTypes;
+            // TODO: using modifiable cell types here for enzyme calculations
+            var cellTypes = multicellularPredator.ModifiableCellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)
             {
                 var cellType = cellTypes[i];
@@ -2145,8 +2230,8 @@ public class SimulationCache
                             cellTypeHexSize >= preyData.SmallestHexSize * Constants.ENGULF_SIZE_RATIO_REQ)
                         {
                             var cellEnzymesScore = GetEnzymesScore(cellType, preyData.DissolverEnzyme,
-                                cellTypeSpecializationBonus * CellBodyPlanInternalCalculations
-                                    .GetAdjacencySpecializationBonusFromBodyPlan(cell, cells));
+                                CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell,
+                                    cellTypeSpecializationBonus, cells, sizePenalty));
                             enzymesScore = Math.Max(cellEnzymesScore, enzymesScore);
                         }
                     }
@@ -2329,11 +2414,11 @@ public class SimulationCache
     {
         public float Total => Oxytoxy + Cytotoxin + Macrolide + ChannelInhibitor + OxygenMetabolismInhibitor;
 
-        public static ToxinToolScores operator +(ToxinToolScores left, ToxinToolScores right)
+        public ToxinToolScores Add(in ToxinToolScores other)
         {
-            return new ToxinToolScores(left.Oxytoxy + right.Oxytoxy, left.Cytotoxin + right.Cytotoxin,
-                left.Macrolide + right.Macrolide, left.ChannelInhibitor + right.ChannelInhibitor,
-                left.OxygenMetabolismInhibitor + right.OxygenMetabolismInhibitor);
+            return new ToxinToolScores(Oxytoxy + other.Oxytoxy, Cytotoxin + other.Cytotoxin,
+                Macrolide + other.Macrolide, ChannelInhibitor + other.ChannelInhibitor,
+                OxygenMetabolismInhibitor + other.OxygenMetabolismInhibitor);
         }
 
         public static ToxinToolScores FromRaw(in PredationToolsRawScores scores)
@@ -2394,7 +2479,7 @@ public class SimulationCache
         float OxygenUsingOrganellesCount,
         float EnzymesScore);
 
-    private struct ToxinProcessSamples
+    private record struct ToxinProcessAccumulator
     {
         private int typeMask;
 
@@ -2421,6 +2506,67 @@ public class SimulationCache
         public readonly bool HasType(ToxinType type)
         {
             return (typeMask & (1 << (int)type)) != 0;
+        }
+    }
+
+    /// <summary>
+    ///   Accumulates the digestion score for one cell.
+    /// </summary>
+    private record struct EnzymeScoreAccumulator
+    {
+#if DEBUG
+        private readonly string dissolverEnzyme;
+#endif
+
+        private bool isMembraneDigestible;
+        private float score;
+
+        public EnzymeScoreAccumulator(string dissolverEnzyme)
+        {
+#if DEBUG
+            this.dissolverEnzyme = dissolverEnzyme;
+#endif
+
+            // Lipase provides base digestion even without any organelles.
+            isMembraneDigestible = dissolverEnzyme == Constants.LIPASE_ENZYME;
+            score = isMembraneDigestible ? Constants.AUTO_EVO_BASE_DIGESTION_SCORE : 0.0f;
+        }
+
+        /// <summary>
+        ///   Adds the digestion score contributed by one organelle.
+        /// </summary>
+        /// <param name="enzyme">
+        ///   The active enzyme must match the dissolver enzyme name supplied to the constructor.
+        ///   Pass null if the organelle has no matching active enzyme.
+        /// </param>
+        public void Add(Enzyme? enzyme)
+        {
+            if (enzyme == null)
+                return;
+
+#if DEBUG
+            if (enzyme.InternalName != dissolverEnzyme)
+            {
+                throw new ArgumentException($"Expected '{dissolverEnzyme}' but received '{enzyme.InternalName}'",
+                    nameof(enzyme));
+            }
+#endif
+
+            isMembraneDigestible = true;
+
+            // A missing score would silently disable the enzyme in auto-evo.
+            ref var individualScore =
+                ref CollectionsMarshal.GetValueRefOrNullRef(Constants.AutoEvoLysosomeEnzymesScores,
+                    enzyme.InternalName);
+            if (Unsafe.IsNullRef(ref individualScore))
+                throw new InvalidOperationException($"Missing {nameof(enzyme)} score for: {enzyme.InternalName}");
+
+            score += individualScore;
+        }
+
+        public readonly float GetScore(float specializationBonus)
+        {
+            return isMembraneDigestible ? score * specializationBonus : 0.0f;
         }
     }
 }

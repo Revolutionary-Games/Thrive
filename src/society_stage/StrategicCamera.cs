@@ -106,17 +106,18 @@ public partial class StrategicCamera : Camera3D
     {
         cursorDirty = true;
 
-        if (edgePanEnabled && AllowPlayerInput)
+        if (edgePanEnabled && CanPlayerControl())
             HandleEdgePanning(delta);
 
         // TODO: interpolating if there's a small movement for more smoothness?
         GlobalTransform = StrategicCameraHelpers.CalculateCameraPosition(WorldLocation, ZoomLevel);
     }
 
-    [RunOnAxis(new[] { "g_zoom_in", "g_zoom_out" }, new[] { -1.0f, 1.0f }, UseDiscreteKeyInputs = true, Priority = -1)]
+    [RunOnAxis(new[] { "g_zoom_in", "g_zoom_out" }, new[] { -1.0f, 1.0f }, UseDiscreteKeyInputs = true, Priority = -1,
+        RunWhilePaused = true)]
     public bool Zoom(double delta, float value)
     {
-        if (!Current || !AllowPlayerInput)
+        if (!Current || !CanPlayerControl())
             return false;
 
         ZoomLevel = Math.Clamp(ZoomLevel + ZoomSpeed * value, MinZoomLevel, MaxZoomLevel);
@@ -125,10 +126,10 @@ public partial class StrategicCamera : Camera3D
 
     [RunOnAxis(new[] { "g_move_forward", "g_move_backwards" }, new[] { -1.0f, 1.0f })]
     [RunOnAxis(new[] { "g_move_left", "g_move_right" }, new[] { -1.0f, 1.0f })]
-    [RunOnAxisGroup]
+    [RunOnAxisGroup(RunWhilePaused = true)]
     public bool PanCamera(double delta, float forwardMovement, float leftRightMovement)
     {
-        if (!Current || !AllowPlayerInput)
+        if (!Current || !CanPlayerControl())
             return false;
 
         var movement = new Vector3(leftRightMovement, 0, forwardMovement);
@@ -139,13 +140,20 @@ public partial class StrategicCamera : Camera3D
         return true;
     }
 
-    [RunOnKey("e_pan_mouse", CallbackRequiresElapsedTime = false, UsesPriming = false)]
+    [RunOnKey("e_pan_mouse", CallbackRequiresElapsedTime = false, UsesPriming = false, RunWhilePaused = true)]
     public void PanCameraWithMouse(double dummy)
     {
         _ = dummy;
 
         if (!Visible)
             return;
+
+        if (!CanPlayerControl())
+        {
+            // Forget the start position to not jump when control is allowed again while the button is still held
+            mousePanningStart = null;
+            return;
+        }
 
         if (mousePanningStart == null)
         {
@@ -163,6 +171,17 @@ public partial class StrategicCamera : Camera3D
     {
         mousePanningStart = null;
         return false;
+    }
+
+    /// <summary>
+    ///   Checks if the player is currently allowed to move this camera. Panning and zooming work while the game is
+    ///   paused, but not when the pause menu or an exclusive popup is open, or when this camera is not processing
+    ///   (for example, during stage loading).
+    /// </summary>
+    private bool CanPlayerControl()
+    {
+        return AllowPlayerInput && CanProcess() && !PauseMenu.Instance.IsOpen &&
+            !ModalManager.Instance.IsTopMostPopupExclusive;
     }
 
     private void ReadEdgePanMode(bool newValue)

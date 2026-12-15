@@ -189,7 +189,7 @@ public class ProcessSpeedTests
     {
         var process = SimulationParameters.Instance.GetBioProcess(processName);
         var actual = ProcessSystem.CalculateEffectiveProcessSpeedForEffect(new TweakedProcess(process, 2),
-            0.5f, CreateBiome(process), 0.8f, 1.05f);
+            0.5f, CreateBiome(process), 0.8f, 1.05f, null);
         var expected = 2 * (0.8f * 1.05f) * (process.IsMetabolismProcess ? 0.5f : 1);
         AssertClose(actual, expected);
     }

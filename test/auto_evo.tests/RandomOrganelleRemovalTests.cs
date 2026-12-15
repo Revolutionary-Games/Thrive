@@ -15,6 +15,8 @@ public class RandomOrganelleRemovalTests
 {
     private readonly OrganelleDefinition cytoplasm = SimulationParameters.Instance.GetOrganelleType("cytoplasm");
 
+    private readonly SimulationCache cache = SimulationCacheTestFixtures.CreateCache();
+
     private readonly BiomeConditions biome = SimulationParameters.Instance.GetBiome("aavolcanic_vent").Conditions;
 
     /// <summary>
@@ -37,7 +39,7 @@ public class RandomOrganelleRemovalTests
             var seeds = count == 2 ? Enumerable.Range(0, 8) : new[] { 1, 71, 431 };
             foreach (int seed in seeds)
             {
-                var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome);
+                var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome, cache);
                 if (count == 0)
                 {
                     AssertThat(mutants).IsNull();
@@ -80,7 +82,7 @@ public class RandomOrganelleRemovalTests
             AddCellType(species, definitions.Take(counts[i]).ToArray());
 
         var strategy = new RemoveOrganelle(definitions.Contains);
-        var mutants = strategy.MutationsOf(species, 1000, false, new XoShiRo256starstar(71), biome);
+        var mutants = strategy.MutationsOf(species, 1000, false, new XoShiRo256starstar(71), biome, cache);
         AssertThat(mutants).IsNotNull();
         AssertThat(mutants!.Count).IsEqual(14);
         var mutationsPerType = new int[counts.Length];
@@ -129,7 +131,7 @@ public class RandomOrganelleRemovalTests
 
         foreach (int seed in new[] { 1, 71, 431 })
         {
-            var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome);
+            var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome, cache);
             AssertThat(mutants).IsNotNull();
             AssertThat(mutants!.Count)
                 .IsEqual(Math.Min(removableCount, Constants.AUTO_EVO_ORGANELLE_REMOVE_ATTEMPTS));
@@ -174,7 +176,7 @@ public class RandomOrganelleRemovalTests
 
             for (int seed = 0; seed < 128; ++seed)
             {
-                var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome);
+                var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome, cache);
                 AssertThat(mutants).IsNotNull();
                 AssertThat(mutants!.Count is 9 or 10).IsTrue();
                 if (removableCount == 9)
@@ -206,7 +208,7 @@ public class RandomOrganelleRemovalTests
         var selected = new HashSet<OrganelleDefinition>();
         for (int seed = 0; seed < 128 && selected.Count < definitions.Length; ++seed)
         {
-            var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome);
+            var mutants = strategy.MutationsOf(original, 1000, false, new XoShiRo256starstar(seed), biome, cache);
             AssertThat(mutants).IsNotNull();
             foreach (var mutant in mutants!)
                 selected.Add(definitions.Except(GetDefinitions(mutant.Species)).Single());
@@ -240,7 +242,7 @@ public class RandomOrganelleRemovalTests
         var sourceOrganelles = layouts.Select(o => o.Organelles.ToArray()).ToArray();
         var snapshots = sourceOrganelles.Select(o => o.Select(p => p.Clone()).ToArray()).ToArray();
         var mutants = new RemoveOrganelle(o => ReferenceEquals(o, toxin))
-            .MutationsOf(original, 1000, false, new XoShiRo256starstar(71), biome);
+            .MutationsOf(original, 1000, false, new XoShiRo256starstar(71), biome, cache);
         AssertThat(mutants).IsNotNull();
         AssertThat(mutants!.Count).IsEqual(2);
         var targetedTypes = new HashSet<int>();
@@ -319,7 +321,7 @@ public class RandomOrganelleRemovalTests
         var originalSnapshot = originalOrganelles.Select(o => o.Clone()).ToArray();
         var otherSnapshot = otherSource?.Select(o => o.Clone()).ToArray();
         var mutants = new RemoveOrganelle(o => ReferenceEquals(o, toxin))
-            .MutationsOf(original, 1000, false, new XoShiRo256starstar(71), biome);
+            .MutationsOf(original, 1000, false, new XoShiRo256starstar(71), biome, cache);
         AssertThat(mutants).IsNotNull();
         AssertThat(mutants!.Count).IsEqual(2);
         var remainingToxicities = new List<float>();

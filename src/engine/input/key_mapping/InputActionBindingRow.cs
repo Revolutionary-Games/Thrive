@@ -194,8 +194,39 @@ public partial class InputActionBindingRow : VBoxContainer, IInputBindingContext
         if (index < 0)
             return;
 
+        // Focus needs to be moved before the binding is detached, otherwise the focus is lost or jumps away from this
+        // action, which is especially annoying when using a controller
+        var hadFocus = binding.ContainsFocus();
+
         bindings.RemoveAt(index);
+
+        if (hadFocus)
+            FocusNearRemovedBinding(index);
+
         binding.DetachAndQueueFree();
         EmitSignal(SignalName.BindingsChanged);
+    }
+
+    /// <summary>
+    ///   Gives focus to a control in this row close to a removed binding. This doesn't use the focus neighbours as
+    ///   they aren't set yet for newly added bindings and are only updated after a delay.
+    /// </summary>
+    /// <param name="removedIndex">The index the removed binding was at before it was removed</param>
+    private void FocusNearRemovedBinding(int removedIndex)
+    {
+        // Prefer the binding to the left, then the one that took the place of the removed binding, and finally the
+        // add button that always exists
+        if (removedIndex > 0)
+        {
+            bindings[removedIndex - 1].MakeInputButtonGrabFocus();
+        }
+        else if (removedIndex < bindings.Count)
+        {
+            bindings[removedIndex].MakeInputButtonGrabFocus();
+        }
+        else
+        {
+            addBindingButton.GrabFocus();
+        }
     }
 }

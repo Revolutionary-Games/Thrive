@@ -34,8 +34,7 @@ public class RemoveOrganelle : IMutationStrategy<Species>
 
     public static RemoveOrganelle ThatCreateCompound(CompoundDefinition compound)
     {
-        return new RemoveOrganelle(organelle =>
-            Enumerable.Any(organelle.RunnableProcesses, proc => proc.Process.Outputs.ContainsKey(compound)));
+        return new RemoveOrganelle(organelle => organelle.HasDefaultProcessOutput(compound));
     }
 
     public static RemoveOrganelle ThatCreateCompound(Compound compound)
@@ -48,7 +47,7 @@ public class RemoveOrganelle : IMutationStrategy<Species>
     // ReSharper restore InvokeAsExtensionMethod
 
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-        Random random, BiomeConditions biomeToConsider)
+        Random random, BiomeConditions biomeToConsider, SimulationCache cache)
     {
         return baseSpecies switch
         {

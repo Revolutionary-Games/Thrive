@@ -47,6 +47,23 @@ public partial class CompoundProgressBar : Control
     private float maxValue = 1;
     private float currentValue;
 
+    /// <summary>
+    ///   The text last set to <see cref="amountLabel"/>. Used to skip updating the label (and allocating a new
+    ///   string) when the formatted text didn't change even though the value changed slightly.
+    /// </summary>
+    private string? shownAmountText;
+
+    /// <summary>
+    ///   Last fill fraction applied to the progress bar, negative when not known
+    /// </summary>
+    private float shownBarFraction = -1;
+
+    /// <summary>
+    ///   Cached suffix text (unit or percentage) used in <see cref="BarMode.Normal"/>, null when needs to be
+    ///   regenerated.
+    /// </summary>
+    private string? normalModeSuffix;
+
     private string? unitSuffix;
     private bool displayPercent;
     private bool round;
@@ -127,6 +144,7 @@ public partial class CompoundProgressBar : Control
                 return;
 
             unitSuffix = value;
+            normalModeSuffix = null;
 
             if (fillStyleBox != null)
                 UpdateValue();
@@ -143,6 +161,7 @@ public partial class CompoundProgressBar : Control
                 return;
 
             displayPercent = value;
+            normalModeSuffix = null;
 
             if (fillStyleBox != null)
                 UpdateValue();
@@ -502,17 +521,23 @@ public partial class CompoundProgressBar : Control
 
                 if (unitSuffix != null || displayPercent)
                 {
-                    // TODO: determine if this "hack" actually results in good looking text (formatting a blank as
-                    // the value to give some extra spacing here)
-                    if (displayPercent)
+                    // The suffix only changes when the settings or language changes, so it is cached to not
+                    // allocate memory on each update
+                    if (normalModeSuffix == null)
                     {
-                        stringBuilder.Append(Localization.Translate("PERCENTAGE_VALUE").FormatSafe(" "));
+                        // TODO: determine if this "hack" actually results in good looking text (formatting a blank
+                        // as the value to give some extra spacing here)
+                        if (displayPercent)
+                        {
+                            normalModeSuffix = Localization.Translate("PERCENTAGE_VALUE").FormatSafe(" ");
+                        }
+                        else
+                        {
+                            normalModeSuffix = Localization.Translate("VALUE_WITH_UNIT").FormatSafe(" ", unitSuffix);
+                        }
                     }
-                    else
-                    {
-                        stringBuilder.Append(Localization.Translate("VALUE_WITH_UNIT")
-                            .FormatSafe(" ", unitSuffix));
-                    }
+
+                    stringBuilder.Append(normalModeSuffix);
                 }
 
                 SetBarValue();
@@ -534,6 +559,7 @@ public partial class CompoundProgressBar : Control
                 FormatOnlyCurrentValue();
 
                 progressBar.Value = 0;
+                shownBarFraction = 0;
 
                 break;
             }
@@ -542,13 +568,28 @@ public partial class CompoundProgressBar : Control
                 throw new ArgumentOutOfRangeException();
         }
 
-        amountLabel.Text = stringBuilder.ToString();
+        // Values often change by tiny amounts each frame that don't affect the displayed text, so only update the
+        // label when needed as creating the string and passing it to Godot allocates memory
+        if (shownAmountText != null && stringBuilder.Equals(shownAmountText.AsSpan()))
+            return;
+
+        shownAmountText = stringBuilder.ToString();
+        amountLabel.Text = shownAmountText;
     }
 
     private void SetBarValue()
     {
         // Scale the progress to range 0-1 which is what is used in the bar
         var target = Math.Clamp(currentValue / maxValue, 0, 1);
+
+        // Skip creating a new tween if the change would not be visible
+        if (shownBarFraction >= 0 &&
+            Math.Abs(target - shownBarFraction) < Constants.COMPOUND_BAR_MIN_VISIBLE_FILL_CHANGE)
+        {
+            return;
+        }
+
+        shownBarFraction = target;
 
         if (SmoothBarValue)
         {
@@ -660,6 +701,8 @@ public partial class CompoundProgressBar : Control
 
     private void OnTranslationsChanged()
     {
+        normalModeSuffix = null;
+
         UpdateName();
         UpdateValue();
     }

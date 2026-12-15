@@ -266,6 +266,23 @@ public partial class MacroscopicEditor : EditorBase<EditorAction, MacroscopicSta
         // TODO: metaballs affecting tolerances
     }
 
+    public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        out int totalHexCount)
+    {
+        // The organism size penalty is only for multicellular
+        totalHexCount = 0;
+        return false;
+    }
+
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
+    {
+        // TODO: the macroscopic editor has no cell body plan, so cell types are calculated alone for now
+        editedCellGroup = 0;
+        return false;
+    }
+
     protected override void ResolveDerivedTypeNodeReferences()
     {
     }

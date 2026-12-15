@@ -106,6 +106,51 @@ public partial class GUICommon : Node
         control.AddThemeColorOverride("font_color", new Color(1, 1, 1));
     }
 
+    /// <summary>
+    ///   Swaps the positions of cancel and confirm buttons if the current platform wants the confirm button first
+    ///   (as reported by <see cref="DisplayServer.GetSwapCancelOk"/>). Scenes should be designed with the cancel
+    ///   button before the confirm button. The buttons must share the same parent container.
+    /// </summary>
+    /// <param name="cancelButton">The cancel button</param>
+    /// <param name="confirmButton">The confirm button</param>
+    /// <returns>True if the buttons were swapped</returns>
+    /// <remarks>
+    ///   <para>
+    ///     Doesn't do anything when running in the editor to not mess up the predefined button order in scenes.
+    ///     The focus neighbours (all directions and the next / previous ones) of the buttons are also swapped so
+    ///     that keyboard / controller navigation matches the new visual order.
+    ///   </para>
+    /// </remarks>
+    public static bool ApplyPlatformButtonOrder(Control cancelButton, Control confirmButton)
+    {
+        if (!DisplayServer.GetSwapCancelOk() || Engine.IsEditorHint())
+            return false;
+
+        var parent = cancelButton.GetParent();
+
+        if (parent == null || parent != confirmButton.GetParent())
+            throw new ArgumentException("Buttons to swap must have the same parent");
+
+        int cancelIndex = cancelButton.GetIndex();
+        int confirmIndex = confirmButton.GetIndex();
+
+        // Move the later one first so that the earlier index stays valid
+        if (cancelIndex < confirmIndex)
+        {
+            parent.MoveChild(confirmButton, cancelIndex);
+            parent.MoveChild(cancelButton, confirmIndex);
+        }
+        else
+        {
+            parent.MoveChild(cancelButton, confirmIndex);
+            parent.MoveChild(confirmButton, cancelIndex);
+        }
+
+        SwapFocusNeighbours(cancelButton, confirmButton);
+
+        return true;
+    }
+
     public override void _Ready()
     {
         base._Ready();
@@ -281,5 +326,75 @@ public partial class GUICommon : Node
         }
 
         base.Dispose(disposing);
+    }
+
+    /// <summary>
+    ///   Swaps the focus neighbours of two controls that have swapped places. Each control takes over the focus
+    ///   neighbours of the other, with references to the controls themselves swapped as well (for example a
+    ///   reference from the first to the second becomes a reference from the second to the first).
+    /// </summary>
+    private static void SwapFocusNeighbours(Control first, Control second)
+    {
+        var firstNeighbours = GetFocusNeighbours(first);
+        var secondNeighbours = GetFocusNeighbours(second);
+
+        SetFocusNeighbours(first, RemapFocusNeighbours(second, secondNeighbours, first, second, first));
+        SetFocusNeighbours(second, RemapFocusNeighbours(first, firstNeighbours, first, second, second));
+    }
+
+    private static NodePath[] GetFocusNeighbours(Control control)
+    {
+        return
+        [
+            control.FocusNeighborLeft, control.FocusNeighborTop, control.FocusNeighborRight,
+            control.FocusNeighborBottom, control.FocusNext, control.FocusPrevious,
+        ];
+    }
+
+    private static void SetFocusNeighbours(Control control, NodePath[] neighbours)
+    {
+        control.FocusNeighborLeft = neighbours[0];
+        control.FocusNeighborTop = neighbours[1];
+        control.FocusNeighborRight = neighbours[2];
+        control.FocusNeighborBottom = neighbours[3];
+        control.FocusNext = neighbours[4];
+        control.FocusPrevious = neighbours[5];
+    }
+
+    /// <summary>
+    ///   Converts focus neighbour paths of <paramref name="source"/> to be relative to <paramref name="target"/>
+    ///   while swapping references to <paramref name="first"/> and <paramref name="second"/>
+    /// </summary>
+    private static NodePath[] RemapFocusNeighbours(Control source, NodePath[] neighbours, Control first,
+        Control second, Control target)
+    {
+        var result = new NodePath[neighbours.Length];
+
+        for (int i = 0; i < neighbours.Length; ++i)
+        {
+            var path = neighbours[i];
+
+            var node = path.IsEmpty ? null : source.GetNodeOrNull(path);
+
+            if (node == null)
+            {
+                // Empty (automatic) or unresolvable, the controls are siblings so the path is kept as-is
+                result[i] = path;
+                continue;
+            }
+
+            if (node == first)
+            {
+                node = second;
+            }
+            else if (node == second)
+            {
+                node = first;
+            }
+
+            result[i] = target.GetPathTo(node);
+        }
+
+        return result;
     }
 }

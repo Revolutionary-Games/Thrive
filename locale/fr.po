@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 11:53+0200\n"
-"PO-Revision-Date: 2026-11-20 16:04+0000\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: syl <syl@gresille.org>\n"
 "Language-Team: French <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/fr/>\n"
 "Language: fr\n"
@@ -346,6 +346,7 @@ msgstr "Sans sulfure d'hydrogène"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Sans fer"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Avec tous les composés requis"
 
@@ -1910,6 +1911,19 @@ msgstr "Supporteurs DevBuilds"
 
 msgid "DIFFICULTY"
 msgstr "Difficulté"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr ""
+"Difficulté prédéfinie : {0}\n"
+"Multiplicateur du cout de mutation : {1}\n"
+"Taux de mutation de l'IA : {2}\n"
+"Densité des nuages de composés : {3}\n"
+"Pénalité de population à la mort du joueur : {4}\n"
+"Rétention de glucose environnementale : {5}\n"
+"Multiplicateur du cout de l'osmorégulation : {6}\n"
+"Don de nuage de glucose en quittant l'éditeur : {7}\n"
+"Limiter l'utilisation des composés de croissance : {8}"
 
 #, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
@@ -4613,6 +4627,14 @@ msgstr "Quantité minimale à détecter :"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum :"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "population :"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "population :"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Il n'est pas permis d'afficher moins de {0} datasets !"
 
@@ -5509,6 +5531,10 @@ msgstr "Déverrouillage des organites activé"
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(certains organites auront des conditions de déverrouillage requises pour les placer)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "La valeur utilisée pour générer le monde doit être un entier positif"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Statistiques de l'organisme"
@@ -6761,6 +6787,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Taille :"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Multiplicateur de cout de mutation"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(cout des organites, membranes et autres éléments dans l'éditeur)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Taille :"
 
 msgid "SLIDESHOW"

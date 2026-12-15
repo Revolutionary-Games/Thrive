@@ -1,7 +1,13 @@
-﻿using Godot;
+﻿using System;
+using Godot;
 
 public interface IOrganelleUpgrader
 {
+    /// <summary>
+    ///   Triggered when the user changes a setting in this upgrader. Used to update the upgrade cost preview.
+    /// </summary>
+    public event Action? OnSettingsChanged;
+
     public void OnStartFor(OrganelleTemplate organelle, GameProperties currentGame, float costMultiplier);
 
     /// <summary>

@@ -357,7 +357,8 @@ public static class StringUtils
     }
 
     /// <summary>
-    ///   Format variant that writes the result to a <see cref="StringBuilder"/>
+    ///   Format variant that writes the result to a <see cref="StringBuilder"/>. Doesn't allocate memory for values
+    ///   under 1000 (unless the builder needs to grow).
     /// </summary>
     public static void ThreeDigitFormat(double value, StringBuilder result)
     {
@@ -367,13 +368,14 @@ public static class StringUtils
             return;
         }
 
+        // These use the interpolated string handler to format directly into the builder without temporary strings
         if (value is >= 100 or <= -100)
         {
-            result.Append(value.ToString("F0", CultureInfo.CurrentCulture));
+            result.Append(CultureInfo.CurrentCulture, $"{value:F0}");
             return;
         }
 
-        result.Append(value.ToString("F1", CultureInfo.CurrentCulture));
+        result.Append(CultureInfo.CurrentCulture, $"{value:F1}");
     }
 
     public static string ThreeDigitFormat(long value)

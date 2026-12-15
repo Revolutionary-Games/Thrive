@@ -188,7 +188,7 @@ public class SimulationCachePredationRoleTests
         AssertBits(cache.GetBaseHexSizeForSpecies(slowedPrey), cache.GetBaseHexSizeForSpecies(controlPrey));
         AssertBits(cache.GetRotationSpeedForSpecies(slowed), cache.GetRotationSpeedForSpecies(control));
         AssertBits(cache.GetRotationSpeedForSpecies(slowedPrey), cache.GetRotationSpeedForSpecies(controlPrey));
-        AssertEnergyBits(cache.GetEnergyBalanceForSpecies(slowed, biome),
+        AssertToxinProcessOnlyEnergyDifference(cache.GetEnergyBalanceForSpecies(slowed, biome),
             cache.GetEnergyBalanceForSpecies(control, biome));
         AssertEnergyBits(cache.GetEnergyBalanceForSpecies(slowedPrey, biome),
             cache.GetEnergyBalanceForSpecies(controlPrey, biome));
@@ -490,6 +490,25 @@ public class SimulationCachePredationRoleTests
         {
             AssertThat(inhibitedProduction).IsGreaterEqual(energy.Osmoregulation);
         }
+    }
+
+    /// <summary>
+    ///   The upgraded toxin processes differ: the oxytoxy process needs oxygen (so it can't run in the test biome)
+    ///   while the macrolide process only needs ATP. Everything else in the energy balance must be the same.
+    /// </summary>
+    private static void AssertToxinProcessOnlyEnergyDifference(EnergyBalanceInfoSimple macrolide,
+        EnergyBalanceInfoSimple oxytoxy)
+    {
+        AssertBits(macrolide.BaseMovement, oxytoxy.BaseMovement);
+        AssertBits(macrolide.Flagella, oxytoxy.Flagella);
+        AssertBits(macrolide.Actomyosin, oxytoxy.Actomyosin);
+        AssertBits(macrolide.Cilia, oxytoxy.Cilia);
+        AssertBits(macrolide.TotalMovement, oxytoxy.TotalMovement);
+        AssertBits(macrolide.Osmoregulation, oxytoxy.Osmoregulation);
+        AssertBits(macrolide.TotalProduction, oxytoxy.TotalProduction);
+        AssertThat(macrolide.TotalConsumption).IsGreater(oxytoxy.TotalConsumption);
+        AssertThat(macrolide.TotalConsumption - oxytoxy.TotalConsumption)
+            .IsEqualApprox(macrolide.TotalConsumptionStationary - oxytoxy.TotalConsumptionStationary, 0.0001f);
     }
 
     private static void AssertEnergyBits(EnergyBalanceInfoSimple actual, EnergyBalanceInfoSimple expected)

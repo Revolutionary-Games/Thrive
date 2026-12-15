@@ -29,7 +29,7 @@ public abstract class ModifyOrganelleBase : IMutationStrategy<Species>
     public abstract bool ExpectedToCostMP { get; }
 
     public List<CommonMutationFunctions.Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk,
-        Random random, BiomeConditions biomeToConsider)
+        Random random, BiomeConditions biomeToConsider, SimulationCache cache)
     {
         if (baseSpecies is not MicrobeSpecies baseMicrobeSpecies)
             return null;

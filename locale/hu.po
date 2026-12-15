@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 11:53+0200\n"
-"PO-Revision-Date: 2026-08-22 04:42+0000\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: zynskeywolf <istvanszabo314@protonmail.com>\n"
 "Language-Team: Hungarian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/hu/>\n"
 "Language: hu\n"
@@ -347,6 +347,7 @@ msgstr "Hidrogén-szulfid nélkül"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Vas nélkül"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Minden szükséges vegyülettel"
 
@@ -1973,6 +1974,10 @@ msgstr "Devbuild támogatók"
 
 msgid "DIFFICULTY"
 msgstr "Nehézség"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr "Előre beállított nehézség"
 
 #, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
@@ -4826,6 +4831,14 @@ msgstr "Minimális detektálandó mennyiség:"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "Populáció:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "Populáció:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Nem engedélyezett {0}-nál/nél kevesebb adathalmaz mutatása!"
 
@@ -5763,6 +5776,10 @@ msgstr "Sejtszervecskék"
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(a szerkesztő elhagyása után egy közeli glükózfelhő mellett lesz a sejted)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Az az érték, ami a világok generálásáért felelős. Ennek az értéknek pozitívnak kell lennie"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organizmus statisztikái"
@@ -7033,6 +7050,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Méret:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Mutációs költség szorzó"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(a szervek, membránok, és egyéb dolgok költsége a szerkesztőben)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Méret:"
 
 msgid "SLIDESHOW"

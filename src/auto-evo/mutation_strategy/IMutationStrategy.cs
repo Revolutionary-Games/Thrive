@@ -24,10 +24,11 @@ public interface IMutationStrategy<T>
     ///   Gives environment to consider the mutations to be suitable for. At the time of writing,
     ///   this only biases environmental tolerance changes.
     /// </param>
+    /// <param name="cache">The simulation cache for the current mutation step</param>
     /// <returns>
     ///   List of mutated species, null if no possible mutations are found (some strategies may return an empty list
     ///   instead in this case)
     /// </returns>
     public List<Mutant>? MutationsOf(T baseSpecies, double mp, bool lawk, Random random,
-        BiomeConditions biomeToConsider);
+        BiomeConditions biomeToConsider, SimulationCache cache);
 }

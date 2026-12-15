@@ -342,7 +342,7 @@ public static class SpawnHelpers
         bool hasCompounds = chunkType.Compounds?.Count > 0;
         bool hasRadiation = hasCompounds && chunkType.Compounds?.Any(x => x.Key == Compound.Radiation) == true;
         bool vents = hasCompounds && chunkType.VentAmount > 0;
-        bool timedLife = !chunkType.Dissolves;
+        bool timedLife = chunkType.DespawnMode == ChunkConfiguration.ChunkDespawnMode.Timed;
         bool simpleShape = selectedMesh.ConvexShapePath == null;
         bool engulfable = chunkType.Size > 0;
         bool usesDamageTouch = chunkType.Damages > 0 || chunkType.DeleteOnTouch;
@@ -502,13 +502,14 @@ public static class SpawnHelpers
                 commandRecorder.Set(entity, new CompoundVenter
                 {
                     VentEachCompoundPerSecond = chunkType.VentAmount,
-                    DestroyOnEmpty = chunkType.Dissolves,
+                    DestroyOnEmpty = chunkType.DespawnMode == ChunkConfiguration.ChunkDespawnMode.Dissolves,
                     UsesMicrobialDissolveEffect = hasMicrobeShaderParameters,
                 });
             }
         }
 
-        // Chunks that don't dissolve naturally when running out of compounds, are despawned with a timer
+        // Timed chunks (that don't dissolve naturally when running out of compounds and aren't permanent) are despawned
+        // with a timer
         if (timedLife)
         {
             commandRecorder.Set(entity, new TimedLife
@@ -695,6 +696,7 @@ public static class SpawnHelpers
             recorder.Set(entity, new MicrobeAI
             {
                 FocusedPrey = Entity.Null,
+                RespondingToMateCallFrom = Entity.Null,
             });
 
             // Darwinian evolution statistic tracking (these are the external effects that are passed to auto-evo)
@@ -817,8 +819,8 @@ public static class SpawnHelpers
                 }
                 else
                 {
-                    totalSpecializationBonus = resolvedCellType.CellTypeSpecializationBonus *
-                        multicellularSpecies.GetAdjacencySpecializationBonus(multicellularData.CellBodyPlanIndex);
+                    totalSpecializationBonus = multicellularSpecies.GetTotalSpecializationBonus(
+                        multicellularData.CellBodyPlanIndex, resolvedCellType, spawnEnvironment.WorldSettings);
                 }
 
                 recorder.Set(entity, new SpecializationFactor
@@ -899,8 +901,17 @@ public static class SpawnHelpers
                 membraneType = properties.MembraneType;
                 recorder.Set(entity, properties);
 
-                totalSpecializationBonus = resolvedCellType.CellTypeSpecializationBonus *
-                    multicellularSpecies.GetAdjacencySpecializationBonus(multicellularData.CellBodyPlanIndex);
+                if (multicellularGrowth.IsASpore)
+                {
+                    // Spores are exempt from the organism size penalty as they are just a single cell
+                    totalSpecializationBonus = resolvedCellType.CellTypeSpecializationBonus *
+                        multicellularSpecies.GetAdjacencySpecializationBonus(multicellularData.CellBodyPlanIndex);
+                }
+                else
+                {
+                    totalSpecializationBonus = multicellularSpecies.GetTotalSpecializationBonus(
+                        multicellularData.CellBodyPlanIndex, resolvedCellType, spawnEnvironment.WorldSettings);
+                }
 
                 recorder.Set(entity, new SpecializationFactor
                 {
@@ -971,7 +982,7 @@ public static class SpawnHelpers
             var workData1 = new List<Hex>();
             var workData2 = new List<Hex>();
 
-            container.CreateOrganelleLayout(usedCellDefinition, workData1, workData2);
+            container.CreateOrganelleLayout(usedCellDefinition, totalSpecializationBonus, workData1, workData2);
             container.RecalculateOrganelleBioProcesses(ref bioProcesses);
 
             organelleCount = container.Organelles!.Count;

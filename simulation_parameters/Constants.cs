@@ -679,6 +679,16 @@ public static class Constants
     public const int MAX_COLLISION_CACHE_BUFFER_RETURN_SIZE = 50;
 
     /// <summary>
+    ///   Physics layer ground is on (used for finding ground with raycast)
+    /// </summary>
+    public const int GROUND_COLLISION_LAYER = 3;
+
+    /// <summary>
+    ///   Collision mask for only hitting <see cref="GROUND_COLLISION_LAYER"/>
+    /// </summary>
+    public const uint GROUND_COLLISION_MASK = 1u << (GROUND_COLLISION_LAYER - 1);
+
+    /// <summary>
     ///   How many buffers of similar length can be in the collision cache. This is quite high to ensure that basically
     ///   all entities' buffers can go to the cache for example when loading a save while in game. That is required
     ///   because most entities have the exact same buffer length.
@@ -748,6 +758,30 @@ public static class Constants
     public const float DEFAULT_MICROBE_VENT_THRESHOLD = 2.0f;
 
     public const float CELL_ADJACENCY_SPECIALIZATION_BONUS = 0.05f;
+
+    /// <summary>
+    ///   How many hexes in total (summed across all cells in the body plan) a multicellular organism can have before
+    ///   the organism size penalty starts to apply
+    /// </summary>
+    public const int ORGANISM_SIZE_PENALTY_FREE_HEXES = 50;
+
+    /// <summary>
+    ///   Base strength of the organism size penalty per hex above <see cref="ORGANISM_SIZE_PENALTY_FREE_HEXES"/>.
+    ///   With small amounts of extra hexes this is pretty much the fraction of specialization lost per extra hex.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_PER_HEX = 0.0003f;
+
+    /// <summary>
+    ///   Controls how fast the exponential part of the size penalty grows. Each time this many extra hexes are
+    ///   added, the per hex penalty strength is multiplied by e. Lower values make the penalty ramp up faster.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_EXPONENTIAL_SCALE = 1500.0f;
+
+    /// <summary>
+    ///   The lowest the size penalty multiplier can go. Needs to stay above 0 as specialization factors must be
+    ///   positive.
+    /// </summary>
+    public const float ORGANISM_SIZE_PENALTY_MIN_MULTIPLIER = 0.01f;
 
     /// <summary>
     ///   Multiplier for the adjacency specialization bonus given by a cavity cell to its neighbours.
@@ -1072,6 +1106,18 @@ public static class Constants
     public const float ENGULF_EJECTION_VELOCITY = 3.0f;
 
     /// <summary>
+    ///   How many directions around an engulfer that is part of a colony are checked when looking for a direction to
+    ///   eject things in that doesn't point at other colony members
+    /// </summary>
+    public const int ENGULF_EJECTION_COLONY_DIRECTION_CANDIDATES = 24;
+
+    /// <summary>
+    ///   Extra distance added to the radius of other colony members when checking if an ejection direction would
+    ///   send the ejected object into them
+    /// </summary>
+    public const float ENGULF_EJECTION_COLONY_CLEARANCE = 0.5f;
+
+    /// <summary>
     ///   Offsets how far should the chunks for expelled partially digested objects be spawned from the membrane.
     ///   0 means no offset and chunks are spawned directly on the membrane point.
     /// </summary>
@@ -1336,9 +1382,24 @@ public static class Constants
     public const float SIGNAL_GAMETE_TURN_OFF_AFTER = 20;
 
     public const float GAMETE_FORCE_SHOOT_INTERVAL = 10;
-    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 100 * 100;
+
+    /// <summary>
+    ///   Max distance between the closest cells of an AI colony and the colony that signals it to shoot a gamete for
+    ///   the AI to react
+    /// </summary>
+    public const float GAMETE_FORCE_SHOOT_DISTANCE_SQUARED = 90 * 90;
+
     public const float GAMETE_MATE_CALL_MAX_DISTANCE_SQUARED = 550 * 550;
-    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 50 * 50;
+
+    /// <summary>
+    ///   How close (between the closest cells of the colonies) an AI responding to a mate call tries to get
+    /// </summary>
+    public const float GAMETE_MATE_CALL_TARGET_DISTANCE_SQUARED = 40 * 40;
+
+    /// <summary>
+    ///   How often an AI re-evaluates whether it should respond to a mate call (in seconds)
+    /// </summary>
+    public const float GAMETE_MATE_CALL_RECHECK_INTERVAL = 10;
 
     /// <summary>
     ///   This timer makes a colony fire a gamete even if it cannot turn to face the player within this many seconds
@@ -1441,6 +1502,7 @@ public static class Constants
     public const float MAX_SPECIES_OPPORTUNISM = 400.0f;
 
     public const float DEFAULT_BEHAVIOUR_VALUE = 100.0f;
+    public const float SESSILE_ACTIVITY_THRESHOLD = MAX_SPECIES_ACTIVITY / 10;
 
     /// <summary>
     ///   Minimum extra bacteria to spawn
@@ -1673,6 +1735,12 @@ public static class Constants
     public const float AMMONIA_ENVIRONMENT_SPEED_MULTIPLIER = 0.9f;
 
     /// <summary>
+    ///   Ammonia cloud size to use when ammonia production adds ammonia to a patch that has no ammonia clouds.
+    ///   at the time of writing, matches the ammonia cloud size the runoff event uses in the same situation.
+    /// </summary>
+    public const float AMMONIA_PRODUCTION_DEFAULT_CLOUD_AMOUNT = 90000;
+
+    /// <summary>
     ///   Below this value oxygen doesn't cause iron chunks to become less common
     /// </summary>
     public const float MIN_OXYGEN_BEFORE_OXIDATION = 0.01f;
@@ -1829,6 +1897,16 @@ public static class Constants
     public const float EDITOR_DEFAULT_CAMERA_HEIGHT = 10;
 
     public const float CELL_BILLBOARD_DEFAULT_SCALE_MULTIPLIER = 1.8f;
+
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is slowly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_SLOW_WARNING_FLASH_PERIOD = 1.2f;
+
+    /// <summary>
+    ///   Length of one full flash cycle in seconds when a cell billboard is rapidly flashing a warning
+    /// </summary>
+    public const float CELL_BILLBOARD_FAST_WARNING_FLASH_PERIOD = 0.3f;
 
     public const float MAX_SPECIES_NAME_LENGTH_PIXELS = 230.0f;
 
@@ -2095,6 +2173,12 @@ public static class Constants
 
     public const float COMPOUND_BAR_VALUE_ANIMATION_TIME = 0.10f;
 
+    /// <summary>
+    ///   How much a compound bar's fill fraction (range 0-1) needs to change before the visual bar is updated. This
+    ///   is to avoid creating new tweens each frame for changes that are too small to be visible.
+    /// </summary>
+    public const float COMPOUND_BAR_MIN_VISIBLE_FILL_CHANGE = 0.001f;
+
     public const float COMPOUND_BAR_COMPACT_WIDTH = 64;
     public const float COMPOUND_BAR_NORMAL_WIDTH = 220;
     public const float COMPOUND_BAR_NARROW_COMPACT_WIDTH = 73;
@@ -2173,6 +2257,8 @@ public static class Constants
     public const float MAX_GLUCOSE_DECAY = 0.95f;
     public const float MIN_ENERGYCOST_MULTIPLIER = 0.2f;
     public const float MAX_ENERGYCOST_MULTIPLIER = 2;
+    public const float MIN_SIZE_COST_MULTIPLIER = 0.1f;
+    public const float MAX_SIZE_COST_MULTIPLIER = 1.5f;
     public const float MIN_AUTO_EVO_STRENGTH_MULTIPLIER = 0.01f;
     public const float MAX_AUTO_EVO_STRENGTH_MULTIPLIER = 1.0f;
 
@@ -2363,6 +2449,12 @@ public static class Constants
     public const float UNIT_SCREEN_UPDATE_INTERVAL = 0.05f;
 
     public const float SPACE_STAGE_PLANET_PROCESS_INTERVAL = 0.1f;
+
+    /// <summary>
+    ///   How often (in game time) a planet can gain one population member when it has enough food
+    /// </summary>
+    public const float SPACE_STAGE_PLANET_POPULATION_GROWTH_INTERVAL = 0.1f;
+
     public const float SPACE_STAGE_STRUCTURE_PROCESS_INTERVAL = 0.1f;
 
     public const float SPACE_FLEET_MODEL_SCALE = 0.1f;
@@ -2509,8 +2601,8 @@ public static class Constants
 
     // ReSharper disable UnreachableCode HeuristicUnreachableCode
     private const uint MinimumMovePopIsHigherThanMinimumViable =
-        (AUTO_EVO_MINIMUM_MOVE_POPULATION * AUTO_EVO_MINIMUM_MOVE_POPULATION_FRACTION >=
-            AUTO_EVO_MINIMUM_VIABLE_POPULATION) ?
+        AUTO_EVO_MINIMUM_MOVE_POPULATION * AUTO_EVO_MINIMUM_MOVE_POPULATION_FRACTION >=
+        AUTO_EVO_MINIMUM_VIABLE_POPULATION ?
             0 :
             -42;
 

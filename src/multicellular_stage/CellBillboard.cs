@@ -18,6 +18,11 @@ public partial class CellBillboard : Node3D
     [Export]
     public int Priority = 1;
 
+    /// <summary>
+    ///   Colour the cell image is tinted with at the peak of a warning flash
+    /// </summary>
+    private static readonly Color WarningFlashColour = new(1.0f, 0.15f, 0.15f);
+
     private ulong displayedHash;
 
     private ICellDefinition? displayedCell;
@@ -32,7 +37,30 @@ public partial class CellBillboard : Node3D
     private IImageTask? imageTask;
 
     private bool dirty = true;
+    private WarningFlashMode warningFlash = WarningFlashMode.None;
+    private float warningFlashTime;
     private float scale = Constants.DEFAULT_HEX_SIZE * Constants.CELL_BILLBOARD_DEFAULT_SCALE_MULTIPLIER;
+
+    /// <summary>
+    ///   Types of warning flashes this billboard can show
+    /// </summary>
+    public enum WarningFlashMode
+    {
+        /// <summary>
+        ///   No warning, the cell image is shown normally
+        /// </summary>
+        None,
+
+        /// <summary>
+        ///   Slowly pulsing red tint
+        /// </summary>
+        Slow,
+
+        /// <summary>
+        ///   Rapidly pulsing red tint for a more severe warning
+        /// </summary>
+        Fast,
+    }
 
     /// <summary>
     ///   The microbe image to display here
@@ -52,6 +80,27 @@ public partial class CellBillboard : Node3D
             displayedCell = value;
             dirty = true;
             imageTask = null;
+        }
+    }
+
+    /// <summary>
+    ///   When not <see cref="WarningFlashMode.None"/> the displayed cell flashes red to warn the player about
+    ///   something.
+    /// </summary>
+    public WarningFlashMode WarningFlash
+    {
+        get => warningFlash;
+        set
+        {
+            if (warningFlash == value)
+                return;
+
+            warningFlash = value;
+            warningFlashTime = 0;
+
+            // Reset the tint immediately when turned off as _Process doesn't do anything when there is no flash
+            if (value == WarningFlashMode.None && material != null!)
+                material.AlbedoColor = Colors.White;
         }
     }
 
@@ -89,6 +138,9 @@ public partial class CellBillboard : Node3D
 
     public override void _Process(double delta)
     {
+        if (warningFlash != WarningFlashMode.None)
+            UpdateWarningFlash((float)delta);
+
         if (!dirty)
             return;
 
@@ -168,6 +220,23 @@ public partial class CellBillboard : Node3D
 
         // Show previous graphics while generating the new image (don't reset to null). As with quick generations this
         // would flicker some.
+    }
+
+    private void UpdateWarningFlash(float delta)
+    {
+        var period = warningFlash == WarningFlashMode.Fast ?
+            Constants.CELL_BILLBOARD_FAST_WARNING_FLASH_PERIOD :
+            Constants.CELL_BILLBOARD_SLOW_WARNING_FLASH_PERIOD;
+
+        // Wrapped to the period to keep the float precision from degrading over a long time
+        warningFlashTime = (warningFlashTime + delta) % period;
+
+        var phase = warningFlashTime / period;
+
+        // Smoothly pulse from no tint to the full tint and back
+        var strength = 0.5f - 0.5f * MathF.Cos(phase * MathF.Tau);
+
+        material.AlbedoColor = Colors.White.Lerp(WarningFlashColour, strength);
     }
 
     private void ApplyScale()
