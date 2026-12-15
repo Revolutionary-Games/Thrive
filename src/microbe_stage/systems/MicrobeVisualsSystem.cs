@@ -58,6 +58,11 @@ public partial class MicrobeVisualsSystem : BaseSystem<World, float>
 
     private bool pendingMembraneGenerations;
 
+    /// <summary>
+    ///   Limits error printing of inaccessible entities to not spam the log if the world gets badly corrupted
+    /// </summary>
+    private int reportedInaccessibleEntities;
+
     private volatile int runningMembraneTaskCount;
 
     public MicrobeVisualsSystem(World world, FluidCurrentsSystem? fluidCurrentsSystem) : base(world)
@@ -105,13 +110,10 @@ public partial class MicrobeVisualsSystem : BaseSystem<World, float>
     [Query]
     [All<CellProperties, SpatialInstance, EntityMaterial, RenderPriorityOverride>]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private void Update(ref OrganelleContainer organelleContainer, in Entity entity)
+    private void Update(ref OrganelleContainer organelleContainer, ref CellProperties cellProperties, in Entity entity)
     {
-        ref var cellProperties = ref entity.Get<CellProperties>();
-
         // Due to regularly reported errors in simulation pointing to this class, this whole thing is now slapped
         // with exception catches to try to get more information about what is going wrong
-
         try
         {
             // A membrane can become invalid after the organelle visuals have been created, for example, when a colony
@@ -138,6 +140,15 @@ public partial class MicrobeVisualsSystem : BaseSystem<World, float>
             LogInterceptor.ForwardCaughtError(e, "error from start of MicrobeVisualsSystem");
             return;
 #endif
+        }
+
+        // The query returned this entity from archetype data, but entity.Get goes through the world entity info. If
+        // those disagree (for example, the world thinks the entity is dead), entity.Get throws an unhelpful
+        // NullReferenceException deep inside Arch. That was reported a lot from here so check for it explicitly.
+        if (!EntityWorldConsistencyChecks.IsEntityAccessible(World, entity))
+        {
+            OnInaccessibleEntity(entity);
+            return;
         }
 
         try
@@ -197,6 +208,48 @@ public partial class MicrobeVisualsSystem : BaseSystem<World, float>
             LogInterceptor.ForwardCaughtError(e, "error from MicrobeVisualsSystem");
 #endif
         }
+    }
+
+    /// <summary>
+    ///   Reports detailed info when the world entity info doesn't match the archetype data for an entity
+    /// </summary>
+    /// <param name="entity">The entity the query found that cannot be accessed</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void OnInaccessibleEntity(in Entity entity)
+    {
+        // Turn on world checks at each game update stage to hopefully find what code causes this if this happens
+        // again. Only done on the first detection to not override the checks being turned off with a console command.
+        if (reportedInaccessibleEntities == 0)
+            EntityWorldConsistencyChecks.PerUpdateChecksEnabled = true;
+
+        ++reportedInaccessibleEntities;
+
+        if (reportedInaccessibleEntities > 10)
+            return;
+
+        var description = EntityWorldConsistencyChecks.DescribeEntityState(World, entity);
+
+        GD.PrintErr("MicrobeVisualsSystem query returned an entity that the world entity info doesn't consider " +
+            "valid (ECS world data is inconsistent): ", description);
+
+        // On the first problem check the whole world to see how widespread the problem is
+        if (reportedInaccessibleEntities == 1)
+        {
+            int problems = EntityWorldConsistencyChecks.CheckWorld(World, "microbe visuals inaccessible entity");
+            GD.PrintErr("Total ECS world consistency problems found: ", problems);
+        }
+
+        var exception = new InvalidOperationException("Microbe visuals entity is not accessible through the world " +
+            "(inconsistent ECS data): " + description);
+
+#if DEBUG
+        if (Debugger.IsAttached)
+            Debugger.Break();
+
+        throw exception;
+#else
+        LogInterceptor.ForwardCaughtError(exception, "inaccessible entity in MicrobeVisualsSystem");
+#endif
     }
 
     private void ProcessVisualsUpdate(Entity entity, ref OrganelleContainer organelleContainer,
