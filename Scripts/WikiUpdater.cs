@@ -11,7 +11,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Karambolo.PO;
 using Scripts;
+using ScriptsBase.Checks;
 using ScriptsBase.Models;
 using ScriptsBase.Utilities;
 using SharedBase.Utilities;
@@ -22,12 +24,32 @@ public class WikiUpdater
 
     private const string WIKI_FILE = "simulation_parameters/common/wiki.json";
     private const string ENGLISH_TRANSLATION_FILE = "locale/en.po";
+    private const string TRANSLATION_TEMPLATE_FILE = "locale/messages.pot";
     private const string TEMP_TRANSLATION_FILE = "en.po.temp_wiki";
+
+    private const string WIKI_KEY_PREFIX = "WIKI_";
+
+    /// <summary>
+    ///   The export server returns wiki links pointing to itself, but the public wiki domain is what the game should
+    ///   link to (it redirects to the right place)
+    /// </summary>
+    private const string EXPORT_WIKI_URL_PREFIX = "https://dev.revolutionarygamesstudio.com/wiki/";
+
+    private const string PUBLIC_WIKI_URL_PREFIX = "https://wiki.revolutionarygamesstudio.com/wiki/";
 
     /// <summary>
     ///   The server generates the export on demand, which can take a while
     /// </summary>
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromMinutes(5);
+
+    /// <summary>
+    ///   Simple text keys we always want to use without the wiki prefix as these are seemingly general enough to
+    ///   not warrant hiding them behind the "WIKI_" key prefix
+    /// </summary>
+    private static readonly string[] SimpleFieldValues =
+    [
+        "AEROBIC_RESPIRATION", "BACTERIAL_THERMOSYNTHESIS", "CHEMOSYNTHESIS",
+    ];
 
     private readonly Program.WikiOptions options;
 
@@ -62,6 +84,12 @@ public class WikiUpdater
         ColourConsole.WriteSuccessLine(
             $"Fetched wiki export with {GetAllPages(wiki).Count()} pages and {export.English.Count} English strings");
 
+        UsePublicWikiUrls(export);
+
+        // This needs to be loaded before the translation template is updated with the new wiki content
+        var gameTranslationKeys = LoadGameTranslationKeys();
+        UseExistingTranslationKeys(wiki, gameTranslationKeys);
+
         await PreserveAdditionalSearchTerms(wiki, cancellationToken);
         await JsonWriteHelper.WriteJsonWithBom(WIKI_FILE, wiki, cancellationToken);
         ColourConsole.WriteSuccessLine($"Updated wiki at {WIKI_FILE}, running translations update");
@@ -91,6 +119,92 @@ public class WikiUpdater
             .. wiki.Mechanics,
             .. wiki.DevelopmentPages,
         ];
+    }
+
+    /// <summary>
+    ///   Converts all links to the export server's wiki pages to use the public wiki domain instead
+    /// </summary>
+    private static void UsePublicWikiUrls(WikiExport export)
+    {
+        foreach (var page in GetAllPages(export.Wiki))
+        {
+            page.Url = ToPublicWikiUrl(page.Url);
+        }
+
+        foreach (var key in export.English.Keys.ToList())
+        {
+            export.English[key] = ToPublicWikiUrl(export.English[key]);
+        }
+    }
+
+    private static string ToPublicWikiUrl(string text)
+    {
+        return text.Replace(EXPORT_WIKI_URL_PREFIX, PUBLIC_WIKI_URL_PREFIX, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    ///   Replaces wiki-specific infobox value keys with existing game translation keys when possible to avoid
+    ///   duplicate work for translators. For example, "WIKI_NONE" is replaced with "NONE".
+    /// </summary>
+    private static void UseExistingTranslationKeys(GameWiki wiki, HashSet<string> gameTranslationKeys)
+    {
+        int replaced = 0;
+
+        foreach (var page in GetAllPages(wiki))
+        {
+            foreach (var field in page.InfoboxData)
+            {
+                var value = field.DisplayedValue;
+
+                if (!value.StartsWith(WIKI_KEY_PREFIX, StringComparison.Ordinal))
+                    continue;
+
+                var simpleKey = value.Substring(WIKI_KEY_PREFIX.Length);
+
+                if (!gameTranslationKeys.Contains(simpleKey) && !SimpleFieldValues.Contains(simpleKey))
+                    continue;
+
+                field.DisplayedValue = simpleKey;
+                ++replaced;
+            }
+        }
+
+        ColourConsole.WriteInfoLine($"Replaced {replaced} wiki infobox values with existing game translation keys");
+    }
+
+    /// <summary>
+    ///   Loads the translation keys used by the game (and not just the wiki). Used to check when a wiki
+    ///   translation key can be simplified to reuse text from the game.
+    /// </summary>
+    private static HashSet<string> LoadGameTranslationKeys()
+    {
+        using var reader = File.OpenText(TRANSLATION_TEMPLATE_FILE);
+
+        var parser = LocalizationCheckBase.CreateParser();
+
+        var parseResult = parser.Parse(reader);
+
+        if (!parseResult.Success)
+        {
+            throw new Exception("PO parsing failed on template file");
+        }
+
+        var result = new HashSet<string>();
+
+        foreach (var entry in parseResult.Catalog)
+        {
+            // Only take keys that have a reference line that doesn't refer to the wiki
+            var goodReference = entry.Comments.OfType<POReferenceComment>()
+                .Any(c => c.References.Any(r => !r.FilePath.Contains("wiki.json")));
+
+            if (goodReference)
+                result.Add(entry.Key.Id);
+        }
+
+        if (result.Count < 100)
+            throw new Exception("Something went wrong with game translation key checking");
+
+        return result;
     }
 
     private static async Task PreserveAdditionalSearchTerms(GameWiki newWiki, CancellationToken cancellationToken)
