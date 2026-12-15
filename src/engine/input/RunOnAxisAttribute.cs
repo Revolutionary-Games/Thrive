@@ -312,6 +312,22 @@ public class RunOnAxisAttribute : InputAttribute
         return wasUsed;
     }
 
+    internal override void SetInputBlocked(bool blocked)
+    {
+        base.SetInputBlocked(blocked);
+
+        foreach (var entry in inputs)
+            entry.Input.SetInputBlocked(blocked);
+    }
+
+    internal override void OnUnblockedAfterPause()
+    {
+        base.OnUnblockedAfterPause();
+
+        foreach (var entry in inputs)
+            entry.Input.OnUnblockedAfterPause();
+    }
+
     internal override void OnPostLoad()
     {
         if (usesMouse)

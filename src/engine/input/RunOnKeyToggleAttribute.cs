@@ -15,6 +15,10 @@ public class RunOnKeyToggleAttribute : RunOnKeyAttribute
         var before = HeldDown;
         if (base.OnInput(@event) && !before && HeldDown)
         {
+            // The callback is skipped while blocked, so the state it reports must not change either
+            if (InputBlocked)
+                return true;
+
             ToggleState = !ToggleState;
 
             // Base doesn't react to key up triggering the input method type change, so we do our own extra check here
