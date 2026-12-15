@@ -157,6 +157,13 @@ public class PausedInputTests
     {
         Run(receiver =>
         {
+            // The toggle state is kept by the shared attribute instance, so the starting state is read first
+            Send(Receiver.TOGGLE_KEY, true);
+            Send(Receiver.TOGGLE_KEY, false);
+            AssertThat(receiver.Toggles).HasSize(1);
+            bool stateBeforePause = receiver.Toggles[0];
+            receiver.Toggles.Clear();
+
             Pause();
             Send(Receiver.TOGGLE_KEY, true);
             Send(Receiver.TOGGLE_KEY, false);
@@ -164,10 +171,10 @@ public class PausedInputTests
 
             AssertThat(receiver.Toggles).IsEmpty();
 
-            // The toggle state is kept by the shared attribute instance, so only the call count is checked here
+            // The press while paused must not have flipped the state
             Send(Receiver.TOGGLE_KEY, true);
             Send(Receiver.TOGGLE_KEY, false);
-            AssertThat(receiver.Toggles).HasSize(1);
+            AssertThat(receiver.Toggles).ContainsExactly(!stateBeforePause);
         });
     }
 
