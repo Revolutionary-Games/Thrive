@@ -113,12 +113,26 @@ public class WikiUpdater
     }
 
     /// <summary>
+    ///   Converts typographic (smart) quotes to plain ASCII quotes as those are expected in the translation source
+    ///   text
+    /// </summary>
+    private static string NormalizeQuotes(string text)
+    {
+        return text
+            .Replace('“', '"')
+            .Replace('”', '"')
+            .Replace('„', '"')
+            .Replace('‘', '\'')
+            .Replace('’', '\'');
+    }
+
+    /// <summary>
     ///   Escapes text so that it can be placed inside a quoted string in a .po file. Newlines are not handled here
     ///   as those are used to split the text into multiple lines.
     /// </summary>
     private static string EscapePoText(string text)
     {
-        return text
+        return NormalizeQuotes(text)
             .Replace("\\", "\\\\")
             .Replace("\"", "\\\"")
             .Replace("\t", "\\t")
@@ -138,7 +152,7 @@ public class WikiUpdater
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", options.Key);
 
         ColourConsole.WriteInfoLine(
-            $"Fetching wiki export from {WIKI_EXPORT_URL}, this may take a few minutes for the server to generate");
+            $"Fetching wiki export from {WIKI_EXPORT_URL}, this may take some seconds for the server to generate");
 
         try
         {
