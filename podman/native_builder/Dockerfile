@@ -1,11 +1,11 @@
 # If the image version is updated here also Scripts/ContainerTool.cs needs to be updated
-FROM almalinux:9 as llvm-builder
+FROM almalinux:10 as llvm-builder
 
 RUN dnf install -y --setopt=deltarpm=false \
     cmake gcc-c++ clang lld git unzip \
-    zlib-devel libxml2-devel libedit-devel ncurses-devel && dnf clean all
+    zlib-devel libxml2-devel libedit-devel ncurses-devel python3-pyyaml && dnf clean all
 
-ENV LLVM_VERSION "21.1.1"
+ENV LLVM_VERSION "23.1.7"
 ENV NINJA_BUILD_VERSION "1.13.1"
 
 # Parallel link jobs is recommended to be available ram / 15 GB (so this is now optimized for
@@ -39,8 +39,11 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang \
     -G "Ninja" -DLLVM_PARALLEL_LINK_JOBS=${PARALLEL_LINK_JOBS} -DLLVM_ENABLE_LLD=ON \
     -DLLVM_ENABLE_PROJECTS="clang;lld" \
-    -DLLVM_ENABLE_RUNTIMES=all \
+    # "all" runtimes is not used as it includes libclc which only supports GPU targets \
+    -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt;openmp" \
     -DLLVM_TARGETS_TO_BUILD="X86" \
+    # stage1 replaces the system clang on install, which then breaks rebuilding with existing PCH files \
+    -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
     # configuring the built libc++ \
     -DLIBCXXABI_USE_LLVM_UNWINDER=ON -DLIBCXX_USE_COMPILER_RT=OFF \
     # build fails due to non-relocatable .a files without this \
@@ -48,8 +51,8 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     # first stage must be installed system-wide for it to work \
     -DCMAKE_INSTALL_PREFIX=/ \
     -DCLANG_BOOTSTRAP_PASSTHROUGH="CMAKE_BUILD_TYPE;LLVM_PARALLEL_LINK_JOBS;LLVM_ENABLE_LLD;LLVM_LIBDIR_SUFFIX;LIBCXXABI_USE_LLVM_UNWINDER;LIBCXX_USE_COMPILER_RT;LLVM_ENABLE_PIC;CMAKE_INSTALL_PREFIX" \
-    -DBOOTSTRAP_LLVM_ENABLE_PROJECTS="clang;clang-tools-extra;libc;lld;polly;pstl" \
-    -DBOOTSTRAP_LLVM_ENABLE_RUNTIMES=all \
+    -DBOOTSTRAP_LLVM_ENABLE_PROJECTS="clang;clang-tools-extra;libc;lld;polly" \
+    -DBOOTSTRAP_LLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt;openmp" \
     -DBOOTSTRAP_LLVM_TARGETS_TO_BUILD="X86;WebAssembly" \
     -DBOOTSTRAP_LLVM_ENABLE_LLVM_LIBC=OFF -DBOOTSTRAP_LLVM_ENABLE_LIBCXX=ON \
     # try to force linking against gcc_s off
@@ -75,7 +78,7 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     rm -rf /build
 
 # pe-util tool builder
-FROM almalinux:9 as pe-tools
+FROM almalinux:10 as pe-tools
 
 RUN dnf install -y --setopt=deltarpm=false \
     git unzip xz gcc-c++ cmake && dnf clean all
@@ -86,16 +89,16 @@ RUN cd /pe-util && git submodule update --init && mkdir build && cd build && \
 
 
 # Cross compiler image
-FROM almalinux:9 as llvm-cross
+FROM almalinux:10 as llvm-cross
 
 RUN dnf install -y --setopt=deltarpm=false \
     git unzip xz && dnf clean all
 
-ENV CMAKE_VERSION "3.31.8"
+ENV CMAKE_VERSION "4.5.1"
 ENV NINJA_BUILD_VERSION "1.13.1"
 
-# llvm-mingw 20250910 with LLVM 21.1.1
-ENV LLVM_MINGW_VERSION "20250910"
+# llvm-mingw 20261202 with LLVM 23.1.7
+ENV LLVM_MINGW_VERSION "20261202"
 
 # This probably controls what runtime is used
 # ucrt is much newer but only installed by default on Windows 10
@@ -118,9 +121,9 @@ RUN curl -L https://github.com/ninja-build/ninja/releases/download/v${NINJA_BUIL
 
 # Use a binary release of LLVM-MINGW
 RUN curl -L \
-    https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-20.04-x86_64.tar.xz \
+    https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-22.04-x86_64.tar.xz \
     -o /llvm-mingw.tar.gz && tar xf /llvm-mingw.tar.gz && \
-    cp -R /llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-20.04-x86_64/* /usr/ && \
+    cp -R /llvm-mingw-${LLVM_MINGW_VERSION}-${LLVM_MINGW_TYPE}-ubuntu-22.04-x86_64/* /usr/ && \
     rm -rf /llvm-mingw.tar.gz /llvm-mingw-*
 
 # RUN echo "export PATH=$PATH:/usr/local/bin" > /etc/profile.d/opt_bin.sh
@@ -129,7 +132,7 @@ RUN curl -L \
 COPY --from=pe-tools /pe-util/build/peldd /usr/bin/
 
 # Final build image without temporary build artifacts and extra tools
-FROM almalinux:9
+FROM almalinux:10
 
 # gcc-c++ is needed on top of libstdc++-devel to get all standard headers
 RUN dnf update -y && dnf install -y --setopt=deltarpm=false \
@@ -144,7 +147,7 @@ RUN dnf install --enablerepo=crb -y --setopt=deltarpm=false \
 # Remove binutils but leave gcc
 RUN rpm --erase binutils binutils-gold --nodeps
 
-ENV CMAKE_VERSION "3.31.8"
+ENV CMAKE_VERSION "4.5.1"
 
 # Install cmake without installing gcc as a dependency
 RUN curl -L \
