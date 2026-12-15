@@ -343,10 +343,13 @@ Thrive GDExtension to work. The above command installs both variants.
 
 You can compile these libraries locally after installing C++
 development tools: CMake 3.20 or newer, and a compiler. On Linux clang is
-recommended (and used by default). Also the build is configured to use
-the gold linker which might not be installed by default so that also
-needs to be installed (package name is probably something like
-`binutils-gold`). On Windows Visual Studio probably works best, but
+recommended (and used by default). With clang the build is configured
+to use the lld linker which might not be installed by default so that
+also needs to be installed (package name is probably `lld`). With
+other compilers their default linker is used. A specific linker can be
+forced with the CMake option `THRIVE_LINKER` (for example
+`-DTHRIVE_LINKER=lld`), but note that it must be able to handle the
+compiler's LTO objects (lld doesn't support GCC LTO). On Windows Visual Studio probably works best, but
 technically clang should work (please send us a PR if you can tweak it
 to work). On Mac Xcode (or at least the command line tools for it)
 should be used. The command line tools can be installed with

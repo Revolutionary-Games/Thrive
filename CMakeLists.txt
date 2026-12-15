@@ -19,6 +19,11 @@ option(THRIVE_AVX "Create faster code that needs AVX2" ON)
 
 option(THRIVE_LTO "Use LTO when linking Thrive libraries" ON)
 
+# Empty uses lld with Clang (as its default linker may not be able to handle LTO without
+# LLVMgold.so) and the compiler's default linker otherwise (lld can't handle GCC LTO objects)
+set(THRIVE_LINKER "" CACHE STRING
+  "Linker to force with -fuse-ld (for example lld), empty picks automatically")
+
 option(USE_OBJECT_POOLS
   "Use object pools instead of direct memory allocation (can be turned off for memory debugging)"
   ON)
@@ -148,8 +153,6 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
 
   # static can't specify a linker, seems to use llvm-ar thankfully
   # set(CMAKE_STATIC_LINKER_FLAGS "${CMAKE_STATIC_LINKER_FLAGS} -fuse-ld=lld")
-  set(CMAKE_SHARED_LINKER_FLAGS
-    "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=lld")
 
   # fully static standard lib, seems to fail as libc is not relocatable code
   # set(CMAKE_SHARED_LINKER_FLAGS
@@ -157,9 +160,18 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
   # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static")
   # set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -static")
 
-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-  set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=gold")
-else()
+endif()
+
+# Linker selection, the native library build container sets this to lld
+set(THRIVE_USED_LINKER "${THRIVE_LINKER}")
+if(NOT THRIVE_USED_LINKER AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  set(THRIVE_USED_LINKER "lld")
+endif()
+
+if(THRIVE_USED_LINKER AND NOT MSVC)
+  message(STATUS "Forcing linker: ${THRIVE_USED_LINKER}")
+  set(CMAKE_SHARED_LINKER_FLAGS
+    "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=${THRIVE_USED_LINKER}")
 endif()
 
 # Make better loading Linux binaries
