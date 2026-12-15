@@ -2414,17 +2414,17 @@ public class SimulationCache
     {
         public float Total => Oxytoxy + Cytotoxin + Macrolide + ChannelInhibitor + OxygenMetabolismInhibitor;
 
+        public static ToxinToolScores FromRaw(in PredationToolsRawScores scores)
+        {
+            return new ToxinToolScores(scores.OxytoxyScore, scores.CytotoxinScore, scores.MacrolideScore,
+                scores.ChannelInhibitorScore, scores.OxygenMetabolismInhibitorScore);
+        }
+
         public ToxinToolScores Add(in ToxinToolScores other)
         {
             return new ToxinToolScores(Oxytoxy + other.Oxytoxy, Cytotoxin + other.Cytotoxin,
                 Macrolide + other.Macrolide, ChannelInhibitor + other.ChannelInhibitor,
                 OxygenMetabolismInhibitor + other.OxygenMetabolismInhibitor);
-        }
-
-        public static ToxinToolScores FromRaw(in PredationToolsRawScores scores)
-        {
-            return new ToxinToolScores(scores.OxytoxyScore, scores.CytotoxinScore, scores.MacrolideScore,
-                scores.ChannelInhibitorScore, scores.OxygenMetabolismInhibitorScore);
         }
 
         public ToxinToolScores WithSpecialization(float specialization)
