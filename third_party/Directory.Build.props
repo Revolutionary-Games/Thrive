@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Arch.Extended references the released Arch NuGet package by default (see its build/ArchReference.props).
+    Thrive uses its own Arch fork from third_party/Arch, so make the Arch.Extended projects reference that
+    local project instead. Otherwise two different Arch assemblies end up in the build and the NuGet one
+    (that lacks the fork changes) can win.
+  -->
+  <PropertyGroup>
+    <ArchSource Condition="'$(ArchSource)' == ''">local</ArchSource>
+  </PropertyGroup>
+</Project>
