@@ -5,9 +5,10 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Jobs;
 
-[SimpleJob(RuntimeMoniker.Net10_0)]
+// [SimpleJob(RuntimeMoniker.Net10_0)]
+
+[SimpleJob]
 [MemoryDiagnoser]
 public class FrozenDictionaryBenchmark
 {
