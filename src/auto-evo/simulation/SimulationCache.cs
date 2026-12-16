@@ -1038,7 +1038,10 @@ public class SimulationCache
         return predationToolsRawScores;
     }
 
-    internal IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(Species species)
+    /// <summary>
+    ///   Gets the species-owned reproduction cost using this simulation's temporary storage.
+    /// </summary>
+    public IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(Species species)
     {
         return species.GetTotalReproductionCost(ref cellCompositionWorkMemory);
     }

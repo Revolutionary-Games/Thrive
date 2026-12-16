@@ -1136,6 +1136,34 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         }
     }
 
+    public override void CalculateTotalReproductionCost(Dictionary<Compound, float> result,
+        ref Dictionary<Compound, float>? workMemory)
+    {
+        base.CalculateTotalReproductionCost(result, ref workMemory);
+
+        // A nested calculation using the same simulation cache needs its own dictionary.
+        var cellComposition = workMemory ?? new Dictionary<Compound, float>();
+        workMemory = null;
+
+        // For auto-evo purposes, check if Editor cells can be used.
+        var useEditorCells = modifiableEditorCells != null;
+        int count = useEditorCells ? ModifiableEditorCells.Count : ModifiableGameplayCells.Count;
+
+        for (int i = 0; i < count; ++i)
+        {
+            var cell = useEditorCells ?
+                ModifiableEditorCells[i].Data ??
+                throw new ArgumentException("editor layout hex does not contain cell template") :
+                ModifiableGameplayCells[i];
+
+            // Sum each cell separately to preserve the order of floating-point additions.
+            cell.CalculateTotalComposition(cellComposition);
+            result.Merge(cellComposition);
+        }
+
+        workMemory = cellComposition;
+    }
+
     public override object Clone()
     {
         return Clone(true, true);
@@ -1290,35 +1318,9 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                 Math.Round((Tolerances.UVResistance + Constants.TOLERANCE_UV_DEFAULT_VALUE) * 100, 2));
     }
 
-    internal Dictionary<Compound, float> CalculateTotalReproductionCost(Dictionary<Compound, float> cellComposition)
+    protected override void CalculateBaseReproductionCost(Dictionary<Compound, float> result)
     {
-        var result = base.CalculateTotalReproductionCost();
-
-        // For auto-evo purposes, check if Editor cells can be used.
-        var useEditorCells = modifiableEditorCells != null;
-        int count = useEditorCells ? ModifiableEditorCells.Count : ModifiableGameplayCells.Count;
-
-        for (int i = 0; i < count; ++i)
-        {
-            var cell = useEditorCells ?
-                ModifiableEditorCells[i].Data ??
-                throw new ArgumentException("editor layout hex does not contain cell template") :
-                ModifiableGameplayCells[i];
-
-            // Sum each cell separately to preserve the order of floating-point additions.
-            cell.CalculateTotalComposition(cellComposition);
-            result.Merge(cellComposition);
-        }
-
-        return result;
-    }
-
-    protected override Dictionary<Compound, float> CalculateBaseReproductionCost()
-    {
-        var baseReproductionCost = base.CalculateBaseReproductionCost();
-
-        // Apply the multiplier to the costs for being multicellular
-        var result = new Dictionary<Compound, float>();
+        base.CalculateBaseReproductionCost(result);
 
         // For auto-evo purposes, check if Editor cells can be used.
         int cellCount;
@@ -1333,20 +1335,14 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
 
         var fromCellsMultiplier = cellCount * Constants.MULTICELLULAR_BASE_REPRODUCTION_COST_MULTIPLIER_PER_CELL;
 
-        foreach (var entry in baseReproductionCost)
+        // Apply the multicellular multiplier to the existing base costs.
+        foreach (var entry in result)
         {
             var multicellCost = entry.Value * Constants.MULTICELLULAR_BASE_REPRODUCTION_COST_MULTIPLIER;
 
             var cellExtra = fromCellsMultiplier * multicellCost;
             result[entry.Key] = multicellCost + cellExtra;
         }
-
-        return result;
-    }
-
-    protected override Dictionary<Compound, float> CalculateTotalReproductionCost()
-    {
-        return CalculateTotalReproductionCost(new Dictionary<Compound, float>());
     }
 
     private bool RepositionGameplayCells()
