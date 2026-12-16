@@ -3,20 +3,22 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx6v2evv4l2pr"
-path="res://.godot/imported/Thrive_meso1.png-254d4a200f1ad2833911295f9bd9f7a6.ctex"
+path.bptc="res://.godot/imported/Thrive_meso1.png-254d4a200f1ad2833911295f9bd9f7a6.bptc.ctex"
+path.astc="res://.godot/imported/Thrive_meso1.png-254d4a200f1ad2833911295f9bd9f7a6.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/background/Thrive_meso1.png"
-dest_files=["res://.godot/imported/Thrive_meso1.png-254d4a200f1ad2833911295f9bd9f7a6.ctex"]
+dest_files=["res://.godot/imported/Thrive_meso1.png-254d4a200f1ad2833911295f9bd9f7a6.bptc.ctex", "res://.godot/imported/Thrive_meso1.png-254d4a200f1ad2833911295f9bd9f7a6.astc.ctex"]
 
 [params]
 
-compress/mode=3
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -37,4 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
