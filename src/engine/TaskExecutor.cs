@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -62,6 +64,7 @@ public class TaskExecutor
         // same time as something else that is taking up all of the normal threads)
         // A null idle spin policy uses the scheduler's default adaptive policy
         var jobScheduler = new JobScheduler(Math.Clamp(ParallelTasks - 2, 2, 4), null);
+        NameSchedulerThreads(jobScheduler, "Arch");
         World.SharedJobScheduler = jobScheduler;
 
         GD.Print("TaskExecutor started with parallel job count: ", ParallelTasks);
@@ -323,6 +326,47 @@ public class TaskExecutor
         {
             // Stop Arch scheduling (though as a singleton this class is never really disposed)
             StopArch();
+        }
+    }
+
+    /// <summary>
+    ///   Names the worker threads of an Arch job scheduler with the given prefix (the same format the older
+    ///   scheduler version used with its ThreadPrefixName option), to make them easy to tell apart in debuggers and
+    ///   profilers.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     The scheduler no longer has an option for this, and it doesn't expose its threads, so this needs to use
+    ///     reflection. If the scheduler internals change this just prints a warning and leaves the default names.
+    ///   </para>
+    /// </remarks>
+    private static void NameSchedulerThreads(JobScheduler scheduler, string prefix)
+    {
+        try
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+            var workers = typeof(JobScheduler).GetProperty("Workers", flags)?.GetValue(scheduler) as IList;
+            var threadField = typeof(JobScheduler).Assembly.GetType("Schedulers.Worker")?.GetField("_thread", flags);
+
+            if (workers == null || threadField == null)
+            {
+                GD.PrintErr("Could not find the job scheduler threads to name them");
+                return;
+            }
+
+            int index = 0;
+            foreach (var worker in workers)
+            {
+                if (threadField.GetValue(worker) is Thread thread)
+                    thread.Name = prefix + index;
+
+                ++index;
+            }
+        }
+        catch (Exception e)
+        {
+            GD.PrintErr("Failed to name job scheduler threads: ", e);
         }
     }
 
