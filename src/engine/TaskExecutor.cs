@@ -55,23 +55,13 @@ public class TaskExecutor
         Thread.CurrentThread.Name = "TMain";
 
         // Start Arch multithreading
-        var jobScheduler = new JobScheduler(new JobScheduler.Config
-        {
-            ThreadPrefixName = "Arch",
-
-            // These thread counts about make sense now.
-            // Because the calling thread is blocked whenever there are parallel operations running.
-            // TODO: Though it would be nice again to find a way to share threads or some other mechanism to ensure
-            // these don't run at once (though as these are for purely gameplay systems, they don't usually run at the
-            // same time as something else that is taking up all of the normal threads)
-            ThreadCount = Math.Clamp(ParallelTasks - 2, 2, 4),
-            MaxExpectedConcurrentJobs = 64,
-#if DEBUG
-            StrictAllocationMode = true,
-#else
-            StrictAllocationMode = false,
-#endif
-        });
+        // These thread counts about make sense now.
+        // Because the calling thread is blocked whenever there are parallel operations running.
+        // TODO: Though it would be nice again to find a way to share threads or some other mechanism to ensure
+        // these don't run at once (though as these are for purely gameplay systems, they don't usually run at the
+        // same time as something else that is taking up all of the normal threads)
+        // A null idle spin policy uses the scheduler's default adaptive policy
+        var jobScheduler = new JobScheduler(Math.Clamp(ParallelTasks - 2, 2, 4), null);
         World.SharedJobScheduler = jobScheduler;
 
         GD.Print("TaskExecutor started with parallel job count: ", ParallelTasks);
