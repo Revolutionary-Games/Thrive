@@ -26,7 +26,7 @@ public partial class ProcessPanel : CustomWindow
     private bool isMicrobe;
 
     [Signal]
-    public delegate void ToggleProcessPressedEventHandler(ChemicalEquation equation);
+    public delegate void ToggleProcessPressedEventHandler(ChemicalEquation equation, bool enabled);
 
     public IEnumerable<IProcessDisplayInfo>? ShownData { get; set; }
 
