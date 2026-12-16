@@ -1,6 +1,6 @@
 FROM fedora:45
 
-RUN dnf install -y --setopt=deltarpm=false git git-lfs unzip wget dotnet-sdk-10.0 \
+RUN dnf install -y --setopt=deltarpm=false git git-lfs unzip wget dotnet-sdk-11.0 \
     gettext p7zip fontconfig && dnf clean all
 RUN git lfs install
 
