@@ -18,5 +18,10 @@ func _execute(context: GdUnitExecutionContext) -> void:
 		@warning_ignore("redundant_await")
 		await test_suite.after_test()
 
+	var test_case_context := context.last_sub_context()
+	if test_case_context != null:
+		await test_case_context.gc(GdUnitExecutionContext.GC_ORPHANS_CHECK.TEST_CASE)
+
 	await context.gc(GdUnitExecutionContext.GC_ORPHANS_CHECK.TEST_HOOK_AFTER)
+	context.restore_project_settings()
 	context.error_monitor_stop()

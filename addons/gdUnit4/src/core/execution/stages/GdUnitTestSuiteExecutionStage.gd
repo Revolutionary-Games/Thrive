@@ -19,16 +19,22 @@ func _execute(context :GdUnitExecutionContext) -> void:
 	if context.test_suite.__is_skipped:
 		await fire_test_suite_skipped(context)
 	else:
+		# Start with a fresh frame to avoid inheriting a large delta from suite loading/teardown.
+		await (Engine.get_main_loop() as SceneTree).process_frame
 		@warning_ignore("return_value_discarded")
 		GdUnitMemoryObserver.guard_instance(context.test_suite.__awaiter)
 		await _stage_before.execute(context)
+
+		# settings as left by before(), restored after every test case so tests can't leak changes into each other
+		var before_hook_settings_snapshot := context.create_settings_snapshot()
+
 		for test_case_index in context.test_suite.get_child_count():
 			# iterate only over test cases
 			var test_case := context.test_suite.get_child(test_case_index) as _TestCase
 			if not is_instance_valid(test_case):
 				continue
 			context.test_suite.set_active_test_case(test_case.test_name())
-			var test_case_context := GdUnitExecutionContext.of_test_case(context, test_case)
+			var test_case_context := GdUnitExecutionContext.of_test_case(context, test_case, before_hook_settings_snapshot)
 			await _stage_test.execute(test_case_context)
 			# stop on first error or if fail fast is enabled
 			if test_case.is_terminated() or (_fail_fast and not test_case_context.is_success()):
