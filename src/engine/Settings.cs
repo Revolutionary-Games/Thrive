@@ -1030,7 +1030,7 @@ public class Settings
         var msaa2D = Viewport.Msaa.Msaa2X;
 
         // Disables 2D MSAA for OpenGL 3 renderer, it is unsupported
-        if (FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3)
+        if (FeatureInformation.GetVideoDriver() == FeatureInformation.VideoDriver.Opengl3)
         {
             msaa2D = Viewport.Msaa.Disabled;
         }
@@ -1566,7 +1566,7 @@ public class Settings
         var preset = GraphicsPresets.Preset.High;
 
         // Automatic preset adjustment based on some conditions
-        if (FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3 ||
+        if (FeatureInformation.GetVideoDriver() == FeatureInformation.VideoDriver.Opengl3 ||
             availableRam < (long)GlobalConstants.GIBIBYTE * 3)
         {
             preset = GraphicsPresets.Preset.Low;

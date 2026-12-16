@@ -15,7 +15,7 @@ public static class FeatureInformation
 
     private const string ExportTemplateFeature = "template";
 
-    private static readonly Lazy<OS.RenderingDriver> CachedDriver = new(DetectRenderer);
+    private static readonly Lazy<VideoDriver> CachedDriver = new(DetectRenderer);
 
     private static readonly Lazy<bool> RunningExported = new(() => OS.HasFeature(ExportTemplateFeature));
 
@@ -33,6 +33,22 @@ public static class FeatureInformation
         "iOS",
     };
 
+    /// <summary>
+    ///   The type of rendering driver in use. Godot's own OS.RenderingDriver enum is deprecated and not used
+    ///   by the engine anymore, so this is used instead.
+    /// </summary>
+    public enum VideoDriver
+    {
+        Vulkan,
+        D3D12,
+        Metal,
+
+        /// <summary>
+        ///   Any of the OpenGL based drivers (OpenGL 3, OpenGL ES or ANGLE)
+        /// </summary>
+        Opengl3,
+    }
+
     public static bool IsMobile => OperatingSystem.IsIOS() || OperatingSystem.IsAndroid();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -41,7 +57,7 @@ public static class FeatureInformation
         return ResolvedOS.Value;
     }
 
-    public static OS.RenderingDriver GetVideoDriver()
+    public static VideoDriver GetVideoDriver()
     {
         return CachedDriver.Value;
     }
@@ -81,25 +97,25 @@ public static class FeatureInformation
         return "unknown";
     }
 
-    private static OS.RenderingDriver DetectRenderer()
+    private static VideoDriver DetectRenderer()
     {
         var renderer = RenderingServer.GetCurrentRenderingDriverName();
         switch (renderer)
         {
             case "vulkan":
-                return OS.RenderingDriver.Vulkan;
+                return VideoDriver.Vulkan;
             case "d3d12":
-                return OS.RenderingDriver.D3D12;
+                return VideoDriver.D3D12;
             case "metal":
-                return OS.RenderingDriver.Metal;
+                return VideoDriver.Metal;
             case "opengl3":
-                return OS.RenderingDriver.Opengl3;
+                return VideoDriver.Opengl3;
 
-            // These are theoretically slightly different, but Godot doesn't provide enum values for them
+            // These are theoretically slightly different, but they are treated as the same type of driver
             case "opengl3_es":
-                return OS.RenderingDriver.Opengl3;
+                return VideoDriver.Opengl3;
             case "opengl3_angle":
-                return OS.RenderingDriver.Opengl3;
+                return VideoDriver.Opengl3;
 
             default:
                 GD.PrintErr("Unknown rendering driver name: ", renderer);
@@ -109,8 +125,8 @@ public static class FeatureInformation
         // Fall back to basic detection if name-matching failed
 
         if (RenderingServer.GetRenderingDevice() == null)
-            return OS.RenderingDriver.Opengl3;
+            return VideoDriver.Opengl3;
 
-        return OS.RenderingDriver.Vulkan;
+        return VideoDriver.Vulkan;
     }
 }

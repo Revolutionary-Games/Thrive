@@ -438,7 +438,7 @@ public partial class MainMenu : NodeWithInput
         // Easter egg message
         thriveLogo.RegisterToolTipForControl("thriveLogoEasterEgg", "mainMenu");
 
-        if (FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3 && !IsReturningToMenu)
+        if (FeatureInformation.GetVideoDriver() == FeatureInformation.VideoDriver.Opengl3 && !IsReturningToMenu)
             openGlPopup.PopupCenteredShrink();
 
         UpdateStoreVersionStatus();
@@ -465,7 +465,7 @@ public partial class MainMenu : NodeWithInput
         // Some of the 3D backgrounds render very incorrectly in OpenGL, so they are disabled (even with Godot 4 this
         // hasn't improved a lot)
         if (Settings.Instance.Menu3DBackgroundEnabled &&
-            FeatureInformation.GetVideoDriver() != OS.RenderingDriver.Opengl3)
+            FeatureInformation.GetVideoDriver() != FeatureInformation.VideoDriver.Opengl3)
         {
             SetBackgroundScene(Menu3DBackgroundScenes.Random(random));
         }
