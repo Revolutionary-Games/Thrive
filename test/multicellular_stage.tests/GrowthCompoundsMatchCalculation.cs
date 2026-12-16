@@ -194,14 +194,14 @@ public class GrowthCompoundsMatchCalculation
 
         Assertions.AssertThat(calculatedGrowthNeeds.DictionaryEquals(calculatedGrowthNeeds2)).IsTrue();
 
-        ref var storage = ref microbe.Get<CompoundStorage>();
-
         Assertions.AssertThat(readyReported).IsFalse();
 
         // Then simulate it growing
         for (int i = 0; i < 1000; ++i)
         {
-            // Give some growth resources
+            // Give some growth resources. The component is fetched again each time as growing the colony makes
+            // structural entity changes, which would invalidate a ref held across iterations.
+            ref var storage = ref microbe.Get<CompoundStorage>();
             storage.Compounds.AddCompound(Compound.Ammonia, 10);
             storage.Compounds.AddCompound(Compound.Phosphates, 10);
 
@@ -293,14 +293,14 @@ public class GrowthCompoundsMatchCalculation
         var calculatedGrowthNeeds = new Dictionary<Compound, float>();
         microbe.Get<OrganelleContainer>().CalculateTotalReproductionCompounds(microbe, species, calculatedGrowthNeeds);
 
-        ref var storage = ref microbe.Get<CompoundStorage>();
-
         Assertions.AssertThat(readyReported).IsFalse();
 
         // Then simulate it growing
         for (int i = 0; i < 1000; ++i)
         {
-            // Give some growth resources
+            // Give some growth resources. The component is fetched again each time as growing the colony makes
+            // structural entity changes, which would invalidate a ref held across iterations.
+            ref var storage = ref microbe.Get<CompoundStorage>();
             storage.Compounds.AddCompound(Compound.Ammonia, 10);
             storage.Compounds.AddCompound(Compound.Phosphates, 10);
 
@@ -397,14 +397,14 @@ public class GrowthCompoundsMatchCalculation
         var calculatedGrowthNeeds = new Dictionary<Compound, float>();
         microbe.Get<OrganelleContainer>().CalculateTotalReproductionCompounds(microbe, species, calculatedGrowthNeeds);
 
-        ref var storage = ref microbe.Get<CompoundStorage>();
-
         Assertions.AssertThat(readyReported).IsFalse();
 
         // Then simulate it growing
         for (int i = 0; i < 1000; ++i)
         {
-            // Give some growth resources
+            // Give some growth resources. The component is fetched again each time as growing the colony makes
+            // structural entity changes, which would invalidate a ref held across iterations.
+            ref var storage = ref microbe.Get<CompoundStorage>();
             storage.Compounds.AddCompound(Compound.Ammonia, 10);
             storage.Compounds.AddCompound(Compound.Phosphates, 10);
 
