@@ -107,10 +107,7 @@ public static class GeneralCellPropertiesHelpers
     {
         var result = new Dictionary<Compound, float>();
 
-        foreach (var organelle in definition.Organelles)
-        {
-            result.Merge(organelle.Definition.InitialComposition);
-        }
+        definition.CalculateTotalComposition(result);
 
         return result;
     }
@@ -170,5 +167,18 @@ public static class GeneralCellPropertiesHelpers
     public static Vector3 CalculatePhotographDistance(IWorldSimulation worldSimulation)
     {
         return ((MicrobeVisualOnlySimulation)worldSimulation).CalculateMicrobePhotographDistance();
+    }
+
+    /// <summary>
+    ///   Replaces the contents of <paramref name="result"/> with the composition of this cell's organelles.
+    /// </summary>
+    internal static void CalculateTotalComposition(this ICellDefinition definition, Dictionary<Compound, float> result)
+    {
+        result.Clear();
+
+        foreach (var organelle in definition.Organelles)
+        {
+            result.Merge(organelle.Definition.InitialComposition);
+        }
     }
 }
