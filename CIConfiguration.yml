@@ -3,19 +3,19 @@ version: 1
 
 jobs:
   build:
-    image: thrive/godot-ci:v37
+    image: thrive/godot-ci:v38
     cache:
       loadFrom:
-        - v22-{Branch}-build
-        - v22-master-build
-      writeTo: v22-{Branch}-build
+        - v23-{Branch}-build
+        - v23-master-build
+      writeTo: v23-{Branch}-build
       shared:
         .git/lfs: v10-lfs
-        .godot/imported: v20-import
-        builds: v12-builds
+        .godot/imported: v21-import
+        builds: v13-builds
         native_libs: v4-native
       system:
-        /root/.nuget: v10-nuget
+        /root/.nuget: v11-nuget
     steps:
       # Doesn't seem required for Godot 4
       # - run:
@@ -37,16 +37,16 @@ jobs:
           name: Upload devbuilds
           command: dotnet run --project Scripts -- upload
   jetbrains:
-    image: thrive/godot-ci:v37
+    image: thrive/godot-ci:v38
     cache:
       loadFrom:
-        - v16-{Branch}-jetbrains
-        - v16-master-jetbrains
-      writeTo: v16-{Branch}-jetbrains
+        - v17-{Branch}-jetbrains
+        - v17-master-jetbrains
+      writeTo: v17-{Branch}-jetbrains
       shared:
         .git/lfs: v10-jet-lfs
       system:
-        /root/.nuget: v10-nuget
+        /root/.nuget: v11-nuget
     artifacts:
       paths:
         - files_to_check.txt
@@ -95,18 +95,18 @@ jobs:
                 rm -f cleanup_diff.patch
             fi
   format_test:
-    image: thrive/godot-ci:v37
+    image: thrive/godot-ci:v38
     cache:
       loadFrom:
-        - v17-{Branch}-format
-        - v17-master-format
-      writeTo: v17-{Branch}-format
+        - v18-{Branch}-format
+        - v18-master-format
+      writeTo: v18-{Branch}-format
       shared:
         .git/lfs: v10-lfs
-        .godot/imported: v20-import
+        .godot/imported: v21-import
         native_libs: v4-native
       system:
-        /root/.nuget: v10-nuget
+        /root/.nuget: v11-nuget
     artifacts:
       paths:
         - format_diff.patch
