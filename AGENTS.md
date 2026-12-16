@@ -1,7 +1,7 @@
 # Thrive
 
-Thrive uses Godot 4 and C# for presentation and gameplay, ECS for most simulation,
-and native C++ for performance and the GDExtension.
+Thrive is an evolution simulation game. It uses Godot 4 and C# for presentation and gameplay,
+ECS for most simulation, and native C++ for performance and the GDExtension.
 `src/` groups code by stage. Shared code lives in `engine/`, `general/`, and `gui_common/`,
 native C++ in `src/native/`, the GDExtension in `src/extension/`, and game definitions and balance
 in `simulation_parameters/`. Large assets use Git LFS.
@@ -40,7 +40,8 @@ Avoid unrelated formatting or refactoring, especially in generated files, import
 - [Auto-Evo algorithms and tuning](doc/auto_evo.md)
 - [Writing or changing tests](doc/style_guide.md#writing-tests).
 - Check the [prerequisites](doc/testing.md#prerequisites) before running tests.
-  For command-line tests, use the Scripts runner and its [commands](doc/testing.md#running-from-the-command-line).
+  Run `dotnet run --project Scripts -- test` for both suites. Add `--godot false` for code-only tests
+  or `--godot true` for Godot tests. To narrow the run, add `--filter "FullyQualifiedName~ClassName"`.
 - [Native C++](doc/architecture.md#native-code) and [C#/C++ interop](doc/architecture.md#c-interop-pinvoke).
   Follow `.clang-format` for C++.
 - [Debug console commands](doc/debug_console.md)
