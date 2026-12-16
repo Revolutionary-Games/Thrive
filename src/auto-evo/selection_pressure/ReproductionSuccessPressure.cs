@@ -3,7 +3,7 @@
 using System;
 using SharedBase.Archive;
 
-public class ReproductionSuccessPressure(float weight) : SelectionPressure(weight, [])
+public class ReproductionSuccessPressure : SelectionPressure
 {
     public const ushort SERIALIZATION_VERSION = 1;
 
@@ -12,6 +12,10 @@ public class ReproductionSuccessPressure(float weight) : SelectionPressure(weigh
     private static readonly LocalizedString NameString = new LocalizedString("REPRODUCTION_SUCCESS_PRESSURE");
 
     // ReSharper restore ArrangeObjectCreationWhenTypeEvident
+
+    public ReproductionSuccessPressure(float weight) : base(weight, [])
+    {
+    }
 
     public override LocalizedString Name => NameString;
 
