@@ -475,6 +475,23 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
         species.ModifiableTolerances.CopyFrom(Tolerances);
     }
 
+    internal IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(ref Dictionary<Compound, float>? workMemory)
+    {
+        // Derived species may override the parameterless calculation used by TotalReproductionCost.
+        if (cachedTotalReproductionCost != null || GetType() != typeof(MulticellularSpecies))
+            return TotalReproductionCost;
+
+        // A nested calculation using the same simulation cache needs its own dictionary.
+        var cellComposition = workMemory ?? new Dictionary<Compound, float>();
+        workMemory = null;
+
+        var result = ((MulticellularSpecies)this).CalculateTotalReproductionCost(cellComposition);
+
+        workMemory = cellComposition;
+        cachedTotalReproductionCost = result;
+        return result;
+    }
+
     /// <summary>
     ///   Helper for child classes to implement Clone
     /// </summary>

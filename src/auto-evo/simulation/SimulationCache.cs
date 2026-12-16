@@ -93,6 +93,7 @@ public class SimulationCache
 #endif
 
     private IReadOnlyDictionary<Species, Species>? speciesReplacements;
+    private Dictionary<Compound, float>? cellCompositionWorkMemory;
 
     public SimulationCache(WorldGenerationSettings worldSettings)
     {
@@ -1035,6 +1036,11 @@ public class SimulationCache
 
         cachedPredationToolsRawScores.Add(key, predationToolsRawScores);
         return predationToolsRawScores;
+    }
+
+    internal IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(Species species)
+    {
+        return species.GetTotalReproductionCost(ref cellCompositionWorkMemory);
     }
 
     /// <summary>
