@@ -110,7 +110,7 @@ public class ReproductionSuccessPressure(float weight) : SelectionPressure(weigh
     private static float GetSpeed(CellType cell)
     {
         return MicrobeInternalCalculations.CalculateSpeed(cell.ModifiableOrganelles, cell.MembraneType,
-            cell.MembraneRigidity, cell.IsBacteria, cell.CellTypeSpecializationBonus, useEstimate: true);
+            cell.MembraneRigidity, cell.IsBacteria, cell.CellTypeSpecializationBonus, true);
     }
 
     private static float GetNominalStorage(CellType cell)
