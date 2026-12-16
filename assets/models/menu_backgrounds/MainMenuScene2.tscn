@@ -322,14 +322,14 @@ subsurf_scatter_strength = 0.08
 uv1_scale = Vector3(10, 10, 10)
 
 [node name="MainMenuScene2" type="Node3D" unique_id=967854642]
-transform = Transform3D(0.14784394, 0.26998556, 0.9514457, 0, 0.962018, -0.27298537, -0.98901093, 0.040359244, 0.14222845, 0, 20, 0)
+transform = Transform3D(0.14784394, 0.26998553, 0.95144564, 0, 0.96201795, -0.27298537, -0.98901093, 0.04035924, 0.14222844, 0, 20, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=54988793]
 environment = SubResource("2")
 camera_attributes = SubResource("CameraAttributesPractical_73sbg")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1338744972]
-transform = Transform3D(0.14784394, 0.26998556, 0.9514457, 0, 0.962018, -0.27298537, -0.98901093, 0.040359244, 0.14222845, 13.962, 4.231, 2.151)
+transform = Transform3D(0.14784394, 0.26998553, 0.95144564, 0, 0.96201795, -0.27298537, -0.98901093, 0.04035924, 0.14222844, 13.962, 4.231, 2.151)
 fov = 50.7
 near = 0.11
 far = 503.4

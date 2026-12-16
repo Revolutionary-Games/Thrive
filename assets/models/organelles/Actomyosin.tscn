@@ -20,7 +20,7 @@ shader_parameter/jiggleAmount = 0.0005
 
 [node name="Actomyosin2" unique_id=1882779241 instance=ExtResource("1_xaqi1")]
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(340488395) index="0" unique_id=947761397]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1347212984) index="0" unique_id=2076735576]
 bones/1/position = Vector3(0.04179702, 2.155874, -0.68337554)
 bones/1/rotation = Quaternion(0.70646614, -0.70331126, -0.03009351, -0.0731661)
 bones/2/position = Vector3(-0.09756778, 1.6931139, 1.595221)
@@ -32,8 +32,8 @@ bones/5/position = Vector3(0.09515918, -1.7436414, -1.555841)
 bones/6/position = Vector3(0.14004572, 0.4735723, -2.2897296)
 bones/6/rotation = Quaternion(-0.5208265, 0.5490523, -0.4782675, -0.44557998)
 
-[node name="Actomyosin" parent="Armature/Skeleton3D" index="0" unique_id=614050631]
+[node name="Actomyosin" parent="Armature/Skeleton3D" index="0" unique_id=2127157828]
 material_override = SubResource("ShaderMaterial_teu6q")
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=1588904096]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1864873971]
 autoplay = &"Contract"

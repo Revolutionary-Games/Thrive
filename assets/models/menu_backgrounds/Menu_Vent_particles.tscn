@@ -15,9 +15,6 @@ normal_scale = 6.2
 normal_texture = ExtResource("2_6n6kd")
 disable_receive_shadows = true
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="Curve" id="Curve_wlhej"]
 _data = [Vector2(0.00344828, 1), 0.0, 0.0, 0, 0, Vector2(0.544828, 0.438202), -3.2615, -3.2615, 0, 0, Vector2(0.996552, 0), 0.0, 0.0, 0, 0]
@@ -64,5 +61,6 @@ interpolate = false
 fract_delta = false
 collision_base_size = 0.0
 transform_align = 1
+transform_align_channel_filter = 1
 process_material = SubResource("ParticleProcessMaterial_2ioqy")
 draw_pass_1 = SubResource("QuadMesh_ysona")
