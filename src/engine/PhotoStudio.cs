@@ -331,10 +331,15 @@ public partial class PhotoStudio : SubViewport
 
                 case Step.CaptureImage:
                 {
-                    renderedImage = GetTexture().GetImage();
+                    // In headless mode the dummy renderer can't provide images (and trying to read one prints a native
+                    // error), so the task just fails there
+                    bool headless = FeatureInformation.IsHeadless();
+                    renderedImage = headless ? null : GetTexture().GetImage();
                     if (renderedImage == null)
                     {
-                        GD.PrintErr("PhotoStudio failed to capture a rendered image");
+                        if (!headless)
+                            GD.PrintErr("PhotoStudio failed to capture a rendered image");
+
                         currentTask!.MarkFailed();
                         currentTask = null;
                         currentTaskStep = Step.Cleanup;

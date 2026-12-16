@@ -21,6 +21,8 @@ public static class FeatureInformation
 
     private static readonly Lazy<string> ResolvedOS = new(GetOSHelper);
 
+    private static readonly Lazy<bool> RunningHeadless = new(() => DisplayServer.GetName() == "headless");
+
     private static readonly string[] SimpleFeaturePlatforms =
     {
         PlatformLinux,
@@ -83,6 +85,15 @@ public static class FeatureInformation
     public static bool IsExported()
     {
         return RunningExported.Value;
+    }
+
+    /// <summary>
+    ///   True when running without a display (for example when running tests). In this mode only a dummy renderer
+    ///   is available, so rendered images can't be read back.
+    /// </summary>
+    public static bool IsHeadless()
+    {
+        return RunningHeadless.Value;
     }
 
     private static string GetOSHelper()
