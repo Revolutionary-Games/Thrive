@@ -54,7 +54,10 @@ public class InputDataList : ICloneable
             // TODO: this might need changes when ui keys are fully rebindable
             if (action.Key.StartsWith("ui_") && action.Value.Count < 1)
             {
-                if (!printedUIWarning)
+                // Some built-in Godot UI actions have no default keys (on some platforms), skipping those changes
+                // nothing, so only warn when there are keys that are left in place
+                if (!printedUIWarning && InputMap.HasAction(action.Key) &&
+                    InputMap.ActionGetEvents(action.Key).Count > 0)
                 {
                     GD.PrintErr("Skipping clearing an UI input action: ", action.Key);
                     printedUIWarning = true;
