@@ -64,7 +64,8 @@ public class WikiUpdater
     ///   Matches links to the public wiki, the first group is the linked page name
     /// </summary>
     private static readonly Regex PublicWikiLinkRegex =
-        new(@"\[url=" + Regex.Escape(PUBLIC_WIKI_URL_PREFIX) + @"([^\]]+)\]");
+        new(@"\[url=" + Regex.Escape(PUBLIC_WIKI_URL_PREFIX) + @"([^\]]+)\]", RegexOptions.Compiled,
+            TimeSpan.FromSeconds(1));
 
     private readonly Program.WikiOptions options;
 
