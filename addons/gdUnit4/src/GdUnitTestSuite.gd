@@ -28,7 +28,7 @@ var __awaiter := __gdunit_awaiter()
 ### in order to noticeably reduce the loading time of the test suite.
 # We go this hard way to increase the loading performance to avoid reparsing all the used scripts
 # for more detailed info -> https://github.com/godotengine/godot/issues/67400
-func __lazy_load(script_path: String) -> GDScript:
+static func __lazy_load(script_path: String) -> GDScript:
 	return GdUnitAssertions.__lazy_load(script_path)
 
 
@@ -99,8 +99,52 @@ func error_as_string(error_number: int) -> String:
 func auto_free(obj: Variant) -> Variant:
 	var execution_context := GdUnitThreadManager.get_current_context().get_execution_context()
 
-	assert(execution_context != null, "INTERNAL ERROR: The current execution_context is null! Please report this as bug.")
+	# If the execution context is null, we are not in the execution call stack, so we mark the object as “queued free.”
+	if execution_context == null:
+		if obj is Node:
+			@warning_ignore("unsafe_method_access")
+			obj.queue_free()
+		return obj
+
 	return execution_context.register_auto_free(obj)
+
+
+## Takes a snapshot of the current project settings into the active execution context.[br]
+## Useful when the "Auto Save Project Settings" setting is disabled and a test needs settings isolation on demand.[br]
+## Has no effect and pushes an error while the setting is enabled, the settings are then already saved and restored automatically.[br]
+## [br]
+## Call this in [code]before()[/code]/[code]before_test()[/code] to snapshot the settings a test
+## is about to change, to restore see [method restore_project_settings].
+func snapshot_project_settings() -> void:
+	var execution_context := GdUnitThreadManager.get_current_context().get_execution_context()
+	if execution_context == null or __ignore_on_project_settings_auto_save("snapshot_project_settings"):
+		return
+	execution_context.snapshot_project_settings(true)
+
+
+## @deprecated: Use [method snapshot_project_settings] instead, will be removed in v7.0.0.
+func save_project_settings() -> void:
+	snapshot_project_settings()
+
+
+## Restores the project settings previously captured by [method snapshot_project_settings].[br]
+## [br]
+## Has no effect and pushes an error while the "Auto Save Project Settings" setting is enabled.[br]
+## [br]
+## Call this in [code]after()[/code]/[code]after_test()[/code] to undo any settings a test changed.
+func restore_project_settings() -> void:
+	var execution_context := GdUnitThreadManager.get_current_context().get_execution_context()
+	if execution_context == null or __ignore_on_project_settings_auto_save("restore_project_settings"):
+		return
+	execution_context.restore_project_settings()
+
+
+func __ignore_on_project_settings_auto_save(function_name: String) -> bool:
+	if not GdUnitSettings.is_project_settings_auto_save():
+		return false
+	push_error(("'%s()' has no effect while 'Auto Save Project Settings' is enabled,"
+		+ " the project settings are already saved and restored automatically.") % function_name)
+	return true
 
 
 @warning_ignore("native_method_override")
@@ -604,7 +648,7 @@ func assert_that(current: Variant) -> GdUnitAssert:
 
 
 ## An assertion tool to verify boolean values.
-func assert_bool(current: Variant) -> GdUnitBoolAssert:
+static func assert_bool(current: Variant) -> GdUnitBoolAssert:
 	return __lazy_load("res://addons/gdUnit4/src/asserts/GdUnitBoolAssertImpl.gd").new(current)
 
 
@@ -719,7 +763,7 @@ func assert_error(current: Callable) -> GdUnitGodotErrorAssert:
 ##     [/codeblock]
 func assert_not_yet_implemented() -> void:
 	@warning_ignore("unsafe_method_access")
-	__gdunit_assert().new(null).do_fail()
+	__gdunit_assert().new(null).do_fail_not_implemented()
 
 
 ## Explicitly fails the current test with a custom error message.[br]
@@ -738,7 +782,7 @@ func assert_not_yet_implemented() -> void:
 ##     [/codeblock]
 func fail(message: String) -> void:
 	@warning_ignore("unsafe_method_access")
-	__gdunit_assert().new(null).report_error(message)
+	__gdunit_assert().new(null).do_fail_with_message(message)
 
 
 # --- internal stuff do not override!!!

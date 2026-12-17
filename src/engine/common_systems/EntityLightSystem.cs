@@ -21,7 +21,7 @@ public partial class EntityLightSystem : BaseSystem<World, float>
         // The low-quality light is not supported in fallback renderer, so switch to the other light mode if that
         // is detected
         if (lightShadowMode != OmniLight3D.ShadowMode.Cube &&
-            FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3)
+            FeatureInformation.GetVideoDriver() == FeatureInformation.VideoDriver.Opengl3)
         {
             lightShadowMode = OmniLight3D.ShadowMode.Cube;
             GD.PrintErr("Falling back to cube shadows for light quality due to used renderer");

@@ -457,11 +457,10 @@ DialogType = 1
 ConfirmText = "CONTINUE"
 WindowTitle = "MOD_CONTAINS_CODE_TITLE"
 
-[node name="Label" parent="ModCodeWarning/VBoxContainer" index="2" unique_id=889186934]
+[node name="Label" parent="ModCodeWarning/VBoxContainer" parent_id_path=PackedInt32Array(988933059, 146557504) index="2" unique_id=889186934]
 custom_minimum_size = Vector2(0, 200)
 focus_mode = 2
 fit_content = false
-scroll_active = true
 
 [node name="NoCompatibleModsError" parent="." unique_id=936262858 instance=ExtResource("3")]
 custom_minimum_size = Vector2(400, 0)

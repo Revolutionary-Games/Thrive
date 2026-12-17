@@ -23,9 +23,9 @@ shader_parameter/jiggleAmount = 0.0005
 [node name="SlimeJet" unique_id=1853466832 instance=ExtResource("1")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.05, 0.2)
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(90829302) index="0" unique_id=81376671]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(2049270924) index="0" unique_id=1455511994]
 bones/2/position = Vector3(0, 1.02498, 0)
 
-[node name="Mesh" parent="Armature/Skeleton3D" index="0" unique_id=1700617354]
+[node name="Mesh" parent="Armature/Skeleton3D" index="0" unique_id=1744833990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0530919)
 material_override = SubResource("ShaderMaterial_swptq")

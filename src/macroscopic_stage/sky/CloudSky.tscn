@@ -5,9 +5,6 @@
 [ext_resource type="Script" uid="uid://6v0qwlkyp02o" path="res://src/general/FreeViewCamera.cs" id="3_5jfpd"]
 [ext_resource type="Script" uid="uid://rxgsfix0v2hi" path="res://src/macroscopic_stage/sky/SkyEquippedEnvironment.cs" id="4_q3oiy"]
 
-[sub_resource type="Resource" id="Resource_5jfpd"]
-script = ExtResource("2_s4i58")
-
 [sub_resource type="CompositorEffect" id="CompositorEffect_kf5fw"]
 resource_local_to_scene = false
 resource_name = ""
@@ -19,6 +16,9 @@ script = ExtResource("1_6n6mp")
 
 [sub_resource type="Compositor" id="Compositor_s4i58"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_kf5fw")])
+
+[sub_resource type="Resource" id="Resource_5jfpd"]
+script = ExtResource("2_s4i58")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4y2n"]
 albedo_color = Color(0, 0.37254903, 0.043137256, 1)

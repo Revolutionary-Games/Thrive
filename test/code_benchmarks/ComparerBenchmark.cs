@@ -1,9 +1,11 @@
 ﻿namespace CodeBenchmark;
 
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Jobs;
 
-[SimpleJob(RuntimeMoniker.Net10_0)]
+// TODO: add once supported:
+// [SimpleJob(RuntimeMoniker.Net11_0)]
+
+[SimpleJob]
 [MemoryDiagnoser]
 public class ComparerBenchmark
 {

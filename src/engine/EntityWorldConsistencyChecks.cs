@@ -46,9 +46,8 @@ public static class EntityWorldConsistencyChecks
             return false;
 
         ref var data = ref world.GetEntityData(entity);
-        var archetype = data.Archetype;
 
-        if (archetype == null!)
+        if (!world.Archetypes.TryGetById(data.ArchetypeId, out var archetype))
             return false;
 
         // Make sure the slot the entity info points to actually contains this entity, otherwise component access
@@ -121,19 +120,19 @@ public static class EntityWorldConsistencyChecks
             builder.Append(':');
             builder.Append(data.Slot.Index);
 
-            if (data.Archetype == null!)
+            if (!world.Archetypes.TryGetById(data.ArchetypeId, out var infoArchetype))
             {
                 builder.Append(", info archetype: NULL (world considers this entity id to not exist)");
             }
             else
             {
                 builder.Append(", info archetype: ");
-                builder.Append(data.Archetype.Signature);
+                builder.Append(infoArchetype.Signature);
 
                 // Check what is actually in the slot the entity info points to
-                if (data.Slot.ChunkIndex >= 0 && data.Slot.ChunkIndex < data.Archetype.ChunkCount)
+                if (data.Slot.ChunkIndex >= 0 && data.Slot.ChunkIndex < infoArchetype.ChunkCount)
                 {
-                    ref var chunk = ref data.Archetype.GetChunk(data.Slot.ChunkIndex);
+                    ref var chunk = ref infoArchetype.GetChunk(data.Slot.ChunkIndex);
 
                     if (data.Slot.Index >= 0 && data.Slot.Index < chunk.Count)
                     {
@@ -149,7 +148,7 @@ public static class EntityWorldConsistencyChecks
                 else
                 {
                     builder.Append(", info slot chunk is out of range for archetype with chunk count: ");
-                    builder.Append(data.Archetype.ChunkCount);
+                    builder.Append(infoArchetype.ChunkCount);
                 }
             }
 
@@ -249,7 +248,7 @@ public static class EntityWorldConsistencyChecks
                     {
                         var data = world.GetEntityData(entity);
 
-                        if (!ReferenceEquals(data.Archetype, archetype))
+                        if (data.ArchetypeId != archetype.Id)
                         {
                             problem = "entity info points to a different archetype than where the entity is stored";
                         }

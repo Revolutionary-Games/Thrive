@@ -24,7 +24,7 @@ Prerequisites
 Godot .NET version
 ------------------
 
-The currently used Godot version is __4.7.2 .NET__. The regular version
+The currently used Godot version is __4.8 .NET__. The regular version
 will not work. You can download Godot here: https://godotengine.org/download/
 if it is still the latest stable version. If a new version of Godot has
 been released but Thrive has not been updated yet, you need to look
@@ -90,14 +90,12 @@ https://www.youtube.com/watch?v=HVsySz-h9r4
 .NET SDK
 ----------
 
-Next you need the .NET SDK. Recommended version currently is 10.0, but a
-newer version may also work. You also need *runtime* 8.0 to run Thrive
-tests. This can be installed either with the sdk version 8.0 or just
-the plain runtime which saves some disk space.
+Next you need the .NET SDK. Recommended version currently is 11.0, but a
+newer version may also work.
 
 On Linux you can use your package manager to install .NET. The package
-might be called `dotnet-sdk-10.0`. For example on Fedora this can be
-installed with: `sudo dnf install dotnet-sdk-10.0 dotnet-runtime-8.0`
+might be called `dotnet-sdk-11.0`. For example on Fedora this can be
+installed with: `sudo dnf install dotnet-sdk-11.0`
 
 On Windows you can download the .NET installer from:
 https://dotnet.microsoft.com/en-us/download

@@ -11,9 +11,6 @@ vertex_color_use_as_albedo = true
 albedo_color = Color(0.196078, 0.85098, 1, 0.964706)
 albedo_texture = ExtResource("2")
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="Curve" id="2"]
 _data = [Vector2(0, 0.582955), 0.0, 1.54091, 0, 0, Vector2(1, 0.610227), -1.3697, 0.0, 0, 0]
