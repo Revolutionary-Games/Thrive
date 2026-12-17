@@ -38,8 +38,6 @@ theme = ExtResource("53")
 [node name="CellEditor" parent="MicrobeEditorGUI" unique_id=1357549756 node_paths=PackedStringArray("cameraFollow", "camera", "editorArrow", "editorGrid") instance=ExtResource("3")]
 visible = false
 layout_mode = 1
-offset_top = 0.0
-offset_bottom = 0.0
 cameraFollow = NodePath("../../EditorWorld/CameraLookAt")
 camera = NodePath("../../EditorWorld/PrimaryCamera")
 editorArrow = NodePath("../../EditorWorld/EditorArrow")

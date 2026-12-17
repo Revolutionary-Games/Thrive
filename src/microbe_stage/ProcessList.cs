@@ -17,7 +17,7 @@ public partial class ProcessList : VBoxContainer
     private List<StrictProcessDisplayInfoEquality>? processesToShow;
 
     [Signal]
-    public delegate void ToggleProcessPressedEventHandler(ChemicalEquation equation);
+    public delegate void ToggleProcessPressedEventHandler(ChemicalEquation equation, bool enabled);
 
     public IEnumerable<IProcessDisplayInfo>? ProcessesToShow
     {

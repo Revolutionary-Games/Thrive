@@ -41,8 +41,8 @@ Button/styles/pressed = SubResource("5")
 
 [node name="RecipeListItem" type="Button" unique_id=2044796857]
 editor_description = "Clipping children is on to make sure line wrapping text doesn't overflow"
-clip_contents = true
 custom_minimum_size = Vector2(10, 27)
+clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

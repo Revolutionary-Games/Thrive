@@ -105,7 +105,7 @@ public partial class SaveListItem : PanelContainer
     ///   so this is more of an informative callback for components that need to know when a save load was done.
     /// </summary>
     [Signal]
-    public delegate void OnProblemFreeSaveLoadedEventHandler(string saveName);
+    public delegate void OnProblemFreeSaveLoadedEventHandler();
 
     public string SaveName
     {

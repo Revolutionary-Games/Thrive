@@ -195,8 +195,8 @@ primaryBarContainer = NodePath("EnvironmentPanelPanel/VBoxContainer/Body/BarCont
 panelHideAnimationPlayer = NodePath("PanelAnimationPlayer")
 
 [node name="EnvironmentPanelPanel" type="PanelContainer" parent="." unique_id=1798492255]
-clip_contents = true
 custom_minimum_size = Vector2(197, 0)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8

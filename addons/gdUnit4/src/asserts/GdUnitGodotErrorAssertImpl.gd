@@ -1,10 +1,9 @@
 extends GdUnitGodotErrorAssert
 
-var _current_failure_message := ""
 var _custom_failure_message := ""
 var _additional_failure_message := ""
 var _callable: Callable
-var _logger := GodotGdErrorMonitor.GdUnitLogger.new(true, true)
+var _logger: GodotGdErrorMonitor.GdUnitLogger
 
 
 func _init(callable: Callable) -> void:
@@ -14,13 +13,16 @@ func _init(callable: Callable) -> void:
 	_callable = callable
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and _logger != null:
+		_logger.dispose()
+
+
 func _execute() -> Array[ErrorLogEntry]:
+	_logger = GodotGdErrorMonitor.GdUnitLogger.new(true, true)
 	await _callable.call()
+	_logger.dispose()
 	return _logger.entries()
-
-
-func failure_message() -> String:
-	return _current_failure_message
 
 
 func _report_success() -> GdUnitAssert:
@@ -29,9 +31,10 @@ func _report_success() -> GdUnitAssert:
 
 
 func _report_error(error_message: String, failure_line_number: int = -1) -> GdUnitAssert:
-	var line_number := failure_line_number if failure_line_number != -1 else GdUnitAssertions.get_line_number()
-	_current_failure_message = GdAssertMessages.build_failure_message(error_message, _additional_failure_message, _custom_failure_message)
-	GdAssertReports.report_error(_current_failure_message, line_number)
+	var stack_trace := GdUnitStackTrace.new()
+	var line_number := failure_line_number if failure_line_number != -1 else stack_trace.get_line_number()
+	var failure_message := GdAssertMessages.build_failure_message(error_message, _additional_failure_message, _custom_failure_message)
+	GdAssertReports.report_error(GdUnitError.new(failure_message, line_number, stack_trace))
 	return self
 
 

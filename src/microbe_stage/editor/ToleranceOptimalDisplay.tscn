@@ -18,7 +18,7 @@ height = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_telfv"]
 
-[node name="ToleranceOptimalDisplay" type="HSlider" node_paths=PackedStringArray("optimalValueMarker")]
+[node name="ToleranceOptimalDisplay" type="HSlider" unique_id=1516489928 node_paths=PackedStringArray("optimalValueMarker")]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 16.0
@@ -33,8 +33,9 @@ scrollable = false
 script = ExtResource("2_telfv")
 optimalValueMarker = NodePath("ToleranceInfo")
 
-[node name="ToleranceInfo" parent="." instance=ExtResource("2_xdmne")]
+[node name="ToleranceInfo" parent="." unique_id=1882884236 instance=ExtResource("2_xdmne")]
 layout_mode = 1
 offset_top = -15.0
+offset_bottom = 15.0
 
 [connection signal="resized" from="." to="." method="SetBoundPositionsInternal"]

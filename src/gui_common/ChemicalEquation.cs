@@ -78,7 +78,7 @@ public partial class ChemicalEquation : CheckButton
     private bool hasNoInputs;
 
     [Signal]
-    public delegate void ToggleProcessPressedEventHandler(ChemicalEquation thisEquation);
+    public delegate void ToggleProcessPressedEventHandler(ChemicalEquation thisEquation, bool enabled);
 
     public IProcessDisplayInfo? EquationFromProcess
     {
