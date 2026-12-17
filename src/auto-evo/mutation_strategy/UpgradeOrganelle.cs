@@ -100,6 +100,10 @@ public class UpgradeOrganelle : ModifyOrganelleBase
             mpCost += upgrade.MPCost;
         }
 
-        return !(mpCost > mpRemaining);
+        // write it that way to prevent NaN and also follow Codacy style
+        if (mpCost > mpRemaining)
+            return false;
+
+        return true;
     }
 }

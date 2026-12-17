@@ -45,7 +45,12 @@ public class UpgradeToxinOrganelle : ModifyOrganelleBase
     protected override bool CanModifyOrganelle(OrganelleTemplate organelle, double mpRemaining)
     {
         var upgrade = GetUnselectedUpgrade(organelle);
-        return upgrade != null && !(upgrade.MPCost > mpRemaining);
+
+        // write it that way to prevent NaN and also follow Codacy style
+        if (upgrade == null || upgrade.MPCost > mpRemaining)
+            return false;
+
+        return true;
     }
 
     protected override bool ApplyOrganelleUpgrade(double mpRemaining, OrganelleTemplate originalOrganelle,
