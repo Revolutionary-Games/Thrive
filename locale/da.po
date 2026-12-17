@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-17 12:03+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: Søren Hansen <pjuske4life@gmail.com>\n"
 "Language-Team: Danish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/da/>\n"
@@ -3228,7 +3228,15 @@ msgstr "Uendelige stoffer"
 msgid "INFINITE_MP"
 msgstr "Uendelig MP"
 
+#, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "Basis pris (MP)"
+
 msgid "INFO_BOX_COST"
+msgstr "Basis pris (MP)"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "Basis pris (MP)"
 
 msgid "INFO_BOX_EDITORS"
@@ -3262,6 +3270,10 @@ msgid "INFO_BOX_REQUIRES_NUCLEUS"
 msgstr "Kræver cellekerne"
 
 msgid "INFO_BOX_SIZE"
+msgstr "Størrelse (Hexes)"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "Størrelse (Hexes)"
 
 msgid "INFO_BOX_SIZE_PLAIN"
@@ -8647,8 +8659,9 @@ msgstr ""
 msgid "WIKI_ENVIRONMENTAL_CONDITIONS_PHYSICAL_CONDITIONS"
 msgstr ""
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
-msgstr ""
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
+msgstr "Dette er [color=#3796e1][url=thriveopedia:Compounds]Stoffer[/url][/color] der kun er til stede som procentdele i miljøet. Ligeledes ændrer de på [b]hastigheden[/b] some nogle [b]processer[/b] sker med. De påvirker de fleste organeller."
 
 msgid "WIKI_FERROPLAST_EFFECTS"
 msgstr "Ingen effekter."
@@ -8676,10 +8689,6 @@ msgstr ""
 
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "Ingen opgraderinger."
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "[b] Melanosomer[/b] er [color=#3796e1][url=thriveopedia:OrganellesRoot]organeller[/url][/color] der udfører [b]Radiosyntese[/b], der indfanger energi fra stråling ved at absorbere det med brug a melanin."
 
 msgid "WIKI_FLAGELLUM_EFFECTS"
 msgstr ""
@@ -8735,13 +8744,29 @@ msgstr "Nuværende udvikling"
 msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr "Udvikling"
 
+#, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "Gameplay"
+
 msgid "WIKI_HEADING_EDITOR"
 msgstr "Editor"
 
 msgid "WIKI_HEADING_EFFECTS"
 msgstr "Effekter"
 
+#, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "Gameplay"
+
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "Miljømæssige gasser"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "Miljømæssige gasser"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "Miljømæssige gasser"
 
 msgid "WIKI_HEADING_FEATURES"
@@ -8756,11 +8781,23 @@ msgstr "Gameplay"
 msgid "WIKI_HEADING_GDD"
 msgstr "SDD"
 
+#, fuzzy
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr "Generationer og editor sessioner"
+
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "Generelle råd"
 
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr "Generationer og editor sessioner"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Miljømæssige gasser"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "Mikrobedele"
 
 msgid "WIKI_HEADING_MICROBE_PARTS"
 msgstr "Mikrobedele"
@@ -8770,6 +8807,10 @@ msgstr "Mikrobestadie"
 
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
 msgstr "Mikrobestadie råd"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
+msgstr "Mere spilinfo"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
 msgstr "Modifikationer"
@@ -8789,8 +8830,20 @@ msgstr "Områder"
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "Fysiske tilstande"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "Koncept art"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr "Processer"
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Reproduktion i Mikrobestadiet"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "Editor"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr "Reproduktion i Mikrobestadiet"
@@ -8804,7 +8857,8 @@ msgstr "Videnskabelig baggrund"
 msgid "WIKI_HEADING_STRATEGY"
 msgstr "Strategi"
 
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#, fuzzy
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
 msgstr "Dag/nat cyklussen"
 
 msgid "WIKI_HEADING_THE_PATCH_MAP"
@@ -9058,6 +9112,63 @@ msgstr ""
 
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "Ingen opgraderinger."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "Miljømæssig stoffers tryk"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "Dette er [color=#3796e1][url=thriveopedia:Compounds]Stoffer[/url][/color] der kun er til stede som procentdele i miljøet. Ligeledes ændrer de på [b]hastigheden[/b] some nogle [b]processer[/b] sker med. De påvirker de fleste organeller."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr "3D Bevægelse"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Dette er [color=#3796e1][url=thriveopedia:Compounds]Stoffer[/url][/color] der kun er til stede som procentdele i miljøet. Ligeledes ændrer de på [b]hastigheden[/b] some nogle [b]processer[/b] sker med. De påvirker de fleste organeller."
+
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr ""
+"Opstigning er et nøglekoncept i Thrive og svarer til at “vinde spillet” i andre videospil. Det er en tilstand hvor en bevidst organisme forvandles til ren energi gennem en opstigningsport, og dermed får gudelignende kræfter ved at udnytte universets egen energi (i praksis mirakler uden pris).\n"
+"\n"
+"Hvad opstigning gør er at hvis du har opfundet gudeværktøjer, så vil der være et nyt \"Gudeværktøjer\" panel tilgængeligt overalt i spillet, der tillader dig at lave hvilke som helst ændringer du ønsker. Fra at skabe hele solsystemer til den mindste bakterie, fra at ødelægge hele civilisationer til at besidde en af dens medlemmer, alt er muligt."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr "Der er nogle tabeller og andre ting samlet i Mikrobestadiets appendikser"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr "Mikrobestadie"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "Dræb {0} / {1} mikrober"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "Dræb {0} / {1} mikrober"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr "Dræb {0} / {1} mikrober"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "Dræb {0} / {1} mikrober"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Reproduktion i Mikrobestadiet"
 
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
 msgstr "Der er nogle tabeller og andre ting samlet i Mikrobestadiets appendikser"
@@ -9354,6 +9465,14 @@ msgstr "Melanosome"
 
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr ""
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "Melanosome"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "Dræb {0} / {1} mikrober"
 
 msgid "WIKI_PAGE_MICROBE_STAGE"
 msgstr ""
@@ -9910,6 +10029,124 @@ msgstr "Zoom ind"
 
 msgid "ZOOM_OUT"
 msgstr "Zoom ud"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Generelle råd"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutationer og Mutationspoint"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Mikrobedele"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "UI"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr "Mikrobedele"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]Organel upgrades data:[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Dræb {0} / {1} mikrober"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Mikrobedele"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Koncept art"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Overgange"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Features"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "SDD"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Features"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Overgange"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "Der er nogle tabeller og andre ting samlet i Mikrobestadiets appendikser"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr "[b] Melanosomer[/b] er [color=#3796e1][url=thriveopedia:OrganellesRoot]organeller[/url][/color] der udfører [b]Radiosyntese[/b], der indfanger energi fra stråling ved at absorbere det med brug a melanin."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr ""
+#~ "Stadiet starter når en flercellet cellekoloni vokser sig stor nok til at den overgår til at være en samling af væv. På nuværende tidspunkt er det planlagt det sker omkring en størrelse på 20 celler.\n"
+#~ "\n"
+#~ "Den slutter når spillerens art udvikler nervesystem (som er kompleks nok)."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr "Der er nogle tabeller og andre ting samlet i Mikrobestadiets appendikser"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr ""
+#~ "Det tidlige Rumstadie begynder ved spillerens arts første rumflyvninger. Denne del fokuserer på at udvikle rumfart og udforskning af spillerens eget solsystem. De første satellitopsendelser og de første forsøg på at nå hjemplanetens måner markerer gameplayet for det tidlige Rumstadie. Ellers vil gameplayet ligne Industrielstadiet meget på dette tidspunkt, men spilleren kan zoome hele vejen ud for at se deres solsystem samt kommandere deres rumskibe oven i at de stadig styrer udviklingen af deres planet.\n"
+#~ "\n"
+#~ "Et andet hovedpunkt for det tidlige Rumstadie er foreningen af spillerens verden, for hvis den ikke forenes kan andre nationer på spillerens planet fortsat blande sig og angribe spilleren. Det vil være meget sværere (og vi vil måske ønske at gøre det umuligt) at opretholde et rumimperium, når din hjemmeverden konstant risikerer at synke ned i planetomspændende kaos.\n"
+#~ "\n"
+#~ "Senere i Rumstadiet vil spilleren udvikle kapaciteten til at udforske andre solsystemer. det er her Thrive bliver til et scifi (videnskabelig spekulation) spil med opfindelsen af overlyshastighed (FTL) rejsemetoden. Et muligt valg her er at give muligheden for at deaktivere scifi aspekterne i spillet, hvor udforskningen af nogle få nærliggende solsystemer vil udgøre enden på spillet. Hvis scifi er slået til vil spilleren være i stand til at kolonisere mange solsystemer og etablere et interstellært rumimperium, og dermed nå den sidste del af rumstadiet. Her vil spilleren interagere med andre rumimperier, udvikler meget avanceret teknologi og rumflåder. Planetstyring vil blive forenklet så spilleren ikke skal bebyrdes med at mikrostyre snesvis af planeter. Stadiet kulminerer med at spilleren bygger mange mega-projekter, såsom Dyson-kugler, med den endelige værende Opstigningsporten, som vil tage tonsvis af energi og tid for at bruge. Da opstigningsprocessen giver ubegrænset magt til det imperium der først opnår det, skal spilleren holde alle de andre imperier væk men de bygger deres opstigningsport.\n"
+#~ "\n"
+#~ "Da Thrive er et videnskabligt baseret spil vil de scifi troper der inkluderes i spillet udvælges med henblik på brugbarhed og en vis grad af realisme (ved at basere dem på spekulerede plausible teknologier). Spillet sigter efter kun at vælge scifi teknologier der er nødvendige for at få rumstadiet til at fungere. FTL vil være essentiel, men eksotiske våben, energikilder, eller materialer der menes at være på nuværende tidspunkt umulige kan ekskluderes uden at umuliggøre resten af spillet planer omkring rumimperier. Dette vil reducere mængden af sci-fi-håndviften der behøves at blive tilføjet til spillet."
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Mikrobestadie"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "[b] Melanosomer[/b] er [color=#3796e1][url=thriveopedia:OrganellesRoot]organeller[/url][/color] der udfører [b]Radiosyntese[/b], der indfanger energi fra stråling ved at absorbere det med brug a melanin."
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "Ikke tilpasset det nuværende miljø. Osmoreguleringsomkostning {0}%, bioproceshastighed {1}%, helbred {2}%"

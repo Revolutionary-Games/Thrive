@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-17 12:03+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: KaeTuuN <KaeTuuN@mailbox.org>\n"
 "Language-Team: German <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/de/>\n"
@@ -3206,7 +3206,15 @@ msgstr "Unendlich Substanzen"
 msgid "INFINITE_MP"
 msgstr "Unendliche MP"
 
+#, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "Grundkosten (MP)"
+
 msgid "INFO_BOX_COST"
+msgstr "Grundkosten (MP)"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "Grundkosten (MP)"
 
 msgid "INFO_BOX_EDITORS"
@@ -3240,6 +3248,10 @@ msgid "INFO_BOX_REQUIRES_NUCLEUS"
 msgstr "Benötigt Nukleus"
 
 msgid "INFO_BOX_SIZE"
+msgstr "Größe (Hexagone)"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "Größe (Hexagone)"
 
 msgid "INFO_BOX_SIZE_PLAIN"
@@ -8862,8 +8874,9 @@ msgstr ""
 "\n"
 "Diese Bedingungen werden ähnlich wie [color=#3796e1][url=thriveopedia:Compounds]Verbindungen[/url][/color] behandelt, sind jedoch einzigartiger für jedes Gebiet und erscheinen nicht als Verbindungswolken."
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
-msgstr ""
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
+msgstr "Es gibt eine Reihe von [b]Umweltbedingungen[/b] in Thrive. Diese beeinflussen die Prozesse bestimmter Organellen, wie zum Beispiel [thrive:compound type=\"sunlight\"][/thrive:compound], das die [b]Photosynthese[/b] in [color=#3796e1][url=thriveopedia:chloroplast]Chloroplasten[/url][/color] beeinflusst."
 
 #, fuzzy
 msgid "WIKI_FERROPLAST_EFFECTS"
@@ -8910,10 +8923,6 @@ msgstr ""
 #, fuzzy
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "Der Thermoplast ist eine Doppelmembranstruktur, in der wärmeempfindliche Pigmente in Membransäcken gestapelt sind. Es handelt sich um einen Prokaryoten, der für die Verwendung durch seinen eukaryotischen Wirt assimiliert wurde. Die Pigmente im Thermoplast sind in der Lage, die Energie der Wärmeunterschiede in der Umgebung zu nutzen, um in einem Prozess namens Thermosynthese aus Wasser und gasförmigem Kohlendioxid Glukose zu produzieren. Die Geschwindigkeit seiner Glukoseproduktion hängt von der Konzentration des Kohlendioxids und der Temperatur ab."
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "Das Lysosom ist eine von einer Membran umschlossene Organelle. Es enthält hydrolytische Enzyme, welche verschiedenste Biomoleküle aufbrechen können. Lysosomen erlauben der Zelle Materialien zu verdauen, welche mit Endozytose aufgenommen wurden und Abfallprodukte der Zelle mit einen Prozess namens [b]Autophagie[/b] auszuscheiden."
 
 msgid "WIKI_FLAGELLUM_EFFECTS"
 msgstr "Jedes [b]Flagellum[/b] erzeugt einen gerichteten Schub in die entgegengesetzte Richtung seiner Ausrichtung. Es liefert auch einen teilweisen Schub in Richtungen, die der genauen entgegengesetzten Richtung nahe kommen (genauer gesagt in den Richtungen, bei denen die Komponente des exakten entgegengesetzten Vektors positiv ist). Wann immer ein [b]Flagellum[/b] aktiv ist, verbraucht es [thrive:compound type=\"atp\"][/thrive:compound]."
@@ -8974,6 +8983,10 @@ msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr "Leitende Entwickler"
 
 #, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "Spielablauf"
+
+#, fuzzy
 msgid "WIKI_HEADING_EDITOR"
 msgstr "Bindemittel"
 
@@ -8981,7 +8994,19 @@ msgid "WIKI_HEADING_EFFECTS"
 msgstr "Effekte"
 
 #, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "Spielablauf"
+
+#, fuzzy
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "Nitrogenase"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "Nitrogenase"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "Nitrogenase"
 
 #, fuzzy
@@ -8997,11 +9022,22 @@ msgstr "Spielablauf"
 msgid "WIKI_HEADING_GDD"
 msgstr "GDD"
 
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "Allgemeine Tipps"
 
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr ""
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Nitrogenase"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "Mikroben-Teile"
 
 msgid "WIKI_HEADING_MICROBE_PARTS"
 msgstr "Mikroben-Teile"
@@ -9011,6 +9047,10 @@ msgstr "Mikrobenstadium"
 
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
 msgstr "Tipps für das Mikrobenstadium"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
+msgstr "Zusätzliche Spielinformationen"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
 msgstr "Änderungen"
@@ -9030,8 +9070,20 @@ msgstr "Nachbesserungen"
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "Physikalische Bedingungen"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "Chemorezeptor"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr "Prozess"
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Reproduktion im Mikrobenstadium"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "Bindemittel"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr "Reproduktion im Mikrobenstadium"
@@ -9045,7 +9097,8 @@ msgstr "Wissenschaftlicher Hintergrund"
 msgid "WIKI_HEADING_STRATEGY"
 msgstr "Strategie"
 
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#, fuzzy
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
 msgstr "Der Tag-/Nachtzyklus"
 
 msgid "WIKI_HEADING_THE_PATCH_MAP"
@@ -9435,6 +9488,89 @@ msgstr "Metabolosomen sind Cluster von Proteinen, die in Proteinhüllen verpackt
 #, fuzzy
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "Metabolosomen sind Cluster von Proteinen, die in Proteinhüllen verpackt sind. Sie sind in der Lage, Glukose in einem Prozess, der aerobe Atmung genannt wird, mit einer viel höheren Geschwindigkeit in ATP umzuwandeln, als dies im Zytoplasma möglich ist. Für ihre Funktion benötigt sie jedoch Sauerstoff, und ein niedrigerer Sauerstoffgehalt in der Umgebung verlangsamt die Geschwindigkeit ihrer ATP-Produktion. Da die Metabolosomen direkt im Zytoplasma untergebracht sind, führt die umgebende Flüssigkeit glykolyse durch."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "Druck durch Umweltbedingungen"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "Dies sind [color=#3796e1][url=thriveopedia:Compounds]Substanzen[/url][/color] die in bestimmten Prozentsätzen in der Umwelt vorkommen. Sie beeinflussen die [b]Rate[/b], mit der bestimmte [b]Prozesse[/b] ablaufen. Dies betrifft die meisten Organellen."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr ""
+"Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+"\n"
+"Leben.\n"
+"\n"
+"In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+"\n"
+"Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Dies sind [color=#3796e1][url=thriveopedia:Compounds]Substanzen[/url][/color] die in bestimmten Prozentsätzen in der Umwelt vorkommen. Sie beeinflussen die [b]Rate[/b], mit der bestimmte [b]Prozesse[/b] ablaufen. Dies betrifft die meisten Organellen."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+"Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+"\n"
+"Leben.\n"
+"\n"
+"In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+"\n"
+"Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr "Das Wahrnehmungsstadium ist das längste und wichtigste Stadium deiner Spezies als Tier. Deine mehrzellige Spezies muss ein mittleres Intelligenzlevel erreichen, um das Wahrnehmungsstadium zu erreichen. In diesem Stadium kann die Evolution in all ihrer Pracht beobachtet werden und das Biom wird eine äußerst wichtige Rolle dabei spielen. Auf das Wahrnehmungsstadium folgt das Bewusstseinsstadium, wenn deine Spezies beginnt, Werkzeuge zu verwenden."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr ""
+"Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+"\n"
+"Leben.\n"
+"\n"
+"In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+"\n"
+"Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr "Mikrobeneditor"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "{0} / {1} getötete Mikroben"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "{0} / {1} getötete Mikroben"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr ""
+"Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+"\n"
+"Leben.\n"
+"\n"
+"In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+"\n"
+"Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "{0} / {1} getötete Mikroben"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Reproduktion im Mikrobenstadium"
 
 #, fuzzy
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
@@ -9838,6 +9974,14 @@ msgstr "Lysosom"
 #, fuzzy
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr "Metabolome"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "Nitrogenase"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "Nitrogenase"
 
 #, fuzzy
 msgid "WIKI_PAGE_MICROBE_STAGE"
@@ -10485,6 +10629,170 @@ msgstr "Hereinzoomen"
 
 msgid "ZOOM_OUT"
 msgstr "Herauszoomen"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Allgemeine Tipps"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutationen und Mutationspunkte"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Mikroben-Teile"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Benutzeroberfläche"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]Daten zu Organellen-Upgrades:[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "{0} / {1} getötete Mikroben"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Mikroben-Teile"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Chemorezeptor"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Übergänge"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Ermöglicht die Verbindung mit anderen Zellen. Dies ist der erste Schritt zur Multizellularität. Wenn deine Zelle Teil einer Kolonie ist, werden die Substanzen zwischen den Zellen geteilt. Du kannst den Editor nicht betreten, solange du Teil einer Kolonie bist, also musst du die Kolonie verlassen, sobald du genug Substanzen gesammelt hast, um deine Zelle zu spalten."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "GDD"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Ermöglicht die Verbindung mit anderen Zellen. Dies ist der erste Schritt zur Multizellularität. Wenn deine Zelle Teil einer Kolonie ist, werden die Substanzen zwischen den Zellen geteilt. Du kannst den Editor nicht betreten, solange du Teil einer Kolonie bist, also musst du die Kolonie verlassen, sobald du genug Substanzen gesammelt hast, um deine Zelle zu spalten."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Übergänge"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "Mikrobeneditor"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogenase"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "Auf einem weit entfernten Planeten, haben Jahrtausende von vulkanischer Aktivität und die Einschläge etlicher Meteoriten zu einem ganz besonderen Phänomen im Universum geführt:\n"
+#~ "\n"
+#~ "Leben.\n"
+#~ "\n"
+#~ "In den tiefen Meeresregionen sind simple Mikroorganismen beheimatet. Du bist der letzte Urvorfahr aller kommenden Organismen auf diesem Planeten.\n"
+#~ "\n"
+#~ "Um in dieser lebensfeindlichen Welt zu überleben, musst du jegliche Substanzen sammeln, die du finden kannst, und dich über Generationen hinweg weiterentwickeln, um gegen die anderen Arten von Mikroben zu bestehen."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "Mikrobeneditor"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Nitrogenase"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Nitrogenase"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "Das Lysosom ist eine von einer Membran umschlossene Organelle. Es enthält hydrolytische Enzyme, welche verschiedenste Biomoleküle aufbrechen können. Lysosomen erlauben der Zelle Materialien zu verdauen, welche mit Endozytose aufgenommen wurden und Abfallprodukte der Zelle mit einen Prozess namens [b]Autophagie[/b] auszuscheiden."
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "Nicht an die derzeitigen Umweltbedingungen angepasst. Osmoregulations-Kosten {0}%, Bioprozess-Geschwindigkeit {1}%, Gesundheit {2}%"

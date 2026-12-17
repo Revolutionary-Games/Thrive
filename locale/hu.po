@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-17 12:03+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: zynskeywolf <istvanszabo314@protonmail.com>\n"
 "Language-Team: Hungarian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/hu/>\n"
@@ -3430,7 +3430,15 @@ msgstr "Végtelen vegyületek"
 msgid "INFINITE_MP"
 msgstr "Végtelen MP"
 
+#, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "Alapköltség (MP)"
+
 msgid "INFO_BOX_COST"
+msgstr "Alapköltség (MP)"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "Alapköltség (MP)"
 
 msgid "INFO_BOX_EDITORS"
@@ -3467,6 +3475,10 @@ msgid "INFO_BOX_REQUIRES_NUCLEUS"
 msgstr "Sejtmag"
 
 msgid "INFO_BOX_SIZE"
+msgstr "Méret (Hexák)"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "Méret (Hexák)"
 
 #, fuzzy
@@ -9277,8 +9289,9 @@ msgstr "Mitokondrium"
 msgid "WIKI_ENVIRONMENTAL_CONDITIONS_PHYSICAL_CONDITIONS"
 msgstr "A {0} populációjának egyedszáma megváltozott {1}-értékkel, emiatt az ok miatt: {2}"
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
-msgstr ""
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
+msgstr "Mitokondrium"
 
 #, fuzzy
 msgid "WIKI_FERROPLAST_EFFECTS"
@@ -9311,10 +9324,6 @@ msgstr "Termoplasztisz"
 #, fuzzy
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "Termoplasztisz"
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "A metaboloszómák fehérjecsoportosulások fehérjeburokba csomagolva. A glükózt a citoplazmánál sokkal gyorsabban át tudják alakítani ATP-vé az aerob légzés segítségével. Viszont, mivel egyfajta \"légzés\", ezért oxigén kell a működéséhez, így a környezetben kisebb az oxigénszint, akkor ennek hatására az ATP előállítása lelassul. Mivel a metaboloszómák a citoplazmában helyezkednek el, ezért a körülötte elhelyezkedő folyadék végez némi glikolízist."
 
 msgid "WIKI_FLAGELLUM_EFFECTS"
 msgstr ""
@@ -9376,6 +9385,10 @@ msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr "Felkelési fázis"
 
 #, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "Felkelési fázis"
+
+#, fuzzy
 msgid "WIKI_HEADING_EDITOR"
 msgstr "Felkelési fázis"
 
@@ -9383,7 +9396,19 @@ msgid "WIKI_HEADING_EFFECTS"
 msgstr ""
 
 #, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "Felkelési fázis"
+
+#, fuzzy
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "Nitrogenáz"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "Nitrogenáz"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "Nitrogenáz"
 
 #, fuzzy
@@ -9402,12 +9427,23 @@ msgstr "Felkelési fázis"
 msgid "WIKI_HEADING_GDD"
 msgstr "Felkelési fázis"
 
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
 #, fuzzy
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "Felkelési fázis"
 
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr ""
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Nitrogenáz"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "Felkelési fázis"
 
 #, fuzzy
 msgid "WIKI_HEADING_MICROBE_PARTS"
@@ -9419,6 +9455,10 @@ msgstr "Felkelési fázis"
 
 #, fuzzy
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
+msgstr "Felkelési fázis"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
 msgstr "Felkelési fázis"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
@@ -9443,8 +9483,20 @@ msgstr "Felkelési fázis"
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "Fizikai körülmények"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "Felkelési fázis"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr "Folyamatok"
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Szaporodás a Mikroba szakaszban"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "Felkelési fázis"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr "Szaporodás a Mikroba szakaszban"
@@ -9460,7 +9512,7 @@ msgid "WIKI_HEADING_STRATEGY"
 msgstr "Felkelési fázis"
 
 #, fuzzy
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
 msgstr "Felkelési fázis"
 
 #, fuzzy
@@ -9735,6 +9787,138 @@ msgstr "A metaboloszómák fehérjecsoportosulások fehérjeburokba csomagolva. 
 #, fuzzy
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "A metaboloszómák fehérjecsoportosulások fehérjeburokba csomagolva. A glükózt a citoplazmánál sokkal gyorsabban át tudják alakítani ATP-vé az aerob légzés segítségével. Viszont, mivel egyfajta \"légzés\", ezért oxigén kell a működéséhez, így a környezetben kisebb az oxigénszint, akkor ennek hatására az ATP előállítása lelassul. Mivel a metaboloszómák a citoplazmában helyezkednek el, ezért a körülötte elhelyezkedő folyadék végez némi glikolízist."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "Környezet"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "Nitrogenáz"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr ""
+"Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+"\n"
+"Élet.\n"
+"\n"
+"Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+"\n"
+"Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+"Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+"\n"
+"Élet.\n"
+"\n"
+"Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+"\n"
+"Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr "Tudatos fázis"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr ""
+"Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+"\n"
+"Élet.\n"
+"\n"
+"Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+"\n"
+"Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr ""
+"A szerkesztőről\n"
+"\n"
+"A szerkesztő a mikrobai szakasz stratégiai oldala, amelyhez a játékos minden szaporodáskor hozzáfér. Ebben a szerkesztőben fejlesztheti a játékos a faját úgy, hogy a rendelkezésre álló fehérjék vagy sejtszervecskék listájáról elemeket helyez el a sejtjén. Minden generációban 100 mutációs pontot (MP) kap a játékos, amit ezekre az alkatrészekre költhet. A szerkesztő jelenleg három különálló ablakra van osztva: a jelentésoldalra, a folt térképre és magára a szerkesztőre.\n"
+"\n"
+"[u]Jelentés[/u]\n"
+"\n"
+"A jelentésmenü az első oldal, amit a játékos lát, amikor belép a szerkesztőbe. Ez az oldal bemutatja az összes környezeti változást, ami a szerkesztőbe lépés előtt történt – például fajpopulációk változását, vegyület-koncentrációt, stb. Az itt található információk hasznosak lehetnek, de nem szükségesek a sikeres játékhoz, így a játékosoknak nem kell feltétlenül elemezniük azokat.\n"
+"\n"
+"[u]Folt térkép[/u]\n"
+"\n"
+"A második oldal, amit a játékos meglátogat, a folt térkép. Ez a menü lényegében a világ térképét mutatja, amelyen a foltok a bejárható élőhelyeket (biomokat) képviselik, a köztük lévő vonalak pedig az átléphető útvonalakat. A játékos kiválaszthat minden látható foltot, hogy megnézze az adott biom környezeti statisztikáit, mint például a vegyület-koncentrációt, jelenlévő fajokat, stb. Ha a kiválasztott folt össze van kötve a játékos aktuális foltjával, akkor lehetőség lesz a szerkesztő elhagyása után abban a foltban játszani. Azoknak, akik új környezetbe kívánnak költözni, érdemes először megvizsgálni az adott foltot, hogy felkészülhessenek az ottani viszonyokra.\n"
+"\n"
+"A játékban jelenleg megtalálható folttípusok teljes listája:\n"
+"Abüsszopelágikus\n"
+"Batipelágikus\n"
+"Mezopelágikus\n"
+"Epipelágikus\n"
+"Tengerfenék\n"
+"Árapálymedence\n"
+"Torkolat\n"
+"Hőforrások\n"
+"Partvidék\n"
+"Jégtakaró\n"
+"Barlangok\n"
+"\n"
+"[u]Biomok[/u]\n"
+"\n"
+"Fő cikk: Mikrobiális biomok\n"
+"\n"
+"Minden folt egy adott biomot képvisel. A biom határozza meg az adott folt fizikai tulajdonságait, például a hőmérsékletet, nyomást és fényviszonyokat.\n"
+"\n"
+"[u]Sejtszerkesztő[/u]\n"
+"\n"
+"A szerkesztőoldalon testreszabhatja a játékos a sejtjét elemről elemre. Az oldal legnagyobb részét egy hatszögrács foglalja el, ahol a sejtrészek elhelyezhetők, középen a játékos aktuális sejtjével. A bal oldalon található az alkatrészlista, ahol kiválaszthatók a sejtrészek, illetve módosítható a sejt színe vagy membránja. Jobb felül az organizmus statisztikái láthatók, beleértve az ATP-egyensúly sávot, amely azt mutatja, mennyi ATP-t termel és fogyaszt a sejt. A játékosnak ügyelnie kell arra, hogy a piros sáv mindig rövidebb legyen a zöldnél, különben a saját alkotása okozza a vesztét. Jobb alul található az autoevolúció előrejelző ablak, amely megmutatja, milyen jól teljesítene a faj a végrehajtott változtatásokkal az algoritmus szerint. Bal felül a navigációs fülek és az MP sáv találhatók.\n"
+"Új részeket a játékos csak meglévő elfoglalt hatszögek mellé, vagy citoplazma hexek helyére tehet. Régi részek törlése jobb kattintással történik, ez 10 MP-be kerül. A képernyő alján található nyilakkal visszavonhatók vagy újra végrehajthatók a módosítások, de csak az aktuális szerkesztő szekcióban. Középen található a szimmetria gomb, amely módosítja a szimmetria módot. Minden rész törölhető, kivéve három kivételt: a sejtmag, kötőanyagok és a sejt utolsó hexje – ezek csak áthelyezhetők.\n"
+"\n"
+"A sejtszerkesztő három különálló fülre oszlik, amelyek mindegyike egyedi funkcióval bír.\n"
+"\n"
+"Szerkezet fül:\n"
+"Tartalmazza az összes választható részt, például fehérjéket, sejtszervecskéket és külső struktúrákat (pl. pilus). A játékos rákattint a kívánt ikonra, majd elhelyezi a rácson. A fül három részre van osztva: prokarióta struktúrák, külső organellumok és belső organellumok. A belső szervecskéket csak a sejtmag evolúciója után lehet használni. Az elhelyezett részek szabadon mozgathatók, módosíthatók, törölhetők.\n"
+"Membrán fül:\n"
+"A sejt membránjának testreszabása. Itt különböző membrán- és sejtfal típusok választhatók, mindegyik egyedi statokkal és képességekkel. A kiválasztáshoz elegendő MP-re és egy kattintásra van szükség. Egy csúszka segítségével állítható a membrán folyékonysága vagy merevsége, változtatásonként 2 MP áron. A folyékony sejtek gyorsabbak, de sérülékenyebbek; a merev sejtek lassabbak, de ellenállóbbak. Alul egy színkerék is található, amellyel a sejt színe módosítható – ez teljesen kozmetikai, nem kerül MP-be.\n"
+"Viselkedés fül:\n"
+"A játékos itt állíthatja be a faj mesterséges intelligenciájának viselkedési skáláit. A játékosra ez jelenleg nem hat, csak az AI-t irányítja. Minden csúszka egy személyiség-skála két véglete között mozog, és meghatározza, milyen irányba hajlik a faj.\n"
+"A jelenlegi személyiség skálák:\n"
+"Békés / Agresszív: mennyire ellenséges vagy közömbös más fajokkal szemben\n"
+"Óvatos / Lehetőségkereső: milyen mértékben vállalnak kockázatot előnyökért\n"
+"Bátor / Félős: milyen hamar menekülnek és mitől félnek\n"
+"Helyhez kötött / Aktív: mozognak-e inger nélkül\n"
+"Reszponzív / Fókuszált: milyen gyorsan váltanak célt,"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "Sejtszerkesztő"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "Sejtszerkesztő"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr ""
+"Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+"\n"
+"Élet.\n"
+"\n"
+"Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+"\n"
+"Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "Sejtszerkesztő"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Szaporodás a Mikroba szakaszban"
 
 #, fuzzy
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
@@ -10173,6 +10357,14 @@ msgstr "Lizoszóma"
 #, fuzzy
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr "Metaboloszómák"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "Nitrogenáz"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "Nitrogenáz"
 
 #, fuzzy
 msgid "WIKI_PAGE_MICROBE_STAGE"
@@ -10828,6 +11020,270 @@ msgstr "Közelítés"
 
 msgid "ZOOM_OUT"
 msgstr "Távolodás"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutációk és Mutáció-pontok"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "0}: Megtalálható a {1} fajokban, átlagosan {2} darabja"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Sejtszerkesztő"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Felkelési fázis"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr ""
+#~ "A szerkesztőről\n"
+#~ "\n"
+#~ "A szerkesztő a mikrobai szakasz stratégiai oldala, amelyhez a játékos minden szaporodáskor hozzáfér. Ebben a szerkesztőben fejlesztheti a játékos a faját úgy, hogy a rendelkezésre álló fehérjék vagy sejtszervecskék listájáról elemeket helyez el a sejtjén. Minden generációban 100 mutációs pontot (MP) kap a játékos, amit ezekre az alkatrészekre költhet. A szerkesztő jelenleg három különálló ablakra van osztva: a jelentésoldalra, a folt térképre és magára a szerkesztőre.\n"
+#~ "\n"
+#~ "[u]Jelentés[/u]\n"
+#~ "\n"
+#~ "A jelentésmenü az első oldal, amit a játékos lát, amikor belép a szerkesztőbe. Ez az oldal bemutatja az összes környezeti változást, ami a szerkesztőbe lépés előtt történt – például fajpopulációk változását, vegyület-koncentrációt, stb. Az itt található információk hasznosak lehetnek, de nem szükségesek a sikeres játékhoz, így a játékosoknak nem kell feltétlenül elemezniük azokat.\n"
+#~ "\n"
+#~ "[u]Folt térkép[/u]\n"
+#~ "\n"
+#~ "A második oldal, amit a játékos meglátogat, a folt térkép. Ez a menü lényegében a világ térképét mutatja, amelyen a foltok a bejárható élőhelyeket (biomokat) képviselik, a köztük lévő vonalak pedig az átléphető útvonalakat. A játékos kiválaszthat minden látható foltot, hogy megnézze az adott biom környezeti statisztikáit, mint például a vegyület-koncentrációt, jelenlévő fajokat, stb. Ha a kiválasztott folt össze van kötve a játékos aktuális foltjával, akkor lehetőség lesz a szerkesztő elhagyása után abban a foltban játszani. Azoknak, akik új környezetbe kívánnak költözni, érdemes először megvizsgálni az adott foltot, hogy felkészülhessenek az ottani viszonyokra.\n"
+#~ "\n"
+#~ "A játékban jelenleg megtalálható folttípusok teljes listája:\n"
+#~ "Abüsszopelágikus\n"
+#~ "Batipelágikus\n"
+#~ "Mezopelágikus\n"
+#~ "Epipelágikus\n"
+#~ "Tengerfenék\n"
+#~ "Árapálymedence\n"
+#~ "Torkolat\n"
+#~ "Hőforrások\n"
+#~ "Partvidék\n"
+#~ "Jégtakaró\n"
+#~ "Barlangok\n"
+#~ "\n"
+#~ "[u]Biomok[/u]\n"
+#~ "\n"
+#~ "Fő cikk: Mikrobiális biomok\n"
+#~ "\n"
+#~ "Minden folt egy adott biomot képvisel. A biom határozza meg az adott folt fizikai tulajdonságait, például a hőmérsékletet, nyomást és fényviszonyokat.\n"
+#~ "\n"
+#~ "[u]Sejtszerkesztő[/u]\n"
+#~ "\n"
+#~ "A szerkesztőoldalon testreszabhatja a játékos a sejtjét elemről elemre. Az oldal legnagyobb részét egy hatszögrács foglalja el, ahol a sejtrészek elhelyezhetők, középen a játékos aktuális sejtjével. A bal oldalon található az alkatrészlista, ahol kiválaszthatók a sejtrészek, illetve módosítható a sejt színe vagy membránja. Jobb felül az organizmus statisztikái láthatók, beleértve az ATP-egyensúly sávot, amely azt mutatja, mennyi ATP-t termel és fogyaszt a sejt. A játékosnak ügyelnie kell arra, hogy a piros sáv mindig rövidebb legyen a zöldnél, különben a saját alkotása okozza a vesztét. Jobb alul található az autoevolúció előrejelző ablak, amely megmutatja, milyen jól teljesítene a faj a végrehajtott változtatásokkal az algoritmus szerint. Bal felül a navigációs fülek és az MP sáv találhatók.\n"
+#~ "Új részeket a játékos csak meglévő elfoglalt hatszögek mellé, vagy citoplazma hexek helyére tehet. Régi részek törlése jobb kattintással történik, ez 10 MP-be kerül. A képernyő alján található nyilakkal visszavonhatók vagy újra végrehajthatók a módosítások, de csak az aktuális szerkesztő szekcióban. Középen található a szimmetria gomb, amely módosítja a szimmetria módot. Minden rész törölhető, kivéve három kivételt: a sejtmag, kötőanyagok és a sejt utolsó hexje – ezek csak áthelyezhetők.\n"
+#~ "\n"
+#~ "A sejtszerkesztő három különálló fülre oszlik, amelyek mindegyike egyedi funkcióval bír.\n"
+#~ "\n"
+#~ "Szerkezet fül:\n"
+#~ "Tartalmazza az összes választható részt, például fehérjéket, sejtszervecskéket és külső struktúrákat (pl. pilus). A játékos rákattint a kívánt ikonra, majd elhelyezi a rácson. A fül három részre van osztva: prokarióta struktúrák, külső organellumok és belső organellumok. A belső szervecskéket csak a sejtmag evolúciója után lehet használni. Az elhelyezett részek szabadon mozgathatók, módosíthatók, törölhetők.\n"
+#~ "Membrán fül:\n"
+#~ "A sejt membránjának testreszabása. Itt különböző membrán- és sejtfal típusok választhatók, mindegyik egyedi statokkal és képességekkel. A kiválasztáshoz elegendő MP-re és egy kattintásra van szükség. Egy csúszka segítségével állítható a membrán folyékonysága vagy merevsége, változtatásonként 2 MP áron. A folyékony sejtek gyorsabbak, de sérülékenyebbek; a merev sejtek lassabbak, de ellenállóbbak. Alul egy színkerék is található, amellyel a sejt színe módosítható – ez teljesen kozmetikai, nem kerül MP-be.\n"
+#~ "Viselkedés fül:\n"
+#~ "A játékos itt állíthatja be a faj mesterséges intelligenciájának viselkedési skáláit. A játékosra ez jelenleg nem hat, csak az AI-t irányítja. Minden csúszka egy személyiség-skála két véglete között mozog, és meghatározza, milyen irányba hajlik a faj.\n"
+#~ "A jelenlegi személyiség skálák:\n"
+#~ "Békés / Agresszív: mennyire ellenséges vagy közömbös más fajokkal szemben\n"
+#~ "Óvatos / Lehetőségkereső: milyen mértékben vállalnak kockázatot előnyökért\n"
+#~ "Bátor / Félős: milyen hamar menekülnek és mitől félnek\n"
+#~ "Helyhez kötött / Aktív: mozognak-e inger nélkül\n"
+#~ "Reszponzív / Fókuszált: milyen gyorsan váltanak célt,"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogenáz"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "Egy távoli idegen bolygón az évmilliók óta tartó vulkanikus aktivitások és meteoresők miatt egy új csoda jött létre az univerzumban.\n"
+#~ "\n"
+#~ "Élet.\n"
+#~ "\n"
+#~ "Egyszerű baktériumok jelentek meg az óceánok lenti régióiban. A játék elején a te fajod az utolsó univerzális közös ős (más néven LUCA) ezen a planétán.\n"
+#~ "\n"
+#~ "Ahhoz, hogy túléld ezt a kegyetlen világot, annyi vegyületet kell gyűjtened, amennyit csak találsz, és fejlesztened kell fajodat az evolúció során, hogy versenyképesek maradjanak a többi fajjal."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr ""
+#~ "A szerkesztőről\n"
+#~ "\n"
+#~ "A szerkesztő a mikrobai szakasz stratégiai oldala, amelyhez a játékos minden szaporodáskor hozzáfér. Ebben a szerkesztőben fejlesztheti a játékos a faját úgy, hogy a rendelkezésre álló fehérjék vagy sejtszervecskék listájáról elemeket helyez el a sejtjén. Minden generációban 100 mutációs pontot (MP) kap a játékos, amit ezekre az alkatrészekre költhet. A szerkesztő jelenleg három különálló ablakra van osztva: a jelentésoldalra, a folt térképre és magára a szerkesztőre.\n"
+#~ "\n"
+#~ "[u]Jelentés[/u]\n"
+#~ "\n"
+#~ "A jelentésmenü az első oldal, amit a játékos lát, amikor belép a szerkesztőbe. Ez az oldal bemutatja az összes környezeti változást, ami a szerkesztőbe lépés előtt történt – például fajpopulációk változását, vegyület-koncentrációt, stb. Az itt található információk hasznosak lehetnek, de nem szükségesek a sikeres játékhoz, így a játékosoknak nem kell feltétlenül elemezniük azokat.\n"
+#~ "\n"
+#~ "[u]Folt térkép[/u]\n"
+#~ "\n"
+#~ "A második oldal, amit a játékos meglátogat, a folt térkép. Ez a menü lényegében a világ térképét mutatja, amelyen a foltok a bejárható élőhelyeket (biomokat) képviselik, a köztük lévő vonalak pedig az átléphető útvonalakat. A játékos kiválaszthat minden látható foltot, hogy megnézze az adott biom környezeti statisztikáit, mint például a vegyület-koncentrációt, jelenlévő fajokat, stb. Ha a kiválasztott folt össze van kötve a játékos aktuális foltjával, akkor lehetőség lesz a szerkesztő elhagyása után abban a foltban játszani. Azoknak, akik új környezetbe kívánnak költözni, érdemes először megvizsgálni az adott foltot, hogy felkészülhessenek az ottani viszonyokra.\n"
+#~ "\n"
+#~ "A játékban jelenleg megtalálható folttípusok teljes listája:\n"
+#~ "Abüsszopelágikus\n"
+#~ "Batipelágikus\n"
+#~ "Mezopelágikus\n"
+#~ "Epipelágikus\n"
+#~ "Tengerfenék\n"
+#~ "Árapálymedence\n"
+#~ "Torkolat\n"
+#~ "Hőforrások\n"
+#~ "Partvidék\n"
+#~ "Jégtakaró\n"
+#~ "Barlangok\n"
+#~ "\n"
+#~ "[u]Biomok[/u]\n"
+#~ "\n"
+#~ "Fő cikk: Mikrobiális biomok\n"
+#~ "\n"
+#~ "Minden folt egy adott biomot képvisel. A biom határozza meg az adott folt fizikai tulajdonságait, például a hőmérsékletet, nyomást és fényviszonyokat.\n"
+#~ "\n"
+#~ "[u]Sejtszerkesztő[/u]\n"
+#~ "\n"
+#~ "A szerkesztőoldalon testreszabhatja a játékos a sejtjét elemről elemre. Az oldal legnagyobb részét egy hatszögrács foglalja el, ahol a sejtrészek elhelyezhetők, középen a játékos aktuális sejtjével. A bal oldalon található az alkatrészlista, ahol kiválaszthatók a sejtrészek, illetve módosítható a sejt színe vagy membránja. Jobb felül az organizmus statisztikái láthatók, beleértve az ATP-egyensúly sávot, amely azt mutatja, mennyi ATP-t termel és fogyaszt a sejt. A játékosnak ügyelnie kell arra, hogy a piros sáv mindig rövidebb legyen a zöldnél, különben a saját alkotása okozza a vesztét. Jobb alul található az autoevolúció előrejelző ablak, amely megmutatja, milyen jól teljesítene a faj a végrehajtott változtatásokkal az algoritmus szerint. Bal felül a navigációs fülek és az MP sáv találhatók.\n"
+#~ "Új részeket a játékos csak meglévő elfoglalt hatszögek mellé, vagy citoplazma hexek helyére tehet. Régi részek törlése jobb kattintással történik, ez 10 MP-be kerül. A képernyő alján található nyilakkal visszavonhatók vagy újra végrehajthatók a módosítások, de csak az aktuális szerkesztő szekcióban. Középen található a szimmetria gomb, amely módosítja a szimmetria módot. Minden rész törölhető, kivéve három kivételt: a sejtmag, kötőanyagok és a sejt utolsó hexje – ezek csak áthelyezhetők.\n"
+#~ "\n"
+#~ "A sejtszerkesztő három különálló fülre oszlik, amelyek mindegyike egyedi funkcióval bír.\n"
+#~ "\n"
+#~ "Szerkezet fül:\n"
+#~ "Tartalmazza az összes választható részt, például fehérjéket, sejtszervecskéket és külső struktúrákat (pl. pilus). A játékos rákattint a kívánt ikonra, majd elhelyezi a rácson. A fül három részre van osztva: prokarióta struktúrák, külső organellumok és belső organellumok. A belső szervecskéket csak a sejtmag evolúciója után lehet használni. Az elhelyezett részek szabadon mozgathatók, módosíthatók, törölhetők.\n"
+#~ "Membrán fül:\n"
+#~ "A sejt membránjának testreszabása. Itt különböző membrán- és sejtfal típusok választhatók, mindegyik egyedi statokkal és képességekkel. A kiválasztáshoz elegendő MP-re és egy kattintásra van szükség. Egy csúszka segítségével állítható a membrán folyékonysága vagy merevsége, változtatásonként 2 MP áron. A folyékony sejtek gyorsabbak, de sérülékenyebbek; a merev sejtek lassabbak, de ellenállóbbak. Alul egy színkerék is található, amellyel a sejt színe módosítható – ez teljesen kozmetikai, nem kerül MP-be.\n"
+#~ "Viselkedés fül:\n"
+#~ "A játékos itt állíthatja be a faj mesterséges intelligenciájának viselkedési skáláit. A játékosra ez jelenleg nem hat, csak az AI-t irányítja. Minden csúszka egy személyiség-skála két véglete között mozog, és meghatározza, milyen irányba hajlik a faj.\n"
+#~ "A jelenlegi személyiség skálák:\n"
+#~ "Békés / Agresszív: mennyire ellenséges vagy közömbös más fajokkal szemben\n"
+#~ "Óvatos / Lehetőségkereső: milyen mértékben vállalnak kockázatot előnyökért\n"
+#~ "Bátor / Félős: milyen hamar menekülnek és mitől félnek\n"
+#~ "Helyhez kötött / Aktív: mozognak-e inger nélkül\n"
+#~ "Reszponzív / Fókuszált: milyen gyorsan váltanak célt,"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Nitrogenáz"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Nitrogenáz"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "A metaboloszómák fehérjecsoportosulások fehérjeburokba csomagolva. A glükózt a citoplazmánál sokkal gyorsabban át tudják alakítani ATP-vé az aerob légzés segítségével. Viszont, mivel egyfajta \"légzés\", ezért oxigén kell a működéséhez, így a környezetben kisebb az oxigénszint, akkor ennek hatására az ATP előállítása lelassul. Mivel a metaboloszómák a citoplazmában helyezkednek el, ezért a körülötte elhelyezkedő folyadék végez némi glikolízist."
 
 #, fuzzy
 #~ msgid "PASSED_FULFILLED_CONDITION"

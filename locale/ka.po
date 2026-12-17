@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-17 12:03+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: NorwayFun <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ka/>\n"
@@ -3102,7 +3102,15 @@ msgstr "უსასრულო ნაერთები"
 msgid "INFINITE_MP"
 msgstr "უსასრულო მქ"
 
+#, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "საბაზისო ფასი (მქ)"
+
 msgid "INFO_BOX_COST"
+msgstr "საბაზისო ფასი (მქ)"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "საბაზისო ფასი (მქ)"
 
 msgid "INFO_BOX_EDITORS"
@@ -3136,6 +3144,10 @@ msgid "INFO_BOX_REQUIRES_NUCLEUS"
 msgstr "საჭიროებს ბირთვს"
 
 msgid "INFO_BOX_SIZE"
+msgstr "ზომა (ექვსკუთხედებით)"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "ზომა (ექვსკუთხედებით)"
 
 msgid "INFO_BOX_SIZE_PLAIN"
@@ -8123,8 +8135,9 @@ msgstr "Thrive-ში რამდენიმე [b]გარემოს პ�
 msgid "WIKI_ENVIRONMENTAL_CONDITIONS_PHYSICAL_CONDITIONS"
 msgstr ""
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
-msgstr ""
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
+msgstr "Thrive-ში რამდენიმე [b]გარემოს პირობებია [/b]. ეს გავლენას ახდენს ზოგიერთ ორგანელაზე. მაგ: [thrive:compound type=\"sunlight\"][/thrive:compound] გავლებას ახდენს [b]ფოტოსინთეზზე[/b] [color=#3796e1][url=thriveopedia:chloroplast]ქლოროპლასტებში[/url][/color]."
 
 msgid "WIKI_FERROPLAST_EFFECTS"
 msgstr "ეფექტების გარეშე."
@@ -8152,10 +8165,6 @@ msgstr ""
 
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "გაუმჯობესებების გარეშე."
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "[b]მელანოზომები[/b] [color=#3796e1][url=thriveopedia:OrganellesRoot]ორგანელებია[/url][/color], რომლებიც [b]რადიოსინთეზით არიან დაკავებულები[/b], ანუ, ენერგიას რადიაციისგან იღებს, მათი მელანინით ჩაჭერის საშუალებით."
 
 msgid "WIKI_FLAGELLUM_EFFECTS"
 msgstr ""
@@ -8206,13 +8215,29 @@ msgstr "მიმდინარე განვითარება"
 msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr "განვითარება"
 
+#, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "თამაშის სტრატეგია"
+
 msgid "WIKI_HEADING_EDITOR"
 msgstr "რედაქტორი"
 
 msgid "WIKI_HEADING_EFFECTS"
 msgstr "ეფექტები"
 
+#, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "თამაშის სტრატეგია"
+
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "გარემოს აირები"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "გარემოს აირები"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "გარემოს აირები"
 
 msgid "WIKI_HEADING_FEATURES"
@@ -8227,11 +8252,23 @@ msgstr "თამაშის სტრატეგია"
 msgid "WIKI_HEADING_GDD"
 msgstr "GDD"
 
+#, fuzzy
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr "თაობები და რედაქტორის სესიები"
+
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "ზოგადი მინიშნებები"
 
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr "თაობები და რედაქტორის სესიები"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "გარემოს აირები"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "მიკრობის ნაწილები"
 
 msgid "WIKI_HEADING_MICROBE_PARTS"
 msgstr "მიკრობის ნაწილები"
@@ -8241,6 +8278,10 @@ msgstr "მიკრობის ფაზა"
 
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
 msgstr "მიკრობის ფაზის მინიშნებები"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
+msgstr "მეტი ინფორმაცია თამაშზე"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
 msgstr "მოდიფიკაციები"
@@ -8260,8 +8301,20 @@ msgstr "პაჩები"
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "ფიზიკური პირობები"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "ცნების ნახატი"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr "პროცესები"
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "რეპროდუქცია მიკრობულ ფაზაში"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "რედაქტორი"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr "რეპროდუქცია მიკრობულ ფაზაში"
@@ -8275,7 +8328,8 @@ msgstr "სამეცნიერო ფონი"
 msgid "WIKI_HEADING_STRATEGY"
 msgstr "სტრატეგია"
 
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#, fuzzy
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
 msgstr "დღეღამის ციკლი"
 
 msgid "WIKI_HEADING_THE_PATCH_MAP"
@@ -8490,6 +8544,59 @@ msgstr ""
 
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "გაუმჯობესებების გარეშე."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "გარემო პირობები წნევა"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "გარემოს აირები"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr "[b]მელანოზომები[/b] [color=#3796e1][url=thriveopedia:OrganellesRoot]ორგანელებია[/url][/color], რომლებიც [b]რადიოსინთეზით არიან დაკავებულები[/b], ანუ, ენერგიას რადიაციისგან იღებს, მათი მელანინით ჩაჭერის საშუალებით."
+
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr ""
+
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr "გადახედვა"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr "არსებობს ზოგიერთი ცხრილი და სხვა ნივთები, რომლებიც მიკრობული ფაზის მინაწერშია მოგროვებული"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "{0} / {1} მიკრობის მოკვლა"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "{0} / {1} მიკრობის მოკვლა"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr "{0} / {1} მიკრობის მოკვლა"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "{0} / {1} მიკრობის მოკვლა"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "რეპროდუქცია მიკრობულ ფაზაში"
 
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
 msgstr "არსებობს ზოგიერთი ცხრილი და სხვა ნივთები, რომლებიც მიკრობული ფაზის მინაწერშია მოგროვებული"
@@ -8786,6 +8893,14 @@ msgstr "მელანოსომა"
 
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr "მეტაბოლოზომები"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "მიკრობის ფაზა"
 
 msgid "WIKI_PAGE_MICROBE_STAGE"
 msgstr "მიკრობის ფაზა"
@@ -9330,6 +9445,114 @@ msgstr "გადიდება"
 
 msgid "ZOOM_OUT"
 msgstr "დაპატარავება"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "ზოგადი მინიშნებები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "მუტაციები და მუტაციის წერტილები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "მიკრობის ნაწილები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "ინტერფეისი"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr "მიკრობის ნაწილები"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]ორგანელების განახლების მონაცემები:[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "{0} / {1} მიკრობის მოკვლა"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "მიკრობის ნაწილები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "ცნების ნახატი"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "გადასვლები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "თვისებები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "GDD"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "თვისებები"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "გადასვლები"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "არსებობს ზოგიერთი ცხრილი და სხვა ნივთები, რომლებიც მიკრობული ფაზის მინაწერშია მოგროვებული"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr "[b]მელანოზომები[/b] [color=#3796e1][url=thriveopedia:OrganellesRoot]ორგანელებია[/url][/color], რომლებიც [b]რადიოსინთეზით არიან დაკავებულები[/b], ანუ, ენერგიას რადიაციისგან იღებს, მათი მელანინით ჩაჭერის საშუალებით."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr "არსებობს ცალკე თამაშის დიზაინის დოკუმენტი მიკრობული ფაზისთვის, რომელიც მეტ დეტალს შეიცავს: მიკრობული ფაზის GDD"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr "არსებობს ზოგიერთი ცხრილი და სხვა ნივთები, რომლებიც მიკრობული ფაზის მინაწერშია მოგროვებული"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "მიკრობის ფაზა"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "[b]მელანოზომები[/b] [color=#3796e1][url=thriveopedia:OrganellesRoot]ორგანელებია[/url][/color], რომლებიც [b]რადიოსინთეზით არიან დაკავებულები[/b], ანუ, ენერგიას რადიაციისგან იღებს, მათი მელანინით ჩაჭერის საშუალებით."
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "ამჟამინდელ გარემოსთან შეგუებული არაა. ოსმორეგულაცია: {0}%, დამუშავების სიჩქარე {1}%, ჯანმრთელობა {2}%"
