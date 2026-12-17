@@ -17,6 +17,8 @@ public class AmmoniaProductionEffect : IWorldEffect
 
     private readonly GameWorld targetWorld;
 
+    private Dictionary<Compound, float>? cellCompositionWorkMemory;
+
     public AmmoniaProductionEffect(GameWorld targetWorld)
     {
         this.targetWorld = targetWorld;
@@ -116,8 +118,9 @@ public class AmmoniaProductionEffect : IWorldEffect
                     targetWorld.WorldSettings);
 
                 // Ammonia consumption of this species based on reproduction cost of all individuals
+                var reproductionCost = species.Key.GetTotalReproductionCost(ref cellCompositionWorkMemory);
                 ammoniaBalance -= (float)(Constants.AMMONIA_ENVIRONMENT_CONSUMPTION_MULTIPLIER * species.Value *
-                    species.Key.TotalReproductionCost[Compound.Ammonia]);
+                    reproductionCost[Compound.Ammonia]);
 
                 // Process-related production of Ammonia
                 foreach (var process in microbeProcesses)

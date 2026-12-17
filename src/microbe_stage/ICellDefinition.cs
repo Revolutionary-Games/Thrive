@@ -107,12 +107,22 @@ public static class GeneralCellPropertiesHelpers
     {
         var result = new Dictionary<Compound, float>();
 
+        definition.CalculateTotalComposition(result);
+
+        return result;
+    }
+
+    /// <summary>
+    ///   Replaces the contents of <paramref name="result"/> with the composition of this cell's organelles.
+    /// </summary>
+    public static void CalculateTotalComposition(this ICellDefinition definition, Dictionary<Compound, float> result)
+    {
+        result.Clear();
+
         foreach (var organelle in definition.Organelles)
         {
             result.Merge(organelle.Definition.InitialComposition);
         }
-
-        return result;
     }
 
     /// <summary>

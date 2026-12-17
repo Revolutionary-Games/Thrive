@@ -336,14 +336,17 @@ public partial class MicrobeReproductionSystem : BaseSystem<World, float>
 
             var species = entity.Get<MicrobeSpeciesMember>().Species;
 
+            // Microbes add their organelle costs directly and need no temporary cell composition.
+            Dictionary<Compound, float>? workMemory = null;
+            var reproductionCost = species.GetTotalReproductionCost(ref workMemory);
             float sum = 0.0f;
 
-            foreach (var compound in species.TotalReproductionCost)
+            foreach (var compound in reproductionCost)
             {
                 sum += compound.Value;
             }
 
-            foreach (var compound in species.TotalReproductionCost)
+            foreach (var compound in reproductionCost)
             {
                 compoundStorage.Compounds.AddCompound(compound.Key, freeCompounds * (compound.Value / sum));
             }
