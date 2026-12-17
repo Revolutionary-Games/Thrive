@@ -48,64 +48,15 @@ public class UpgradeOrganelle : ModifyOrganelleBase
     protected override bool CanModifyOrganelle(OrganelleTemplate organelle, double mpRemaining)
     {
         double mpCost = 0;
-        bool canUpgrade = false;
-
-        if (upgradeName != null)
-        {
-            foreach (var availableUpgrade in organelle.Definition.AvailableUpgrades)
-            {
-                // Filter to just applicable upgrades
-                if (availableUpgrade.Key == upgradeName && (organelle.Upgrades == null ||
-                        !organelle.Upgrades.UnlockedFeatures.Contains(upgradeName)))
-                {
-                    mpCost += availableUpgrade.Value.MPCost;
-                    canUpgrade = true;
-                    break;
-                }
-            }
-        }
-
-        if (customUpgrade != null)
-        {
-            mpCost += customUpgrade.CalculateCost(organelle.Upgrades?.CustomUpgradeData);
-            canUpgrade = true;
-        }
-
-        // Don't add to the mutations-to-try-list if too expensive
-        if (mpCost > mpRemaining || (customUpgrade == null && !canUpgrade))
-            return false;
-
-        return true;
+        return TryAddUpgradeCost(organelle, mpRemaining, ref mpCost);
     }
 
     protected override bool ApplyOrganelleUpgrade(double mpRemaining, OrganelleTemplate originalOrganelle,
         ref double mpCost, [NotNullWhen(true)] out OrganelleTemplate? upgradedOrganelle, Random random)
     {
-        bool hasFeatureUpgrade = false;
-
         // We need to re-calculate the cost here as not all organelles will have a uniform cost based
         // on what upgrades they have already applied (and we need to know that for the final cost)
-        if (upgradeName != null)
-        {
-            foreach (var availableUpgrade in originalOrganelle.Definition.AvailableUpgrades)
-            {
-                // Check if found an available upgrade that is not applied yet
-                if (availableUpgrade.Key == upgradeName && (originalOrganelle.Upgrades == null ||
-                        !originalOrganelle.Upgrades.UnlockedFeatures.Contains(upgradeName)))
-                {
-                    mpCost += availableUpgrade.Value.MPCost;
-                    hasFeatureUpgrade = true;
-                    break;
-                }
-            }
-        }
-
-        if (customUpgrade != null)
-        {
-            mpCost += customUpgrade.CalculateCost(originalOrganelle.Upgrades?.CustomUpgradeData);
-        }
-
-        if (mpCost > mpRemaining || (customUpgrade == null && !hasFeatureUpgrade))
+        if (!TryAddUpgradeCost(originalOrganelle, mpRemaining, ref mpCost))
         {
             // This is wasting an attempt as we do not have enough MPs to upgrade this organelle
             // As we try only one organelle upgrade per loop, we need to abandon this entire species clone
@@ -123,12 +74,32 @@ public class UpgradeOrganelle : ModifyOrganelleBase
             upgradedOrganelle.ModifiableUpgrades.CustomUpgradeData = customUpgrade;
         }
 
-        if (upgradeName != null && hasFeatureUpgrade &&
-            !upgradedOrganelle.ModifiableUpgrades.UnlockedFeatures.Contains(upgradeName))
+        if (upgradeName != null)
         {
             upgradedOrganelle.ModifiableUpgrades.ModifiableUnlockedFeatures.Add(upgradeName);
         }
 
         return true;
+    }
+
+    private bool TryAddUpgradeCost(OrganelleTemplate organelle, double mpRemaining, ref double mpCost)
+    {
+        if (customUpgrade != null)
+        {
+            mpCost += customUpgrade.CalculateCost(organelle.Upgrades?.CustomUpgradeData);
+        }
+        else
+        {
+            if (upgradeName == null ||
+                !organelle.Definition.AvailableUpgrades.TryGetValue(upgradeName, out var upgrade) ||
+                organelle.Upgrades?.UnlockedFeatures.Contains(upgradeName) == true)
+            {
+                return false;
+            }
+
+            mpCost += upgrade.MPCost;
+        }
+
+        return !(mpCost > mpRemaining);
     }
 }
