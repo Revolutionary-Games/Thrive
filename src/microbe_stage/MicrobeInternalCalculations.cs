@@ -312,6 +312,19 @@ public static class MicrobeInternalCalculations
         return force / mass;
     }
 
+    /// <summary>
+    ///   Calculates a microbe species' base speed using its organelle layout and membrane properties.
+    /// </summary>
+    /// <param name="species">The species to calculate speed for</param>
+    /// <param name="useEstimate">
+    ///   True to estimate mass from the organelle layout and densities. False to use the collision shape's mass.
+    /// </param>
+    public static float CalculateSpeed(MicrobeSpecies species, bool useEstimate = false)
+    {
+        return CalculateSpeed(species.Organelles.Organelles, species.MembraneType, species.MembraneRigidity,
+            species.IsBacteria, species.CellTypeSpecializationBonus, useEstimate);
+    }
+
     public static float CalculateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membraneType,
         bool isBacteria)
     {
@@ -1106,15 +1119,6 @@ public static class MicrobeInternalCalculations
 
         // Then return the final result as the bonus being anything above 1
         return 1 + concentration * strength;
-    }
-
-    /// <summary>
-    ///   Calculates a microbe species' base speed using its organelle layout and membrane properties.
-    /// </summary>
-    internal static float CalculateSpeed(MicrobeSpecies species, bool useEstimate)
-    {
-        return CalculateSpeed(species.Organelles.Organelles, species.MembraneType, species.MembraneRigidity,
-            species.IsBacteria, species.CellTypeSpecializationBonus, useEstimate);
     }
 
     /// <summary>
