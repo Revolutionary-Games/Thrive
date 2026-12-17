@@ -62,9 +62,9 @@ public class DualContourer
 
         // Shape point is located at intersection of three lines of the grid
         // if a point's value is true, the point is inside shape, otherwise outside
-        var shapePoints = new bool[gridTo.X - gridFrom.X + 2,
-            gridTo.Y - gridFrom.Y + 2,
-            gridTo.Z - gridFrom.Z + 2];
+        var shapePoints = new bool[gridTo.X - gridFrom.X + 1,
+            gridTo.Y - gridFrom.Y + 1,
+            gridTo.Z - gridFrom.Z + 1];
 
         // Points at grid cell centers at coordinates of gridpoint are related to shape points with coordinates of:
         // [gridpoint.X; gridpoint.X + 1] for x, [gridpoint.Y; gridpoint.Y + 1] for y,
@@ -74,11 +74,11 @@ public class DualContourer
 
         Vector3I gridOffset = -gridFrom;
 
-        for (int x = gridFrom.X; x <= gridTo.X; ++x)
+        for (int x = gridFrom.X; x < gridTo.X; ++x)
         {
-            for (int y = gridFrom.Y; y <= gridTo.Y; ++y)
+            for (int y = gridFrom.Y; y < gridTo.Y; ++y)
             {
-                for (int z = gridFrom.Z; z <= gridTo.Z; ++z)
+                for (int z = gridFrom.Z; z < gridTo.Z; ++z)
                 {
                     // var realPos = new Vector3(x, y, z) / PointsPerUnit;
                     var gridPos = new Vector3I(x, y, z);
