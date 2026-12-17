@@ -249,8 +249,12 @@ public class TaskExecutorTests
         {
             try
             {
+                // These are disposed only after this thread has been joined
+                // ReSharper disable AccessToDisposedClosure
                 TaskExecutor.Instance.ParallelFor(0, 2, new HeldWorkerBody(Environment.CurrentManagedThreadId,
                     workerStarted, releaseWorker));
+
+                // ReSharper restore AccessToDisposedClosure
             }
             catch (Exception e)
             {
