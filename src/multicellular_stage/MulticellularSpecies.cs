@@ -1141,9 +1141,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     {
         base.CalculateTotalReproductionCost(result, ref workMemory);
 
-        // A nested calculation using the same simulation cache needs its own dictionary.
-        var cellComposition = workMemory ?? new Dictionary<Compound, float>();
-        workMemory = null;
+        workMemory ??= new Dictionary<Compound, float>();
 
         // For auto-evo purposes, check if Editor cells can be used.
         var useEditorCells = modifiableEditorCells != null;
@@ -1157,11 +1155,9 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                 ModifiableGameplayCells[i];
 
             // Sum each cell separately to preserve the order of floating-point additions.
-            cell.CalculateTotalComposition(cellComposition);
-            result.Merge(cellComposition);
+            cell.CalculateTotalComposition(workMemory);
+            result.Merge(workMemory);
         }
-
-        workMemory = cellComposition;
     }
 
     public override object Clone()

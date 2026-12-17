@@ -443,6 +443,7 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
     /// <remarks>
     ///   <para>
     ///     The two dictionaries must be distinct, exclusively owned by the caller and separate from the input data.
+    ///     Do not reuse <paramref name="workMemory"/> until this method returns.
     ///   </para>
     /// </remarks>
     /// <param name="result">Receives the complete cost.</param>
@@ -575,7 +576,8 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
     }
 
     /// <summary>
-    ///   Replaces the contents of <paramref name="result"/> with the base cost before adding organelle costs.
+    ///   Replaces the contents of <paramref name="result"/> with the base reproduction cost only.
+    ///   This method does not calculate organelle costs or other additional costs.
     /// </summary>
     protected virtual void CalculateBaseReproductionCost(Dictionary<Compound, float> result)
     {
