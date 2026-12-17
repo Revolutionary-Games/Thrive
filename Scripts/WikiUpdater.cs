@@ -51,6 +51,21 @@ public class WikiUpdater
         "AEROBIC_RESPIRATION", "BACTERIAL_THERMOSYNTHESIS", "CHEMOSYNTHESIS",
     ];
 
+    /// <summary>
+    ///   English texts that are forced to a specific value instead of what the wiki has. Used when the wiki needs a
+    ///   different page title for technical reasons than what looks good in the game.
+    /// </summary>
+    private static readonly Dictionary<string, string> EnglishOverrides = new()
+    {
+        { "WIKI_PAGE_DEVELOPMENT_ROOT", "Development" },
+    };
+
+    /// <summary>
+    ///   Matches links to the public wiki, the first group is the linked page name
+    /// </summary>
+    private static readonly Regex PublicWikiLinkRegex =
+        new(@"\[url=" + Regex.Escape(PUBLIC_WIKI_URL_PREFIX) + @"([^\]]+)\]");
+
     private readonly Program.WikiOptions options;
 
     public WikiUpdater(Program.WikiOptions options)
@@ -85,6 +100,8 @@ public class WikiUpdater
             $"Fetched wiki export with {GetAllPages(wiki).Count()} pages and {export.English.Count} English strings");
 
         UsePublicWikiUrls(export);
+        UseThriveopediaLinks(export);
+        ApplyEnglishOverrides(export);
 
         // This needs to be loaded before the translation template is updated with the new wiki content
         var gameTranslationKeys = LoadGameTranslationKeys();
@@ -134,6 +151,65 @@ public class WikiUpdater
         foreach (var key in export.English.Keys.ToList())
         {
             export.English[key] = ToPublicWikiUrl(export.English[key]);
+        }
+    }
+
+    /// <summary>
+    ///   Converts links to online wiki pages that are also in the Thriveopedia to point to the in-game pages
+    /// </summary>
+    private static void UseThriveopediaLinks(WikiExport export)
+    {
+        var internalNameByWikiPage = new Dictionary<string, string>();
+
+        foreach (var page in GetAllPages(export.Wiki))
+        {
+            if (page.Url.StartsWith(PUBLIC_WIKI_URL_PREFIX, StringComparison.Ordinal))
+                internalNameByWikiPage.TryAdd(page.Url.Substring(PUBLIC_WIKI_URL_PREFIX.Length), page.InternalName);
+        }
+
+        // Root pages are categories on the wiki, so links to them generally go to a normal page with the category
+        // title instead
+        GameWiki.Page[] rootPages =
+        [
+            export.Wiki.OrganellesRoot, export.Wiki.StagesRoot, export.Wiki.MechanicsRoot, export.Wiki.DevelopmentRoot,
+        ];
+
+        foreach (var page in rootPages)
+        {
+            if (export.English.TryGetValue(page.Name, out var title))
+                internalNameByWikiPage.TryAdd(title.Replace(' ', '_'), page.InternalName);
+        }
+
+        int converted = 0;
+
+        foreach (var key in export.English.Keys.ToList())
+        {
+            export.English[key] = PublicWikiLinkRegex.Replace(export.English[key], match =>
+            {
+                var pageName = Uri.UnescapeDataString(match.Groups[1].Value);
+
+                if (!internalNameByWikiPage.TryGetValue(pageName, out var internalName))
+                    return match.Value;
+
+                ++converted;
+                return $"[url=thriveopedia:{internalName}]";
+            });
+        }
+
+        ColourConsole.WriteInfoLine($"Converted {converted} online wiki links to Thriveopedia links");
+    }
+
+    private static void ApplyEnglishOverrides(WikiExport export)
+    {
+        foreach (var (key, value) in EnglishOverrides)
+        {
+            if (!export.English.ContainsKey(key))
+            {
+                ColourConsole.WriteWarningLine($"English override for {key} is not used by the wiki anymore");
+                continue;
+            }
+
+            export.English[key] = value;
         }
     }
 
