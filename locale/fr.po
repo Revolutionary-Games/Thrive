@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-18 14:41+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: syl <syl@gresille.org>\n"
 "Language-Team: French <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/fr/>\n"
@@ -3315,7 +3315,15 @@ msgstr "Composés infinis"
 msgid "INFINITE_MP"
 msgstr "PM illimités"
 
+#, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "Cout de base (PM)"
+
 msgid "INFO_BOX_COST"
+msgstr "Cout de base (PM)"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "Cout de base (PM)"
 
 msgid "INFO_BOX_EDITORS"
@@ -3350,6 +3358,10 @@ msgid "INFO_BOX_REQUIRES_NUCLEUS"
 msgstr "Nécessite un noyau"
 
 msgid "INFO_BOX_SIZE"
+msgstr "Taille (hexagones)"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "Taille (hexagones)"
 
 #, fuzzy
@@ -9254,7 +9266,8 @@ msgstr ""
 "\n"
 "Ces conditions sont traités comme des [color=#3796e1][url=thriveopedia:Compounds]composés[/url][/color], mais dépendent des secteurs et n'apparaissent pas sous forme de nuages de composés."
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
 msgstr ""
 "Le [b]cycle jour/nuit[/b] est un paramètre qui peut être activé dans le menu de nouvelle partie. Lorsqu’il est activé, les zones contenant [thrive:compound type=\"sunlight\"][/thrive:compound] alternent entre [b]0[/b] et [b]100[/b] [b]%[/b] lux sur une durée déterminée (modifiable dans les paramètres).\n"
 "\n"
@@ -9302,10 +9315,6 @@ msgstr ""
 #, fuzzy
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "Pas d'améliorations."
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "Les [b]mélanosomes[/b] sont des [color=#3796e1][url=thriveopedia:OrganellesRoot]organites[/url][/color] qui réalisent la [b]radiosynthèse[/b], qui extrait l'énergie des radiations en les absorbant grâce à la mélanine."
 
 msgid "WIKI_FLAGELLUM_EFFECTS"
 msgstr "Chaque [b]flagelle[/b] exerce une poussée en sens inverse de son orientation. Il fournit également une petite poussée dans les directions proches du sens opposé (plus précisément, les directions pour lesquelles la composante du vecteur opposé est positive). Lorsqu'un [b]flagelle[/b] est actif, il consomme de l'[/thrive:compound type=\"atp\"][/thrive:compound]."
@@ -9374,6 +9383,10 @@ msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr "Conditions"
 
 #, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "Stratégie"
+
+#, fuzzy
 msgid "WIKI_HEADING_EDITOR"
 msgstr "Effets"
 
@@ -9381,7 +9394,19 @@ msgid "WIKI_HEADING_EFFECTS"
 msgstr "Effets"
 
 #, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "Stratégie"
+
+#, fuzzy
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "Processus"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "Processus"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "Processus"
 
 msgid "WIKI_HEADING_FEATURES"
@@ -9398,12 +9423,24 @@ msgstr "Stratégie"
 msgid "WIKI_HEADING_GDD"
 msgstr "Améliorations"
 
+#, fuzzy
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr "Modifications"
+
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "Astuces générales"
 
 #, fuzzy
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr "Modifications"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Processus"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "Phase microbienne"
 
 #, fuzzy
 msgid "WIKI_HEADING_MICROBE_PARTS"
@@ -9414,6 +9451,10 @@ msgstr "Phase microbienne"
 
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
 msgstr "Astuces pour la phase microbienne"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
+msgstr "Phase microbienne"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
 msgstr "Modifications"
@@ -9438,8 +9479,20 @@ msgstr "Améliorations"
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "Conditions physiques"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "Stratégie"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr "Processus"
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "Reproduction dans la phase Microbe"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "Effets"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr "Reproduction dans la phase Microbe"
@@ -9454,7 +9507,7 @@ msgid "WIKI_HEADING_STRATEGY"
 msgstr "Stratégie"
 
 #, fuzzy
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
 msgstr "Stratégie"
 
 #, fuzzy
@@ -9913,6 +9966,100 @@ msgstr ""
 
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "Pas d'améliorations."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "Pression sur les conditions environnementales"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "Ce sont des [color=#3796e1][url=thriveopedia:Compounds]Composés[/url][/color] qui sont uniquement présents sous forme de pourcentages dans l’environnement. De la même manière, ils modifient le [b]taux[/b] auquel certains [b]processus[/b] se produisent. Ils affectent la plupart des organites."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr ""
+"Étage précedent: Pas d'étages plus tôts\n"
+"\n"
+"Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+"\n"
+"L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+"Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "Ce sont des [color=#3796e1][url=thriveopedia:Compounds]Composés[/url][/color] qui sont uniquement présents sous forme de pourcentages dans l’environnement. De la même manière, ils modifient le [b]taux[/b] auquel certains [b]processus[/b] se produisent. Ils affectent la plupart des organites."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+"Étage précedent: Pas d'étages plus tôts\n"
+"\n"
+"Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+"\n"
+"L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+"Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr ""
+"L'Ascension est un concept clé dans Thrive, comparable à \"finir le jeu\" dans les autres jeux vidéos. C'est un état dans lequel un organisme conscient est transformé en une forme d'énergie par la Porte d'Ascension et donc gagne des pouvoirs divins, utilisant l'énergie de l'univers lui-même (essentiellement en faisant des miracles).\n"
+"\n"
+"Ce que fait l'Ascension, si vous avez recherché les Outils Divins, est d'ajouter un nouveau panneau \"Outils Divins\" accessible à tout instant dans le jeu, ce qui permet de changer tout ce que vous désirez. De la création totale d'un système solaire à la création de la plus petite bactérie, de la destruction complète d'une civilisation à la possession de l'un de ses membres, tout est possible."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr ""
+"Sur une planète distante et étrangère, des éternités d'activité volcanique et d'impacts de météores ont abouti au développement d'un nouveau phénomène dans l'univers.\n"
+"\n"
+"La vie.\n"
+"\n"
+"Simple microbe résidant dans les régions abyssales de l'océan, vous êtes le dernier ancêtre commun de tous les êtres vivants (LUCA) de cette planète.\n"
+"\n"
+"Pour survivre dans ce monde hostile, vous aurez besoin de collecter tous les composés que vous pourrez trouver et d'évoluer au cours de vos générations, dans une féroce compétition avec les autres espèces de microbes, qui peupleront bientôt ces océans..."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr ""
+"Étage précedent: Pas d'étages plus tôts\n"
+"\n"
+"Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+"\n"
+"L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+"Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "{0} sur {1} microbes tués"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "{0} sur {1} microbes tués"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr ""
+"Étage précedent: Pas d'étages plus tôts\n"
+"\n"
+"Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+"\n"
+"L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+"Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "{0} sur {1} microbes tués"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr ""
+"Pour se reproduire à l'[color=#3796e1][url=thriveopedia:microbe_stage]Étape Microbe[/url][/color], vous devez collecter un certain nombre de composés de reproduction [color=#3796e1][url=thriveopedia:Compounds]composés[/url][/color]. À savoir [thrive:compound type=\"ammonia\"][/thrive:compound] et [thrive:compound type=\"phosphates\"][/thrive:compound]. Vous absorbez ces composés de manière passive, à un taux dépendant de votre membrane.\n"
+"\n"
+"[b][u]Multiplication des organelles[/u][/b]\n"
+"\n"
+"À mesure que votre cellule grandit, certains composés seront mis de côté pour la reproduction. Une fois qu'une certaine quantité de composés a été atteinte, vos organelles commenceront à se [b]dupliquer[/b]. La quantité requise de [thrive:compound type=\"ammonia\"][/thrive:compound] et de [thrive:compound type=\"phosphates\"][/thrive:compound] dépend de chaque organelle. Chaque organelle a un [b]cout de reproduction[/b] qui détermine combien de composés elle a besoin pour [b]se dupliquer[/b]. Une fois que toutes vos organelles ont été dupliquées, vous pouvez [b]vous reproduire[/b] et entrer dans l'éditeur."
 
 #, fuzzy
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
@@ -10374,6 +10521,14 @@ msgstr "Mélanosome"
 
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr "Métabolosomes"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "Phase microbienne"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "Phase microbienne"
 
 msgid "WIKI_PAGE_MICROBE_STAGE"
 msgstr "Phase microbienne"
@@ -11080,6 +11235,200 @@ msgstr "Zoomer"
 
 msgid "ZOOM_OUT"
 msgstr "Dézoomer"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Astuces générales"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Modifications"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Phase microbienne"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Améliorations"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "La phase Microbe se déroule dans un environnement 3D vu sous un angle 2D, comme à travers un microscope. Ici, le joueur doit diriger sa cellule vers des nuages composés de couleurs vives afin de la maintenir en vie et de la faire grandir jusqu'à ce qu'elle puisse se reproduire. Au début du jeu, il n'y a pas de prédateurs, les seuls dangers étant la famine et quelques toxines occasionnelles. Cependant, à mesure que le joueur se reproduit, de nouvelles espèces concurrentes se ramifient à partir de l'espèce du joueur et deviennent progressivement un obstacle de plus en plus dangereux à surmonter pour le joueur. Alors qu'au début, le joueur n'est qu'une minuscule cellule capable de consommer uniquement du [thrive:compound type=\"glucose\"] [/thrive:compound] [thrive:compound type=\"ammonia\"][/thrive:compound] et du [thrive:compound type=\"phosphates\"][/thrive:compound], il pourra adapter sa cellule comme il le souhaite après chaque reproduction, ce qui lui conférera de nouvelles capacités et options au fil du temps. Cela a toutefois un cout, car plus la cellule du joueur devient grande et complexe, plus elle aura besoin de nourriture pour se maintenir. Le joueur doit veiller à ce que sa cellule soit toujours viable, sinon il mourra rapidement de faim. De plus, les espèces issues de la vôtre hériteront de vos adaptations, le joueur doit donc faire attention à la rapidité avec laquelle il développe des éléments tels que des armes.\n"
+#~ "\n"
+#~ "[b][u]Contrôles[/u][/b]\n"
+#~ "\n"
+#~ "La phase Microbe se joue au clavier et à la souris. La cellule est toujours orientée vers le curseur de la souris, tandis que les touches WASD permettent de la déplacer dans une direction relative à la position du curseur. Par exemple, appuyer sur la touche W fera avancer la cellule vers le curseur de la souris. Appuyer sur la touche S fera reculer la cellule loin du curseur de la souris. Ces commandes permettent au joueur de déplacer stratégiquement sa cellule pour esquiver les projectiles toxiques ou se positionner de manière à capturer autant de cellules proies que possible. La souris est également utilisée pour interagir avec les différents éléments de l'interface utilisateur à l'écran.\n"
+#~ "\n"
+#~ "Appuyez sur la touche G pour activer le mode Engloutissement . Dans ce mode, la cellule commencera à clignoter avec une superposition bleue et endommagera toutes les cellules plus petites qui entreront en contact. Toutes les cellules ont cette capacité, quelles que soient leurs adaptations. Il est donc judicieux d'éviter de s'approcher des cellules plus grandes si le joueur ne dispose d'aucune défense..\n"
+#~ "\n"
+#~ "Appuyez sur la touche E pour expulser un projectile toxique de votre cellule, si celle-ci possède des composants générateurs de toxines.\n"
+#~ "\n"
+#~ "À l'aide de la molette de la souris, le joueur peut régler son champ de vision. Cela est très utile pour explorer l'environnement qui l'entoure ou pour examiner de près sa cellule.\n"
+#~ "\n"
+#~ "Appuyer sur X activera le déplacement automatique, ce qui fera avancer le joueur automatiquement. Cela évite au joueur d'avoir à maintenir enfoncées les touches de déplacement lorsqu'il n'a pas besoin d'un contrôle précis. Le joueur peut toujours diriger le personnage à l'aide de la souris dans cet état et peut annuler le déplacement automatique à tout moment en appuyant sur n'importe quelle touche de déplacement.\n"
+#~ "\n"
+#~ "[b][u]Environnement[/u][/b]\n"
+#~ "\n"
+#~ "Ici se trouve les paramètres uniques liés au climat de la zone actuelle et qui agissent comme un effet passif sur les cellules.\n"
+#~ "\n"
+#~ "[indent]—   [b]Température :[/b] Mesure de la chaleur dans l'environnement actuel. La température n'a actuellement aucun effet direct sur les cellules, mais elle est nécessaire pour produire de l'énergie à l'aide de thermoplastiques.[/indent]\n"
+#~ "\n"
+#~ "[indent]—   [b]Pression :[/b] La force de compression dans l'environnement en fonction de la profondeur. La pression n'a actuellement aucun effet dans le jeu.[/indent]\n"
+#~ "\n"
+#~ "[indent]—   [b]Lux :[/b] La quantité de lumière atteignant l'environnement. Le lux est essentiel au bon fonctionnement de la photosynthèse, c'est pourquoi les organismes photosynthétiques doivent s'assurer que l'environnement dans lequel ils vivent dispose d'une lumière suffisante pour subvenir à leurs besoins. Un lux de 50 % ou plus constitue un habitat parfaitement adapté aux organismes photosynthétiques.[/indent]\n"
+#~ "\n"
+#~ "Ici se trouve les gaz présents dans une zone et qui n'ont pas d'existence physique dans le monde du jeu. Ces éléments ont un effet passif sur divers processus de la cellule et peuvent être nécessaires au fonctionnement de certaines protéines et organites.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"oxygen\"][/thrive:compound] [b]Oxygène :[/b] Un gaz important pour la respiration aérobie, l'[b]Oxygène[/b] est utilisé dans les éléments tels que les [b][color=#3796e1][url=thriveopedia:metabolosome]Métabolosomes[/url][/color][/b] pour remplir leurs fonctions.Plus il y a d'[b]Oxygène[/b]  dans la zone, meilleure sera leur performance. Actuellement, l'[b]Oxygène[/b]  n'a aucun autre effet sur les cellules. La concentration débute à 0% partout, augmente avec la fréquence de la photosynthèse et diminue avec la fréquence de la respiration, la fixation aérobie du [thrive:compound type=\"nitrogen\"][/thrive:compound] et la synthèse de certaines toxines.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"nitrogen\"][/thrive:compound] [b]Azote :[/b] Un gaz utilisé par les cellules pour la fixation de l'[b]Azote[/b] dans la synthèse de l'[thrive:compound type=\"ammonia\"][/thrive:compound]. L'[b]Azote[/b] n'a aucun autre effet pour le moment. La concentration diminue en fonction de la fréquence de fixation de l'[b]Azote[/b].\n"
+#~ "\n"
+#~ "[thrive:compound type=\"carbondioxide\"][/thrive:compound] [b]Dioxyde de Carbone :[/b] Un gaz important pour la chimiosynthèse et la photosynthèse. Le [b]Dioxyde de Carbone[/b] est actuellement présent à une concentration comprise entre 8 % et 30 % dans différentes zones. La concentration diminue avec la fréquence de la photosynthèse et de la chimiosynthèse du [thrive:compound type=\"iron\"][/thrive:compound] ou de l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound], et augmente avec la fréquence de la respiration.\n"
+#~ "\n"
+#~ "Plusieurs composés sont présents dans le stade Microbe. Vous trouverez ci-dessous une liste de tous les composés et de leurs utilisations.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"glucose\"][/thrive:compound] [b]Glucose :[/b] Stockage de l'[thrive:compound type=\"atp\"][/thrive:compound]principal pour les cellules, et source initiale de nourriture pour le joueur. Le [b]Glucose[/b] est consommé par plusieurs organites et protéines pour produire de l'[thrive:compound type=\"atp\"][/thrive:compound], les plus notables étant le [b][color=#3796e1][url=thriveopedia:metabolosome]Métabolosomes[/url][/color][/b] et la [b][color=#3796e1][url=thriveopedia:mitochondrion]Mitochondrie[/url][/color][/b] car elles sont spécifiquement utilisé pour le [b]Glucose[/b]. Lorsque le joueur meurt, il réapparaît avec une réserve de [b]Glucose[/b] dans sa cellule, ce qui lui permet de reprendre facilement le jeu sans craindre de mourir de faim. Le joueur doit faire attention s'il compte sur le [b]Glucose[/b] facilement disponible dans l'environnement, car à chaque génération, les quantités globales de [b]Glucose[/b] diminuent. Les nuages de [b]Glucose[/b] sont de couleur blanche.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"ammonia\"][/thrive:compound] [b]Ammoniac :[/b] Composés essentiels à la reproduction. L'[b]Ammoniac[/b] est utilisé pour développer et reproduire les protéines et les organites au sein de la cellule et peut être trouvé facilement dans l'environnement. Les éléments tels que le [b][color=#3796e1][url=thriveopedia:nitrogenase]Nitrogénase[/url][/color][/b] et le[b][color=#3796e1][url=thriveopedia:nitrogenfixingplastid]Nitroplast[/url][/color][/b] peuvent produire de l'[b]Ammoniac[/b] depuis de l'[thrive:compound type=\"atp\"][/thrive:compound] et du [thrive:compound type=\"nitrogen\"][/thrive:compound], évitant ainsi au joueur d'avoir à le rechercher activement dans l'environnement pour se reproduire. Les nuages d'[b]Ammoniac[/b] sont de couleur orange.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"phosphates\"][/thrive:compound] [b]Phosphate :[/b] Identique dans sa fonction à l'[thrive:compound type=\"ammonia\"][/thrive:compound], le [b]Phosphate[/b] est indispensable à la reproduction. Contrairement à l'[thrive:compound type=\"ammonia\"][/thrive:compound], il n’existe aucun moyen de synthétiser le [b]Phosphate[/b] : il ne peut donc être obtenu que dans l’environnement ou par la prédation. Les nuages de [b]Phosphates[/b] sont de couleur violette. Les cristaux de [b]Phosphates[/b] sont bleus ou bleu-vert.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] [b]Sulfure d’Hydrogène :[/b] Source alternative de [thrive:compound type=\"glucose\"][/thrive:compound] pour les cellules, présent en grande quantité dans un nombre limité de zones spécifiques. Si un joueur souhaite utiliser le [b]Sulfure d’Hydrogène[/b] comme source d’énergie, il doit s’assurer que la zone qu’il occupe contient ce composé. Le [b]Sulfure d’Hydrogène[/b] n’est utilisable que si le joueur possède des [b][color=#3796e1][url=thriveopedia:chemoSynthesizingProteins]Protéines Chimiosynthétiques[/url][/color][/b] ; dans le cas contraire, la cellule ne peut pas absorber le composé, et toute quantité déjà stockée sera rapidement expulsée.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"iron\"][/thrive:compound] [b]Fer :[/b] Autre source alternative d'[thrive:compound type=\"atp\"][/thrive:compound], le [b]Fer[/b] est une ressource relativement rare, présente dans presque toutes les zones du monde, mais pas dans toutes. Contrairement aux autres composés, le [b]Fer[/b] peut être trouvé non seulement sous forme de nuages, mais aussi sous forme de fragments de tailles variables qui suivent les nuages de [b]Fer[/b] lors de leur déplacement. Le [b]Fer[/b] ne peut être utilisé par une cellule que si celle-ci possède de la [b][color=#3796e1][url=thriveopedia:rusticyanin]Rusticyanine[/url][/color][/b]. Les nuages de [b]Fer[/b] apparaissent de couleur brune. Les fragments eux-mêmes peuvent être engloutis et constituent une source significative de [b]Fer[/b]."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "Étage précedent: Pas d'étages plus tôts\n"
+#~ "\n"
+#~ "Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+#~ "\n"
+#~ "L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+#~ "Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]Données sur les améliorations des organites :[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "{0} sur {1} microbes tués"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Phase microbienne"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Stratégie"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Modifications"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Fonctionnalités"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "Améliorations"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Fonctionnalités"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Modifications"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "Phase microbienne"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr ""
+#~ "Sur une planète distante et étrangère, des éternités d'activité volcanique et d'impacts de météores ont abouti au développement d'un nouveau phénomène dans l'univers.\n"
+#~ "\n"
+#~ "La vie.\n"
+#~ "\n"
+#~ "Simple microbe résidant dans les régions abyssales de l'océan, vous êtes le dernier ancêtre commun de tous les êtres vivants (LUCA) de cette planète.\n"
+#~ "\n"
+#~ "Pour survivre dans ce monde hostile, vous aurez besoin de collecter tous les composés que vous pourrez trouver et d'évoluer au cours de vos générations, dans une féroce compétition avec les autres espèces de microbes, qui peupleront bientôt ces océans..."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "Étage précedent: Pas d'étages plus tôts\n"
+#~ "\n"
+#~ "Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+#~ "\n"
+#~ "L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+#~ "Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogénase"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "Étage précedent: Pas d'étages plus tôts\n"
+#~ "\n"
+#~ "Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+#~ "\n"
+#~ "L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+#~ "Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "Étage précedent: Pas d'étages plus tôts\n"
+#~ "\n"
+#~ "Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+#~ "\n"
+#~ "L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+#~ "Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "Étage précedent: Pas d'étages plus tôts\n"
+#~ "\n"
+#~ "Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+#~ "\n"
+#~ "L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+#~ "Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "Étage précedent: Pas d'étages plus tôts\n"
+#~ "\n"
+#~ "Étage suivant: [color=#3796e1][url=thriveopedia:multicellular_stage]Multicellular Stage[/url][/color]\n"
+#~ "\n"
+#~ "L'Étage Microbe est le premier étage du jeu. L'étage commence avec la première espéce existante dans le monde, fraîche des origines primordiaux de la vie explorant les sources hydrothermales pangoniennes riches en nutriments. C'est ici oú le joueur assume le role d'une trés petite goutte prokaryotique de cytoplasme, un des rares individus de son espèce. Á ce point, le joueur doit compter sur trouver de l'éparce [thrive:compound type=\"glucose\"][/thrive:compound] pour survivre parce qu'il ne possède pas encore des moyens de processer des autres nutriments et chercher le [thrive:compound type=\"phosphates\"][/thrive:compound] et l'[thrive:compound type=\"ammonia\"][/thrive:compound] pour grandir en préparation pour la reproduction. Une fois que le joueur a attenu une taille suffisante il sera capable de se reproduire, qui amènera le joueur à l'éditeur de la microbe si il choisit de le faire.\n"
+#~ "Au fil du jeu, le joueur adaptera progressivement sa cellule pour mieux survivre dans un monde qui devient de plus en plus hostile à chaque génération, et devra rivaliser avec de nouvelles espèces issues de la sienne."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "Phase consciente"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Phase microbienne"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Phase microbienne"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "Les [b]mélanosomes[/b] sont des [color=#3796e1][url=thriveopedia:OrganellesRoot]organites[/url][/color] qui réalisent la [b]radiosynthèse[/b], qui extrait l'énergie des radiations en les absorbant grâce à la mélanine."
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "Inadapté aux conditions environnementales actuelles. Cout de l'osmorégulation {0}%, vitesse des processus biologiques {1}%, santé {2}%"

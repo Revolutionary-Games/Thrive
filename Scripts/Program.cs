@@ -384,7 +384,7 @@ public class Program
 
         using var tokenSource = ConsoleHelpers.CreateSimpleConsoleCancellationSource();
 
-        var tool = new WikiUpdater();
+        var tool = new WikiUpdater(options);
 
         return tool.Run(tokenSource.Token).Result ? 0 : 1;
     }
@@ -711,7 +711,12 @@ public class Program
     public class CreditsOptions : ScriptOptionsBase;
 
     [Verb("wiki", HelpText = "Updates the Thriveopedia with content from the online wiki")]
-    public class WikiOptions : ScriptOptionsBase;
+    public class WikiOptions : ScriptOptionsBase
+    {
+        [Option('k', "key", Required = true, MetaValue = "KEY",
+            HelpText = "DevCenter API key with access to the wiki export")]
+        public string Key { get; set; } = string.Empty;
+    }
 
     [Verb("generate", HelpText = "Generates various kinds of files")]
     public class GeneratorOptions : ScriptOptionsBase

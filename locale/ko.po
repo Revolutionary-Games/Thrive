@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-18 14:41+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: Yuchan An <chanyz1402@gmail.com>\n"
 "Language-Team: Korean <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ko/>\n"
@@ -3423,7 +3423,15 @@ msgid "INFINITE_MP"
 msgstr ""
 
 #, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "번영했습니다!"
+
+#, fuzzy
 msgid "INFO_BOX_COST"
+msgstr "번영했습니다!"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "번영했습니다!"
 
 #, fuzzy
@@ -3466,6 +3474,10 @@ msgstr "핵"
 
 #, fuzzy
 msgid "INFO_BOX_SIZE"
+msgstr "번영했습니다!"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "번영했습니다!"
 
 #, fuzzy
@@ -9311,8 +9323,9 @@ msgstr "미토콘드리아"
 msgid "WIKI_ENVIRONMENTAL_CONDITIONS_PHYSICAL_CONDITIONS"
 msgstr "(매 세대마다 환경에 남는 포도당의 비율)"
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
-msgstr ""
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
+msgstr "미토콘드리아"
 
 #, fuzzy
 msgid "WIKI_FERROPLAST_EFFECTS"
@@ -9345,10 +9358,6 @@ msgstr "열 세포는 감 열성 안료가 막질 주머니에 함께 쌓여있�
 #, fuzzy
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "열 세포는 감 열성 안료가 막질 주머니에 함께 쌓여있는 이중 막 구조입니다. 진핵 숙주가 사용하기 위해 동화 된 원핵 생물입니다. 열 세포의 안료는 열 합성 이라는 과정에서 물과 기체 이산화탄소에서 포도당을 생성하기 위해 주변의 열 차이 에너지를 사용할 수 있습니다. 포도당 생산 속도는 이산화탄소 농도와 온도에 따라 달라집니다."
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "대사체는 단백질 껍질에 싸인 단백질 집합입니다. 그들은 호기성 호흡이라는 과정을 통해 세포질에서 할 수있는 것보다 훨씬 더 빠른 속도로 포도당을 ATP로 전환 할 수 있습니다. 그러나 이를 위해 산소가 필요하며 산소가 적은 환경에선 ATP 생산 속도가 느려집니다. 대사체가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
 
 #, fuzzy
 msgid "WIKI_FLAGELLUM_EFFECTS"
@@ -9409,6 +9418,10 @@ msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr ""
 
 #, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "게임 플레이 중 Auto-Evo 자동 진화 실행"
+
+#, fuzzy
 msgid "WIKI_HEADING_EDITOR"
 msgstr "결합 기관"
 
@@ -9416,7 +9429,19 @@ msgid "WIKI_HEADING_EFFECTS"
 msgstr ""
 
 #, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "게임 플레이 중 Auto-Evo 자동 진화 실행"
+
+#, fuzzy
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "니트로게나아제"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "니트로게나아제"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "니트로게나아제"
 
 #, fuzzy
@@ -9434,12 +9459,23 @@ msgstr "게임 플레이 중 Auto-Evo 자동 진화 실행"
 msgid "WIKI_HEADING_GDD"
 msgstr "결합 기관"
 
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
 #, fuzzy
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
 
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr ""
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "니트로게나아제"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "미생물 단계"
 
 #, fuzzy
 msgid "WIKI_HEADING_MICROBE_PARTS"
@@ -9451,6 +9487,10 @@ msgstr "미생물 단계"
 
 #, fuzzy
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
+msgstr "미생물 단계"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
 msgstr "미생물 단계"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
@@ -9474,8 +9514,20 @@ msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "물리적 상태"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "화학 수용체"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr ""
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "미생물 단계"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "결합 기관"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr ""
@@ -9489,8 +9541,9 @@ msgstr ""
 msgid "WIKI_HEADING_STRATEGY"
 msgstr ""
 
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
-msgstr ""
+#, fuzzy
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
+msgstr "결합 기관"
 
 msgid "WIKI_HEADING_THE_PATCH_MAP"
 msgstr ""
@@ -9762,6 +9815,87 @@ msgstr "대사체는 단백질 껍질에 싸인 단백질 집합입니다. 그�
 #, fuzzy
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "대사체는 단백질 껍질에 싸인 단백질 집합입니다. 그들은 호기성 호흡이라는 과정을 통해 세포질에서 할 수있는 것보다 훨씬 더 빠른 속도로 포도당을 ATP로 전환 할 수 있습니다. 그러나 이를 위해 산소가 필요하며 산소가 적은 환경에선 ATP 생산 속도가 느려집니다. 대사체가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "환경"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "니트로게나아제"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr ""
+"멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+"\n"
+"생명.\n"
+"\n"
+"단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+"\n"
+"이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+"멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+"\n"
+"생명.\n"
+"\n"
+"단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+"\n"
+"이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr "미생물 단계"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr ""
+"멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+"\n"
+"생명.\n"
+"\n"
+"단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+"\n"
+"이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr "미생물 편집기"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "미생물 편집기"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "미생물 편집기"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr ""
+"멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+"\n"
+"생명.\n"
+"\n"
+"단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+"\n"
+"이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "미생물 편집기"
+
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr ""
 
 #, fuzzy
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
@@ -10154,6 +10288,14 @@ msgstr "리소좀"
 #, fuzzy
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr "대사체"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "니트로게나아제"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "니트로게나아제"
 
 #, fuzzy
 msgid "WIKI_PAGE_MICROBE_STAGE"
@@ -10828,6 +10970,166 @@ msgstr "확대"
 
 msgid "ZOOM_OUT"
 msgstr "축소"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "미생물 단계"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "결합 기관"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "생체 상태창"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "미생물 편집기"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "미생물 단계"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "화학 수용체"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "결합 기관"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "니트로게나아제는 ATP 형태의 기체 질소와 세포 에너지를 사용하여 세포의 핵심 성장 영양소 인 암모니아를 생성 할 수있는 단백질입니다. 이것은 혐기성 질소 고정이라고하는 과정입니다. 질소 분해 효소가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "미생물 편집기"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "니트로게나아제"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "멀리 떨어진 외계 행성에서, 수 많은 화산 활동과 유성 충돌이 우주에서 새로운 현상을 만들어 냈습니다.\n"
+#~ "\n"
+#~ "생명.\n"
+#~ "\n"
+#~ "단순한 미생물이 바다 깊은 곳에 살고 있습니다. 당신은 이 행성에 남은 모든 생물의 마지막 공통 조상(LUCA) 입니다.\n"
+#~ "\n"
+#~ "이 거친 세계에서 살아남기 위해, 찾을 수 있는 화합물들을 모아 세대별로 진화하여 다른 미생물들과 경쟁해야 합니다."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "미생물 편집기"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "니트로게나아제"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "니트로게나아제"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "대사체는 단백질 껍질에 싸인 단백질 집합입니다. 그들은 호기성 호흡이라는 과정을 통해 세포질에서 할 수있는 것보다 훨씬 더 빠른 속도로 포도당을 ATP로 전환 할 수 있습니다. 그러나 이를 위해 산소가 필요하며 산소가 적은 환경에선 ATP 생산 속도가 느려집니다. 대사체가 세포질에 의해 직접 둘러싸이면 주변 유체가 일부 발효를 수행합니다."
 
 #, fuzzy
 #~ msgid "PASSED_FULFILLED_CONDITION"

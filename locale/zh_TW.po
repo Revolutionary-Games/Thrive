@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"POT-Creation-Date: 2026-12-18 14:41+0200\n"
 "PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: xzihnago <xzihnago@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/zh_Hant/>\n"
@@ -3243,7 +3243,15 @@ msgstr "無限化合物"
 msgid "INFINITE_MP"
 msgstr "無限突變點數"
 
+#, fuzzy
+msgid "INFO_BOX_BASE_COST_MP"
+msgstr "基本成本（突變點數）"
+
 msgid "INFO_BOX_COST"
+msgstr "基本成本（突變點數）"
+
+#, fuzzy
+msgid "INFO_BOX_DENSITY"
 msgstr "基本成本（突變點數）"
 
 msgid "INFO_BOX_EDITORS"
@@ -3277,6 +3285,10 @@ msgid "INFO_BOX_REQUIRES_NUCLEUS"
 msgstr "需要細胞核"
 
 msgid "INFO_BOX_SIZE"
+msgstr "大小（六邊形）"
+
+#, fuzzy
+msgid "INFO_BOX_SIZE_HEXES"
 msgstr "大小（六邊形）"
 
 msgid "INFO_BOX_SIZE_PLAIN"
@@ -8960,7 +8972,8 @@ msgstr ""
 "\n"
 "這些條件的處理方式與[color=#3796e1][url=thriveopedia:Compounds]化合物[/url][/color]類似，但對於每個區域來說更加獨特，並且不會呈現為化合物雲。"
 
-msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
+#, fuzzy
+msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY_NIGHT_CYCLE"
 msgstr ""
 "[b]晝夜循環[/b]是可以在新遊戲選單中啟用的設定。啟用晝夜循環後，區域的[thrive:compound type=\"sunlight\"][/thrive:compound] 會在設定的時間內於 [b]0[/b] 到 [b]100[/b] [b]%[/b] 之間循環（也可以在設定中變更）。\n"
 "\n"
@@ -9003,10 +9016,6 @@ msgstr ""
 
 msgid "WIKI_FERROPLAST_UPGRADES"
 msgstr "無升級。"
-
-#, fuzzy
-msgid "WIKI_FILEMELANOSOMEICONJPG"
-msgstr "[b]黑色素體[/b]是進行[b]放射合成[/b]的[color=#3796e1][url=thriveopedia:OrganellesRoot]細胞器[/url][/color]，透過黑色素吸收輻射能量。"
 
 msgid "WIKI_FLAGELLUM_EFFECTS"
 msgstr "每個[b]鞭毛[/b]提供與其方向相反的方向的定向推力。它們也在接近完全相反的方向上提供部分推力（準確地說，是那些與完全相反的向量的分量（內積）為正的方向）。每當[b]鞭毛[/b]處於活動狀態時，它就會消耗[thrive:compound type=\"atp\"][/thrive:compound]。"
@@ -9070,13 +9079,29 @@ msgstr "目前的開發"
 msgid "WIKI_HEADING_DEVELOPMENT"
 msgstr "開發"
 
+#, fuzzy
+msgid "WIKI_HEADING_EARLY_GAME"
+msgstr "遊戲玩法"
+
 msgid "WIKI_HEADING_EDITOR"
 msgstr "編輯器"
 
 msgid "WIKI_HEADING_EFFECTS"
 msgstr "效果"
 
+#, fuzzy
+msgid "WIKI_HEADING_END_GAME"
+msgstr "遊戲玩法"
+
 msgid "WIKI_HEADING_ENVIRONMENTAL_GASSES"
+msgstr "環境氣體"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_TOLERANCE"
+msgstr "環境氣體"
+
+#, fuzzy
+msgid "WIKI_HEADING_ENVIRONMENTAL_VARIABLES"
 msgstr "環境氣體"
 
 msgid "WIKI_HEADING_FEATURES"
@@ -9091,11 +9116,23 @@ msgstr "遊戲玩法"
 msgid "WIKI_HEADING_GDD"
 msgstr "遊戲設計方案"
 
+#, fuzzy
+msgid "WIKI_HEADING_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr "世代與編輯器會話"
+
 msgid "WIKI_HEADING_GENERAL_TIPS"
 msgstr "一般提示"
 
 msgid "WIKI_HEADING_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr "世代與編輯器會話"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "環境氣體"
+
+#, fuzzy
+msgid "WIKI_HEADING_LIST_OF_MICROBIOMES"
+msgstr "微生物組件"
 
 msgid "WIKI_HEADING_MICROBE_PARTS"
 msgstr "微生物組件"
@@ -9105,6 +9142,10 @@ msgstr "微生物階段"
 
 msgid "WIKI_HEADING_MICROBE_STAGE_TIPS"
 msgstr "微生物階段提示"
+
+#, fuzzy
+msgid "WIKI_HEADING_MIDDLE_GAME"
+msgstr "更多遊戲資訊"
 
 msgid "WIKI_HEADING_MODIFICATIONS"
 msgstr "修改選項"
@@ -9124,8 +9165,20 @@ msgstr "區域"
 msgid "WIKI_HEADING_PHYSICAL_CONDITIONS"
 msgstr "物理條件"
 
+#, fuzzy
+msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
+msgstr "藝術概念"
+
 msgid "WIKI_HEADING_PROCESSES"
 msgstr "代謝過程"
+
+#, fuzzy
+msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr "微生物階段的繁殖"
+
+#, fuzzy
+msgid "WIKI_HEADING_REGIONS"
+msgstr "編輯器"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
 msgstr "微生物階段的繁殖"
@@ -9139,7 +9192,8 @@ msgstr "科學背景"
 msgid "WIKI_HEADING_STRATEGY"
 msgstr "策略"
 
-msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#, fuzzy
+msgid "WIKI_HEADING_THE_DAY_NIGHT_CYCLE"
 msgstr "晝夜循環"
 
 msgid "WIKI_HEADING_THE_PATCH_MAP"
@@ -9599,6 +9653,135 @@ msgstr ""
 
 msgid "WIKI_METABOLOSOMES_UPGRADES"
 msgstr "無升級。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_TOLERANCE"
+msgstr "環境條件壓力"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_ENVIRONMENTAL_VARIABLES"
+msgstr "這些是[color=#3796e1][url=thriveopedia:Compounds]化合物[/url][/color]，僅以百分比形式存在於環境中。同樣，它們會改變某些[b]代謝過程[/b]進行的[b]速率[/b]。它們影響大多數細胞器。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_INTRO"
+msgstr ""
+"上一階段：沒有更早的階段。\n"
+"\n"
+"下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+"\n"
+"微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_ENVIRONMENTAL_VARIABLES"
+msgstr "這些是[color=#3796e1][url=thriveopedia:Compounds]化合物[/url][/color]，僅以百分比形式存在於環境中。同樣，它們會改變某些[b]代謝過程[/b]進行的[b]速率[/b]。它們影響大多數細胞器。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_LIST_OF_MICROBIOMES"
+msgstr ""
+"上一階段：沒有更早的階段。\n"
+"\n"
+"下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+"\n"
+"微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_OVERVIEW"
+msgstr ""
+"飛昇是 Thrive 中的關鍵概念，類似其他遊戲中的「遊戲通關」。在這種狀態下，知性生物透過飛昇之門轉化為能量體形式，從而獲得神一般的力量，利用宇宙本身的能量（本質上是免費創造奇蹟）。\n"
+"\n"
+"飛昇的作用是，只要您完成上帝工具研究，就會有一個新的「上帝工具」面板，可以在遊戲中的任何地方使用，讓您可以改變任何您想要的東西。從創造整個行星系到最小的細菌，從摧毀整個文明到擁有其成員之一，一切皆有可能。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_PREVIOUS_CONCEPTS"
+msgstr "微生物階段附錄中收集了一些表格與其他事物"
+
+#, fuzzy
+msgid "WIKI_MICROBE_BIOMES_REGIONS"
+msgstr ""
+"編輯器是微生物階段的戰略部分，玩家在繁殖時可以進入編輯器。在此編輯器中，玩家可以透過從可用的蛋白質或細胞器清單中選擇部件，將它們放置到自己的細胞上，以演化其物種。每一代，玩家會獲得 100 突變點數（MP），作為購買這些部件的貨幣。編輯器目前分為三個不同的視窗：報告頁面、區域地圖，最後是編輯器本身。\n"
+"\n"
+"[b][u]報告[/u][/b]\n"
+"\n"
+"報告選單是玩家進入編輯器後看到的第一個頁面。該頁面描述了進入編輯器之前發生的所有環境變化，如物種量變化、化合物濃度等。報告中提供的資訊可能會有幫助，但並不是在遊戲中大放異彩的必要條件，因此玩家無需費力分析其內容。\n"
+"\n"
+"[b][u]區域地圖[/u][/b]\n"
+"\n"
+"玩家將進入的第二個頁面是區域地圖。該選單顯示的是類似於世界地圖的內容，地圖上的區域代表玩家可以探索的生物群系，這些區域之間由線條連接，這些線條代表可通行的路徑。玩家可以選擇每個可見的區域，顯示該生物群系的環境統計數據，如化合物濃度、存在的物種等。如果選中的區域通過路徑與玩家所佔據的區域相連，玩家可以在離開編輯器後選擇在選中的區域內進行遊戲。打算遷移到新環境的玩家應該仔細檢查區域，確保自己已經做好應對即將到來挑戰的準備。\n"
+"\n"
+"以下是目前遊戲中各種區域類型的完整列表：\n"
+"\n"
+"[ul]深海帶\n"
+"半深海帶\n"
+"中層帶\n"
+"表層帶\n"
+"海床\n"
+"潮池\n"
+"河口灣\n"
+"熱泉\n"
+"海岸\n"
+"冰棚\n"
+"洞穴[/ul]\n"
+"\n"
+"[b][u]生物群系[/u][/b]\n"
+"\n"
+"[i]主要文章：<a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">微生物生物群系</a>[/i]\n"
+"\n"
+"每個區域代表一個特定的生物群系。生物群系定義了該區域的物理屬性，如溫度、壓力與光照水平。\n"
+"\n"
+"[b][u]細胞編輯器[/u][/b]\n"
+"\n"
+"編輯器頁面是玩家可以逐步自訂細胞的地方。大部分編輯器被六邊形網格佔據，玩家當前的細胞位於網格的中心。網格左側是部件列表，玩家可以從中選擇部件放置到細胞上，或者更改其他屬性，如顏色或細胞膜類型。右上角顯示了細胞的統計數據，包括[thrive:compound type=\"atp\"][/thrive:compound] 平衡條，顯示玩家的[thrive:compound type=\"atp\"][/thrive:compound] 生產量與消耗量。玩家應確保紅條比綠條短，否則他們將會因自己的設計錯誤而過早滅亡。右下角是 Auto-Evo 預測面板，其中詳細說明了他們的物種根據 Auto-Evo 算法預測物種在變更後的表現。最後，編輯器的左上角包含用於在頁面之間切換的標籤，以及顯示當前 MP 量的 MP 條。\n"
+"\n"
+"玩家可以在任何已佔用的六邊形網格旁邊放置新的部件，或直接覆蓋掉已存在的細胞質。如果玩家希望刪除細胞的某些部分，可以右鍵點擊已放置的部件，每次刪除將花費 10 MP。或者，玩家可以使用編輯器畫面底部的箭頭按鈕來撤銷或重做先前的操作，該功能僅適用於當前編輯器會話中所做的變更。中間的按鈕是對稱模式鍵，點擊後將改變玩家當前的對稱模式。除了三個例外（細胞核、連接器與細胞最後一個六邊形）外，所有部件都可以刪除。不過，這些部件仍然可以移動，因此如果您不喜歡它們的位置，也不用太過擔心！\n"
+"\n"
+"細胞編輯器包含三個不同的分頁，每個分頁都有不同的功能。\n"
+"\n"
+"結構分頁包含所有玩家可以選擇的部件，如蛋白質、細胞器與菌毛等細胞外結構。玩家必須點擊所需的部件圖示來選擇它，然後在網格中的位置點擊以將部件放置到生物體中。結構分頁分為三類：[b]原核結構[/b]、[b]外部細胞器[/b]與[b]內部細胞器[/b]。內部細胞器在玩家演化出細胞核之前無法使用。玩家還可以自由修改、刪除或重新定位已放置的部件。\n"
+"\n"
+"細胞膜分頁提供了自訂細胞膜的選項。在這裡，玩家將看到一系列代表不同細胞膜與細胞壁種類的按鈕，每種類型都有其獨特的統計數據與能力。玩家只需確保擁有足夠的 MP，然後點擊所需的類型即可選擇細胞膜類型。玩家還可以調整流動性與剛性，每次更改需要消耗 2 MP。細胞流動性越強，速度越快但越脆弱；剛性越強，細胞越堅固但速度越慢。在細胞膜分頁的底部是色輪，允許玩家選擇細胞的顏色。這個功能完全是裝飾性的，不需要消耗任何 MP。\n"
+"\n"
+"行為分頁為玩家提供了一系列的行為尺度與滑桿以供調整。調整這些滑桿可以控制玩家物種的 AI 如何回應周圍世界，但目前不會影響玩家本身。每個滑桿代表一種性格尺度的兩個極端，其位置決定物種在態度上的傾向。\n"
+"\n"
+"目前的性格尺度如下：\n"
+"\n"
+"[ul]和平／激進：決定物種對其他物種的敵意或冷漠程度。\n"
+"謹慎／投機：決定物種為潛在利益冒險的意願。\n"
+"勇敢／膽小：決定物種在感知到威脅時的逃避意願，以及這些威脅的程度。\n"
+"沉著／活躍：決定物種在沒有刺激的情況下移動的意願。\n"
+"應變／專注：決定物種在追求目標時放棄的速度。[/ul]"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_EARLY_GAME"
+msgstr "殺死 {0} / {1} 個微生物"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_END_GAME"
+msgstr "殺死 {0} / {1} 個微生物"
+
+msgid "WIKI_MICROBE_PROGRESSION_GENERAL_PRINCIPLES_OF_PROGRESSION_IN_THRIVE"
+msgstr ""
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_INTRO"
+msgstr ""
+"上一階段：沒有更早的階段。\n"
+"\n"
+"下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+"\n"
+"微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_MIDDLE_GAME"
+msgstr "殺死 {0} / {1} 個微生物"
+
+#, fuzzy
+msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
+msgstr ""
+"要在[color=#3796e1][url=thriveopedia:microbe_stage]微生物階段[/url][/color]中進行繁殖，您必須收集一定數量的繁殖[color=#3796e1][url=thriveopedia:Compounds]化合物[/url][/color]。即[thrive:compound type=\"ammonia\"][/thrive:compound] 與[thrive:compound type=\"phosphates\"][/thrive:compound]。您會被動地吸收這些化合物，吸收速度取決於您的細胞膜。\n"
+"\n"
+"[b][u]細胞器增殖[/u][/b]\n"
+"\n"
+"隨著細胞的成長，部分化合物將被保留用於繁殖。當達到特定數量的化合物時，您的細胞器就會開始[b]複製[/b]。[thrive:compound type=\"ammonia\"][/thrive:compound] 與[thrive:compound type=\"phosphates\"][/thrive:compound] 的所需量取決於每個細胞器。每個細胞器都有一個[b]繁殖成本[/b]，決定它[b]複製[/b]所需的化合物數量。一旦所有細胞器都複製完成，您就可以[b]繁殖[/b]並進入編輯器。"
 
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
 msgstr "微生物階段附錄中收集了一些表格與其他事物"
@@ -10105,6 +10288,14 @@ msgstr "黑色素體"
 
 msgid "WIKI_PAGE_METABOLOSOMES"
 msgstr "代謝體"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_BIOMES"
+msgstr "微生物階段"
+
+#, fuzzy
+msgid "WIKI_PAGE_MICROBE_PROGRESSION"
+msgstr "微生物階段"
 
 msgid "WIKI_PAGE_MICROBE_STAGE"
 msgstr "微生物階段"
@@ -10841,6 +11032,292 @@ msgstr "放大"
 
 msgid "ZOOM_OUT"
 msgstr "縮小"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "一般提示"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "突變與突變點數"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "微生物組件"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "使用者介面"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "微生物階段發生在一個從 2D 角度觀看的 3D 環境中，就像是透過顯微鏡觀看。在這裡，玩家需要操控他們的細胞進入色彩鮮豔的化合物雲中，以維持並生長細胞，直到它們能夠繁殖。遊戲開始時，沒有掠食者，唯一的危險是飢餓與偶爾出現的毒素。然而，隨著玩家繁殖，新的競爭物種會從玩家的物種中分化出來，並逐漸成為一個越來越危險的障礙，需要玩家克服。一開始，玩家只是一個微小的細胞，僅能攝取[thrive:compound type=\"glucose\"][/thrive:compound]、[thrive:compound type=\"ammonia\"][/thrive:compound] 與[thrive:compound type=\"phosphates\"][/thrive:compound]，但每次繁殖後，玩家可以任意調整他們的細胞，這會給玩家帶來新的能力與選擇。然而，這是有代價的，隨著玩家細胞變得更大、更複雜，它將需要更多的食物來維持。玩家必須謹慎確保細胞始終可持續，否則很快就會餓死。此外，從玩家物種衍生出的物種會繼承玩家的適應特徵，因此玩家必須謹慎選擇何時開發武器等功能。\n"
+#~ "\n"
+#~ "[b][u]控制[/u][/b]\n"
+#~ "\n"
+#~ "微生物階段使用鍵盤與滑鼠進行遊戲。細胞始終面向滑鼠遊標的位置，而 WASD 鍵將沿著相對於遊標位置的方向推動細胞。例如，按下 W 鍵會讓細胞向滑鼠遊標方向前進，而按下 S 鍵會讓細胞向後移動遠離滑鼠遊標。這些控制方式使玩家可以策略性地移動細胞，以躲避毒素射彈或定位自己捕捉盡可能多的獵物細胞。滑鼠也用於與螢幕上的各種 UI 元素進行互動。\n"
+#~ "\n"
+#~ "按下 G 鍵將啟用吞噬模式。在這個模式下，細胞會開始閃爍藍色覆蓋層，並對接觸到的比自己小的細胞造成傷害。所有細胞都擁有這種能力，無論適應性如何，因此，如果玩家沒有任何防禦，最好避免接近比自己大的細胞。\n"
+#~ "\n"
+#~ "按下 E 鍵將從您的細胞發射毒素彈，前提是您的細胞擁有毒素生成部件。\n"
+#~ "\n"
+#~ "使用滑鼠滾輪，玩家可以調整視野範圍。這對於導航周圍的環境或仔細觀察細胞非常有用。\n"
+#~ "\n"
+#~ "按下 X 鍵將啟用自動移動，讓玩家自動向前移動。這使玩家在不需要精細控制時無需持續按住移動鍵。玩家仍然可以在此狀態下使用滑鼠進行轉向，並且可以隨時按任意移動鍵取消自動移動。\n"
+#~ "\n"
+#~ "[b][u]環境[/u][/b]\n"
+#~ "\n"
+#~ "這些是與當前區域的氣候有關的獨特參數，對細胞產生被動影響。\n"
+#~ "\n"
+#~ "[ul][b]溫度：[/b]目前環境中的熱量測量值。溫度目前對細胞沒有直接影響，但需要使用熱能體產生能量。[/ul]\n"
+#~ "\n"
+#~ "[ul][b]壓力：[/b]環境中因深度而產生的壓碎力。壓力目前在遊戲中對細胞沒有影響。[/ul]\n"
+#~ "\n"
+#~ "[ul][b]光照：[/b]到達環境的光量。光照度對光合作用的發揮至關重要，因此光合作用的生物應確保它們居住的環境有足夠的光來支持它們。50% 的光照度及以上對光合作用生物來說是一個非常合適的家。[/ul]\n"
+#~ "\n"
+#~ "這些是存在於區域內但在遊戲世界中沒有實體的氣體。這些元素對細胞的各種代謝過程產生被動影響，並且可能是某些蛋白質與細胞器運作所必需的。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"oxygen\"][/thrive:compound]：[/b]有氧呼吸的重要氣體，[b]氧[/b]被[b][color=#3796e1][url=thriveopedia:metabolosome]代謝體[/url][/color][/b]等部件用來運作其功能。區域中的[b]氧[/b]越多，這些部件的表現越好。目前，[b]氧[/b]對細胞沒有任何影響。在所有區域中的起始濃度為 0%，會隨著光合作用頻率增加而增加，並隨著呼吸作用的頻率、有氧固[thrive:compound type=\"nitrogen\"][/thrive:compound] 與一些毒素合成的頻率增加而降低。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"nitrogen\"][/thrive:compound]：[/b]細胞合成[thrive:compound type=\"ammonia\"][/thrive:compound] 時用於固[b]氮[/b]的氣體。目前，[b]氮[/b]對細胞沒有任何影響。濃度會隨著固[b]氮[/b]的頻率增加而降低。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"carbondioxide\"][/thrive:compound]：[/b]化能合成與光合作用的重要氣體。目前，[b]二氧化碳[/b]在不同區域中的起始濃度為 8% 至 30%。濃度會隨光合作用與[thrive:compound type=\"iron\"][/thrive:compound] 或[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] 化能合成的頻率增加而降低，並隨著呼吸作用的頻率增加而升高。\n"
+#~ "\n"
+#~ "微生物階段中存在多種化合物。以下是所有化合物及其用途的列表。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"glucose\"][/thrive:compound]：[/b]細胞的主要[thrive:compound type=\"atp\"][/thrive:compound] 儲存與玩家的初始食物來源。[b]葡萄糖[/b]被多種細胞器與蛋白質消耗以生產[thrive:compound type=\"atp\"][/thrive:compound]，其中最值得注意的是[b][color=#3796e1][url=thriveopedia:metabolosome]代謝體[/url][/color][/b]與[b][color=#3796e1][url=thriveopedia:mitochondrion]粒線體[/url][/color][/b]，因為它們專門用於[b]葡萄糖[/b]。當玩家死亡時，它們將會以細胞內儲存的[b]葡萄糖[/b]重新生成，使它們可以在不擔心飢餓的情況下輕鬆恢復遊戲。如果玩家依賴環境中容易獲得的[b]葡萄糖[/b]，則必須小心，因為隨著每一代，環境中可用的[b]葡萄糖[/b]總量會減少。[b]葡萄糖[/b]雲呈白色。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"ammonia\"][/thrive:compound]：[/b]細胞繁殖所需的化合物。[b]氨[/b]被用來生長並複製細胞內的蛋白質與細胞器，並且可以在環境中隨處找到。像[b][color=#3796e1][url=thriveopedia:nitrogenase]固氮酶[/url][/color][/b]與[b][color=#3796e1][url=thriveopedia:nitrogenfixingplastid]固氮體[/url][/color][/b]這樣的部件可以從[thrive:compound type=\"atp\"][/thrive:compound] 與[thrive:compound type=\"nitrogen\"][/thrive:compound] 中製造[b]氨[/b]，這樣可以節省玩家在環境中主動尋找的時間。[b]氨[/b]雲呈橙色。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"phosphates\"][/thrive:compound]：[/b]與[thrive:compound type=\"ammonia\"][/thrive:compound] 的用途相同，[b]磷酸鹽[/b]也是繁殖所需的化合物。然而，與[thrive:compound type=\"ammonia\"][/thrive:compound] 不同的是，沒有合成[b]磷酸鹽[/b]的方法，因此它只能從環境或捕食中獲得。[b]磷酸鹽[/b]雲呈紫色。[b]磷酸鹽[/b]結晶呈藍色或藍綠色。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"hydrogensulfide\"][/thrive:compound]：[/b]細胞的另一種[thrive:compound type=\"glucose\"][/thrive:compound] 來源，可以在少數區域內大量發現。如果玩家打算使用[b]硫化氫[/b]作為能量來源，必須確保它們居住的區域含有這種化合物。只有當玩家擁有[b][color=#3796e1][url=thriveopedia:chemoSynthesizingProteins]化能合成蛋白[/url][/color][/b]時，[b]硫化氫[/b]才可用，否則玩家無法吸收該化合物，並且已儲存在細胞內的化合物將很快被排出。\n"
+#~ "\n"
+#~ "[b][thrive:compound type=\"iron\"][/thrive:compound]：[/b]另一種[thrive:compound type=\"atp\"][/thrive:compound] 來源，[b]鐵[/b]是一種相對罕見的資源，在世界的大多數區域內都能發現，儘管並不是所有區域都有。與任何其他化合物不同，[b]鐵[/b]不僅存在於化合物雲中，也可以以大小不一的塊狀形式出現，當它們漂移時會形成[b]鐵[/b]雲。只有當細胞擁有[b][color=#3796e1][url=thriveopedia:rusticyanin]鐵氧化藍蛋白[/url][/color][/b]時，[b]鐵[/b]才能被利用。[b]鐵[/b]雲呈棕色。這些塊狀物可以被吞噬，成為[b]鐵[/b]的重要來源。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "上一階段：沒有更早的階段。\n"
+#~ "\n"
+#~ "下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+#~ "\n"
+#~ "微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]細胞器升級資料：[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "殺死 {0} / {1} 個微生物"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "微生物組件"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "藝術概念"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "階段過渡"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "特色"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "遊戲設計方案"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "特色"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "階段過渡"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "微生物階段"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr ""
+#~ "編輯器是微生物階段的戰略部分，玩家在繁殖時可以進入編輯器。在此編輯器中，玩家可以透過從可用的蛋白質或細胞器清單中選擇部件，將它們放置到自己的細胞上，以演化其物種。每一代，玩家會獲得 100 突變點數（MP），作為購買這些部件的貨幣。編輯器目前分為三個不同的視窗：報告頁面、區域地圖，最後是編輯器本身。\n"
+#~ "\n"
+#~ "[b][u]報告[/u][/b]\n"
+#~ "\n"
+#~ "報告選單是玩家進入編輯器後看到的第一個頁面。該頁面描述了進入編輯器之前發生的所有環境變化，如物種量變化、化合物濃度等。報告中提供的資訊可能會有幫助，但並不是在遊戲中大放異彩的必要條件，因此玩家無需費力分析其內容。\n"
+#~ "\n"
+#~ "[b][u]區域地圖[/u][/b]\n"
+#~ "\n"
+#~ "玩家將進入的第二個頁面是區域地圖。該選單顯示的是類似於世界地圖的內容，地圖上的區域代表玩家可以探索的生物群系，這些區域之間由線條連接，這些線條代表可通行的路徑。玩家可以選擇每個可見的區域，顯示該生物群系的環境統計數據，如化合物濃度、存在的物種等。如果選中的區域通過路徑與玩家所佔據的區域相連，玩家可以在離開編輯器後選擇在選中的區域內進行遊戲。打算遷移到新環境的玩家應該仔細檢查區域，確保自己已經做好應對即將到來挑戰的準備。\n"
+#~ "\n"
+#~ "以下是目前遊戲中各種區域類型的完整列表：\n"
+#~ "\n"
+#~ "[ul]深海帶\n"
+#~ "半深海帶\n"
+#~ "中層帶\n"
+#~ "表層帶\n"
+#~ "海床\n"
+#~ "潮池\n"
+#~ "河口灣\n"
+#~ "熱泉\n"
+#~ "海岸\n"
+#~ "冰棚\n"
+#~ "洞穴[/ul]\n"
+#~ "\n"
+#~ "[b][u]生物群系[/u][/b]\n"
+#~ "\n"
+#~ "[i]主要文章：<a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">微生物生物群系</a>[/i]\n"
+#~ "\n"
+#~ "每個區域代表一個特定的生物群系。生物群系定義了該區域的物理屬性，如溫度、壓力與光照水平。\n"
+#~ "\n"
+#~ "[b][u]細胞編輯器[/u][/b]\n"
+#~ "\n"
+#~ "編輯器頁面是玩家可以逐步自訂細胞的地方。大部分編輯器被六邊形網格佔據，玩家當前的細胞位於網格的中心。網格左側是部件列表，玩家可以從中選擇部件放置到細胞上，或者更改其他屬性，如顏色或細胞膜類型。右上角顯示了細胞的統計數據，包括[thrive:compound type=\"atp\"][/thrive:compound] 平衡條，顯示玩家的[thrive:compound type=\"atp\"][/thrive:compound] 生產量與消耗量。玩家應確保紅條比綠條短，否則他們將會因自己的設計錯誤而過早滅亡。右下角是 Auto-Evo 預測面板，其中詳細說明了他們的物種根據 Auto-Evo 算法預測物種在變更後的表現。最後，編輯器的左上角包含用於在頁面之間切換的標籤，以及顯示當前 MP 量的 MP 條。\n"
+#~ "\n"
+#~ "玩家可以在任何已佔用的六邊形網格旁邊放置新的部件，或直接覆蓋掉已存在的細胞質。如果玩家希望刪除細胞的某些部分，可以右鍵點擊已放置的部件，每次刪除將花費 10 MP。或者，玩家可以使用編輯器畫面底部的箭頭按鈕來撤銷或重做先前的操作，該功能僅適用於當前編輯器會話中所做的變更。中間的按鈕是對稱模式鍵，點擊後將改變玩家當前的對稱模式。除了三個例外（細胞核、連接器與細胞最後一個六邊形）外，所有部件都可以刪除。不過，這些部件仍然可以移動，因此如果您不喜歡它們的位置，也不用太過擔心！\n"
+#~ "\n"
+#~ "細胞編輯器包含三個不同的分頁，每個分頁都有不同的功能。\n"
+#~ "\n"
+#~ "結構分頁包含所有玩家可以選擇的部件，如蛋白質、細胞器與菌毛等細胞外結構。玩家必須點擊所需的部件圖示來選擇它，然後在網格中的位置點擊以將部件放置到生物體中。結構分頁分為三類：[b]原核結構[/b]、[b]外部細胞器[/b]與[b]內部細胞器[/b]。內部細胞器在玩家演化出細胞核之前無法使用。玩家還可以自由修改、刪除或重新定位已放置的部件。\n"
+#~ "\n"
+#~ "細胞膜分頁提供了自訂細胞膜的選項。在這裡，玩家將看到一系列代表不同細胞膜與細胞壁種類的按鈕，每種類型都有其獨特的統計數據與能力。玩家只需確保擁有足夠的 MP，然後點擊所需的類型即可選擇細胞膜類型。玩家還可以調整流動性與剛性，每次更改需要消耗 2 MP。細胞流動性越強，速度越快但越脆弱；剛性越強，細胞越堅固但速度越慢。在細胞膜分頁的底部是色輪，允許玩家選擇細胞的顏色。這個功能完全是裝飾性的，不需要消耗任何 MP。\n"
+#~ "\n"
+#~ "行為分頁為玩家提供了一系列的行為尺度與滑桿以供調整。調整這些滑桿可以控制玩家物種的 AI 如何回應周圍世界，但目前不會影響玩家本身。每個滑桿代表一種性格尺度的兩個極端，其位置決定物種在態度上的傾向。\n"
+#~ "\n"
+#~ "目前的性格尺度如下：\n"
+#~ "\n"
+#~ "[ul]和平／激進：決定物種對其他物種的敵意或冷漠程度。\n"
+#~ "謹慎／投機：決定物種為潛在利益冒險的意願。\n"
+#~ "勇敢／膽小：決定物種在感知到威脅時的逃避意願，以及這些威脅的程度。\n"
+#~ "沉著／活躍：決定物種在沒有刺激的情況下移動的意願。\n"
+#~ "應變／專注：決定物種在追求目標時放棄的速度。[/ul]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "上一階段：沒有更早的階段。\n"
+#~ "\n"
+#~ "下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+#~ "\n"
+#~ "微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr ""
+#~ "當多細胞的細胞群體長得足夠大，可以轉變為組織集合時，本階段開始。目前計劃在大約 20 個細胞大小時發生。\n"
+#~ "\n"
+#~ "當玩家的物種演化出一個足夠複雜的神經系統時，本階段結束。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "上一階段：沒有更早的階段。\n"
+#~ "\n"
+#~ "下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+#~ "\n"
+#~ "微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "上一階段：沒有更早的階段。\n"
+#~ "\n"
+#~ "下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+#~ "\n"
+#~ "微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "上一階段：沒有更早的階段。\n"
+#~ "\n"
+#~ "下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+#~ "\n"
+#~ "微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "上一階段：沒有更早的階段。\n"
+#~ "\n"
+#~ "下一階段：[color=#3796e1][url=thriveopedia:multicellular_stage]多細胞階段[/url][/color]\n"
+#~ "\n"
+#~ "微生物階段是遊戲的第一個階段。該階段從世界上最早出現的物種開始，它們剛從生命的原始起源中誕生，探索營養豐富的海底熱泉。在這裡，玩家扮演一個微小的原核細胞質團塊，它是其物種中為數不多的個體之一。此時，玩家必須完全依賴尋找散落的[thrive:compound type=\"glucose\"][/thrive:compound] 來生存，因為他們尚未擁有處理其他營養物質的能力，並且需要尋找[thrive:compound type=\"phosphates\"][/thrive:compound] 與[thrive:compound type=\"ammonia\"][/thrive:compound] 來成長壯大，以準備進行繁殖。一旦玩家達到足夠的大小，他們將能夠進行繁殖，並帶領玩家進入微生物編輯器。隨著遊戲的進行，玩家將逐漸改造自己的細胞，以更好地在一個每一代都逐漸變得更加嚴酷的世界中生存，並與由玩家物種演化而來的新物種競爭。"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr ""
+#~ "編輯器是微生物階段的戰略部分，玩家在繁殖時可以進入編輯器。在此編輯器中，玩家可以透過從可用的蛋白質或細胞器清單中選擇部件，將它們放置到自己的細胞上，以演化其物種。每一代，玩家會獲得 100 突變點數（MP），作為購買這些部件的貨幣。編輯器目前分為三個不同的視窗：報告頁面、區域地圖，最後是編輯器本身。\n"
+#~ "\n"
+#~ "[b][u]報告[/u][/b]\n"
+#~ "\n"
+#~ "報告選單是玩家進入編輯器後看到的第一個頁面。該頁面描述了進入編輯器之前發生的所有環境變化，如物種量變化、化合物濃度等。報告中提供的資訊可能會有幫助，但並不是在遊戲中大放異彩的必要條件，因此玩家無需費力分析其內容。\n"
+#~ "\n"
+#~ "[b][u]區域地圖[/u][/b]\n"
+#~ "\n"
+#~ "玩家將進入的第二個頁面是區域地圖。該選單顯示的是類似於世界地圖的內容，地圖上的區域代表玩家可以探索的生物群系，這些區域之間由線條連接，這些線條代表可通行的路徑。玩家可以選擇每個可見的區域，顯示該生物群系的環境統計數據，如化合物濃度、存在的物種等。如果選中的區域通過路徑與玩家所佔據的區域相連，玩家可以在離開編輯器後選擇在選中的區域內進行遊戲。打算遷移到新環境的玩家應該仔細檢查區域，確保自己已經做好應對即將到來挑戰的準備。\n"
+#~ "\n"
+#~ "以下是目前遊戲中各種區域類型的完整列表：\n"
+#~ "\n"
+#~ "[ul]深海帶\n"
+#~ "半深海帶\n"
+#~ "中層帶\n"
+#~ "表層帶\n"
+#~ "海床\n"
+#~ "潮池\n"
+#~ "河口灣\n"
+#~ "熱泉\n"
+#~ "海岸\n"
+#~ "冰棚\n"
+#~ "洞穴[/ul]\n"
+#~ "\n"
+#~ "[b][u]生物群系[/u][/b]\n"
+#~ "\n"
+#~ "[i]主要文章：<a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">微生物生物群系</a>[/i]\n"
+#~ "\n"
+#~ "每個區域代表一個特定的生物群系。生物群系定義了該區域的物理屬性，如溫度、壓力與光照水平。\n"
+#~ "\n"
+#~ "[b][u]細胞編輯器[/u][/b]\n"
+#~ "\n"
+#~ "編輯器頁面是玩家可以逐步自訂細胞的地方。大部分編輯器被六邊形網格佔據，玩家當前的細胞位於網格的中心。網格左側是部件列表，玩家可以從中選擇部件放置到細胞上，或者更改其他屬性，如顏色或細胞膜類型。右上角顯示了細胞的統計數據，包括[thrive:compound type=\"atp\"][/thrive:compound] 平衡條，顯示玩家的[thrive:compound type=\"atp\"][/thrive:compound] 生產量與消耗量。玩家應確保紅條比綠條短，否則他們將會因自己的設計錯誤而過早滅亡。右下角是 Auto-Evo 預測面板，其中詳細說明了他們的物種根據 Auto-Evo 算法預測物種在變更後的表現。最後，編輯器的左上角包含用於在頁面之間切換的標籤，以及顯示當前 MP 量的 MP 條。\n"
+#~ "\n"
+#~ "玩家可以在任何已佔用的六邊形網格旁邊放置新的部件，或直接覆蓋掉已存在的細胞質。如果玩家希望刪除細胞的某些部分，可以右鍵點擊已放置的部件，每次刪除將花費 10 MP。或者，玩家可以使用編輯器畫面底部的箭頭按鈕來撤銷或重做先前的操作，該功能僅適用於當前編輯器會話中所做的變更。中間的按鈕是對稱模式鍵，點擊後將改變玩家當前的對稱模式。除了三個例外（細胞核、連接器與細胞最後一個六邊形）外，所有部件都可以刪除。不過，這些部件仍然可以移動，因此如果您不喜歡它們的位置，也不用太過擔心！\n"
+#~ "\n"
+#~ "細胞編輯器包含三個不同的分頁，每個分頁都有不同的功能。\n"
+#~ "\n"
+#~ "結構分頁包含所有玩家可以選擇的部件，如蛋白質、細胞器與菌毛等細胞外結構。玩家必須點擊所需的部件圖示來選擇它，然後在網格中的位置點擊以將部件放置到生物體中。結構分頁分為三類：[b]原核結構[/b]、[b]外部細胞器[/b]與[b]內部細胞器[/b]。內部細胞器在玩家演化出細胞核之前無法使用。玩家還可以自由修改、刪除或重新定位已放置的部件。\n"
+#~ "\n"
+#~ "細胞膜分頁提供了自訂細胞膜的選項。在這裡，玩家將看到一系列代表不同細胞膜與細胞壁種類的按鈕，每種類型都有其獨特的統計數據與能力。玩家只需確保擁有足夠的 MP，然後點擊所需的類型即可選擇細胞膜類型。玩家還可以調整流動性與剛性，每次更改需要消耗 2 MP。細胞流動性越強，速度越快但越脆弱；剛性越強，細胞越堅固但速度越慢。在細胞膜分頁的底部是色輪，允許玩家選擇細胞的顏色。這個功能完全是裝飾性的，不需要消耗任何 MP。\n"
+#~ "\n"
+#~ "行為分頁為玩家提供了一系列的行為尺度與滑桿以供調整。調整這些滑桿可以控制玩家物種的 AI 如何回應周圍世界，但目前不會影響玩家本身。每個滑桿代表一種性格尺度的兩個極端，其位置決定物種在態度上的傾向。\n"
+#~ "\n"
+#~ "目前的性格尺度如下：\n"
+#~ "\n"
+#~ "[ul]和平／激進：決定物種對其他物種的敵意或冷漠程度。\n"
+#~ "謹慎／投機：決定物種為潛在利益冒險的意願。\n"
+#~ "勇敢／膽小：決定物種在感知到威脅時的逃避意願，以及這些威脅的程度。\n"
+#~ "沉著／活躍：決定物種在沒有刺激的情況下移動的意願。\n"
+#~ "應變／專注：決定物種在追求目標時放棄的速度。[/ul]"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "微生物階段"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "微生物階段"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "[b]黑色素體[/b]是進行[b]放射合成[/b]的[color=#3796e1][url=thriveopedia:OrganellesRoot]細胞器[/url][/color]，透過黑色素吸收輻射能量。"
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "不適應當前的環境條件。滲透調節成本 {0}%、代謝速度 {1}%、生命值 {2}%"
