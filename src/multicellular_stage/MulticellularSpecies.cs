@@ -1141,7 +1141,10 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     {
         base.CalculateTotalReproductionCost(result, ref workMemory);
 
-        workMemory ??= new Dictionary<Compound, float>();
+        // Keep the first type separate so single-type bodies never need a lookup table.
+        CellType? firstType = null;
+        Dictionary<CellType, Dictionary<Compound, float>>? otherCompositions = null;
+        var firstComposition = workMemory ??= new Dictionary<Compound, float>();
 
         // For auto-evo purposes, check if Editor cells can be used.
         var useEditorCells = modifiableEditorCells != null;
@@ -1155,8 +1158,32 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                 ModifiableGameplayCells[i];
 
             // Sum each cell separately to preserve the order of floating-point additions.
-            cell.CalculateTotalComposition(workMemory);
-            result.Merge(workMemory);
+            result.Merge(Composition(cell.ModifiableCellType));
+        }
+
+        // Fill each type's own dictionary once. Later cells may still need an earlier type's composition.
+        Dictionary<Compound, float> Composition(CellType type)
+        {
+            if (ReferenceEquals(type, firstType))
+                return firstComposition;
+
+            if (firstType == null)
+            {
+                firstType = type;
+                type.CalculateTotalComposition(firstComposition);
+                return firstComposition;
+            }
+
+            otherCompositions ??=
+                new Dictionary<CellType, Dictionary<Compound, float>>(ReferenceEqualityComparer.Instance);
+
+            if (otherCompositions.TryGetValue(type, out var composition))
+                return composition;
+
+            composition = new Dictionary<Compound, float>();
+            type.CalculateTotalComposition(composition);
+            otherCompositions.Add(type, composition);
+            return composition;
         }
     }
 
