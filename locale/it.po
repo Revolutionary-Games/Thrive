@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-18 14:41+0200\n"
-"PO-Revision-Date: 2026-12-10 09:45+0000\n"
-"Last-Translator: fractalino <francescosollazzi37@gmail.com>\n"
+"PO-Revision-Date: 2026-12-18 15:18+0000\n"
+"Last-Translator: Checo09 <noreply+291@revolutionarygamesstudio.com>\n"
 "Language-Team: Italian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -55,7 +55,6 @@ msgstr "Obiettivi"
 msgid "ACHIEVEMENTS_LOAD_FAILED"
 msgstr "Impossibile caricare i dati degli obiettivi"
 
-#, fuzzy
 msgid "ACHIEVEMENTS_LOAD_FAILED_DESCRIPTION"
 msgstr ""
 "Il file dei dati degli obiettivi potrebbe essere danneggiato.\n"
@@ -76,7 +75,7 @@ msgid "ACTION_AWAKEN"
 msgstr "Risvegliato ({0:F1} / {1:F1})"
 
 msgid "ACTION_AWAKEN_TOOLTIP"
-msgstr "Spostati alla Fase di Risveglio. Disponibile una volta che hai abbastanza Capacità Intellettuale (un tipo di tessuto con assoni)"
+msgstr "Spostati alla Fase di Risveglio. Disponibile una volta che hai abbastanza Capacità Intellettuale (un tipo di tessuto con assoni)."
 
 msgid "ACTION_BLOCKED_WHILE_ANOTHER_IN_PROGRESS"
 msgstr "Azione bloccata mentre un'altra è in corso"
@@ -113,9 +112,8 @@ msgstr "Actomiosina"
 msgid "ACTOMYOSIN_DESCRIPTION"
 msgstr "Le Actomiosine sono delle strutture muscolari semplici che le colonie cellulari possono usare per muoversi o ruotare più efficacemente. Non sono disponibili per membrane cellulari rigide perché l'Actomiosina richiede flessione per funzionare. Come risultato, le actomiosine sono più efficaci quando ce ne sono una per cellula, e più cellule della colonia le possiedono."
 
-#, fuzzy
 msgid "ACTOMYOSIN_PROCESSES_DESCRIPTION"
-msgstr "Trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]."
+msgstr "Aumenta la velocità base del movimento e il rateo di rotazione della colonia di cellule."
 
 msgid "ADDITIONAL_VALIDATION_FAILED"
 msgstr "Ulteriori controlli hanno rilevato un problema: {0}"
@@ -169,21 +167,22 @@ msgstr "(permetti di continuare la partita con una specie differente quando la t
 msgid "ALL_WORLDS_GENERAL_STATISTICS"
 msgstr "Statistiche generali di tutti i mondi"
 
-#, fuzzy
 msgid "ALL_WORLDS_STATISTICS"
 msgstr ""
 "[b]Generazioni:[/b]\n"
 "  {0}\n"
 "[b]Specie Totali:[/b]\n"
-"  Nella media{1}; Deviazione Standard {2}\n"
+"  In media {1}; Deviazione Standard {2}\n"
+"[b]Secondi totali:[/b]\n"
+" In media {3}; Deviazione Standard {4}\n"
 "[b]Specie Ancora In Vita:[/b]\n"
-"  Nelle Media {3}; Deviazione Standard {4}\n"
+"  In media{5}; Deviazione Standard {6}\n"
 "[b]Conteggio Specie Per Zona:[/b]\n"
-"  Nella Media {5}; Deviazione Standard {6}\n"
-"[b]Specie Totali Per Zona:[/b]\n"
-"  Nella Media{7}; Deviazione Standard {8}\n"
-"[b]Taglia Media Esagoni Delle Specie Di Microbi:[/b]\n"
-"  Nella Media {9}; Deviazione Standard {10}\n"
+"  In media {7}; Deviazione Standard {8}\n"
+"[b]Popolazione Totale Per zona:[/b]\n"
+" In media {9}; Deviazione Standard {10}\n"
+"[b]Taglia Media in Esagoni Delle Specie Di Microbi:[/b]\n"
+"  In media {11}; Deviazione Standard {12}\n"
 "\n"
 "[b]Dati Generici Organuli:[/b]"
 
@@ -204,19 +203,17 @@ msgstr ""
 msgid "ALTERNATVE_TIMESCALE"
 msgstr "Scala temporale alternativa"
 
-#, fuzzy
 msgid "ALWAYS_RESET_ENVIRONMENT"
-msgstr "Ambiente"
+msgstr "Ripristina sempre l’ambiente del mondo quando lasci l’editor"
 
-#, fuzzy
 msgid "ALWAYS_RESET_ENVIRONMENT_EXPLANATION"
-msgstr "@"
+msgstr "(quando è abilitato, nuvole, terreno, microbi, l’organismo del giocatore e la sua scorta, gli altri esseri viventi, etc. sono sempre rimossi e l’ambiente viene rigenerato quando lasci l’editor, invece che solo quando ti trasferisci in una zona diversa)"
 
 msgid "ALWAYS_VISIBLE"
 msgstr "Sempre visibile"
 
 msgid "AMBIANCE_VOLUME"
-msgstr "Volume dell'ambiente"
+msgstr "Volume ambientale "
 
 msgid "AMMONIA"
 msgstr "Ammoniaca"
@@ -249,7 +246,7 @@ msgid "ANTI_ALIASING_MODE"
 msgstr "Modalità Anti-aliasing:"
 
 msgid "ANTI_ALIASING_MSAA"
-msgstr "Anti-aliasing multicampionamento [MSAA]"
+msgstr "MSAA"
 
 msgid "ANTI_ALIASING_TAA"
 msgstr "TAA"
@@ -273,23 +270,23 @@ msgid "ARE_YOU_SURE_TO_RESET_INPUT_SETTINGS"
 msgstr "Sei sicuro di voler ripristinare i comandi ai valori iniziali?"
 
 msgid "ARTIST_COLON"
-msgstr "Autore:"
+msgstr "Artista:"
 
 msgid "ARTWORK_TITLE"
 msgstr "\"{0}\" - {1}"
 
 msgid "ART_BY"
-msgstr "Autore: {0}"
+msgstr "Comparto artistico da: {0}"
 
 msgid "ART_GALLERY"
-msgstr "Galleria"
+msgstr "Galleria artistica "
 
 msgid "ASCENSION_CONGRATULATIONS"
 msgstr "Congratulazioni!"
 
 msgid "ASCENSION_CONGRATULATIONS_CONTENT"
 msgstr ""
-"Sei asceso e hai completato il gioco. Congratulazioni per aver raggiunto la fine!\n"
+"Sei asceso e hai completato il gioco. Congratulazioni per aver raggiunto la fine del gioco!\n"
 "\n"
 "Puoi continuare a giocare nella Fase Spazio con Strumenti Divini sbloccati per sfogare la tua creatività.\n"
 "\n"
@@ -304,14 +301,14 @@ msgid "ASSEMBLY_CLASS_REQUIRED"
 msgstr "La classe dell'assembly è richiesta quando l'assembly è specificato"
 
 msgid "ASSEMBLY_REQUIRED_WITH_MOD_CLASS"
-msgstr "La classe dell'assembly è richiesta quando la modalità Auto Harmony è selezionata"
+msgstr "L’assembly è richiesto quando è specificata una classe mod"
 
 msgid "ASSUME_HYPERTHREADING"
-msgstr "Supponi che la CPU abbia attivato l'hyperthreading"
+msgstr "Assumi che la CPU abbia attivato l'hyperthreading"
 
 msgid "ASSUME_HYPERTHREADING_TOOLTIP"
 msgstr ""
-"Non è possibile stabilire automaticamente se l'hyperthreading è attivo.\n"
+"Non è possibile stabilire automaticamente se l'hyperthreading è attivo o no.\n"
 "Siccome i thread di hyperthreading non sono veloci quanto veri core di CPU, ciò influenza il numero di thread di default."
 
 msgid "ATMOSPHERIC_GASSES"
@@ -340,18 +337,20 @@ msgstr ""
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Senza risorse esterne"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr "Senza glucosio"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr "Senza Idrogeno solforato"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Senza ferro"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
-msgstr "Con tutti i composti richiesti"
+msgstr "Con tutti i composti in questa zona "
 
 msgid "ATP_PRODUCTION"
 msgstr "Produzione di ATP"
@@ -389,7 +388,7 @@ msgstr ""
 "La simulazione di popolazione eseguita dall'Auto-Evo è uno dei due fattori che ha effetto sulla tua popolazione (l'altro è la tua prestazione personale)."
 
 msgid "AUTO-EVO_RESULTS_TITLE"
-msgstr "Risultati dell'Auto-Evo:"
+msgstr "Risultati dell'Auto-Evo"
 
 msgid "AUTO-EVO_STEPS_DONE"
 msgstr "{0:F1}% fatto. Passo {1:n0}/{2:n0}."
@@ -403,19 +402,17 @@ msgstr "(la percentuale del cambiamento di popolazione auto-evo si applica alla 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Salvataggio automatico durante il gioco"
 
-#, fuzzy
 msgid "AUTO_CALCULATE_GROWTH_ORDER"
-msgstr "Normale"
+msgstr "Calcola automaticamente "
 
-#, fuzzy
 msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
-msgstr "(velocità di mutazione delle specie controllate dall'intelligenza artificiale)"
+msgstr "Calcola automaticamente un ordine di crescita valido. Tieni presente che nel caso ci siano cellule disconnesse, non esisterebbe alcun ordine di crescita."
 
 msgid "AUTO_EVO"
 msgstr "Auto-Evo"
 
 msgid "AUTO_EVO_EXPLORER_TOOL_BUTTON"
-msgstr "Strumento di esplorazione Auto-Evo"
+msgstr "Utilizza lo strumento di esplorazione dell’Auto-Evo"
 
 msgid "AUTO_EVO_EXPLORING_TOOL"
 msgstr "Strumento di esplorazione Auto-Evo"
@@ -423,9 +420,8 @@ msgstr "Strumento di esplorazione Auto-Evo"
 msgid "AUTO_EVO_FAILED_CHECK_LOGS"
 msgstr "Esecuzione dell'Auto-Evo non riuscita (per maggiori informazioni consultare il file log di gioco)"
 
-#, fuzzy
 msgid "AUTO_EVO_MISSING_RESULTS_IN_SAVE_LIKELY_FAIL"
-msgstr "Mancano i risultati della Auto-evo, se hai caricato un salvataggio vecchio è normale che manchino i risultati. Nel caso non avessi caricato un vecchio salvataggio, per favore segnala questo bug e inviaci il tuo game log file."
+msgstr "Mancano i risultati dell’auto-evo da questo salvataggio. Molto probabilmente questo indica che l’auto-evo non è riuscito a completare la sua esecuzione prima che fosse stato fatto questo salvataggio. Crea per favore un bug report riguardo il problema dell’auto-evo. Fornisci per favore i precedenti game logs o salvataggi di prima che l’errore accadesse (a patto che l’errore accada spesso e con costanza da un salvataggio precedente) come parte del report. Sfortunatamente, fornirci questo file di salvataggio già corrotto non ci è utile."
 
 msgid "AUTO_EVO_MISSING_RESULT_DATA_OBJECT"
 msgstr "Mancano i risultati della Auto-evo, se hai caricato un salvataggio vecchio è normale che manchino i risultati. Nel caso non avessi caricato un vecchio salvataggio, per favore segnala questo bug e inviaci il tuo game log file."
@@ -488,10 +484,10 @@ msgid "BACKGROUND_BLUR"
 msgstr "Sfocatura dello sfondo:"
 
 msgid "BACKSLASH"
-msgstr "\\ Barra rovesciata [Backslash]"
+msgstr "Backslash"
 
 msgid "BACKSPACE"
-msgstr "Cancella [Backspace]"
+msgstr "Backspace"
 
 msgid "BACK_TO_SETTINGS"
 msgstr "Torna alle Impostazioni"
@@ -503,7 +499,7 @@ msgid "BALANCE_DISPLAY_AT_DAY_ALWAYS"
 msgstr "Calcola come se fosse giorno"
 
 msgid "BALANCE_DISPLAY_AT_DAY_ALWAYS_TOOLTIP"
-msgstr "Quando selezionati, i numeri calcolati in questo pannello vengono calcolati come se fosse sempre giorno"
+msgstr "Quando selezionato i numeri calcolati in questo pannello vengono calcolati come se fosse sempre giorno"
 
 msgid "BALANCE_DISPLAY_WHILE_MOVING"
 msgstr "Include il costo del movimento"
@@ -521,7 +517,7 @@ msgid "BASIC_VIEW"
 msgstr "Di base"
 
 msgid "BASIC_VIEW_BUTTON_TOOLTIP"
-msgstr "Torna alla visione di base"
+msgstr "Torna al setup di base della visione"
 
 msgid "BATHYPELAGIC"
 msgstr "Batipelagico"
@@ -529,9 +525,8 @@ msgstr "Batipelagico"
 msgid "BECOME_MACROSCOPIC"
 msgstr "Diventa macroscopico ({0}/{1})"
 
-#, fuzzy
 msgid "BECOME_MACROSCOPIC_MISSING_CONDITIONS"
-msgstr "Diventa macroscopico ({0}/{1})"
+msgstr "Impossibile Diventare Macroscopico ({0}/{1})"
 
 msgid "BECOME_MULTICELLULAR"
 msgstr "Diventa multicellulare ({0}/{1})"
@@ -561,7 +556,7 @@ msgid "BELOW_SEA_LEVEL"
 msgstr "{0}-{1}m sotto il livello del mare"
 
 msgid "BENCHMARKS"
-msgstr "parametri di riferimento"
+msgstr "Benchmarks"
 
 msgid "BENCHMARK_FINISHED"
 msgstr "Benchmark completato"
@@ -581,15 +576,14 @@ msgstr "Assieme è Meglio"
 msgid "BEYOND_THE_CELL"
 msgstr "Oltre la Cellula"
 
-#, fuzzy
 msgid "BEYOND_THE_MICROBE"
-msgstr "Oltre la Cellula"
+msgstr "Oltre la fase microbica"
 
 msgid "BIG_IRON_CHUNK"
-msgstr "Frammento di ferro grande"
+msgstr "Grande Frammento di Ferro"
 
 msgid "BIG_IRON_CHUNK_BANANA"
-msgstr "Frammento di ferro grande a forma di Banana"
+msgstr "Grande Frammento di Ferro a forma di Banana"
 
 msgid "BIG_PHOSPHATE_CHUNK"
 msgstr "Frammento di fosfato grande"
@@ -604,19 +598,19 @@ msgid "BINDING_AGENT"
 msgstr "Agente legante"
 
 msgid "BINDING_AGENT_DESCRIPTION"
-msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+msgstr "Permette di legarsi ad altre cellule. È il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
 
 msgid "BINDING_AGENT_PROCESSES_DESCRIPTION"
 msgstr "Premi [thrive:input]g_toggle_binding[/thrive:input] per attivare la modalità di legatura. In essa, puoi attaccarti ad altre cellule della tua specie per formare una colonia. Per abbandonare la colonia premi [thrive:input]g_unbind_all[/thrive:input]. Non puoi accedere all'editor quando sei legato ad altre cellule."
 
 msgid "BIND_AXES_SENSITIVITY"
-msgstr "Assegna insieme gli assi"
+msgstr "Associa insieme gli assi"
 
 msgid "BIOLUMINESCENT_VACUOLE"
 msgstr "Vacuolo bioluminescente"
 
 msgid "BIOLUMINESCENT_VACUOLE_DESCRIPTION"
-msgstr "Un Vacuolo dove il fenomeno del luciferasi si consuma, rilasciando luce visibile. È ipotizzato che la bioluminescenza si sia originalmente evoluta come protezione verso l’[thrive:compound type=\"oxygen\"][/thrive:compound]. Quando avvenne il Grande Evento Ossidativo, i microbi abituati a condizioni anaeoribiche riscontrarono molti problemi per via dell’alta reattività dell’ossigeno che causò molti danni. Queste vacuole possono essere aggiunte per aumentare la resistenza all’ossigeno e per luci decorative. In futuro la bioluminescenza potrà essere usato come modalità di comunicazione."
+msgstr "Un Vacuolo dove il fenomeno del luciferasi si consuma, rilasciando luce visibile. È ipotizzato che la bioluminescenza si sia originalmente evoluta come protezione verso l’[thrive:compound type=\"oxygen\"][/thrive:compound]. Quando avvenne il Grande Evento Ossidativo, i microbi abituati a condizioni anaeoribiche riscontrarono molti problemi per via dell’alta reattività dell’ossigeno che causò molti danni. Questi vacuoli possono essere aggiunti per aumentare la resistenza all’ossigeno e per luci decorative. In futuro la bioluminescenza potrà essere usato come modalità di comunicazione."
 
 msgid "BIOLUMINESCENT_VACUOLE_PROCESSES_DESCRIPTION"
 msgstr "Utilizza [thrive:compound type=\"atp\"][/thrive:compound] per trasformare [thrive:compound type=\"oxygen\"][/thrive:compound] in luce. Non ha ancora altri impatto di gioco eccetto aumentare la resistenza all’ossigeno."
@@ -643,7 +637,7 @@ msgid "BROWSE_WORKSHOP"
 msgstr "Naviga il Workshop"
 
 msgid "BUDDING_REPRODUCTION_METHOD_EXPLANATION"
-msgstr "(ottieni composti riproduttivi in modo passivo dall'ambiente, senza dover far nulla)"
+msgstr "Produce un singolo discendente: una nuova cellula che dà origine a una nuova colonia. "
 
 msgid "BUILD_CITY"
 msgstr "Costruisci una Città"
@@ -667,7 +661,7 @@ msgid "CACHE_MEMORY_MAX_ITEMS"
 msgstr "Massimo di items di cache da mantenere in memoria"
 
 msgid "CACHE_TIME_MEMORY"
-msgstr "Per quanto tempo conservare le cache in memoria"
+msgstr "Per quanto tempo si conservano i cache items in memoria"
 
 msgid "CACHE_TIME_MEMORY_ONLY"
 msgstr "Tempo della cache quando si utilizza solo la cache in memoria"
@@ -718,13 +712,13 @@ msgid "CANNOT_WRITE_SAVE"
 msgstr "Scrittura del salvataggio fallita"
 
 msgid "CANT_LOAD_INCOMPATIBLE_MOD"
-msgstr ""
+msgstr "Impossibil caricare una mod incompatibile con questa versione di Thrive: {0}"
 
 msgid "CANT_LOAD_MOD_INFO"
-msgstr "Impossibile caricare le info per {0}"
+msgstr "Impossibile caricare le info della mod per {0}"
 
 msgid "CAPSLOCK"
-msgstr "Bloc Maiusc [Caps Lock]"
+msgstr "Bloc Maiusc "
 
 msgid "CARBON_DIOXIDE"
 msgstr "Diossido di carbonio"
@@ -751,7 +745,7 @@ msgid "CAUTIOUS"
 msgstr "Cauto"
 
 msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
-msgstr ""
+msgstr "Nel layout principale ogni cellula cava necessita di almeno {0} posizioni circostanti riempite da cellule. "
 
 msgid "CELL"
 msgstr "Cellula"
@@ -772,73 +766,66 @@ msgid "CELLULOSE_MEMBRANE_DESCRIPTION"
 msgstr "Questa membrana possiede una parete. Ciò le conferisce una migliore protezione ai danni, specialmente ai danni fisici. Inoltre, consuma meno energia per mantenere la propria forma, ma è più lenta nei movimenti e nell'assorbire le risorse. [b]La cellulasi è in grado di digerire tale parete[/b], rendendo la membrana vulnerabile alla fagocitosi da parte dei predatori."
 
 msgid "CELL_BODY_AUTOMATIC_LAYOUT_CANNOT_MOVE_CELL"
-msgstr ""
+msgstr "Passa al layout manuale per essere in grado di spostare le cellule"
 
 msgid "CELL_BODY_LAYOUT_ROTATION_MAIN_VIEW_ONLY"
-msgstr ""
+msgstr "È possibile ruotare le cellule solo nella visuale principale della struttura"
 
 msgid "CELL_BODY_LAYOUT_SHIFT_NOTE"
-msgstr ""
+msgstr "Nota: nella modalità automatica del layout gli spostamenti non sono mostrati in anteprima, perciò quando esci dall’editor il risultato finale potrebbe cambiare leggermente. Nella modalità manuale invece gli spostamenti legati al tipo di cellula sono mostrati in anteprima, il che potrebbe causare differenze tra la modalità automatica e quella manuale."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR"
-msgstr ""
+msgstr "Il layout manuale delle cellule è invalido, per favore controlla l’editor tab e sistemalo oppure disattiva la modalità manuale del layout"
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_ADJACENCY_DISCONNECT"
-msgstr ""
+msgstr "Il layout è invalido perché alcune cellule hanno perso troppe delle loro adiacenze previste. Spostale nelle posizioni previste (segui le frecce rosse)."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_DISCONNECT"
-msgstr ""
+msgstr "Il layout è invalido perché ci sono cellule disconnesse"
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_GROWTH_ORDER"
-msgstr ""
+msgstr "Il layout è invalido perché ci sono cellule con un errato ordine di crescita. Riposizionale oppure aggiusta l’ordine di crescita nel tab dell’ordine di crescita."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_OVERLAP"
-msgstr ""
+msgstr "Il layout non è valido perché ci sono cellule che si sovrappongono."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_OVERLAP_AND_ADJACENCY_DISCONNECT"
-msgstr ""
+msgstr "Il layout è invalido perché ci sono cellule che si sovrappongono e troppe hanno perso le loro adiacenze previste (segui le frecce rosse)."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_ERROR_OVERLAP_AND_DISCONNECT"
-msgstr ""
+msgstr "Il layout è invalido perché ci sono cellule sovrapposte e disconnesse."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_INFO"
-msgstr ""
+msgstr "In questo tab puoi vedere l’effettivo layout che è utilizzato per la tua colonia di cellule quando la controlli e puoi modificarlo quando usi la modalità manuale del layout."
 
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
-msgstr ""
+msgstr "Clicca su una cellula per farla muovere. Muovi le cellule nelle posizioni che preferisci. Tutte le cellule devono restare connesse e nelle vicinanze di dove è previsto che siano secondo la struttura. Modificare gli organelli potrebbe causare delle sovrapposizioni che devono essere sistemate affinché il layout manuale sia valido. Uscire dal layout manuale scarta tutte le modifiche apportate."
 
 msgid "CELL_IS_CAVITY"
-msgstr ""
+msgstr "È una cavità "
 
-#, fuzzy
 msgid "CELL_IS_CAVITY_TOOLTIP"
-msgstr ""
-"Specializzare una cellula affinché utilizzi un numero minore di tipi di organelli conferisce un bonus all'efficacia di tutti gli organelli presenti in quella cellula.\n"
-"Il bonus attuale è del {0}% (l'intensità massima del bonus aumenta con le dimensioni della cellula fino a {3} esagoni).\n"
-"Il bonus attuale viene applicato perché sono presenti {1} esagoni di tipo {2}.\n"
-"Il bonus aumenta aggiungendo altri organelli del tipo più comune e rimuovendo gli organelli degli altri tipi."
+msgstr "Quando una cellula è una cavità permette alle altre cellule di passarle sopra e fornisce bonus all’adiacenza. Una cellula-cavità necessita però un supporto sufficiente sulla maggior parte dei lati per essere propriamente attaccata. La prima cellula non può essere una cavità."
 
-#, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Nella modalità multicellulare, questo valore mostra il bonus medio di specializzazione di tutte le cellule, inclusi i bonus di adiacenza.\n"
 "Il bonus attuale è del {0}%, ottenuto da {1} cellule.\n"
 "Il tipo di cellula più specializzato è {3}, con un bonus del {2}%.\n"
-"Per aumentare questo bonus, rendi i tipi di cellula più specializzati, aggiungi altre cellule del tipo più specializzato oppure posiziona cellule dello stesso tipo una accanto all'altra."
+"Per aumentare questo bonus, rendi i tipi di cellula più specializzati, aggiungi altre cellule del tipo più specializzato oppure posiziona cellule dello stesso tipo una accanto all'altra. \n"
+"Questo non include la penalità dovuta alla grandezza dell’organismo, che è mostrata separatamente e riduce il bonus finale."
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
-msgstr ""
+msgstr "Attendere per favore, il layout del corpo è in elaborazione"
 
-#, fuzzy
 msgid "CELL_SIZE"
-msgstr "Cellule"
+msgstr "Grandezza della cellula"
 
-#, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "Specializzare una cellula affinché utilizzi un numero minore di tipi di organelli conferisce un bonus all'efficacia di tutti gli organelli presenti in quella cellula.\n"
 "Il bonus attuale è del {0}% (l'intensità massima del bonus aumenta con le dimensioni della cellula fino a {3} esagoni).\n"
-"Il bonus attuale viene applicato perché sono presenti {1} esagoni di tipo {2}.\n"
+"Il bonus corrente è garantito se ci sono {1} {2} esagoni.\n"
 "Il bonus aumenta aggiungendo altri organelli del tipo più comune e rimuovendo gli organelli degli altri tipi."
 
 msgid "CELL_STAT_ROTATION_TOOLTIP"
@@ -852,7 +839,6 @@ msgstr ""
 "E, ad esempio, quando si modifica la lunghezza del flagello, i valori di velocità non corrispondono a ciò che accadrà nella fase.\n"
 "Questo è un problema noto ma non è stato ancora risolto poiché ha una priorità inferiore rispetto a molti altri problemi e nuove funzionalità."
 
-#, fuzzy
 msgid "CELL_STAT_STORAGE_TOOLTIP"
 msgstr ""
 "Capacità di immagazzinamento della cellula. Una maggiore capacità consente di accumulare più composti contemporaneamente.\n"
@@ -862,31 +848,27 @@ msgstr ""
 msgid "CELL_TYPE_NAME"
 msgstr "Nome del tipo di cellula"
 
-#, fuzzy
 msgid "CELL_TYPE_NAME_ALREADY_EXISTS"
-msgstr "Esiste già un file con lo stesso nome ({0}). Vuoi sovrascriverlo?"
+msgstr "Esiste già un tipo di cellula con lo stesso nome"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Le note sull'aggiornamento sono troppo lughe"
 
 msgid "CHANGE_GPU_IN_LAUNCHER"
-msgstr ""
+msgstr "Il livello di utilizzo della GPU può essere modificato nel Thrive Launcher"
 
-#, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "Cambia tipo di Membrana"
 
-#, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE_EXPLANATION"
 msgstr ""
 "Cambiare il tipo di membrana è ancora possibile nella fase multicellulare, ma è molto più difficile.\n"
 "Nella fase macroscopica non sarà più possibile cambiare il tipo di membrana.\n"
-"Cambiando la membrana ora, tutti i tipi di cellule verranno modificati contemporaneamente adottando il nuovo tipo di membrana.\n"
+"Cambiando la membrana ora, tutti i tipi cellule adotteranno quella nuova.\n"
 "Per effettuare questa modifica è necessario spendere tutti i punti mutazione [thrive:icon]MP[/thrive:icon].\n"
 "L'editor verrà chiuso per applicare la modifica.\n"
 "Vuoi cambiare le membrane con il tipo selezionato?"
 
-#, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE_EXPLANATION_NOT_ENOUGH_MP"
 msgstr ""
 "Cambiare il tipo di membrana è ancora possibile nella fase multicellulare, ma è molto più difficile.\n"
@@ -900,12 +882,11 @@ msgid "CHANGE_THE_SYMMETRY"
 msgstr "Cambia la simmetria"
 
 msgid "CHANNEL_INHIBITOR_TOXIN_SYNTHESIS"
-msgstr "Sintesi Inibiote del canale"
+msgstr "Sintesi dell’inibitore del canale"
 
 msgid "CHEATS"
 msgstr "Trucchi"
 
-#, fuzzy
 msgid "CHEATS_USED_NOTICE"
 msgstr "In questa partita sono stati utilizzati dei trucchi."
 
@@ -915,14 +896,12 @@ msgstr "Abilita i trucchi"
 msgid "CHEAT_MENU"
 msgstr "Menù dei trucchi"
 
-#, fuzzy
 msgid "CHECK_MACROSCOPIC_REQUIREMENTS"
-msgstr "La centrale energetica della cellula. Il mitocondrio è una struttura a doppia membrana piena di proteine ed enzimi. Si tratta di un organismo procariote, vivente all'interno di un eucariote. Converte il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] con un'efficienza di gran lunga superiore a quella del citoplasma. Questo processo si chiama [b]respirazione aerobica[/b]. Tuttavia, ha bisogno di [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli inferiori nell'ambiente lo rallentano."
+msgstr "Requisiti per la fase macroscopica"
 
 msgid "CHEMICAL_BUTTON_MICROBE_TOOLTIP"
 msgstr "Mostra/nascondi i processi cellulari"
 
-#, fuzzy
 msgid "CHEMICAL_EQUATION_SPEED_EXPLANATION"
 msgstr ""
 "Questa barra mostra il moltiplicatore della velocità del processo.\n"
@@ -933,7 +912,7 @@ msgid "CHEMOPLAST"
 msgstr "Chemioplasto"
 
 msgid "CHEMOPLAST_DESCRIPTION"
-msgstr "Il chemioplasto è una struttura a doppia membrana. Contiene proteine capaci di convertire l[thrive:compound type=\"hydrogensulfide\"][/thrive:compound], l'acqua e il [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso in glucosio. Il tasso aumenta con la concentrazione di diossido di carbonio. Questo processo si chiama [b]chemiosintesi dell'idrogeno solforato[/b]."
+msgstr "Il chemoplasto è una struttura a doppia membrana contenente proteine in grado di convertire [thrive:compound type=\"hydrogensulfide\"][/thrive:compound], [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa e acqua in [thrive:compound type=\"glucose\"][/thrive:compound] tramite un processo chiamato [b]chemiosintesi a solfuro di idrogeno[/b]. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]."
 
 msgid "CHEMOPLAST_PROCESSES_DESCRIPTION"
 msgstr "Trasforma l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] in [thrive:compound type=\"glucose\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]."
@@ -966,7 +945,7 @@ msgid "CHEMOSYNTHESIZING_PROTEINS"
 msgstr "Proteine Chemiosintetizzanti"
 
 msgid "CHEMOSYNTHESIZING_PROTEINS_DESCRIPTION"
-msgstr "Le proteine chemiosintetizzanti sono piccoli gruppi di proteine presenti nel citoplasma. Convertono l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound], l'acqua e il [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso in [thrive:compound type=\"glucose\"][/thrive:compound]. Questo processo si chiama [b]chemiosintesi dell'idrogeno solforato[/b]. Il tasso di produzione aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Siccome le proteine chemiosintetizzanti sono sospese direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
+msgstr "Le proteine chemiosintetiche sono piccoli ammassi proteici nel citoplasma in grado di convertire [thrive:compound type=\"hydrogensulfide\"][/thrive:compound], [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa e acqua in [thrive:compound type=\"glucose\"][/thrive:compound] tramite un processo chiamato [b]chemiosintesi a solfuro di idrogeno[/b]. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Poiché le proteine chemiosintetiche sono sospese direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
 
 msgid "CHEMOSYNTHESIZING_PROTEINS_PROCESSES_DESCRIPTION"
 msgstr "Trasforma l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] in [thrive:compound type=\"glucose\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Inoltre, trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]."
@@ -990,7 +969,7 @@ msgid "CHLOROPLAST"
 msgstr "Cloroplasto"
 
 msgid "CHLOROPLAST_DESCRIPTION"
-msgstr "Il cloroplasto è una struttura a doppia membrana. Si tratta di un organismo procariote, vivente all'interno di un eucariote. Contiene pigmenti fotosensibili impilati insieme in sacche membranose, che gli danno il colore distintivo e che sfruttano l'energia della luce per produrre [thrive:compound type=\"glucose\"][/thrive:compound] a partire dall'acqua e dal [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso. Questo processo si chiama [b]fotosintesi[/b]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e con l'intensità della [thrive:compound type=\"sunlight\"][/thrive:compound]."
+msgstr "Il cloroplasto è una struttura a doppia membrana contenente pigmenti fotosensibili impilati in sacchi membranosi. È un procariote che è stato assimilato dal suo ospite eucariote. I pigmenti nel cloroplasto sono in grado di utilizzare l'energia della luce per produrre [thrive:compound type=\"glucose\"][/thrive:compound] da [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa e acqua tramite un processo chiamato [b]fotosintesi[/b]. Questi pigmenti sono anche ciò che gli conferisce il suo colore caratteristico. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e all'intensità di [thrive:compound type=\"sunlight\"][/thrive:compound]."
 
 msgid "CHLOROPLAST_PROCESSES_DESCRIPTION"
 msgstr "Produce [thrive:compound type=\"glucose\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e con l'intensità della [thrive:compound type=\"sunlight\"][/thrive:compound]."
@@ -1031,16 +1010,14 @@ msgstr "Pulisci Cache"
 msgid "CLICK_TO_SELECT"
 msgstr "Seleziona"
 
-#, fuzzy
 msgid "CLICK_TO_SET_CELL_TYPE"
-msgstr "Seleziona"
+msgstr "Premi per impostare una tipologia di cellula"
 
 msgid "CLIMATE_INSTABILITY"
 msgstr "Instabilità climatica"
 
-#, fuzzy
 msgid "CLIMATE_INSTABILITY_EXPLANATION"
-msgstr "(influisce sulla frequenza e sull'intensità degli eventi del bioma, come le glaciazioni globali)"
+msgstr "(influisce sulla frequenza e sull'intensità degli eventi della zona, come le glaciazioni globali)"
 
 msgid "CLIMATE_STABILITY_AVERAGE"
 msgstr "Media"
@@ -1078,25 +1055,20 @@ msgstr "Costiero"
 msgid "COLLISION_SHAPE"
 msgstr "Genera entità con forme di collisione"
 
-#, fuzzy
 msgid "COLONY_BASE_ROTATION_INCREASE"
-msgstr "Rotazione:"
+msgstr "Rotazione base della colonia"
 
-#, fuzzy
 msgid "COLONY_BASE_SPEED_INCREASE"
-msgstr "Rotazione:"
+msgstr "Spinta base della colonia"
 
-#, fuzzy
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Questo pannello consente di impostare l'ordine di crescita delle cellule della colonia. La prima cellula dell'ordine sarà la cellula radice (o gemma). Puoi usare questa funzione per dare priorità alla crescita delle cellule più importanti oppure per garantire un corretto equilibrio tra la produzione e il consumo della colonia."
 
-#, fuzzy
 msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
-msgstr "Rotazione:"
+msgstr "Rotazione della colonia derivante dagli organelli"
 
-#, fuzzy
 msgid "COLONY_ORGANELLE_SPEED_INCREASE"
-msgstr "Rotazione:"
+msgstr "Spinta della colonia derivante dagli organelli"
 
 msgid "COLOUR"
 msgstr "Colore"
@@ -1846,9 +1818,9 @@ msgstr "Rimuovi"
 msgid "DELETE_ALL_OLD_SAVE_WARNING_2"
 msgstr ""
 "Eliminare tutti i vecchi salvataggi automatici e rapidi è un'azione irreversibile. Sei sicuro di voler eliminare definitivamente i seguenti?\n"
-" - {0} salvataggi(o) automatici/o;\n"
-" - {1} salvataggi(o) rapidi/o;\n"
-"- {2} salvataggi(o) di backup."
+" - {0} salvataggi(o) automatici/o\n"
+" - {1} salvataggi(o) rapidi/o\n"
+"- {2} salvataggi(o) di backup"
 
 msgid "DELETE_FOSSIL_CONFIRMATION"
 msgstr "Eliminare questo fossile non può essere annullato, sei sicuro di volerlo cancellare definitivamente?"
@@ -2143,7 +2115,7 @@ msgid "EASTEREGG_MESSAGE_13"
 msgstr "Un suggerimento: i biomi sono più che semplici sfondi differenti; a volte, i composti appaiono a ritmi diversi a seconda della zona in cui ti trovi."
 
 msgid "EASTEREGG_MESSAGE_14"
-msgstr "Un suggerimento: più flagelli hai, più veloce vai, brum brum, ma ti costa anche più ATP"
+msgstr "Fatto divertente: ci sono più di 8000 specie di ciliati sul pianeta terra."
 
 msgid "EASTEREGG_MESSAGE_15"
 msgstr "Un suggerimento: non solo nuvole! Puoi inghiottire anche frammenti di ferro e di altre cellule."
@@ -2587,7 +2559,7 @@ msgstr ""
 msgid "EVENT_METEOR_GLUCOSE"
 msgstr ""
 "Evento d'impatto di meteorite portante Glucosio\n"
-"Aumenta i livelli di glucosio e di diossido di carbonio"
+"Aumenta i livelli di glucosio e di diossido di carbonio."
 
 #, fuzzy
 msgid "EVENT_METEOR_IRON"
@@ -3204,7 +3176,7 @@ msgstr "GUI"
 
 msgid "GUI_LIGHT_EFFECTS_OPTION_DESCRIPTION"
 msgstr ""
-"Abilita gli effetti di luce nella GUI [graphical user interface], come ad esempio il flash del pulsante dell'editor.\n"
+"Abilita gli effetti di lampeggiamento sulla GUI, come ad esempio il flash del pulsante dell'editor.\n"
 "\n"
 "Nel caso dovessi riscontrare un bug per cui alcune parti del pulsante dell'editor spariscono,\n"
 "puoi provare a disattivare questa opzione per risolverlo."
@@ -3346,7 +3318,7 @@ msgid "IF_FALLBACK_RENDERER_USED_ALL_NOT_AVAILABLE"
 msgstr "(a seconda della modalità di rendering e dell'upscaling, non tutti i metodi sono disponibili)"
 
 msgid "IGNORE_FURTHER_ERRORS"
-msgstr "ignorare errori ulteriori"
+msgstr "Ignorare errori ulteriori"
 
 #, fuzzy
 msgid "IMAGE_FILE_TYPES"
@@ -3739,7 +3711,7 @@ msgid "KEY_PAUSE"
 msgstr "Pausa"
 
 msgid "KEY_PRINT"
-msgstr "Stamp [Print Screen]"
+msgstr "Istantanea schermo "
 
 msgid "KEY_REFRESH"
 msgstr "Aggiorna"
@@ -3807,19 +3779,19 @@ msgid "KPADD"
 msgstr "+ (tastierino numerico)"
 
 msgid "KPDIVIDE"
-msgstr "/ (tastierino numerico)"
+msgstr "(Tastierino numerico) /"
 
 msgid "KPENTER"
 msgstr "Invio (tastierino numerico)"
 
 msgid "KPMULTIPLY"
-msgstr "* (tastierino numerico)"
+msgstr "(Tastierino numerico) *"
 
 msgid "KPPERIOD"
-msgstr ". (tastierino numerico)"
+msgstr "(Tastierino numerico) ."
 
 msgid "KPSUBTRACT"
-msgstr "- (tastierino numerico)"
+msgstr "(Tastierino numerico) -"
 
 msgid "LANGUAGE"
 msgstr "Lingua:"
@@ -4367,7 +4339,7 @@ msgid "METABOLOSOMES"
 msgstr "Metabolosomi"
 
 msgid "METABOLOSOMES_DESCRIPTION"
-msgstr "I metabolosomi sono ammassi di proteine avvolti in involucri proteici. Convertono il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] molto più velocemente rispetto a quanto farebbe il citoplasma. Questo processo si chiama [b]respirazione aerobica[/b]. Tuttavia, richiedono [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare: livelli più bassi li rallentano. Siccome i metabolosomi sono sospesi direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
+msgstr "I metabolosomi sono ammassi di proteine racchiusi in involucri proteici. Sono in grado di convertire [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] a una velocità molto maggiore rispetto a quanto avviene nel citoplasma tramite un processo chiamato [b]respirazione aerobica[/b]. Richiedono però [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli più bassi di [thrive:compound type=\"oxygen\"][/thrive:compound] nell'ambiente rallenteranno la velocità di produzione di [thrive:compound type=\"atp\"][/thrive:compound]. Poiché i metabolosomi sono sospesi direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
 
 msgid "METABOLOSOMES_PROCESSES_DESCRIPTION"
 msgstr "Trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"oxygen\"][/thrive:compound]."
@@ -4462,7 +4434,7 @@ msgid "MICHE_METABOLIC_STABILITY_PRESSURE"
 msgstr "Stabilità pressione metabolica"
 
 msgid "MICHE_NO_OP_PRESSURE"
-msgstr "assenza operazione pressione"
+msgstr "Nessuna pressione operativa"
 
 msgid "MICHE_PREDATION_EFFECTIVENESS_PRESSURE"
 msgstr "Predazione efficienza pressione"
@@ -4527,7 +4499,7 @@ msgid "MICROBE_LOADING_TIP_11"
 msgstr "Nell'editor, premi il tasto \"Annulla l'ultima azione\" per correggere eventuali errori"
 
 msgid "MICROBE_LOADING_TIP_12"
-msgstr "Potete fagocitare gli elementi più piccoli di voi per nutrirvi di loro premendo [thrive:input]g_toggle_engulf[/thrive:input]. Questa azione comporta un costo aggiuntivo di [thrive:compound type=“atp”][/thrive:compound] e vi rallenterà. Non dimenticare di premere nuovamente [thrive:input]g_toggle_engulf[/thrive:input] per interrompere la fagocitazione."
+msgstr "Puoi inglobare oggetti più piccoli di te per nutrirti premendo [thrive:input]g_toggle_engulf[/thrive:input]. Questo comporterà un consumo extra di [thrive:compound type=\"atp\"][/thrive:compound] e ti rallenterà. Non dimenticare di premere di nuovo [thrive:input]g_toggle_engulf[/thrive:input] per smettere di inglobare."
 
 #, fuzzy
 msgid "MICROBE_LOADING_TIP_13"
@@ -4542,7 +4514,7 @@ msgid "MICROBE_LOADING_TIP_15"
 msgstr "Nell'editor, premi il tasto \"Annulla l'ultima azione\" per correggere eventuali errori"
 
 msgid "MICROBE_LOADING_TIP_16"
-msgstr "Usate [thrive:input]g_move_forward[/thrive:input],[thrive:input]g_move_left[/thrive:input],[thrive:input]g_move_backwards[/thrive:input] e [thrive:input]g_move_right[/thrive:input] per muovervi e il mouse per ruotare. Usate [thrive:input]g_fire_toxin[/thrive:input] per sparare [thrive:compound type=“oxytoxy”][/thrive:compound] se avete un vacuolo di tossine. Premere [thrive:input]g_toggle_engulf[/thrive:input] per attivare la modalità di fagocitazione. È possibile ingrandire e rimpicciolire la mappa con la rotella del mouse."
+msgstr "Usa [thrive:input]g_move_forward[/thrive:input],[thrive:input]g_move_left[/thrive:input],[thrive:input]g_move_backwards[/thrive:input] e [thrive:input]g_move_right[/thrive:input] per muoverti e il mouse per ruotare. Usa [thrive:input]g_fire_toxin[/thrive:input] per sparare [thrive:compound type=\"oxytoxy\"][/thrive:compound] se hai un vacuolo tossico. Premi [thrive:input]g_toggle_engulf[/thrive:input] per attivare o disattivare la modalità di inglobamento. Puoi ingrandire o ridurre la visuale con la rotellina del mouse."
 
 #, fuzzy
 msgid "MICROBE_LOADING_TIP_17"
@@ -4777,7 +4749,7 @@ msgstr ""
 "e sono meno inclini a sparare tossine ai propri predatori."
 
 msgid "MIGRATION_STEP_ONLY_ONE_ALLOWED"
-msgstr "È possibile eseguire una sola migrazione per sessione dell'editor. Di seguito è possibile visualizzare la migrazione in coda e mantenerla o annullarla per crearne una diversa."
+msgstr "È possibile eseguire una sola migrazione per sessione dell'editor. Di seguito è possibile visualizzare la migrazione in coda e mantenerla o annullarla per crearne una diversa"
 
 #, fuzzy
 msgid "MIGRATION_STEP_POPULATION_EXPLANATION"
@@ -4838,7 +4810,7 @@ msgid "MITOCHONDRION"
 msgstr "Mitocondrio"
 
 msgid "MITOCHONDRION_DESCRIPTION"
-msgstr "La centrale energetica della cellula. Il mitocondrio è una struttura a doppia membrana piena di proteine ed enzimi. Si tratta di un organismo procariote, vivente all'interno di un eucariote. Converte il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] con un'efficienza di gran lunga superiore a quella del citoplasma. Questo processo si chiama [b]respirazione aerobica[/b]. Tuttavia, ha bisogno di [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli inferiori nell'ambiente lo rallentano."
+msgstr "La centrale energetica della cellula. Il mitocondrio (plurale: mitocondri) è una struttura a doppia membrana ricca di proteine ed enzimi. È un procariote che è stato assimilato dal suo ospite eucariote. È in grado di convertire [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] con un'efficienza molto maggiore rispetto a quanto avviene nel citoplasma tramite un processo chiamato [b]respirazione aerobica[/b]. Richiede però [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli più bassi di [thrive:compound type=\"oxygen\"][/thrive:compound] nell'ambiente rallenteranno la velocità di produzione di [thrive:compound type=\"atp\"][/thrive:compound]."
 
 msgid "MITOCHONDRION_PROCESSES_DESCRIPTION"
 msgstr "Trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"oxygen\"][/thrive:compound]."
@@ -4854,7 +4826,7 @@ msgid "MODELS"
 msgstr "Modelli"
 
 msgid "MODE_CAN_BE_CHANGED_IN_OPTIONS"
-msgstr "La modalità di movimento 2D può essere modificata in qualsiasi momento nel menu delle opzioni."
+msgstr "La modalità di movimento 2D può essere modificata in qualsiasi momento nel menu delle opzioni"
 
 msgid "MODIFY"
 msgstr "Modifica"
@@ -5253,7 +5225,7 @@ msgid "MULTIPLE_ORGANELLES"
 msgstr "Organuli multipli"
 
 msgid "MULTISAMPLE_ANTI_ALIASING"
-msgstr "Anti-aliasing multicampionamento [MSAA]:"
+msgstr "Anti-aliasing multicampionamento:"
 
 msgid "MULTITHREADED_SIMULATION_ENABLED"
 msgstr "Esegui la simulazione di gioco con più stringhe di codice"
@@ -5365,7 +5337,7 @@ msgid "NITROGENASE"
 msgstr "Nitrogenasi"
 
 msgid "NITROGENASE_DESCRIPTION"
-msgstr "La nitrogenasi è una proteina che converte l'[thrive:compound type=\"nitrogen\"][/thrive:compound] gassoso e l'energia della cellula (in forma di [thrive:compound type=\"atp\"][/thrive:compound]) in [thrive:compound type=\"ammonia\"][/thrive:compound], un nutriente essenziale per la crescita delle cellule. Questo processo si chiama [b]azotofissazione anaerobica[/b]. Siccome la nitrogenasi è sospesa direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
+msgstr "La nitrogenasi è una proteina in grado di utilizzare [thrive:compound type=\"nitrogen\"][/thrive:compound] gassoso e energia cellulare sotto forma di [thrive:compound type=\"atp\"][/thrive:compound] per produrre [thrive:compound type=\"ammonia\"][/thrive:compound], un nutriente chiave per la crescita delle cellule. Questo processo è noto come [b]fissazione anaerobica dell'azoto[/b]. Poiché la nitrogenasi è sospesa direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
 
 msgid "NITROGENASE_PROCESSES_DESCRIPTION"
 msgstr "Trasforma l'[thrive:compound type=\"atp\"][/thrive:compound] in [thrive:compound type=\"ammonia\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"nitrogen\"][/thrive:compound]."
@@ -5442,7 +5414,7 @@ msgid "NOTICE_RADIATION_DAMAGE"
 msgstr "Danneggiato da eccessive radiazioni"
 
 msgid "NOTICE_READY_TO_EDIT"
-msgstr "pronti ad entrare nell'Editor"
+msgstr "Pronto ad entrare nell'editor"
 
 #, fuzzy
 msgid "NOTICE_READY_TO_SHOOT_GAMETE"
@@ -5540,7 +5512,7 @@ msgid "NUCLEUS_SMALL_DESCRIPTION"
 msgstr "Permette l'evoluzione degli altri organuli membranosi. Inoltre, riduce il danno subito del 50%, ma consuma molta ATP. Questa mutazione è irreversibile."
 
 msgid "NUMLOCK"
-msgstr "Bloc Num [Num Lock]"
+msgstr "Bloc Num"
 
 #, fuzzy
 msgid "NUTRIENT_COST_TOOLTIP"
@@ -5902,7 +5874,7 @@ msgid "PATCH_NOTES_LAST_PLAYED_INFO"
 msgstr "Rimuovi Dati Locali"
 
 msgid "PATCH_NOTES_LAST_PLAYED_INFO_PLURAL"
-msgstr "l'ultima volta che hai giocato a thrive era il {0}, ci sono stati nuovi {1} aggiornamenti"
+msgstr "L’ultima volta che hai giocato a thrive era il {0}, ci sono stati nuovi {1} aggiornamenti"
 
 #, fuzzy
 msgid "PATCH_NOTES_RECENT_BOUNDARY"
@@ -6766,7 +6738,7 @@ msgid "SCREEN_RELATIVE_MOVEMENT_TOOLTIP"
 msgstr "per aumentare la"
 
 msgid "SCROLLLOCK"
-msgstr "Bloc Scroll [Scroll Lock]"
+msgstr "Bloc Scroll "
 
 msgid "SEARCH_DOT_DOT_DOT"
 msgstr "Cerca..."
@@ -6913,7 +6885,7 @@ msgid "SHADOW_RESOLUTION"
 msgstr "Automatica ({0}x{1})"
 
 msgid "SHIFT"
-msgstr "Maiusc [Shift]"
+msgstr "Maiusc"
 
 #, fuzzy
 msgid "SHOW_ALL_TUTORIALS"
@@ -7467,7 +7439,7 @@ msgid "SWITCH_TO_TOP_CAMERA"
 msgstr "Passa alla visione dall'alto"
 
 msgid "SYSREQ"
-msgstr "R Sist [SysRq]"
+msgstr "R Sist "
 
 #, fuzzy
 msgid "TAB_CHANGE_BLOCKED_WHILE_ACTION_IN_PROGRESS"
@@ -7491,7 +7463,7 @@ msgid "TAGS_IS_WHITESPACE"
 msgstr "I tag contengono solo spazi bianchi"
 
 msgid "TAKE_SCREENSHOT"
-msgstr "Cattura la schermata [screenshot]"
+msgstr "Cattura la schermata "
 
 #, fuzzy
 msgid "TARGET_TYPE_COLON"
@@ -7512,7 +7484,7 @@ msgid "TECHNOLOGY_HUNTER_GATHERING"
 msgstr "Raccoglitore-cacciatore"
 
 msgid "TECHNOLOGY_LEVEL_ADVANCED_SPACE"
-msgstr "spazio avanzato"
+msgstr "Spazio Avanzato"
 
 msgid "TECHNOLOGY_LEVEL_INDUSTRIAL"
 msgstr "Industriale"
@@ -7542,7 +7514,7 @@ msgid "TECHNOLOGY_SOCIETY_CENTER"
 msgstr ""
 
 msgid "TECHNOLOGY_STEAM_POWER"
-msgstr "potenza Vapore"
+msgstr "Potenza del vapore "
 
 msgid "TECHNOLOGY_UNLOCKED_NOTICE"
 msgstr ""
@@ -7753,7 +7725,7 @@ msgid "THYLAKOIDS"
 msgstr "Tilacoidi"
 
 msgid "THYLAKOIDS_DESCRIPTION"
-msgstr "I tilacoidi sono ammassi di proteine e pigmenti fotosensibili dal colore distintivo. Sfruttano l'energia della [thrive:compound type=\"sunlight\"][/thrive:compound] per produrre [thrive:compound type=\"glucose\"][/thrive:compound] a partire dall'acqua e dal [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso. Questo processo si chiama [b]fotosintesi[/b]. Il tasso di produzione aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e con l'intensità della [thrive:compound type=\"sunlight\"][/thrive:compound]. Siccome i tilacoidi sono sospesi direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
+msgstr "I tilacoidi sono ammassi di proteine e pigmenti fotosensibili. I pigmenti sono in grado di utilizzare l'energia di [thrive:compound type=\"sunlight\"][/thrive:compound] per produrre [thrive:compound type=\"glucose\"][/thrive:compound] da acqua e [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa tramite un processo chiamato [b]fotosintesi[/b]. Questi pigmenti sono anche ciò che conferisce loro il loro colore caratteristico. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e all'intensità di [thrive:compound type=\"sunlight\"][/thrive:compound]. Poiché i tilacoidi sono sospesi direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
 
 msgid "TIDEPOOL"
 msgstr "Pozza di marea"
@@ -8373,7 +8345,7 @@ msgid "TUTORIAL_MICROBE_STAGE_UNBIND_TEXT"
 msgstr ""
 "Sei in modalità di slegatura: clicca sui membri della tua colonia per separartene.\n"
 "\n"
-"Per abbandonarla interamente, clicca sulla tua stessa cellula, oppure premi il tasto [thrive:input]g_unbind _all[/thrive:input]."
+"Per abbandonarla interamente, clicca sulla tua stessa cellula, oppure premi il tasto [thrive:input]g_unbind_all[/thrive:input]."
 
 #, fuzzy
 msgid "TUTORIAL_MULTICELLULAR_STAGE_WELCOME"
@@ -9080,7 +9052,7 @@ msgid "WIKI_BIOLUMINESCENT_VACUOLE_UPGRADES"
 msgstr "Vacuolo bioluminescente"
 
 msgid "WIKI_BODY_PLAN_EDITOR_COMMA_CELL_EDITOR"
-msgstr "editore Piano corporeo, editore cellula"
+msgstr "Editor del Corpo, Editor Cellulare"
 
 #, fuzzy
 msgid "WIKI_CHEMOPLAST_EFFECTS"
@@ -9438,7 +9410,7 @@ msgid "WIKI_HEADING_EDITOR"
 msgstr "Agente legante"
 
 msgid "WIKI_HEADING_EFFECTS"
-msgstr "effetti"
+msgstr "Effetti"
 
 #, fuzzy
 msgid "WIKI_HEADING_END_GAME"
@@ -9516,7 +9488,7 @@ msgid "WIKI_HEADING_MUTATIONS_AND_MUTATION_POINTS"
 msgstr "Mutazioni e punti mutazione"
 
 msgid "WIKI_HEADING_OVERVIEW"
-msgstr "prospettiva"
+msgstr "Prospettiva"
 
 #, fuzzy
 msgid "WIKI_HEADING_PATCHES"
@@ -9531,7 +9503,7 @@ msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
 msgstr "Chemiorecettore"
 
 msgid "WIKI_HEADING_PROCESSES"
-msgstr "processi"
+msgstr "Processi "
 
 #, fuzzy
 msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
@@ -9542,7 +9514,7 @@ msgid "WIKI_HEADING_REGIONS"
 msgstr "Agente legante"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
-msgstr "riproduzione nello stadio microbico"
+msgstr "Riproduzione nello stadio microscopico "
 
 msgid "WIKI_HEADING_REQUIREMENTS"
 msgstr ""
