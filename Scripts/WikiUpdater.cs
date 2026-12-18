@@ -164,15 +164,20 @@ public class WikiUpdater
 
         foreach (var page in GetAllPages(export.Wiki))
         {
+            // The stages root page is not instantiated in the Thriveopedia, so links to it must stay external
+            // TODO: remove this check once ThriveopediaWikiRootPage.OnStagesPressed can open the stages root
+            if (page == export.Wiki.StagesRoot)
+                continue;
+
             if (page.Url.StartsWith(PUBLIC_WIKI_URL_PREFIX, StringComparison.Ordinal))
                 internalNameByWikiPage.TryAdd(page.Url.Substring(PUBLIC_WIKI_URL_PREFIX.Length), page.InternalName);
         }
 
         // Root pages are categories on the wiki, so links to them generally go to a normal page with the category
-        // title instead
+        // title instead. Stages root is skipped for the reason above.
         GameWiki.Page[] rootPages =
         [
-            export.Wiki.OrganellesRoot, export.Wiki.StagesRoot, export.Wiki.MechanicsRoot, export.Wiki.DevelopmentRoot,
+            export.Wiki.OrganellesRoot, export.Wiki.MechanicsRoot, export.Wiki.DevelopmentRoot,
         ];
 
         foreach (var page in rootPages)
