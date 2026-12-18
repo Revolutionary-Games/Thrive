@@ -938,6 +938,14 @@ public class SimulationCache
         return predationToolsRawScores;
     }
 
+    /// <summary>
+    ///   Gets the species-owned reproduction cost using this simulation's temporary storage.
+    /// </summary>
+    public IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(Species species)
+    {
+        return species.GetTotalReproductionCost(ref cellCompositionWorkMemory);
+    }
+
     private static bool HasChemoreceptorForCompound(Species species, CompoundDefinition compound)
     {
         if (species is MicrobeSpecies microbeSpecies)
@@ -975,14 +983,6 @@ public class SimulationCache
     {
         var target = organelle.GetActiveTargetCompound();
         return target != Compound.Invalid && target == compound.ID;
-    }
-
-    /// <summary>
-    ///   Gets the species-owned reproduction cost using this simulation's temporary storage.
-    /// </summary>
-    public IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(Species species)
-    {
-        return species.GetTotalReproductionCost(ref cellCompositionWorkMemory);
     }
 
     /// <summary>
