@@ -238,7 +238,7 @@ public class ReproductionCompoundPressure : SelectionPressure
         }
 
         // Take into account how much compound the species needs to collect
-        finalScore /= species.TotalReproductionCost[compound] * mildingModifier;
+        finalScore /= cache.GetTotalReproductionCost(species)[compound] * mildingModifier;
 
         return finalScore;
     }

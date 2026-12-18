@@ -693,28 +693,17 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
 
     private class MicrobeUnlocksData : IPlayerDataSource
     {
-        public ICellDefinition? CellDefinition;
+        private readonly MicrobeSpecies? species;
 
-        public MicrobeUnlocksData(ICellDefinition? cellDefinition, EnergyBalanceInfoSimple? energyBalance)
+        public MicrobeUnlocksData(MicrobeSpecies? species, EnergyBalanceInfoSimple? energyBalance)
         {
-            CellDefinition = cellDefinition;
+            this.species = species;
             EnergyBalance = energyBalance;
         }
 
         public EnergyBalanceInfoSimple? EnergyBalance { get; set; }
 
-        public float Speed
-        {
-            get
-            {
-                if (CellDefinition == null)
-                    return 0;
-
-                return MicrobeInternalCalculations.SpeedToUserReadableNumber(MicrobeInternalCalculations.CalculateSpeed(
-                    CellDefinition.ModifiableOrganelles.Organelles, CellDefinition.MembraneType,
-                    CellDefinition.MembraneRigidity, CellDefinition.IsBacteria,
-                    CellDefinition.CellTypeSpecializationBonus));
-            }
-        }
+        public float Speed =>
+            species == null ? 0 : MicrobeInternalCalculations.SpeedToUserReadableNumber(species.BaseSpeed);
     }
 }

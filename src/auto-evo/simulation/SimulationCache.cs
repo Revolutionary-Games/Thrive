@@ -93,6 +93,7 @@ public class SimulationCache
 #endif
 
     private IReadOnlyDictionary<Species, Species>? speciesReplacements;
+    private Dictionary<Compound, float>? cellCompositionWorkMemory;
 
     public SimulationCache(WorldGenerationSettings worldSettings)
     {
@@ -714,67 +715,19 @@ public class SimulationCache
         // With cache: 2 192 ms for 1,245 million calls
         // Without caching: 762 ms for 1,096 million calls
 
-        var cached = 0.0f;
-
         // Need to have chemoreceptor to be able to "smell" clouds
-        var hasChemoreceptor = false;
-        if (species is MicrobeSpecies microbeSpecies)
+        if (!HasChemoreceptorForCompound(species, compound))
+            return 0.0f;
+
+        if (biomeConditions.AverageCompounds.TryGetValue(compound.ID, out var compoundData) &&
+            compoundData.Density > 0)
         {
-            var organelles = microbeSpecies.Organelles.Organelles;
-            for (var i = 0; i < organelles.Count; ++i)
-            {
-                var organelle = organelles[i];
-
-                var organelleTargetCompound = organelle.GetActiveTargetCompound();
-                if (organelleTargetCompound == Compound.Invalid)
-                    continue;
-
-                if (organelleTargetCompound == compound.ID)
-                    hasChemoreceptor = true;
-            }
-        }
-        else if (species is MulticellularSpecies multicellularSpecies)
-        {
-            foreach (var hex in multicellularSpecies.EditorCells)
-            {
-                if (hasChemoreceptor)
-                    break;
-
-                var cell = hex.Data;
-                if (cell != null)
-                {
-                    foreach (var organelle in cell.CellType.Organelles)
-                    {
-                        var organelleTargetCompound = organelle.GetActiveTargetCompound();
-                        if (organelleTargetCompound == Compound.Invalid)
-                            continue;
-
-                        if (organelleTargetCompound == compound.ID)
-                        {
-                            hasChemoreceptor = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        else
-        {
-            throw new ArgumentException("Incompatible species type given");
+            return Constants.AUTO_EVO_CHEMORECEPTOR_BASE_SCORE
+                + Constants.AUTO_EVO_CHEMORECEPTOR_VARIABLE_CLOUD_SCORE
+                / (compoundData.Density * compoundData.Amount);
         }
 
-        if (hasChemoreceptor)
-        {
-            if (biomeConditions.AverageCompounds.TryGetValue(compound.ID, out var compoundData) &&
-                compoundData.Density > 0)
-            {
-                cached = Constants.AUTO_EVO_CHEMORECEPTOR_BASE_SCORE
-                    + Constants.AUTO_EVO_CHEMORECEPTOR_VARIABLE_CLOUD_SCORE
-                    / (compoundData.Density * compoundData.Amount);
-            }
-        }
-
-        return cached;
+        return 0.0f;
     }
 
     public float GetChemoreceptorChunkScore(Species species, ChunkConfiguration chunk,
@@ -784,73 +737,21 @@ public class SimulationCache
         // With cache: 3 977 ms for 2,005 million calls
         // Without caching: 916 ms for 1,285 million calls
 
-        var cached = 0.0f;
-
-        // If the chunk doesn't spawn, it doesn't give any of its compound
-        if (chunk.Density <= 0)
-            return cached;
-
-        // Need to have chemoreceptor to be able to "smell" chunks
-        var hasChemoreceptor = false;
-        if (species is MicrobeSpecies microbeSpecies)
+        // The chunk must spawn and the species needs a chemoreceptor to "smell" it
+        // Check density first to avoid scanning organelles for chunks that don't spawn
+        // Requiring density > 0 also skips the scan for NaN, which an early return on density <= 0 would miss
+        if (chunk.Density > 0 && HasChemoreceptorForCompound(species, compound))
         {
-            var organelles = microbeSpecies.Organelles.Organelles;
-            for (var i = 0; i < organelles.Count; ++i)
-            {
-                var organelle = organelles[i];
-
-                var organelleTargetCompound = organelle.GetActiveTargetCompound();
-                if (organelleTargetCompound == Compound.Invalid)
-                    continue;
-
-                if (organelleTargetCompound == compound.ID)
-                    hasChemoreceptor = true;
-            }
-        }
-        else if (species is MulticellularSpecies multicellularSpecies)
-        {
-            foreach (var hex in multicellularSpecies.EditorCells)
-            {
-                if (hasChemoreceptor)
-                    break;
-
-                var cell = hex.Data;
-                if (cell != null)
-                {
-                    foreach (var organelle in cell.CellType.Organelles)
-                    {
-                        var organelleTargetCompound = organelle.GetActiveTargetCompound();
-                        if (organelleTargetCompound == Compound.Invalid)
-                            continue;
-
-                        if (organelleTargetCompound == compound.ID)
-                        {
-                            hasChemoreceptor = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        else
-        {
-            throw new ArgumentException("Incompatible species type given");
-        }
-
-        // If the chunk doesn't spawn, it doesn't give any of its compound
-        if (hasChemoreceptor && chunk.Density > 0)
-        {
-            // We use null suppression here
-            // as this method is only meant to be called on chunks that are known to contain the given compound
-            if (!chunk.Compounds!.TryGetValue(compound.ID, out var compoundAmount))
+            // We suppress the null warning because callers must pass a chunk containing the requested compound
+            if (!chunk.Compounds!.TryGetValue(compound.ID, out var compoundData))
                 throw new ArgumentException("Chunk does not contain compound");
 
-            cached = Constants.AUTO_EVO_CHEMORECEPTOR_BASE_SCORE
+            return Constants.AUTO_EVO_CHEMORECEPTOR_BASE_SCORE
                 + Constants.AUTO_EVO_CHEMORECEPTOR_VARIABLE_CHUNK_SCORE
-                / (chunk.Density * MathF.Pow(compoundAmount.Amount, Constants.AUTO_EVO_CHUNK_AMOUNT_NERF));
+                / (chunk.Density * MathF.Pow(compoundData.Amount, Constants.AUTO_EVO_CHUNK_AMOUNT_NERF));
         }
 
-        return cached;
+        return 0.0f;
     }
 
     public bool MatchesSettings(WorldGenerationSettings checkAgainst)
@@ -1035,6 +936,53 @@ public class SimulationCache
 
         cachedPredationToolsRawScores.Add(key, predationToolsRawScores);
         return predationToolsRawScores;
+    }
+
+    private static bool HasChemoreceptorForCompound(Species species, CompoundDefinition compound)
+    {
+        if (species is MicrobeSpecies microbeSpecies)
+        {
+            var organelles = microbeSpecies.Organelles.Organelles;
+            for (var i = 0; i < organelles.Count; ++i)
+            {
+                if (MatchesTargetCompound(organelles[i], compound))
+                    return true;
+            }
+
+            return false;
+        }
+
+        if (species is not MulticellularSpecies multicellularSpecies)
+            throw new ArgumentException("Incompatible species type given");
+
+        foreach (var hex in multicellularSpecies.EditorCells)
+        {
+            var cell = hex.Data;
+            if (cell == null)
+                continue;
+
+            foreach (var organelle in cell.CellType.Organelles)
+            {
+                if (MatchesTargetCompound(organelle, compound))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool MatchesTargetCompound(IReadOnlyOrganelleTemplate organelle, CompoundDefinition compound)
+    {
+        var target = organelle.GetActiveTargetCompound();
+        return target != Compound.Invalid && target == compound.ID;
+    }
+
+    /// <summary>
+    ///   Gets the species-owned reproduction cost using this simulation's temporary storage.
+    /// </summary>
+    public IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(Species species)
+    {
+        return species.GetTotalReproductionCost(ref cellCompositionWorkMemory);
     }
 
     /// <summary>

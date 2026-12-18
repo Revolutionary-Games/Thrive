@@ -77,9 +77,7 @@ public class MicrobeSpecies : Species, IReadOnlyMicrobeSpecies, ICellDefinition
     // Even though these properties say "base", it includes the specialized organelle factors.
     // Base refers here to the fact that these are the values when a cell is freshly spawned and has no
     // reproduction progress.
-    public float BaseSpeed =>
-        MicrobeInternalCalculations.CalculateSpeed(Organelles.Organelles, MembraneType, MembraneRigidity, IsBacteria,
-            CellTypeSpecializationBonus);
+    public float BaseSpeed => MicrobeInternalCalculations.CalculateSpeed(this);
 
     public float BaseRotationSpeed { get; set; }
 
@@ -506,6 +504,19 @@ public class MicrobeSpecies : Species, IReadOnlyMicrobeSpecies, ICellDefinition
         return StateHasStabilizedImpl(worldSimulation);
     }
 
+    public override void CalculateTotalReproductionCost(Dictionary<Compound, float> result,
+        ref Dictionary<Compound, float>? workMemory)
+    {
+        base.CalculateTotalReproductionCost(result, ref workMemory);
+
+        int organelleCount = Organelles.Organelles.Count;
+
+        for (int i = 0; i < organelleCount; ++i)
+        {
+            result.Merge(Organelles.Organelles[i].Definition.InitialComposition);
+        }
+    }
+
     public override object Clone()
     {
         return Clone(true);
@@ -571,20 +582,6 @@ public class MicrobeSpecies : Species, IReadOnlyMicrobeSpecies, ICellDefinition
                 Tolerances.PressureMinimum + Tolerances.PressureTolerance,
                 Math.Round(Tolerances.OxygenResistance * 100, 2),
                 Math.Round((Tolerances.UVResistance + Constants.TOLERANCE_UV_DEFAULT_VALUE) * 100, 2));
-    }
-
-    protected override Dictionary<Compound, float> CalculateTotalReproductionCost()
-    {
-        var result = base.CalculateTotalReproductionCost();
-
-        int organelleCount = Organelles.Organelles.Count;
-
-        for (int i = 0; i < organelleCount; ++i)
-        {
-            result.Merge(Organelles.Organelles[i].Definition.InitialComposition);
-        }
-
-        return result;
     }
 
     private void CalculateRotationSpeed()
