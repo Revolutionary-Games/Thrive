@@ -737,10 +737,11 @@ public class SimulationCache
         // Without caching: 916 ms for 1,285 million calls
 
         // The chunk must spawn and the species needs a chemoreceptor to "smell" it
-        // Check for positive density first so NaN also skips the chemoreceptor lookup
+        // Check density first to avoid scanning organelles for chunks that don't spawn
+        // Requiring density > 0 also skips the scan for NaN, which an early return on density <= 0 would miss
         if (chunk.Density > 0 && HasChemoreceptorForCompound(species, compound))
         {
-            // Callers are expected to pass a chunk that contains the requested compound
+            // We suppress the null warning because callers must pass a chunk containing the requested compound
             if (!chunk.Compounds!.TryGetValue(compound.ID, out var compoundData))
                 throw new ArgumentException("Chunk does not contain compound");
 
