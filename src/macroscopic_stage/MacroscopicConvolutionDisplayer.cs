@@ -119,13 +119,13 @@ public partial class MacroscopicConvolutionDisplayer : MeshInstance3D, IMetaball
 
         foreach (var metaball in layout)
         {
-            minExtends.X = MathF.Min(minExtends.X, metaball.Position.X - metaball.Radius - 0.5f);
-            minExtends.Y = MathF.Min(minExtends.Y, metaball.Position.Y - metaball.Radius - 0.5f);
-            minExtends.Z = MathF.Min(minExtends.Z, metaball.Position.Z - metaball.Radius - 0.5f);
+            minExtends.X = MathF.Min(minExtends.X, metaball.Position.X - metaball.Radius - 1.0f);
+            minExtends.Y = MathF.Min(minExtends.Y, metaball.Position.Y - metaball.Radius - 1.0f);
+            minExtends.Z = MathF.Min(minExtends.Z, metaball.Position.Z - metaball.Radius - 1.0f);
 
-            maxExtends.X = MathF.Max(maxExtends.X, metaball.Position.X + metaball.Radius + 0.5f);
-            maxExtends.Y = MathF.Max(maxExtends.Y, metaball.Position.Y + metaball.Radius + 0.5f);
-            maxExtends.Z = MathF.Max(maxExtends.Z, metaball.Position.Z + metaball.Radius + 0.5f);
+            maxExtends.X = MathF.Max(maxExtends.X, metaball.Position.X + metaball.Radius + 1.0f);
+            maxExtends.Y = MathF.Max(maxExtends.Y, metaball.Position.Y + metaball.Radius + 1.0f);
+            maxExtends.Z = MathF.Max(maxExtends.Z, metaball.Position.Z + metaball.Radius + 1.0f);
         }
 
         // TODO: find a way to cache those mesh generations in future as they are quite expensive.
