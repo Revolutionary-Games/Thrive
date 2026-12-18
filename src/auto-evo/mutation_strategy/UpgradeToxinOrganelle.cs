@@ -46,7 +46,8 @@ public class UpgradeToxinOrganelle : ModifyOrganelleBase
     {
         var upgrade = GetUnselectedUpgrade(organelle);
 
-        // write it that way to prevent NaN and also follow Codacy style
+        // Keep the original comparison to preserve behaviour when mpRemaining is NaN.
+        // Using <= instead would reject the upgrade in that case.
         if (upgrade == null || upgrade.MPCost > mpRemaining)
             return false;
 

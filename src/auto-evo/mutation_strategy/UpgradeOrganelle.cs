@@ -100,7 +100,8 @@ public class UpgradeOrganelle : ModifyOrganelleBase
             mpCost += upgrade.MPCost;
         }
 
-        // write it that way to prevent NaN and also follow Codacy style
+        // Keep the original comparison to preserve behaviour when either operand is NaN.
+        // Using <= instead would reject the upgrade in that case.
         if (mpCost > mpRemaining)
             return false;
 
