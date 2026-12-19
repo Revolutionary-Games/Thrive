@@ -348,6 +348,7 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
         multicellularGrowthSystem.SetWorld(currentGame.GameWorld);
         engulfingSystem.SetWorld(currentGame.GameWorld);
         engulfedDigestionSystem.SetWorld(currentGame.GameWorld);
+        toxinCollisionSystem.SetWorld(currentGame.GameWorld);
         microbeAI.SetWorld(currentGame.GameWorld);
         damageSoundSystem.SetWorld(currentGame.GameWorld);
         FluidCurrentsSystem.SetWorld(currentGame.GameWorld);

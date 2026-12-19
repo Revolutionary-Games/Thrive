@@ -37,6 +37,11 @@ public partial class ToxinUpgradeGUI : VBoxContainer, IOrganelleUpgrader
 
     private ToxinType latestToxinType;
 
+    /// <summary>
+    ///   Difficulty setting for the resistance against self-produced toxin types, shown in the description
+    /// </summary>
+    private float toxinResistancePerOrganelle;
+
     public ToxinUpgradeGUI()
     {
         var toxinDefinition = SimulationParameters.Instance.GetOrganelleType("oxytoxy");
@@ -63,6 +68,8 @@ public partial class ToxinUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     public void OnStartFor(OrganelleTemplate organelle, GameProperties currentGame, float costMultiplier)
     {
         toxinTypeSelection.Clear();
+
+        toxinResistancePerOrganelle = currentGame.GameWorld.WorldSettings.ToxinResistancePerOrganelle;
 
         var upgradeTranslationTemplate = Localization.Translate("UPGRADE_COST");
 
@@ -165,7 +172,19 @@ public partial class ToxinUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     {
         toxinTypeSelection.Select(toxinTypeSelection.GetItemIndex((int)toxinType));
 
-        toxinTypeDescription.Text = Localization.Translate(toxinType.GetAttribute<DescriptionAttribute>().Description);
+        var typeDescription = Localization.Translate(toxinType.GetAttribute<DescriptionAttribute>().Description);
+
+        // Mention that producing a toxin type gives resistance against it (if enabled by the difficulty settings)
+        if (toxinResistancePerOrganelle > 0)
+        {
+            var resistanceDescription = new LocalizedString("TOXIN_INGESTION_RESISTANCE_DESCRIPTION",
+                new LocalizedString(typeToUpgradeInfo[toxinType].Name),
+                Localization.Translate("PERCENTAGE_VALUE").FormatSafe(Math.Round(toxinResistancePerOrganelle * 100)));
+
+            typeDescription += "\n\n" + resistanceDescription;
+        }
+
+        toxinTypeDescription.Text = typeDescription;
 
         UpdateStatIndicators(toxinType);
     }

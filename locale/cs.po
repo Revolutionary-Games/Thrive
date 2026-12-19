@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: ProtoDevGames <noreply+280@revolutionarygamesstudio.com>\n"
 "Language-Team: Czech <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/cs/>\n"
@@ -1888,6 +1888,19 @@ msgstr ""
 "Omezit použití růstové sloučeniny: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Přednastavená obtížnost: {0}\n"
+"Násobič ceny mutace: {1}\n"
+"Rychlost mutace AI: {2}\n"
+"Hustota mraku sloučenin: {3}\n"
+"Trest za smrt hráče na populaci: {4}\n"
+"Retence glukózy v prostředí: {5}\n"
+"Násobič nákladů na osmoregulaci: {6}\n"
+"Glukózový mrak při opuštění editoru: {7}\n"
+"Omezit použití růstové sloučeniny: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Přednastavená obtížnost: {0}\n"
 "Násobič ceny mutace: {1}\n"
@@ -5195,6 +5208,10 @@ msgstr "Poškozeno, kvůli nedostatku ATP"
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr "Rušení pohlcovacího módu z důvodu nedostatku ATP"
 
+#, fuzzy
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr "Poškozen toxiny z potravy"
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "Poškozen toxiny z potravy"
 
@@ -7655,6 +7672,10 @@ msgstr "Jednoduchý toxin, který je rozumně účinný proti buňkám bez speci
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr "Kadence a Toxicita:"
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Přeměňuje [thrive:compound type=\"atp\"][/thrive:compound] na [thrive:compound type=\"oxytoxy\"][/thrive:compound]. Rychlost je úměrná koncentraci [thrive:compound type=\"oxygen\"][/thrive:compound]. Toxiny můžete vypustit stisknutím [thrive:input]g_fire_toxin[/thrive:input]. Pokud je množství [thrive:compound type=\"oxytoxy\"][/thrive:compound] nízké, střelba je stále možná, ale bude mít snížené poškození."
+
 msgid "TOXIN_MACROLIDE"
 msgstr "Makrolid"
 
@@ -7682,6 +7703,14 @@ msgstr "Dopad toxinu na kořist"
 
 msgid "TOXIN_RESISTANCE"
 msgstr "Rezistence vůči toxinům"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Rezistence vůči kyslíku"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Rezistence vůči kyslíku"
 
 #, fuzzy
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"

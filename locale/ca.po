@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-11-14 12:20+0000\n"
 "Last-Translator: Henri Hyyryläinen <henri.hyyrylainen@gmail.com>\n"
 "Language-Team: Catalan <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ca/>\n"
@@ -1959,6 +1959,10 @@ msgstr "Dificultat predeterminada"
 
 #, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr "Dificultat predeterminada"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr "Dificultat predeterminada"
 
 msgid "DIFFICULTY_PRESET"
@@ -5408,6 +5412,9 @@ msgstr ""
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr ""
 
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr ""
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr ""
 
@@ -7966,6 +7973,10 @@ msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr ""
 
 #, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Transforma [thrive:compound type=\"atp\"][/thrive:compound] en [thrive:compound type=\"oxytoxy\"][/thrive:compound]. La velocitat és proporcional a la concentració de [thrive:compound type=\"oxygen\"][/thrive:compound]. Allibera toxines quan es prem la tecla [thrive:input]g_fire_toxin[/thrive:input]. Quan la quantitat de [thrive:compound type=\"oxytoxy\"][/thrive:compound] és baixa, encara és possible disparar, però el dany causat serà menor."
+
+#, fuzzy
 msgid "TOXIN_MACROLIDE"
 msgstr ""
 "Toxina\n"
@@ -7997,6 +8008,14 @@ msgid "TOXIN_PROPERTIES_HEADING"
 msgstr "Resistència a les Toxines"
 
 msgid "TOXIN_RESISTANCE"
+msgstr "Resistència a les Toxines"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Resistència a les Toxines"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
 msgstr "Resistència a les Toxines"
 
 #, fuzzy

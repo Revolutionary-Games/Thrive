@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: mousleep <willowisp0919@gmail.com>\n"
 "Language-Team: Japanese <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ja/>\n"
@@ -1872,6 +1872,9 @@ msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
 msgstr ""
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 
 msgid "DIFFICULTY_PRESET"
@@ -4723,6 +4726,9 @@ msgstr ""
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr ""
 
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr ""
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr ""
 
@@ -6954,6 +6960,10 @@ msgstr ""
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr ""
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "[thrive:input]g_toggle_binding[/thrive:input] を押して結合モードを切り替えます。結合モード中は、自分の種の他の細胞に触れることでコロニーに接続できます。コロニーから離れるには [thrive:input]g_unbind_all[/thrive:input] を押してください。他の細胞に結合している間はエディターに入ることはできません。"
+
 msgid "TOXIN_MACROLIDE"
 msgstr ""
 
@@ -6980,6 +6990,18 @@ msgstr ""
 
 msgid "TOXIN_RESISTANCE"
 msgstr ""
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "[thrive:input]g_toggle_binding[/thrive:input] を押して結合モードを切り替えます。結合モード中は、自分の種の他の細胞に触れることでコロニーに接続できます。コロニーから離れるには [thrive:input]g_unbind_all[/thrive:input] を押してください。他の細胞に結合している間はエディターに入ることはできません。"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr ""
+"攻撃的な微生物はより遠くまで獲物を追い、\n"
+"捕食者に対して反撃する可能性が高い。\n"
+"平和的な微生物は他の生物を深追いせず、\n"
+"捕食者に対して毒素を使いにくい。"
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""

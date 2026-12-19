@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: ILIA RIABOV <ilyarya131@gmail.com>\n"
 "Language-Team: Russian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/ru/>\n"
@@ -1915,6 +1915,19 @@ msgstr ""
 "Ограничить использование соединений роста: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Заданная сложность: {0}\n"
+"Множитель стоимости мутации: {1}\n"
+"Скорость мутации ИИ: {2}\n"
+"Сложная плотность облаков: {3}\n"
+"Штраф за смерть игрока: {4}\n"
+"Количество глюкозы в окружающей среде: {5}\n"
+"Множитель стоимости осморегуляции: {6}\n"
+"Бесплатное облако глюкозы при выходе из редактора: {7}\n"
+"Ограничить использование соединений роста: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Заданная сложность: {0}\n"
 "Множитель стоимости мутации: {1}\n"
@@ -5010,6 +5023,10 @@ msgstr "Вы теряете здоровье из-за отсутствия АТ
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr "Покиньте режим поглощения из-за нехватки АТФ"
 
+#, fuzzy
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr "Вы теряете здоровье из-за токсинов в поглощенном организме"
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "Вы теряете здоровье из-за токсинов в поглощенном организме"
 
@@ -7334,6 +7351,10 @@ msgstr "Примитивный токсин, эффективный против
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr "Скорострельность и Токсичность:"
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Превращает [thrive:compound type=\"atp\"][/thrive:compound] в [thrive:compound type=\"oxytoxy\"][/thrive:compound]. Можно выпустить токсины нажав [thrive:input]g_fire_toxin[/thrive:input]. Если количество [thrive:compound type=\"oxytoxy\"][/thrive:compound] низкое, стрельба все еще возможна, но урон будет уменьшен."
+
 msgid "TOXIN_MACROLIDE"
 msgstr "Макролид"
 
@@ -7360,6 +7381,14 @@ msgstr "Эффекты Токсина на Цели"
 
 msgid "TOXIN_RESISTANCE"
 msgstr "Устойчивость к Токсинам"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Высокая сопротивляемость к кислороду требует специальных органелл, поскольку Базовый слайдер имеет ограниченный диапазон."
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Высокая сопротивляемость к кислороду требует специальных органелл, поскольку Базовый слайдер имеет ограниченный диапазон."
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""

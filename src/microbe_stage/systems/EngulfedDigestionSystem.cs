@@ -272,14 +272,36 @@ public partial class EngulfedDigestionSystem : BaseSystem<World, float>
                     {
                         status.LastCheckedOxytoxyDigestionDamage -= Constants.TOXIN_DIGESTION_DAMAGE_CHECK_INTERVAL;
 
-                        health.DealMicrobeDamage(ref cellProperties, entity, Constants.TOXIN_DIGESTION_DAMAGE,
+                        // Cells resist toxin types they produce themselves. Resisted toxins still do some damage,
+                        // so eating a lot of toxic prey can still be lethal.
+                        float damageMultiplier = 1;
+
+                        if (engulfedObject.Has<OrganelleContainer>())
+                        {
+                            damageMultiplier = OrganelleContainerHelpers.CalculateIngestedToxinDamageMultiplier(
+                                organelles.AvailableToxinTypes,
+                                engulfedObject.Get<OrganelleContainer>().AvailableToxinTypes,
+                                gameWorld!.WorldSettings.ToxinResistancePerOrganelle);
+                        }
+
+                        health.DealMicrobeDamage(ref cellProperties, entity,
+                            Constants.TOXIN_DIGESTION_DAMAGE * damageMultiplier,
                             "oxytoxy", HealthHelpers.GetInstantKillProtectionThreshold(entity));
 
                         toxicDigestionDamagedEngulfer = true;
 
-                        entity.SendNoticeIfPossible(() => new SimpleHUDMessage(
-                            Localization.Translate("NOTICE_ENGULF_DAMAGE_FROM_TOXIN"),
-                            DisplayDuration.Short));
+                        if (damageMultiplier < 1)
+                        {
+                            entity.SendNoticeIfPossible(() => new SimpleHUDMessage(
+                                Localization.Translate("NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"),
+                                DisplayDuration.Short));
+                        }
+                        else
+                        {
+                            entity.SendNoticeIfPossible(() => new SimpleHUDMessage(
+                                Localization.Translate("NOTICE_ENGULF_DAMAGE_FROM_TOXIN"),
+                                DisplayDuration.Short));
+                        }
                     }
                 }
 

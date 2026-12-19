@@ -2259,6 +2259,8 @@ public static class Constants
     public const float MAX_ENERGYCOST_MULTIPLIER = 2;
     public const float MIN_SIZE_COST_MULTIPLIER = 0.1f;
     public const float MAX_SIZE_COST_MULTIPLIER = 1.5f;
+    public const float MIN_TOXIN_RESISTANCE_PER_ORGANELLE = 0;
+    public const float MAX_TOXIN_RESISTANCE_PER_ORGANELLE = 1;
     public const float MIN_AUTO_EVO_STRENGTH_MULTIPLIER = 0.01f;
     public const float MAX_AUTO_EVO_STRENGTH_MULTIPLIER = 1.0f;
 

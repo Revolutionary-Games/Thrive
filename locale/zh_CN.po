@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: tyttgdnz <noreply+286@revolutionarygamesstudio.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/zh_Hans/>\n"
@@ -1907,6 +1907,19 @@ msgstr ""
 "限制繁殖化合物使用: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"难度预设: {0}\n"
+"突变成本系数: {1}\n"
+"AI突变率: {2}\n"
+"化合物云密度: {3}\n"
+"玩家死亡惩罚: {4}\n"
+"环境葡萄糖保留: {5}\n"
+"渗透调节消耗系数: {6}\n"
+"在离开编辑器时额外的葡萄糖云: {7}\n"
+"限制繁殖化合物使用: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "难度预设: {0}\n"
 "突变成本系数: {1}\n"
@@ -4996,6 +5009,10 @@ msgstr "因ATP耗尽而受伤"
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr "因 ATP 耗尽而退出吞噬模式"
 
+#, fuzzy
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr "由于摄入物体中的毒素而受损"
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "由于摄入物体中的毒素而受损"
 
@@ -7281,6 +7298,10 @@ msgstr "一种简单的毒素，对没有特殊细胞壁的细胞效果不错。
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr "射速与毒性："
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "将 [thrive:compound type=\"atp\"][/thrive:compound] 转换为 [thrive:compound type=\"oxytoxy\"][/thrive:compound]。按 [thrive:input]g_fire_toxin[/thrive:input] 以释放毒素。当 [thrive:compound type=\"oxytoxy\"][/thrive:compound] 储量较低时也能释放，但伤害会降低。"
+
 msgid "TOXIN_MACROLIDE"
 msgstr "大环内酯物"
 
@@ -7307,6 +7328,14 @@ msgstr "对目标的毒性效果"
 
 msgid "TOXIN_RESISTANCE"
 msgstr "毒抗"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "高氧抗性需要通过添加能够提供这种抗性的细胞器来实现，因为氧气耐受性滑块的可调节范围有限。"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "高氧抗性需要通过添加能够提供这种抗性的细胞器来实现，因为氧气耐受性滑块的可调节范围有限。"
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""

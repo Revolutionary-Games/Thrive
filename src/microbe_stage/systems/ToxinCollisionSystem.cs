@@ -33,8 +33,18 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
     /// </summary>
     private readonly PhysicalWorld.OnCollisionFilterCallback collisionFilter = FilterCollisions;
 
+    /// <summary>
+    ///   Difficulty setting for how much cells resist the toxin types they produce themselves
+    /// </summary>
+    private float toxinResistancePerOrganelle;
+
     public ToxinCollisionSystem(World world) : base(world)
     {
+    }
+
+    public void SetWorld(GameWorld world)
+    {
+        toxinResistancePerOrganelle = world.WorldSettings.ToxinResistancePerOrganelle;
     }
 
     /// <summary>
@@ -85,7 +95,8 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
         return true;
     }
 
-    private static bool HandlePotentiallyDamagingCollision(ref PhysicsCollision collision, bool firedByPlayer)
+    private static bool HandlePotentiallyDamagingCollision(ref PhysicsCollision collision, bool firedByPlayer,
+        float toxinResistancePerOrganelle)
     {
         // TODO: switch this to also take ref once we use .NET 5 or newer:
         // https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.collectionsmarshal.asspan
@@ -148,6 +159,16 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
             {
                 var toxinType = damageSource.ToxinProperties.ToxinSubType;
 
+                // Cells resist toxin types they produce themselves, which reduces both damage and debuff durations
+                var toxinAmount = damageSource.ToxinAmount;
+
+                if (damageTarget.Has<OrganelleContainer>())
+                {
+                    toxinAmount *= OrganelleContainerHelpers.GetToxinResistanceMultiplier(
+                        damageTarget.Get<OrganelleContainer>().AvailableToxinTypes, toxinType,
+                        toxinResistancePerOrganelle);
+                }
+
                 // These are checked within here to allow special effect toxins to try to damage non-cell things but
                 // ultimately fail to apply their effect
 
@@ -169,8 +190,7 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
                             new SimpleHUDMessage(Localization.Translate("NOTICE_HIT_BY_BASE_MOVEMENT_TOXIN")));
                     }
 
-                    temporaryEffects.SpeedDebuffDuration =
-                        Constants.MACROLIDE_DEBUFF_DURATION * damageSource.ToxinAmount;
+                    temporaryEffects.SpeedDebuffDuration = Constants.MACROLIDE_DEBUFF_DURATION * toxinAmount;
                     temporaryEffects.StateApplied = false;
 
                     return true;
@@ -194,8 +214,7 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
 
                     // TODO: is it possible somehow to track this as a kill for player achievements?
 
-                    temporaryEffects.ATPDebuffDuration =
-                        Constants.CHANNEL_INHIBITOR_DEBUFF_DURATION * damageSource.ToxinAmount;
+                    temporaryEffects.ATPDebuffDuration = Constants.CHANNEL_INHIBITOR_DEBUFF_DURATION * toxinAmount;
                     temporaryEffects.StateApplied = false;
 
                     return true;
@@ -214,8 +233,7 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
                         damageSource.ToxinProperties);
                 }
 
-                damageSource.ToxinProperties.DealDamage(originalTarget, damageSource.ToxinAmount * modifier,
-                    damageTarget);
+                damageSource.ToxinProperties.DealDamage(originalTarget, toxinAmount * modifier, damageTarget);
             }
             else
             {
@@ -335,7 +353,7 @@ public partial class ToxinCollisionSystem : BaseSystem<World, float>
         {
             ref var collision = ref activeCollisions![i];
 
-            if (!HandlePotentiallyDamagingCollision(ref collision, firedByPlayer))
+            if (!HandlePotentiallyDamagingCollision(ref collision, firedByPlayer, toxinResistancePerOrganelle))
                 continue;
 
             // Applied a damaging hit, destroy this toxin
