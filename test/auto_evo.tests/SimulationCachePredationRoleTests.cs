@@ -129,6 +129,9 @@ public class SimulationCachePredationRoleTests
                 initial with { OxygenMetabolismInhibitorScore = changed.OxygenMetabolismInhibitorScore },
             _ => throw new ArgumentOutOfRangeException(nameof(toxin)),
         };
+
+        // Producing the toxin also gives resistance against it
+        expectedRaw = expectedRaw with { ToxinResistances = SingleToxinResistance(toxin) };
         AssertRawBits(changed, expectedRaw);
         AssertThat(changed.OxytoxyScore + changed.CytotoxinScore + changed.OxygenMetabolismInhibitorScore)
             .IsGreater(0.0f);
@@ -173,8 +176,16 @@ public class SimulationCachePredationRoleTests
         AssertThat(initial.OxytoxyScore).IsGreater(0.0f);
         AssertThat(changed.MacrolideScore).IsGreater(0.0f);
         AssertRawBits(initial,
-            EmptyTools() with { PilusScore = initial.PilusScore, OxytoxyScore = initial.OxytoxyScore });
-        AssertRawBits(changed, initial with { OxytoxyScore = 0, MacrolideScore = changed.MacrolideScore });
+            EmptyTools() with
+            {
+                PilusScore = initial.PilusScore, OxytoxyScore = initial.OxytoxyScore,
+                ToxinResistances = SingleToxinResistance(ToxinType.Oxytoxy),
+            });
+        AssertRawBits(changed, initial with
+        {
+            OxytoxyScore = 0, MacrolideScore = changed.MacrolideScore,
+            ToxinResistances = SingleToxinResistance(ToxinType.Macrolide),
+        });
         AssertNoTools(GetRaw(controlPrey));
         AssertNoTools(GetRaw(slowedPrey));
         var biome = CreateBiome();
@@ -227,7 +238,10 @@ public class SimulationCachePredationRoleTests
         AssertCannotEngulf(predator);
         var raw = GetRaw(predator);
         AssertThat(raw.MacrolideScore).IsGreater(0.0f);
-        AssertRawBits(raw, EmptyTools() with { MacrolideScore = raw.MacrolideScore });
+        AssertRawBits(raw, EmptyTools() with
+        {
+            MacrolideScore = raw.MacrolideScore, ToxinResistances = SingleToxinResistance(ToxinType.Macrolide),
+        });
         AssertNoTools(GetRaw(prey));
         AssertThat(AssertPredationLifecycle(predator, prey)).IsEqual(0.0f);
     }
@@ -246,7 +260,11 @@ public class SimulationCachePredationRoleTests
         AssertCannotEngulf(damaging);
         var raw = GetRaw(control);
         AssertThat(raw.ChannelInhibitorScore).IsGreater(0.0f);
-        AssertRawBits(raw, EmptyTools() with { ChannelInhibitorScore = raw.ChannelInhibitorScore });
+        AssertRawBits(raw, EmptyTools() with
+        {
+            ChannelInhibitorScore = raw.ChannelInhibitorScore,
+            ToxinResistances = SingleToxinResistance(ToxinType.ChannelInhibitor),
+        });
         AssertRawBits(GetRaw(damaging), raw);
         AssertNoTools(GetRaw(controlPrey));
         AssertNoTools(GetRaw(damagedPrey));
@@ -417,12 +435,36 @@ public class SimulationCachePredationRoleTests
 
     private static SimulationCache.PredationToolsRawScores EmptyTools()
     {
-        return default(SimulationCache.PredationToolsRawScores) with { PullingCiliaModifier = 1 };
+        return default(SimulationCache.PredationToolsRawScores) with
+        {
+            PullingCiliaModifier = 1,
+            ToxinResistances = SimulationCache.ToxinResistances.None,
+        };
     }
 
     private static void AssertNoTools(SimulationCache.PredationToolsRawScores raw)
     {
         AssertRawBits(raw, EmptyTools());
+    }
+
+    /// <summary>
+    ///   Resistances of a species with a single organelle producing the given toxin type
+    /// </summary>
+    private static SimulationCache.ToxinResistances SingleToxinResistance(ToxinType toxin)
+    {
+        // Test caches use the default difficulty
+        var resisted = 1 - SimulationParameters.Instance.GetDifficultyPreset("normal").ToxinResistancePerOrganelle;
+        var none = SimulationCache.ToxinResistances.None;
+
+        return toxin switch
+        {
+            ToxinType.Oxytoxy => none with { Oxytoxy = resisted },
+            ToxinType.Cytotoxin => none with { Cytotoxin = resisted },
+            ToxinType.Macrolide => none with { Macrolide = resisted },
+            ToxinType.ChannelInhibitor => none with { ChannelInhibitor = resisted },
+            ToxinType.OxygenMetabolismInhibitor => none with { OxygenMetabolismInhibitor = resisted },
+            _ => throw new ArgumentOutOfRangeException(nameof(toxin)),
+        };
     }
 
     private static void SetSpecialization(Species species, float specialization)

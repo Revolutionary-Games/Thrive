@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: nam123depchai <amnickw@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/vi/>\n"
@@ -1856,6 +1856,19 @@ msgstr ""
 "Giới hạn sử dụng hợp chất tăng trưởng: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Cài đặt độ khó: {0}\n"
+"Hệ số chi phí đột biến: {1}\n"
+"Tốc độ đột biến AI: {2}\n"
+"Mật độ đám mây hợp chất: {3}\n"
+"Hình phạt dân số khi chết: {4}\n"
+"Giữ lại glucose môi trường: {5}\n"
+"Hệ số chi phí điều chỉnh thẩm thấu: {6}\n"
+"Đám mây glucose miễn phí khi rời trình chỉnh sửa: {7}\n"
+"Giới hạn sử dụng hợp chất tăng trưởng: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Cài đặt độ khó: {0}\n"
 "Hệ số chi phí đột biến: {1}\n"
@@ -4837,6 +4850,9 @@ msgstr ""
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr ""
 
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr ""
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr ""
 
@@ -7104,6 +7120,10 @@ msgstr ""
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr ""
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Nhấn [thrive:input]g_toggle_binding[/thrive:input] để bật/tắt chế độ liên kết. Khi ở chế độ này, chạm vào các tế bào cùng loài để gắn chúng vào đại dương của bạn. Để rời đại dương, nhấn [thrive:input]g_unbind_all[/thrive:input]. Bạn không thể vào trình chỉnh sửa khi đã liên kết với các tế bào khác."
+
 msgid "TOXIN_MACROLIDE"
 msgstr ""
 
@@ -7130,6 +7150,14 @@ msgstr ""
 
 msgid "TOXIN_RESISTANCE"
 msgstr ""
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Bào quan bị tách rời"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Bào quan bị tách rời"
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""

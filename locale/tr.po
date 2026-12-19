@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: punctdan <yunusemredilek@hotmail.com>\n"
 "Language-Team: Turkish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/tr/>\n"
@@ -1894,6 +1894,19 @@ msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
 msgstr "Büyüklük maliyeti çarpanı: {0}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Zorluk önayarı: {0}\n"
+"Mutasyon maliyet çarpanı: {1}\n"
+"AI mutasyon hızı: {2}\n"
+"Bileşik bulutu sıklığı: {3}\n"
+"Oyuncu ölümünden kaynaklanan popülasyon kaybı: {4}\n"
+"Çevresel glukoz tutulma payı: {5}\n"
+"Ozmoregülasyon maliyet çarpanı: {6}\n"
+"Editörden ayrıldığında bedava glukoz bulutu: {7}\n"
+"Büyümeyi sağlayan bileşiklerin kullanımını sınırlandır: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Zorluk önayarı: {0}\n"
 "Mutasyon maliyet çarpanı: {1}\n"
@@ -4981,6 +4994,10 @@ msgstr "ATP kalmadığından dolayı hasar alınıyor"
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr "ATP kalmadığından dolayı yutma modundan çıkılıyor"
 
+#, fuzzy
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr "İçeri alınan maddedeki toksinler yüzünden hasar alınıyor"
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "İçeri alınan maddedeki toksinler yüzünden hasar alınıyor"
 
@@ -7261,6 +7278,10 @@ msgstr "Özelleşmiş hücre zarı olmayan hücrelere karşı oldukça etkili ba
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr "Ateş Hızı ve Zehirlilik:"
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "[thrive:compound type=\"atp\"]ATP'yi[/thrive:compound], [thrive:compound type=\"oxytoxy\"]OksiToksi NT'ye[/thrive:compound] dönüştürür.[thrive:input]g_fire_toxin[/thrive:input] tuşuna basıldığında toksin salabilir. [thrive:compound type=\"oxytoxy\"]OksiToksi NT[/thrive:compound] miktarı düşük olduğunda, ateş etmek mümkün ancak toksinler daha düşük hasara neden olur."
+
 msgid "TOXIN_MACROLIDE"
 msgstr "Makrolid"
 
@@ -7287,6 +7308,14 @@ msgstr "Hedef Üzerindeki Toksin Etkileri"
 
 msgid "TOXIN_RESISTANCE"
 msgstr "Toksin Direnci"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Tolerans kaydırma butonu, oksijen için sınırlı bir aralığa sahip olduğu için yüksek oksijen direnci, böyle bir direnç sağlayan organeller eklemeyi gerektirir."
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Tolerans kaydırma butonu, oksijen için sınırlı bir aralığa sahip olduğu için yüksek oksijen direnci, böyle bir direnç sağlayan organeller eklemeyi gerektirir."
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""

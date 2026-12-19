@@ -115,6 +115,12 @@ public partial class NewGameSettings : ControlWithInput
     private LineEdit sizeCostMultiplierReadout = null!;
 
     [Export]
+    private HSlider toxinResistancePerOrganelle = null!;
+
+    [Export]
+    private LineEdit toxinResistancePerOrganelleReadout = null!;
+
+    [Export]
     private HSlider autoEvoStrengthMultiplier = null!;
 
     [Export]
@@ -255,6 +261,8 @@ public partial class NewGameSettings : ControlWithInput
         energyCostMultiplier.MaxValue = Constants.MAX_ENERGYCOST_MULTIPLIER;
         sizeCostMultiplier.MinValue = Constants.MIN_SIZE_COST_MULTIPLIER;
         sizeCostMultiplier.MaxValue = Constants.MAX_SIZE_COST_MULTIPLIER;
+        toxinResistancePerOrganelle.MinValue = Constants.MIN_TOXIN_RESISTANCE_PER_ORGANELLE;
+        toxinResistancePerOrganelle.MaxValue = Constants.MAX_TOXIN_RESISTANCE_PER_ORGANELLE;
         autoEvoStrengthMultiplier.MinValue = Constants.MIN_AUTO_EVO_STRENGTH_MULTIPLIER;
         autoEvoStrengthMultiplier.MaxValue = Constants.MAX_AUTO_EVO_STRENGTH_MULTIPLIER;
 
@@ -341,6 +349,7 @@ public partial class NewGameSettings : ControlWithInput
         glucoseDecayRate.Value = difficulty.GlucoseDecay * 100;
         energyCostMultiplier.Value = difficulty.EnergyCostMultiplier;
         sizeCostMultiplier.Value = difficulty.SizeCostMultiplier;
+        toxinResistancePerOrganelle.Value = difficulty.ToxinResistancePerOrganelle;
         autoEvoStrengthMultiplier.Value = difficulty.PlayerAutoEvoStrength;
         fogOfWarModeDropdown.Selected = (int)difficulty.FogOfWarMode;
 
@@ -499,6 +508,7 @@ public partial class NewGameSettings : ControlWithInput
                 GlucoseDecay = (float)glucoseDecayRate.Value * 0.01f,
                 EnergyCostMultiplier = (float)energyCostMultiplier.Value,
                 SizeCostMultiplier = (float)sizeCostMultiplier.Value,
+                ToxinResistancePerOrganelle = (float)toxinResistancePerOrganelle.Value,
                 PlayerAutoEvoStrength = (float)autoEvoStrengthMultiplier.Value,
                 ReproductionCompounds = SelectedReproductionCompounds,
                 FogOfWarMode = (FogOfWarMode)fogOfWarModeDropdown.Selected,
@@ -680,6 +690,7 @@ public partial class NewGameSettings : ControlWithInput
         glucoseDecayRate.Value = preset.GlucoseDecay * 100;
         energyCostMultiplier.Value = preset.EnergyCostMultiplier;
         sizeCostMultiplier.Value = preset.SizeCostMultiplier;
+        toxinResistancePerOrganelle.Value = preset.ToxinResistancePerOrganelle;
         autoEvoStrengthMultiplier.Value = preset.PlayerAutoEvoStrength;
         fogOfWarModeDropdown.Selected = (int)preset.FogOfWarMode;
         reproductionCompoundsDropdown.Selected =
@@ -734,6 +745,12 @@ public partial class NewGameSettings : ControlWithInput
 
             if (Math.Abs((float)sizeCostMultiplier.Value - preset.SizeCostMultiplier) > MathUtils.EPSILON)
                 continue;
+
+            if (Math.Abs((float)toxinResistancePerOrganelle.Value - preset.ToxinResistancePerOrganelle) >
+                MathUtils.EPSILON)
+            {
+                continue;
+            }
 
             if (Math.Abs((float)autoEvoStrengthMultiplier.Value - preset.PlayerAutoEvoStrength) > MathUtils.EPSILON)
                 continue;
@@ -842,6 +859,14 @@ public partial class NewGameSettings : ControlWithInput
     {
         amount = Math.Round(amount * 100);
         sizeCostMultiplierReadout.Text = Localization.Translate("PERCENTAGE_VALUE").FormatSafe(amount);
+
+        UpdateSelectedDifficultyPresetControl();
+    }
+
+    private void OnToxinResistancePerOrganelleValueChanged(double amount)
+    {
+        amount = Math.Round(amount * 100);
+        toxinResistancePerOrganelleReadout.Text = Localization.Translate("PERCENTAGE_VALUE").FormatSafe(amount);
 
         UpdateSelectedDifficultyPresetControl();
     }

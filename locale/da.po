@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: Søren Hansen <pjuske4life@gmail.com>\n"
 "Language-Team: Danish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/da/>\n"
@@ -1925,6 +1925,19 @@ msgstr ""
 "Begræns brugen af vækststoffer: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Sværhedsgrad forudindstilling: {0}\n"
+"Mutationsomkostning multiplikator: {1}\n"
+"AI mutationshastighed: {2}\n"
+"Stofsky tæthed: {3}\n"
+"Straf på bestanden ved spillerens død: {4}\n"
+"Tilbageholdelse af glukose i miljøet: {5}\n"
+"Osmoreguleringsomkostnings multiplikator: {6}\n"
+"Gratis glukosesky når editoren forlades: {7}\n"
+"Begræns brugen af vækststoffer: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Sværhedsgrad forudindstilling: {0}\n"
 "Mutationsomkostning multiplikator: {1}\n"
@@ -5068,6 +5081,10 @@ msgstr "Skadet pga. manglende ATP"
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr "Forlader opslugningstilstand grundet manglende ATP"
 
+#, fuzzy
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr "Skadet af toksiner i opsluget masse"
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "Skadet af toksiner i opsluget masse"
 
@@ -7429,6 +7446,10 @@ msgstr "En simpel toksin der er rimelig effektiv imod celler ude specialiserede 
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr "Affyringshastighed og toksicitet:"
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Omdanner [thrive:compound type=\"atp\"][/thrive:compound] til [thrive:compound type=\"oxytoxy\"][/thrive:compound]. Kan frigive toksiner ved at trykke på [thrive:input]g_fire_toxin[/thrive:input]. Når [thrive:compound type=\"oxytoxy\"][/thrive:compound] mængden er lav, så er det stadig muligt at skyde, men skaden vil være reduceret."
+
 msgid "TOXIN_MACROLIDE"
 msgstr "Macrolid"
 
@@ -7455,6 +7476,14 @@ msgstr "Toksin effekter på målet"
 
 msgid "TOXIN_RESISTANCE"
 msgstr "Toksinresistens"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Iltresistensen"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Iltresistensen"
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""

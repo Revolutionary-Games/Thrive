@@ -44,6 +44,13 @@ public interface IDifficulty : IRegistryAssignable, IArchivable
     public float SizeCostMultiplier { get; }
 
     /// <summary>
+    ///   Cells resist toxin types they produce themselves. This is the fraction (0-1) of a toxin type's effects
+    ///   (damage and debuff durations) a cell resists per organelle it has producing that same toxin type. Applies to
+    ///   all species (and auto-evo) and stacks multiplicatively with more organelles.
+    /// </summary>
+    public float ToxinResistancePerOrganelle { get; }
+
+    /// <summary>
     ///   Multiplier on how strong of an effect the auto-evo has on the player population (0-1).
     ///   Easier difficulties have this lower as players might struggle in keeping their species in a state that
     ///   auto-evo likes it.
@@ -119,6 +126,7 @@ public static class DifficultyHelpers
             GlucoseDecay = difficulty.GlucoseDecay,
             EnergyCostMultiplier = difficulty.EnergyCostMultiplier,
             SizeCostMultiplier = difficulty.SizeCostMultiplier,
+            ToxinResistancePerOrganelle = difficulty.ToxinResistancePerOrganelle,
             PlayerAutoEvoStrength = difficulty.PlayerAutoEvoStrength,
             PlayerSpeciesAIPopulationStrength = difficulty.PlayerSpeciesAIPopulationStrength,
             FreeGlucoseCloud = difficulty.FreeGlucoseCloud,
@@ -145,6 +153,7 @@ public static class DifficultyHelpers
             $", Glucose decay: {difficulty.GlucoseDecay}" +
             $", Energy cost multiplier: {difficulty.EnergyCostMultiplier}" +
             $", Size cost multiplier: {difficulty.SizeCostMultiplier}" +
+            $", Toxin resistance per organelle: {difficulty.ToxinResistancePerOrganelle}" +
             $", auto-evo strength: {difficulty.PlayerAutoEvoStrength}" +
             $", AI dying strength: {difficulty.PlayerSpeciesAIPopulationStrength}" +
             $", Free glucose cloud: {difficulty.FreeGlucoseCloud}" +

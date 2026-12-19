@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: Teashrock <kajitsu22@gmail.com>\n"
 "Language-Team: Ukrainian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/uk/>\n"
@@ -1903,6 +1903,19 @@ msgstr ""
 "Обмеження використання сполук для росту: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Шаблон складності: {0}\n"
+"Множник вартості мутацій: {1}\n"
+"Частота мутацій ШІ: {2}\n"
+"Щільність хмари сполук: {3}\n"
+"Штраф до популяції після смерті гравця: {4}\n"
+"Збереження глюкози в довкіллі: {5}\n"
+"Множник витрат на осморегуляцію: {6}\n"
+"Вільна хмара глюкози після виходу з редактора: {7}\n"
+"Обмеження використання сполук для росту: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Шаблон складності: {0}\n"
 "Множник вартості мутацій: {1}\n"
@@ -5014,6 +5027,10 @@ msgstr "Пошкодження через нестачу АТФ"
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr "Режим поглинання вимкнено через нестачу АТФ"
 
+#, fuzzy
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr "Пошкодження через токсини у поглинутій матерії"
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr "Пошкодження через токсини у поглинутій матерії"
 
@@ -7382,6 +7399,10 @@ msgstr "Простий токсин, особливо ефективний пр�
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr "Швидкість стрільби та токсичність:"
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Перетворює [thrive:compound type=\"atp\"][/thrive:compound] на [thrive:compound type=\"oxytoxy\"][/thrive:compound]. Може пирснути токсини при натисканні [thrive:input]g_fire_toxin[/thrive:input]. Коли [thrive:compound type=\"oxytoxy\"][/thrive:compound] недостатньо, то постріл можливий, але шкода буде незначною."
+
 msgid "TOXIN_MACROLIDE"
 msgstr "Макролід"
 
@@ -7408,6 +7429,14 @@ msgstr "Вплив токсинів на ціль"
 
 msgid "TOXIN_RESISTANCE"
 msgstr "Опір токсинам"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Високий опір кисневі потребуватиме додаткових органел, що підвищують його, оскільки повзунок опору кисневі має обмежений радіус."
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Високий опір кисневі потребуватиме додаткових органел, що підвищують його, оскільки повзунок опору кисневі має обмежений радіус."
 
 #, fuzzy
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"

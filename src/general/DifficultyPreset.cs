@@ -56,6 +56,9 @@ public class DifficultyPreset : RegistryType, IDifficulty
     public float SizeCostMultiplier { get; private set; }
 
     [JsonProperty]
+    public float ToxinResistancePerOrganelle { get; private set; }
+
+    [JsonProperty]
     public float PlayerAutoEvoStrength { get; private set; }
 
     [JsonProperty]
@@ -175,6 +178,13 @@ public class DifficultyPreset : RegistryType, IDifficulty
         {
             throw new InvalidRegistryDataException(name, GetType().Name,
                 $"Invalid size cost multiplier: {SizeCostMultiplier}");
+        }
+
+        if (ToxinResistancePerOrganelle is > Constants.MAX_TOXIN_RESISTANCE_PER_ORGANELLE or
+            < Constants.MIN_TOXIN_RESISTANCE_PER_ORGANELLE)
+        {
+            throw new InvalidRegistryDataException(name, GetType().Name,
+                $"Invalid toxin resistance per organelle: {ToxinResistancePerOrganelle}");
         }
 
         if (PlayerAutoEvoStrength is < 0 or > 1)
