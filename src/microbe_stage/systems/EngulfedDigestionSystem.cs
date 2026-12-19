@@ -264,28 +264,31 @@ public partial class EngulfedDigestionSystem : BaseSystem<World, float>
                 // Toxin damage
                 if (compound == Compound.Oxytoxy && taken > 0)
                 {
+                    // Cells resist toxin types they produce themselves
+                    float damageMultiplier = 1;
+
+                    if (engulfedObject.Has<OrganelleContainer>())
+                    {
+                        damageMultiplier = OrganelleContainerHelpers.CalculateIngestedToxinDamageMultiplier(
+                            organelles.AvailableToxinTypes,
+                            engulfedObject.Get<OrganelleContainer>().AvailableToxinTypes,
+                            gameWorld!.WorldSettings.ToxinResistancePerOrganelle);
+                    }
+
                     ref var status = ref entity.Get<MicrobeStatus>();
 
-                    status.LastCheckedOxytoxyDigestionDamage += delta;
+                    // The damage timer is shared between all ingested objects, so each object advances it scaled by
+                    // its own resistance multiplier. This way each object only contributes its own resisted share of
+                    // the damage, and fully resisted toxins never cause damage (or count as damaging for the AI
+                    // ejection check below). Resisted toxins still do some damage, so eating a lot of toxic prey can
+                    // still be lethal.
+                    status.LastCheckedOxytoxyDigestionDamage += delta * damageMultiplier;
 
                     if (status.LastCheckedOxytoxyDigestionDamage >= Constants.TOXIN_DIGESTION_DAMAGE_CHECK_INTERVAL)
                     {
                         status.LastCheckedOxytoxyDigestionDamage -= Constants.TOXIN_DIGESTION_DAMAGE_CHECK_INTERVAL;
 
-                        // Cells resist toxin types they produce themselves. Resisted toxins still do some damage,
-                        // so eating a lot of toxic prey can still be lethal.
-                        float damageMultiplier = 1;
-
-                        if (engulfedObject.Has<OrganelleContainer>())
-                        {
-                            damageMultiplier = OrganelleContainerHelpers.CalculateIngestedToxinDamageMultiplier(
-                                organelles.AvailableToxinTypes,
-                                engulfedObject.Get<OrganelleContainer>().AvailableToxinTypes,
-                                gameWorld!.WorldSettings.ToxinResistancePerOrganelle);
-                        }
-
-                        health.DealMicrobeDamage(ref cellProperties, entity,
-                            Constants.TOXIN_DIGESTION_DAMAGE * damageMultiplier,
+                        health.DealMicrobeDamage(ref cellProperties, entity, Constants.TOXIN_DIGESTION_DAMAGE,
                             "oxytoxy", HealthHelpers.GetInstantKillProtectionThreshold(entity));
 
                         toxicDigestionDamagedEngulfer = true;
