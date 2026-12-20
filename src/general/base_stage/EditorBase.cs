@@ -1203,11 +1203,7 @@ public partial class EditorBase<TAction, TStage> : NodeWithInput, IEditor, ILoad
             GD.PrintErr("Invalid MP amount: ", mutationPointsCache,
                 " This should only happen if the user disabled the Infinite MP cheat while having mutated too much.");
         }
-        else if (mutationPointsCache.Value < 0)
-        {
-            // Clamp to 0 when the value is a small negative
-            mutationPointsCache = 0;
-        }
+
 
         OnMutationPointsChanged();
 
