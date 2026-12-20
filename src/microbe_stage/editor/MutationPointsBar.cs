@@ -32,10 +32,12 @@ public partial class MutationPointsBar : HBoxContainer
 #pragma warning restore CA2213
 
     private string freebuildingText = string.Empty;
+    private string infiniteMutationPointsText = string.Empty;
 
     public override void _Ready()
     {
         freebuildingText = Localization.Translate("FREEBUILDING");
+        infiniteMutationPointsText = Localization.Translate("INFINITE_MP");
     }
 
     public void UpdateBar(double currentMutationPoints, double possibleMutationPoints, bool tween = true)
@@ -60,23 +62,26 @@ public partial class MutationPointsBar : HBoxContainer
             new Color(0.72f, 0.72f, 0.72f);
     }
 
-    public void UpdateMutationPoints(bool freebuilding, bool showResultingPoints, double currentMutationPoints,
-        double possibleMutationPoints)
+    public void UpdateMutationPoints(bool freebuilding, bool infiniteMutationPoints, bool showResultingPoints,
+        double currentMutationPoints, double possibleMutationPoints)
     {
         // Make sure tiny negative values aren't shown improperly
         if (currentMutationPoints < 0 && currentMutationPoints > Constants.ALLOWED_MP_OVERSHOOT)
             currentMutationPoints = 0;
 
-        if (freebuilding)
+        if (freebuilding || infiniteMutationPoints)
         {
             mutationPointsArrow.Hide();
             resultingMutationPointsLabel.Hide();
             baseMutationPointsLabel.Hide();
 
-            currentMutationPointsLabel.Text = freebuildingText;
+            currentMutationPointsLabel.Text = freebuilding ? freebuildingText : infiniteMutationPointsText;
         }
         else
         {
+            // Needs to be shown again as the infinite MP cheat can be turned off
+            baseMutationPointsLabel.Show();
+
             if (showResultingPoints)
             {
                 mutationPointsArrow.Show();

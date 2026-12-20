@@ -1289,8 +1289,7 @@ public class EditorMPTests
 
         var nucleusPlacement =
             new OrganellePlacementActionData(new OrganelleTemplate(dummyNucleus, new Hex(0, 0), 0), new Hex(0, 0), 0);
-        history.AddAction(
-            new SingleEditorAction<OrganellePlacementActionData>(_ => { }, _ => { }, nucleusPlacement));
+        history.AddAction(new SingleEditorAction<OrganellePlacementActionData>(_ => { }, _ => { }, nucleusPlacement));
 
         var placedTemplate = new OrganelleTemplate(mediumOrganelle, new Hex(4, 0), 0);
         var placement = new OrganellePlacementActionData(placedTemplate, new Hex(4, 0), 0);
