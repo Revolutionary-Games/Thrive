@@ -31,15 +31,6 @@ public partial class MutationPointsBar : HBoxContainer
     private AnimationPlayer animationPlayer = null!;
 #pragma warning restore CA2213
 
-    private string freebuildingText = string.Empty;
-    private string infiniteMutationPointsText = string.Empty;
-
-    public override void _Ready()
-    {
-        freebuildingText = Localization.Translate("FREEBUILDING");
-        infiniteMutationPointsText = Localization.Translate("INFINITE_MP");
-    }
-
     public void UpdateBar(double currentMutationPoints, double possibleMutationPoints, bool tween = true)
     {
         if (tween)
@@ -75,7 +66,10 @@ public partial class MutationPointsBar : HBoxContainer
             resultingMutationPointsLabel.Hide();
             baseMutationPointsLabel.Hide();
 
-            currentMutationPointsLabel.Text = freebuilding ? freebuildingText : infiniteMutationPointsText;
+            // Translated here (translations are cached) so that the text is right after a language change
+            currentMutationPointsLabel.Text = freebuilding ?
+                Localization.Translate("FREEBUILDING") :
+                Localization.Translate("INFINITE_MP");
         }
         else
         {
