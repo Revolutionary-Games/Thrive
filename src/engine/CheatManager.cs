@@ -54,6 +54,11 @@ public static class CheatManager
     public static event EventHandler<EventArgs>? OnNotifySimulationFactor;
 
     /// <summary>
+    ///   Fired whenever the infinite MP cheat is turned on or off
+    /// </summary>
+    public static event EventHandler<EventArgs>? OnInfiniteMPChanged;
+
+    /// <summary>
     ///   You automatically have 100% of all compounds
     /// </summary>
     public static bool InfiniteCompounds
@@ -178,10 +183,14 @@ public static class CheatManager
         get => infiniteMP;
         set
         {
+            bool changed = infiniteMP != value;
             infiniteMP = value;
 
             if (value)
                 AchievementsManager.ReportCheatsUsed();
+
+            if (changed)
+                OnInfiniteMPChanged?.Invoke(null, EventArgs.Empty);
         }
     }
 

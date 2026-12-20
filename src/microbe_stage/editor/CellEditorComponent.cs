@@ -2413,7 +2413,7 @@ public partial class CellEditorComponent :
         var multiAction = GetMultiActionWithOccupancies([(newLocation, newRotation)], [organelle], true);
 
         // Too low mutation points, cancel move
-        if (Editor.MutationPoints < Editor.WhatWouldActionsCost(multiAction.Data))
+        if (!Editor.CanAffordAction(Editor.WhatWouldActionsCost(multiAction.Data)))
         {
             CancelCurrentAction();
             Editor.OnInsufficientMP(false);
