@@ -70,8 +70,10 @@ public partial class MicrobeMovementSoundSystem : BaseSystem<World, float>
         var turnRate = MathF.Abs(physics.AngularVelocity.Y);
 
         // Ignore small steering corrections, which are particularly common for AI microbes.
-        if (turnRate > Constants.MICROBE_TURN_SOUND_MIN_RATE && !isEngulfed && !health.Dead &&
-            physics.IsBodyEffectivelyEnabled())
+        // Turning sound only occurs for the player microbe, as AI microbe turning sound is performance
+        // intensive on low end systems.
+        if (soundEffectPlayer.AutoDetectPlayer && turnRate > Constants.MICROBE_TURN_SOUND_MIN_RATE &&
+            !isEngulfed && !health.Dead && physics.IsBodyEffectivelyEnabled())
         {
             var volumeFraction = Math.Min((turnRate - Constants.MICROBE_TURN_SOUND_MIN_RATE) /
                 (Constants.MICROBE_TURN_SOUND_FULL_VOLUME_RATE - Constants.MICROBE_TURN_SOUND_MIN_RATE), 1.0f);
