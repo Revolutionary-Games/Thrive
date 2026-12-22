@@ -50,6 +50,14 @@ public class EditorMPTests
         Hexes = [new Hex(0, 0), new Hex(1, 0), new Hex(0, 1)],
     };
 
+    private readonly OrganelleDefinition mediumOrganelle = new()
+    {
+        MPCost = 45,
+        Name = "MediumOrganelle",
+        InternalName = "mediumOrganelle",
+        Hexes = [new Hex(0, 0)],
+    };
+
     private readonly MembraneType originalMembrane = new()
     {
         EditorCost = TEST_MEMBRANE_COST_1,
@@ -1266,6 +1274,78 @@ public class EditorMPTests
         ApplyFacadeEdits(editsFacade, history);
         Assert.Equal(Constants.ORGANELLE_MOVE_COST,
             speciesComparer.Compare(originalSpecies, editsFacade, Constants.MAX_SINGLE_EDIT_MP_COST));
+    }
+
+    [Fact]
+    public void EditorMPTests_FreeActionAllowedAfterSlightOverspend()
+    {
+        // 0.8 can't be represented exactly as a float, so with this multiplier costs are very slightly higher than
+        // expected. Using exactly 125 base MP then results in very slightly more than 100 MP used.
+        const float costMultiplier = 0.8f;
+
+        var originalSpecies = speciesTemplate1;
+        var editsFacade = new MicrobeEditsFacade(originalSpecies, dummyNucleus);
+        var history = new EditorActionHistory<EditorAction>();
+
+        var nucleusPlacement =
+            new OrganellePlacementActionData(new OrganelleTemplate(dummyNucleus, new Hex(0, 0), 0), new Hex(0, 0), 0);
+        history.AddAction(new SingleEditorAction<OrganellePlacementActionData>(_ => { }, _ => { }, nucleusPlacement));
+
+        var placedTemplate = new OrganelleTemplate(mediumOrganelle, new Hex(4, 0), 0);
+        var placement = new OrganellePlacementActionData(placedTemplate, new Hex(4, 0), 0);
+        history.AddAction(new SingleEditorAction<OrganellePlacementActionData>(_ => { }, _ => { }, placement));
+
+        var removeData =
+            new OrganelleRemoveActionData(new OrganelleTemplate(dummyCytoplasm, new Hex(2, 1), 0), new Hex(2, 1), 0);
+        history.AddAction(new SingleEditorAction<OrganelleRemoveActionData>(_ => { }, _ => { }, removeData));
+
+        Assert.Equal(125, dummyNucleus.MPCost + mediumOrganelle.MPCost + Constants.ORGANELLE_REMOVE_COST);
+
+        ApplyFacadeEdits(editsFacade, history);
+        var used = speciesComparer.Compare(originalSpecies, editsFacade, Constants.MAX_SINGLE_EDIT_MP_COST,
+            costMultiplier);
+
+        // Verify this setup reproduces the very slightly negative MP that is still within the allowed overshoot
+        var mutationPointsLeft = Constants.BASE_MUTATION_POINTS - used;
+        Assert.True(mutationPointsLeft < 0);
+        Assert.True(mutationPointsLeft > Constants.ALLOWED_MP_OVERSHOOT);
+
+        // Moving the just placed organelle is free and should be allowed (calculated like the editor does it)
+        var moveData = new OrganelleMoveActionData(placedTemplate, new Hex(4, 0), new Hex(5, 0), 0, 0);
+        history.AddAction(new SingleEditorAction<OrganelleMoveActionData>(_ => { }, _ => { }, moveData));
+        ApplyFacadeEdits(editsFacade, history);
+
+        var alreadyUsed = Constants.BASE_MUTATION_POINTS - mutationPointsLeft;
+        var moveCost = speciesComparer.Compare(originalSpecies, editsFacade, Constants.MAX_SINGLE_EDIT_MP_COST,
+            costMultiplier) - alreadyUsed;
+
+        Assert.True(MutationPointsHelpers.CanAffordAction(mutationPointsLeft, moveCost, false));
+
+        // But anything with an actual cost should still not be allowed
+        Assert.False(MutationPointsHelpers.CanAffordAction(mutationPointsLeft,
+            Constants.ORGANELLE_MOVE_COST * costMultiplier, false));
+    }
+
+    [Fact]
+    public void EditorMPTests_ActionsNotIncreasingCostAreAlwaysAllowed()
+    {
+        // Free actions at 0 MP
+        Assert.True(MutationPointsHelpers.CanAffordAction(0, 0, false));
+
+        // Refunding actions when MP is negative (for example after disabling the infinite MP cheat)
+        Assert.True(MutationPointsHelpers.CanAffordAction(-50, -20, false));
+        Assert.True(MutationPointsHelpers.CanAffordAction(-50, 0, false));
+
+        // Actions that cost something are still blocked
+        Assert.False(MutationPointsHelpers.CanAffordAction(-50, 5, false));
+        Assert.False(MutationPointsHelpers.CanAffordAction(0, Constants.SMALL_MP_COST * 0.5, false));
+        Assert.False(MutationPointsHelpers.CanAffordAction(10, 20, false));
+
+        // The existing allowed float overshoot still works
+        Assert.True(MutationPointsHelpers.CanAffordAction(10, 10 - Constants.ALLOWED_MP_OVERSHOOT * 0.5, false));
+
+        // And freebuild allows anything
+        Assert.True(MutationPointsHelpers.CanAffordAction(-50, 200, true));
     }
 
     private void ApplyFacadeEdits(MicrobeEditsFacade facade, EditorActionHistory<EditorAction> history)

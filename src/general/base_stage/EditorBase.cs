@@ -233,6 +233,7 @@ public partial class EditorBase<TAction, TStage> : NodeWithInput, IEditor, ILoad
         base._EnterTree();
 
         AchievementsManager.OnPlayerHasCheatedEvent += OnCheatsUsed;
+        CheatManager.OnInfiniteMPChanged += OnInfiniteMPCheatChanged;
 
         PauseMenu.Instance.Connect(PauseMenu.SignalName.MakeSave, new Callable(this, nameof(SaveGame)));
     }
@@ -242,6 +243,7 @@ public partial class EditorBase<TAction, TStage> : NodeWithInput, IEditor, ILoad
         base._ExitTree();
 
         AchievementsManager.OnPlayerHasCheatedEvent -= OnCheatsUsed;
+        CheatManager.OnInfiniteMPChanged -= OnInfiniteMPCheatChanged;
 
         // As we will no longer return to the stage, we need to free it if we have it
         // This might be disposed if this was loaded from a save, and we loaded another save
@@ -592,15 +594,14 @@ public partial class EditorBase<TAction, TStage> : NodeWithInput, IEditor, ILoad
         throw new GodotAbstractMethodNotOverriddenException();
     }
 
+    public bool CanAffordAction(double cost)
+    {
+        return MutationPointsHelpers.CanAffordAction(MutationPoints, cost, FreeBuilding);
+    }
+
     public bool CheckEnoughMPForAction(double cost)
     {
-        // Freebuilding check is here because in freebuild we are allowed to make edits that consume more than the max.
-        // MP in a single go, and those wouldn't work without this freebuilding check here.
-        // MP is allowed to go negative here as with floats the math isn't exact, so it would lead to situations where
-        // the player seems like they should be able to afford something but cannot in the end.
-        // But that is not done if the cost of the individual action is too low
-        if ((MutationPoints < cost + Constants.ALLOWED_MP_OVERSHOOT ||
-                (MutationPoints < cost && cost < Constants.SMALL_MP_COST)) && !FreeBuilding)
+        if (!CanAffordAction(cost))
         {
             // Flash the MP bar and play sound
             OnInsufficientMP();
@@ -1203,15 +1204,21 @@ public partial class EditorBase<TAction, TStage> : NodeWithInput, IEditor, ILoad
             GD.PrintErr("Invalid MP amount: ", mutationPointsCache,
                 " This should only happen if the user disabled the Infinite MP cheat while having mutated too much.");
         }
-        else if (mutationPointsCache.Value < 0)
-        {
-            // Clamp to 0 when the value is a small negative
-            mutationPointsCache = 0;
-        }
 
         OnMutationPointsChanged();
 
         return mutationPointsCache.Value;
+    }
+
+    private void OnInfiniteMPCheatChanged(object? sender, EventArgs args)
+    {
+        // The cached MP is from before the cheat changed, so it must be recalculated
+        DirtyMutationPointsCache();
+
+        // When the cheat is on, MP isn't cached so UpdateEditor won't notify about the change. So that needs to be
+        // done here. When the cheat is turned off, the next editor update recalculates MP and notifies the change.
+        if (CheatManager.InfiniteMP)
+            OnMutationPointsChanged();
     }
 
     private void ApplyComponentLightLevels()

@@ -94,6 +94,13 @@ public interface IEditor : ISaveLoadedTracked
 
     public void NotifyUndoRedoStateChanged();
 
+    /// <summary>
+    ///   Checks if an action with the given cost can be afforded, without any feedback to the player
+    /// </summary>
+    /// <param name="cost">Cost of the action, as calculated by <see cref="WhatWouldActionsCost"/></param>
+    /// <returns>True if the action is allowed</returns>
+    public bool CanAffordAction(double cost);
+
     public bool CheckEnoughMPForAction(double cost);
 
     public void OnInsufficientMP(bool playSound = true);

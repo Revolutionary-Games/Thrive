@@ -638,7 +638,7 @@ public partial class MetaballBodyEditorComponent :
             (newPos, (MacroscopicMetaball?)metaballSelectedForMoving.ModifiableParent),
         ], [metaballSelectedForMoving], true);
 
-        if (Editor.MutationPoints < Editor.WhatWouldActionsCost(multiAction.Data))
+        if (!Editor.CanAffordAction(Editor.WhatWouldActionsCost(multiAction.Data)))
         {
             CancelCurrentAction();
             Editor.OnInsufficientMP(true);
@@ -1142,7 +1142,7 @@ public partial class MetaballBodyEditorComponent :
             [metaball], true);
 
         // Too low mutation points, cancel move
-        if (Editor.MutationPoints < Editor.WhatWouldActionsCost(multiAction.Data))
+        if (!Editor.CanAffordAction(Editor.WhatWouldActionsCost(multiAction.Data)))
         {
             CancelCurrentAction();
             Editor.OnInsufficientMP(false);

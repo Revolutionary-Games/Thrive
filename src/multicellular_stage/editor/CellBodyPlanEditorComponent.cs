@@ -2066,7 +2066,7 @@ public partial class CellBodyPlanEditorComponent :
             [cell], true);
 
         // Too low mutation points, cancel move
-        if (Editor.MutationPoints < Editor.WhatWouldActionsCost(multiAction.Data))
+        if (!Editor.CanAffordAction(Editor.WhatWouldActionsCost(multiAction.Data)))
         {
             CancelCurrentAction();
             Editor.OnInsufficientMP(false);

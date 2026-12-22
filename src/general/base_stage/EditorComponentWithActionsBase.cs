@@ -61,13 +61,15 @@ public partial class EditorComponentWithActionsBase<TEditor, TAction> : EditorCo
 
     public void UpdateMutationPointsBar(bool tween = true)
     {
-        var possibleMutationPoints = Editor.FreeBuilding ?
+        var unlimitedMutationPoints = Editor.FreeBuilding || CheatManager.InfiniteMP;
+
+        var possibleMutationPoints = unlimitedMutationPoints ?
             Constants.BASE_MUTATION_POINTS :
             Editor.MutationPoints - CalculateCurrentActionCost();
 
         mutationPointsBar.UpdateBar(Editor.MutationPoints, possibleMutationPoints, tween);
 
-        mutationPointsBar.UpdateMutationPoints(Editor.FreeBuilding,
+        mutationPointsBar.UpdateMutationPoints(Editor.FreeBuilding, CheatManager.InfiniteMP,
             (Editor.ShowHover && Editor.MutationPoints > 0) || ShowActionCostWithoutHover,
             Editor.MutationPoints, possibleMutationPoints);
     }
