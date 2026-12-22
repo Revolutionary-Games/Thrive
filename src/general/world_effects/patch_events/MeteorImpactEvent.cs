@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using SharedBase.Archive;
@@ -204,7 +205,22 @@ public class MeteorImpactEvent : IWorldEffect
                 continue;
             }
 
+            float minCoefficient = 1.0f;
+
+            if (chunkConfiguration.Compounds != null)
+            {
+                // To account for coefficients increasing the amount of compounds generated
+                minCoefficient = float.MaxValue;
+
+                foreach (var compound in chunkConfiguration.Compounds.Keys)
+                {
+                    minCoefficient = MathF.Min(minCoefficient,
+                        targetWorld.GetEventCompoundProductionCoefficient(compound));
+                }
+            }
+
             chunkConfiguration.Density *= random.NextFloat() * 0.5f + 0.5f;
+            chunkConfiguration.Density *= minCoefficient;
             patch.Biome.Chunks.Add(configuration, chunkConfiguration);
         }
     }
@@ -253,7 +269,8 @@ public class MeteorImpactEvent : IWorldEffect
             if (!definition.IsEnvironmental)
             {
                 // glucose, phosphates, iron, sulfur
-                currentCompoundLevel.Density = levelChange;
+                currentCompoundLevel.Density = levelChange
+                    * targetWorld.GetEventCompoundProductionCoefficient(compoundName);
 
                 // TODO: instead of hardcoding the fallback value, maybe this could look in the event template biome?
                 currentCompoundLevel.Amount = currentCompoundLevel.Amount == 0 ? 125000 : currentCompoundLevel.Amount;
@@ -263,7 +280,9 @@ public class MeteorImpactEvent : IWorldEffect
             else
             {
                 // CO2
-                currentCompoundLevel.Ambient = levelChange;
+                currentCompoundLevel.Ambient = levelChange
+                    * targetWorld.GetEventCompoundProductionCoefficient(compoundName);
+
                 tempCompoundChanges[compoundName] = currentCompoundLevel.Ambient;
             }
         }
@@ -322,7 +341,8 @@ public class MeteorImpactEvent : IWorldEffect
             if (!definition.IsEnvironmental)
             {
                 // glucose, phosphates, iron, sulfur
-                currentCompoundLevel.Density = -levelChange * 0.2f;
+                currentCompoundLevel.Density = -levelChange * 0.2f
+                    * targetWorld.GetEventCompoundProductionCoefficient(compoundName);
                 tempCompoundChanges[compoundName] = currentCompoundLevel.Density;
                 tempCloudSizes[compoundName] = currentCompoundLevel.Amount;
             }
