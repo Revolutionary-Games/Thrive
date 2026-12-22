@@ -341,7 +341,8 @@ public class MeteorImpactEvent : IWorldEffect
             if (!definition.IsEnvironmental)
             {
                 // glucose, phosphates, iron, sulfur
-                currentCompoundLevel.Density = -levelChange * 0.2f;
+                currentCompoundLevel.Density = -levelChange * 0.2f
+                    * targetWorld.GetEventCompoundProductionCoefficient(compoundName);
                 tempCompoundChanges[compoundName] = currentCompoundLevel.Density;
                 tempCloudSizes[compoundName] = currentCompoundLevel.Amount;
             }
