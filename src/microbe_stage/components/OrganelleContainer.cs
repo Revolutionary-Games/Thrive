@@ -277,6 +277,84 @@ public static class OrganelleContainerHelpers
     }
 
     /// <summary>
+    ///   Multiplier for how strongly a toxin affects a cell that has the given number of organelles producing that
+    ///   same toxin type. Cells resist the toxins they produce themselves and each extra organelle increases that.
+    /// </summary>
+    /// <param name="sameToxinOrganelleCount">Number of organelles producing the affecting toxin type</param>
+    /// <param name="resistancePerOrganelle">
+    ///   Fraction of the effects resisted per organelle, see <see cref="IDifficulty.ToxinResistancePerOrganelle"/>
+    /// </param>
+    /// <returns>1 when there's no resistance, approaching 0 with more organelles</returns>
+    public static float GetToxinResistanceMultiplier(int sameToxinOrganelleCount, float resistancePerOrganelle)
+    {
+        if (sameToxinOrganelleCount <= 0)
+            return 1;
+
+        return MathF.Pow(1 - Math.Clamp(resistancePerOrganelle, 0, 1), sameToxinOrganelleCount);
+    }
+
+    /// <summary>
+    ///   Toxin effect multiplier for a cell with the given toxin types being hit by a toxin of the given type
+    /// </summary>
+    /// <param name="toxinTypes">The target's <see cref="OrganelleContainer.AvailableToxinTypes"/></param>
+    /// <param name="toxinType">Type of the toxin affecting the target</param>
+    /// <param name="resistancePerOrganelle">
+    ///   Fraction of the effects resisted per organelle, see <see cref="IDifficulty.ToxinResistancePerOrganelle"/>
+    /// </param>
+    public static float GetToxinResistanceMultiplier(Dictionary<ToxinType, int>? toxinTypes, ToxinType toxinType,
+        float resistancePerOrganelle)
+    {
+        if (toxinTypes == null || !toxinTypes.TryGetValue(toxinType, out var count))
+            return 1;
+
+        return GetToxinResistanceMultiplier(count, resistancePerOrganelle);
+    }
+
+    /// <summary>
+    ///   Calculates the toxin damage multiplier for an engulfer digesting a cell containing toxins
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     All toxin types are stored as the same compound, so the prey's toxin organelle counts per type are used to
+    ///     estimate what its stored toxin consists of. Each part is then reduced by how well the engulfer resists that
+    ///     toxin type.
+    ///   </para>
+    /// </remarks>
+    /// <param name="engulferToxinTypes">The engulfer's <see cref="OrganelleContainer.AvailableToxinTypes"/></param>
+    /// <param name="preyToxinTypes">The ingested cell's <see cref="OrganelleContainer.AvailableToxinTypes"/></param>
+    /// <param name="resistancePerOrganelle">
+    ///   Fraction of the effects resisted per organelle, see <see cref="IDifficulty.ToxinResistancePerOrganelle"/>
+    /// </param>
+    /// <returns>Value between 0 and 1, 1 when nothing is resisted</returns>
+    public static float CalculateIngestedToxinDamageMultiplier(Dictionary<ToxinType, int>? engulferToxinTypes,
+        Dictionary<ToxinType, int>? preyToxinTypes, float resistancePerOrganelle)
+    {
+        if (engulferToxinTypes == null || engulferToxinTypes.Count < 1 || preyToxinTypes == null ||
+            preyToxinTypes.Count < 1)
+        {
+            return 1;
+        }
+
+        int totalPreyToxinOrganelles = 0;
+        float weightedMultiplier = 0;
+
+        foreach (var preyToxin in preyToxinTypes)
+        {
+            if (preyToxin.Value <= 0)
+                continue;
+
+            totalPreyToxinOrganelles += preyToxin.Value;
+            weightedMultiplier += preyToxin.Value *
+                GetToxinResistanceMultiplier(engulferToxinTypes, preyToxin.Key, resistancePerOrganelle);
+        }
+
+        if (totalPreyToxinOrganelles <= 0)
+            return 1;
+
+        return weightedMultiplier / totalPreyToxinOrganelles;
+    }
+
+    /// <summary>
     ///   Returns true if the given organelles can enter binding mode. Multicellular species can't attach random
     ///   cells to themselves anymore.
     /// </summary>

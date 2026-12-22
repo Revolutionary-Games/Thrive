@@ -68,6 +68,58 @@ public class SimulationCachePredationScoreTests
     }
 
     [TestCase]
+    public void ToxinResistanceStacksPerMatchingOrganelle()
+    {
+        var cache = CreateCache();
+        var noToxin = CreateMicrobe(30, "NoToxin", "single", "cytoplasm");
+        var oneMacrolide = CreateInhibitorMicrobe(31, ToxinType.Macrolide);
+        var twoMacrolide = CreateInhibitorMicrobe(32, ToxinType.Macrolide);
+        twoMacrolide.Organelles.Add(new OrganelleTemplate(SimulationParameters.Instance.GetOrganelleType("oxytoxy"),
+            new Hex(0, 2), 0)
+        {
+            ModifiableUpgrades = new OrganelleUpgrades
+            {
+                ModifiableUnlockedFeatures = [ToxinUpgradeNames.MACROLIDE_UPGRADE_NAME],
+                CustomUpgradeData = new ToxinUpgrades(ToxinType.Macrolide, 1.0f),
+            },
+        });
+        twoMacrolide.OnEdited();
+
+        var perOrganelle = 1 - cache.WorldSettings.ToxinResistancePerOrganelle;
+        AssertThat(perOrganelle).IsLess(1.0f);
+
+        var noResistance = cache.GetPredationToolsRawScores(noToxin).ToxinResistances;
+        AssertThat(noResistance).IsEqual(SimulationCache.ToxinResistances.None);
+
+        var one = cache.GetPredationToolsRawScores(oneMacrolide).ToxinResistances;
+        AssertThat(one.Macrolide).IsEqualApprox(perOrganelle, 0.0001f);
+        AssertThat(one.Cytotoxin).IsEqual(1.0f);
+        AssertThat(one.ChannelInhibitor).IsEqual(1.0f);
+
+        var two = cache.GetPredationToolsRawScores(twoMacrolide).ToxinResistances;
+        AssertThat(two.Macrolide).IsEqualApprox(perOrganelle * perOrganelle, 0.0001f);
+        AssertThat(two.Oxytoxy).IsEqual(1.0f);
+    }
+
+    [TestCase]
+    public void PreyResistingToxinTypeLowersToxinPredationScore()
+    {
+        var predator = CreateInhibitorMicrobe(33, ToxinType.Cytotoxin);
+        var resistantPrey = CreateInhibitorMicrobe(34, ToxinType.Cytotoxin);
+        var otherToxinPrey = CreateInhibitorMicrobe(35, ToxinType.Macrolide);
+
+        // Prey that don't fight back so only the resistance differs between them
+        foreach (var prey in new[] { resistantPrey, otherToxinPrey })
+            prey.ModifiableBehaviour.Aggression = 0;
+
+        var resistantScore = CalculatePredationScore(predator, resistantPrey);
+        var otherToxinScore = CalculatePredationScore(predator, otherToxinPrey);
+
+        AssertThat(otherToxinScore).IsGreater(0.0f);
+        AssertThat(resistantScore).IsGreater(0.0f).IsLess(otherToxinScore);
+    }
+
+    [TestCase]
     public void PreySlimeJetPropulsionReducesCatchability()
     {
         var controlPredator = CreateSlimeJetPredator(11);

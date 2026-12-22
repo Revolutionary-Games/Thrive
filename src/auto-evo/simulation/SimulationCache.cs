@@ -1037,7 +1037,7 @@ public class SimulationCache
 
     private static PredationToolsRawScores CreatePredationToolsRawScores(in PilusToolScores pilusScores,
         float averageToxicity, in ToxinToolScores toxins, float slimeJetScore, float mucocystsScore,
-        float pullingCiliaModifier)
+        float pullingCiliaModifier, in ToxinResistances toxinResistances)
     {
         // Give upgrades a bonus because auto-evo rarely selects them otherwise.
         var injectisomeScore = pilusScores.Injectisome * Constants.AUTO_EVO_ARTIFICIAL_UPGRADE_BONUS_SMALL;
@@ -1045,7 +1045,7 @@ public class SimulationCache
         return new PredationToolsRawScores(pilusScores.Pilus, injectisomeScore, pilusScores.DefensivePilus,
             pilusScores.DefensiveInjectisome, averageToxicity, toxinScores.Oxytoxy, toxinScores.Cytotoxin,
             toxinScores.Macrolide, toxinScores.ChannelInhibitor, toxinScores.OxygenMetabolismInhibitor,
-            slimeJetScore, mucocystsScore, pullingCiliaModifier);
+            slimeJetScore, mucocystsScore, pullingCiliaModifier, toxinResistances);
     }
 
     private static PilusToolScores CalculatePilusToolScores(in PilusToolCounts counts)
@@ -1278,8 +1278,11 @@ public class SimulationCache
             pullingCiliaModifier *= specializationBonus;
         }
 
+        var toxinResistances = ToxinResistances.FromOrganelleCounts(toxinAccumulator.TypeCounts,
+            worldSettings.ToxinResistancePerOrganelle);
+
         return CreatePredationToolsRawScores(in pilusScores, averageToxicity, in toxinScores, slimeJetScore,
-            mucocystsScore, pullingCiliaModifier);
+            mucocystsScore, pullingCiliaModifier, in toxinResistances);
     }
 
     private PredationToolsRawScores CalculateMulticellularPredationToolsRawScores(MulticellularSpecies species)
@@ -1299,6 +1302,14 @@ public class SimulationCache
         var slimeJetsCount = 0.0f;
         var mucocystsCount = 0;
         var pullingCiliasCount = 0.0f;
+
+        // Toxins hit individual cells which resist based on their own organelles, so this is averaged over all cells
+        var oxytoxyResistanceSum = 0.0f;
+        var cytotoxinResistanceSum = 0.0f;
+        var macrolideResistanceSum = 0.0f;
+        var channelInhibitorResistanceSum = 0.0f;
+        var oxygenMetabolismInhibitorResistanceSum = 0.0f;
+        var resistanceCellCount = 0;
 
         var sizePenalty = species.CalculateSizePenaltyMultiplier(worldSettings);
 
@@ -1393,12 +1404,21 @@ public class SimulationCache
 
             var cellTypeAverageToxicity = cellTypeToxinAccumulator.AverageToxicity;
             var cellTypeToxinTypesCount = cellTypeToxinAccumulator.TypeCount;
+            var cellTypeResistances = ToxinResistances.FromOrganelleCounts(cellTypeToxinAccumulator.TypeCounts,
+                worldSettings.ToxinResistancePerOrganelle);
 
             foreach (var hex in cells)
             {
                 var cell = hex.Data;
                 if (cell != null && ReferenceEquals(cell.CellType, cellType))
                 {
+                    oxytoxyResistanceSum += cellTypeResistances.Oxytoxy;
+                    cytotoxinResistanceSum += cellTypeResistances.Cytotoxin;
+                    macrolideResistanceSum += cellTypeResistances.Macrolide;
+                    channelInhibitorResistanceSum += cellTypeResistances.ChannelInhibitor;
+                    oxygenMetabolismInhibitorResistanceSum += cellTypeResistances.OxygenMetabolismInhibitor;
+                    ++resistanceCellCount;
+
                     toxinProcessCount += cellTypeToxinAccumulator.ProcessCount;
                     totalToxicity += cellTypeToxinAccumulator.TotalToxicity;
                     pilusCount += cellTypePilusCount;
@@ -1443,8 +1463,18 @@ public class SimulationCache
 
         slimeJetScore *= slimeJetsCount;
 
+        var toxinResistances = ToxinResistances.None;
+
+        if (resistanceCellCount > 0)
+        {
+            toxinResistances = new ToxinResistances(oxytoxyResistanceSum / resistanceCellCount,
+                cytotoxinResistanceSum / resistanceCellCount, macrolideResistanceSum / resistanceCellCount,
+                channelInhibitorResistanceSum / resistanceCellCount,
+                oxygenMetabolismInhibitorResistanceSum / resistanceCellCount);
+        }
+
         return CreatePredationToolsRawScores(in pilusScores, averageToxicity, in toxinScores, slimeJetScore,
-            mucocystsScore, pullingCiliaModifier);
+            mucocystsScore, pullingCiliaModifier, in toxinResistances);
     }
 
     private float CalculatePredationScore(Species predatorSpecies, Species preySpecies, BiomeConditions biomeConditions)
@@ -1545,6 +1575,11 @@ public class SimulationCache
             predatorToxins = predatorToxins.WithoutOxygenDependentToxins();
             preyToxins = preyToxins.WithoutOxygenDependentToxins();
         }
+
+        // Species resist the toxin types they produce themselves. This applies both to fired toxins and to toxins
+        // inside engulfed prey.
+        predatorToxins = predatorToxins.WithResistances(preyToolScores.ToxinResistances);
+        preyToxins = preyToxins.WithResistances(predatorToolScores.ToxinResistances);
 
         var aggressionScore = predatorSpecies.Behaviour.Aggression / Constants.MAX_SPECIES_AGGRESSION;
         var activityScore = MathF.Pow(predatorSpecies.Behaviour.Activity / Constants.MAX_SPECIES_ACTIVITY, 0.5f);
@@ -1813,7 +1848,7 @@ public class SimulationCache
 
         if (canDigestPrey)
         {
-            // total prey toxin amount for anti-engulfment purposes
+            // total prey toxin amount for anti-engulfment purposes (already reduced by predator toxin resistances)
             // Toxin content is higher if the toxin are not being shot for offense
             var totalPreyToxinContent = preyToxins.Total;
             totalPreyToxinContent *= (1 - preyAggressionScore) + preyAggressionScore;
@@ -2352,7 +2387,67 @@ public class SimulationCache
         float OxygenMetabolismInhibitorScore,
         float SlimeJetScore,
         float MucocystsScore,
-        float PullingCiliaModifier);
+        float PullingCiliaModifier,
+        ToxinResistances ToxinResistances);
+
+    /// <summary>
+    ///   How strongly each toxin type affects a species (1 is no resistance). Species resist the toxin types they
+    ///   produce themselves, see
+    ///   <see cref="Components.OrganelleContainerHelpers.GetToxinResistanceMultiplier(int, float)"/>
+    /// </summary>
+    public readonly record struct ToxinResistances(float Oxytoxy,
+        float Cytotoxin,
+        float Macrolide,
+        float ChannelInhibitor,
+        float OxygenMetabolismInhibitor)
+    {
+        public static ToxinResistances None => new(1, 1, 1, 1, 1);
+
+        public static ToxinResistances FromOrganelleCounts(in ToxinOrganelleCounts counts,
+            float resistancePerOrganelle)
+        {
+            return new ToxinResistances(
+                OrganelleContainerHelpers.GetToxinResistanceMultiplier(counts.Oxytoxy, resistancePerOrganelle),
+                OrganelleContainerHelpers.GetToxinResistanceMultiplier(counts.Cytotoxin, resistancePerOrganelle),
+                OrganelleContainerHelpers.GetToxinResistanceMultiplier(counts.Macrolide, resistancePerOrganelle),
+                OrganelleContainerHelpers.GetToxinResistanceMultiplier(counts.ChannelInhibitor,
+                    resistancePerOrganelle),
+                OrganelleContainerHelpers.GetToxinResistanceMultiplier(counts.OxygenMetabolismInhibitor,
+                    resistancePerOrganelle));
+        }
+    }
+
+    /// <summary>
+    ///   Count of toxin producing organelles per toxin type
+    /// </summary>
+    public record struct ToxinOrganelleCounts(int Oxytoxy,
+        int Cytotoxin,
+        int Macrolide,
+        int ChannelInhibitor,
+        int OxygenMetabolismInhibitor)
+    {
+        public void Add(ToxinType toxinType)
+        {
+            switch (toxinType)
+            {
+                case ToxinType.Oxytoxy:
+                    ++Oxytoxy;
+                    break;
+                case ToxinType.Cytotoxin:
+                    ++Cytotoxin;
+                    break;
+                case ToxinType.Macrolide:
+                    ++Macrolide;
+                    break;
+                case ToxinType.ChannelInhibitor:
+                    ++ChannelInhibitor;
+                    break;
+                case ToxinType.OxygenMetabolismInhibitor:
+                    ++OxygenMetabolismInhibitor;
+                    break;
+            }
+        }
+    }
 
     private readonly record struct ToxinToolScores(float Oxytoxy,
         float Cytotoxin,
@@ -2392,6 +2487,16 @@ public class SimulationCache
         {
             return this with { Oxytoxy = 0, OxygenMetabolismInhibitor = 0 };
         }
+
+        /// <summary>
+        ///   Reduces the toxin scores by how resistant the target is to each toxin type
+        /// </summary>
+        public ToxinToolScores WithResistances(in ToxinResistances targetResistances)
+        {
+            return new ToxinToolScores(Oxytoxy * targetResistances.Oxytoxy, Cytotoxin * targetResistances.Cytotoxin,
+                Macrolide * targetResistances.Macrolide, ChannelInhibitor * targetResistances.ChannelInhibitor,
+                OxygenMetabolismInhibitor * targetResistances.OxygenMetabolismInhibitor);
+        }
     }
 
     private readonly record struct PilusToolCounts(float Pilus,
@@ -2430,11 +2535,17 @@ public class SimulationCache
     private record struct ToxinProcessAccumulator
     {
         private int typeMask;
+        private ToxinOrganelleCounts typeCounts;
 
         public int ProcessCount { get; private set; }
         public float TotalToxicity { get; private set; }
 
         public readonly int TypeCount => int.PopCount(typeMask);
+
+        /// <summary>
+        ///   Toxin producing processes per toxin type, used for the self-produced toxin resistances
+        /// </summary>
+        public readonly ToxinOrganelleCounts TypeCounts => typeCounts;
 
         /// <summary>
         ///   Auto-Evo averages by toxin-producing process to approximate the toxin vacuole average used when firing.
@@ -2446,6 +2557,8 @@ public class SimulationCache
             var type = organelle.GetActiveToxin();
             if ((uint)type <= (uint)ToxinType.OxygenMetabolismInhibitor)
                 typeMask |= 1 << (int)type;
+
+            typeCounts.Add(type);
 
             TotalToxicity += organelle.GetActiveToxicity();
             ++ProcessCount;

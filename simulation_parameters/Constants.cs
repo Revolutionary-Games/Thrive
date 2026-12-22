@@ -1168,7 +1168,8 @@ public static class Constants
     public const float ENGULF_NO_ATP_FRACTION_OF_STORAGE_BELOW = 0.45f;
 
     /// <summary>
-    ///   How often in seconds damage is checked and applied when cell digests a toxic cell
+    ///   How often in seconds damage is checked and applied when cell digests a toxic cell. Resistance against the
+    ///   ingested toxins makes this time pass slower instead of reducing the damage of each application.
     /// </summary>
     public const float TOXIN_DIGESTION_DAMAGE_CHECK_INTERVAL = 0.9f;
 
@@ -2259,6 +2260,8 @@ public static class Constants
     public const float MAX_ENERGYCOST_MULTIPLIER = 2;
     public const float MIN_SIZE_COST_MULTIPLIER = 0.1f;
     public const float MAX_SIZE_COST_MULTIPLIER = 1.5f;
+    public const float MIN_TOXIN_RESISTANCE_PER_ORGANELLE = 0;
+    public const float MAX_TOXIN_RESISTANCE_PER_ORGANELLE = 1;
     public const float MIN_AUTO_EVO_STRENGTH_MULTIPLIER = 0.01f;
     public const float MAX_AUTO_EVO_STRENGTH_MULTIPLIER = 1.0f;
 

@@ -128,5 +128,11 @@ internal static class SimulationCacheTestFixtures
         AssertBits(actual.SlimeJetScore, expected.SlimeJetScore);
         AssertBits(actual.MucocystsScore, expected.MucocystsScore);
         AssertBits(actual.PullingCiliaModifier, expected.PullingCiliaModifier);
+        AssertBits(actual.ToxinResistances.Oxytoxy, expected.ToxinResistances.Oxytoxy);
+        AssertBits(actual.ToxinResistances.Cytotoxin, expected.ToxinResistances.Cytotoxin);
+        AssertBits(actual.ToxinResistances.Macrolide, expected.ToxinResistances.Macrolide);
+        AssertBits(actual.ToxinResistances.ChannelInhibitor, expected.ToxinResistances.ChannelInhibitor);
+        AssertBits(actual.ToxinResistances.OxygenMetabolismInhibitor,
+            expected.ToxinResistances.OxygenMetabolismInhibitor);
     }
 }

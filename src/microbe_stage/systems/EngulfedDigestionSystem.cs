@@ -264,9 +264,25 @@ public partial class EngulfedDigestionSystem : BaseSystem<World, float>
                 // Toxin damage
                 if (compound == Compound.Oxytoxy && taken > 0)
                 {
+                    // Cells resist toxin types they produce themselves
+                    float damageMultiplier = 1;
+
+                    if (engulfedObject.Has<OrganelleContainer>())
+                    {
+                        damageMultiplier = OrganelleContainerHelpers.CalculateIngestedToxinDamageMultiplier(
+                            organelles.AvailableToxinTypes,
+                            engulfedObject.Get<OrganelleContainer>().AvailableToxinTypes,
+                            gameWorld!.WorldSettings.ToxinResistancePerOrganelle);
+                    }
+
                     ref var status = ref entity.Get<MicrobeStatus>();
 
-                    status.LastCheckedOxytoxyDigestionDamage += delta;
+                    // The damage timer is shared between all ingested objects, so each object advances it scaled by
+                    // its own resistance multiplier. This way each object only contributes its own resisted share of
+                    // the damage, and fully resisted toxins never cause damage (or count as damaging for the AI
+                    // ejection check below). Resisted toxins still do some damage, so eating a lot of toxic prey can
+                    // still be lethal.
+                    status.LastCheckedOxytoxyDigestionDamage += delta * damageMultiplier;
 
                     if (status.LastCheckedOxytoxyDigestionDamage >= Constants.TOXIN_DIGESTION_DAMAGE_CHECK_INTERVAL)
                     {
@@ -277,9 +293,18 @@ public partial class EngulfedDigestionSystem : BaseSystem<World, float>
 
                         toxicDigestionDamagedEngulfer = true;
 
-                        entity.SendNoticeIfPossible(() => new SimpleHUDMessage(
-                            Localization.Translate("NOTICE_ENGULF_DAMAGE_FROM_TOXIN"),
-                            DisplayDuration.Short));
+                        if (damageMultiplier < 1)
+                        {
+                            entity.SendNoticeIfPossible(() => new SimpleHUDMessage(
+                                Localization.Translate("NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"),
+                                DisplayDuration.Short));
+                        }
+                        else
+                        {
+                            entity.SendNoticeIfPossible(() => new SimpleHUDMessage(
+                                Localization.Translate("NOTICE_ENGULF_DAMAGE_FROM_TOXIN"),
+                                DisplayDuration.Short));
+                        }
                     }
                 }
 

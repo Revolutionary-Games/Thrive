@@ -5,7 +5,7 @@
 /// </summary>
 public class CustomDifficulty : IDifficulty
 {
-    public const ushort SERIALIZATION_VERSION = 5;
+    public const ushort SERIALIZATION_VERSION = 6;
 
     private bool applyGrowthOverride;
     private bool growthLimitOverride;
@@ -24,6 +24,12 @@ public class CustomDifficulty : IDifficulty
     ///   Defaults to 1 to keep the old behaviour when loading older saves
     /// </summary>
     public float SizeCostMultiplier { get; set; } = 1;
+
+    /// <summary>
+    ///   Fraction of a toxin type's effects resisted per organelle producing that type.
+    ///   Older saves are loaded with 0 to keep the old behaviour (no resistance)
+    /// </summary>
+    public float ToxinResistancePerOrganelle { get; set; }
 
     /// <summary>
     ///   The default value is picked here to preserve the old behaviour when loading older saves.
@@ -119,6 +125,15 @@ public class CustomDifficulty : IDifficulty
             instance.SizeCostMultiplier = 1;
         }
 
+        if (version > 5)
+        {
+            instance.ToxinResistancePerOrganelle = reader.ReadFloat();
+        }
+        else
+        {
+            instance.ToxinResistancePerOrganelle = 0;
+        }
+
         return instance;
     }
 
@@ -150,6 +165,9 @@ public class CustomDifficulty : IDifficulty
 
         // Version 5 fields
         writer.Write(SizeCostMultiplier);
+
+        // Version 6 fields
+        writer.Write(ToxinResistancePerOrganelle);
     }
 
     public void SetGrowthRateLimitCheatOverride(bool newLimitSetting)

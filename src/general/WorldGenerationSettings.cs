@@ -8,7 +8,7 @@ using Xoshiro.PRNG64;
 /// </summary>
 public class WorldGenerationSettings : IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 4;
+    public const ushort SERIALIZATION_VERSION = 5;
 
     public WorldGenerationSettings()
     {
@@ -293,6 +293,11 @@ public class WorldGenerationSettings : IArchivable
     /// </summary>
     public float AISizeCostMultiplier => SizeCostMultiplier;
 
+    /// <summary>
+    ///   Fraction of a toxin type's effects resisted per organelle producing that same toxin type
+    /// </summary>
+    public float ToxinResistancePerOrganelle => Difficulty.ToxinResistancePerOrganelle;
+
     public float PlayerAutoEvoStrength => Difficulty.PlayerAutoEvoStrength;
     public FogOfWarMode FogOfWarMode => Difficulty.FogOfWarMode;
     public bool FreeGlucoseCloud => Difficulty.FreeGlucoseCloud;
@@ -349,6 +354,15 @@ public class WorldGenerationSettings : IArchivable
         {
             var upgraded = difficulty.Clone();
             upgraded.SizeCostMultiplier = 1;
+            difficulty = upgraded;
+        }
+
+        // Older saves didn't have toxin resistance, so it is disabled for them to not change the balance (custom
+        // difficulty already defaults to 0 when loading an old version)
+        if (version < 5 && Math.Abs(difficulty.ToxinResistancePerOrganelle) > MathUtils.EPSILON)
+        {
+            var upgraded = difficulty.Clone();
+            upgraded.ToxinResistancePerOrganelle = 0;
             difficulty = upgraded;
         }
 
@@ -480,7 +494,9 @@ public class WorldGenerationSettings : IArchivable
 
         // This is a separate string to not need to invalidate all existing translations of the main string
         return mainDetails + "\n" + Localization.Translate("DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER").FormatSafe(
-            Localization.Translate("PERCENTAGE_VALUE").FormatSafe(Math.Round(SizeCostMultiplier * 100)));
+                Localization.Translate("PERCENTAGE_VALUE").FormatSafe(Math.Round(SizeCostMultiplier * 100))) + "\n" +
+            Localization.Translate("DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE").FormatSafe(
+                Localization.Translate("PERCENTAGE_VALUE").FormatSafe(Math.Round(ToxinResistancePerOrganelle * 100)));
     }
 
     /// <summary>

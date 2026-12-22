@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-19 02:41-0500\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: Argakyan <andrinmueller@hotmail.ch>\n"
 "Language-Team: Alemannic <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/gsw/>\n"
@@ -1935,6 +1935,19 @@ msgstr ""
 "Beschränk d'Nutzig vo Wachstums-Substanze: {8}"
 
 msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Schwierigkeitsgrad: {0}\n"
+"Mutationskostemultiplikator: {1}\n"
+"KI Mutationsrate: {2}\n"
+"Wulchedichti: {3}\n"
+"Bevölkerigsstrafe bi Spielertod: {4}\n"
+"Glukoseerhalt ide Umwelt: {5}\n"
+"Osmoregulationskostenmultiplikator: {6}\n"
+"Verfügbari Glukosewulche bi Verlasse vom Editor: {7}\n"
+"Beschränk d'Nutzig vo Wachstums-Substanze: {8}"
+
+#, fuzzy
+msgid "DIFFICULTY_DETAILS_TOXIN_RESISTANCE_PER_ORGANELLE"
 msgstr ""
 "Schwierigkeitsgrad: {0}\n"
 "Mutationskostemultiplikator: {1}\n"
@@ -4982,6 +4995,9 @@ msgstr ""
 msgid "NOTICE_ENGULFING_OUT_OF_ATP"
 msgstr ""
 
+msgid "NOTICE_ENGULF_DAMAGE_FROM_RESISTED_TOXIN"
+msgstr ""
+
 msgid "NOTICE_ENGULF_DAMAGE_FROM_TOXIN"
 msgstr ""
 
@@ -7237,6 +7253,10 @@ msgstr ""
 msgid "TOXIN_FIRE_RATE_TOXICITY_COLON"
 msgstr ""
 
+#, fuzzy
+msgid "TOXIN_INGESTION_RESISTANCE_DESCRIPTION"
+msgstr "Druck [thrive:input]g_toggle_binding[/thrive:input], um de Bindigsmodus um z'schalte. Im Bindigsmodus chasch du anderi Zelle vo dinere Spezies mit dinere Kolonie verbinde, idem du dich i sii innebewegsch. Um e Kolonie z'verlah, druck [thrive:input]g_unbind_all[/thrive:input]."
+
 msgid "TOXIN_MACROLIDE"
 msgstr ""
 
@@ -7263,6 +7283,14 @@ msgstr ""
 
 msgid "TOXIN_RESISTANCE"
 msgstr ""
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE"
+msgstr "Trennti Organelle"
+
+#, fuzzy
+msgid "TOXIN_RESISTANCE_PER_ORGANELLE_EXPLANATION"
+msgstr "Trennti Organelle"
 
 msgid "TOXIN_TOXICITY_CUSTOMIZATION_TOOLTIP"
 msgstr ""
