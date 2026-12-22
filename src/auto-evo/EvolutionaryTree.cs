@@ -13,11 +13,8 @@ using Godot;
 ///     To use this, simply add this inside any controller and adjust its size.
 ///     Don't put this under a draggable controller.
 ///   </para>
-///   <para>
-///     Combine this with MicheTree: https://github.com/Revolutionary-Games/Thrive/issues/5373
-///   </para>
 /// </remarks>
-public partial class EvolutionaryTree : Control
+public partial class EvolutionaryTree : AutoEvoTree
 {
     private const float TIMELINE_HEIGHT = 50.0f;
     private const float TIMELINE_LINE_THICKNESS = 2.0f;
@@ -41,23 +38,9 @@ public partial class EvolutionaryTree : Control
     private const float SPECIES_NAME_OFFSET = 10.0f;
 
     /// <summary>
-    ///   Each time the control is zoomed, sizeFactor gets multiplied (or divided) by this factor.
-    ///   This allows for smooth zooming, that zoom will not seem too quick when small, nor too slow when big.
-    /// </summary>
-    private const float ZOOM_FACTOR = 0.9f;
-
-    private const float SIZE_FACTOR_MIN = 0.2f;
-    private const float SIZE_FACTOR_MAX = 1.0f;
-
-    /// <summary>
     ///   Draws outside this margin will be omitted to improve performance.
     /// </summary>
     private const float DRAW_MARGIN = 30.0f;
-
-    /// <summary>
-    ///   Default size of <see cref="EvolutionaryTreeNode"/>.
-    /// </summary>
-    private static readonly Vector2 TreeNodeSize = new(30, 30);
 
     /// <summary>
     ///   Auxiliary vector for <see cref="DRAW_MARGIN"/>
@@ -101,12 +84,6 @@ public partial class EvolutionaryTree : Control
     [Export]
     private Control timeline = null!;
 
-    /// <summary>
-    ///   Tree part of <see cref="EvolutionaryTree"/>. Consists of many buttons and connection lines.
-    /// </summary>
-    [Export]
-    private Control tree = null!;
-
     // Local copy of fonts
     private LabelSettings bodyItalicFont = null!;
     private LabelSettings bodyFont = null!;
@@ -115,32 +92,9 @@ public partial class EvolutionaryTree : Control
 #pragma warning restore CA2213
 
     /// <summary>
-    ///   Drag offset relative to tree.
-    /// </summary>
-    private Vector2 dragOffset;
-
-    private bool dragging;
-    private Vector2 lastMousePosition;
-
-    /// <summary>
     ///   Default size of lato-small font.
     /// </summary>
     private float smallFontSize;
-
-    /// <summary>
-    ///   The tree's size factor.
-    /// </summary>
-    /// <remarks>
-    ///   <para>
-    ///     <see cref="Control.Scale"/> is not used here so that we know the drawn parts.
-    ///   </para>
-    /// </remarks>
-    private float sizeFactor = 1.0f;
-
-    /// <summary>
-    ///   If redraw is needed.
-    /// </summary>
-    private bool dirty;
 
     private uint maxSpeciesId;
 
@@ -189,23 +143,7 @@ public partial class EvolutionaryTree : Control
             speciesNames[playerSpeciesId] = updatedPlayerSpeciesName;
 
         generationTimes.Add(0, 0);
-        dirty = true;
-    }
-
-    public override void _Process(double delta)
-    {
-        base._Process(delta);
-
-        if (dirty)
-        {
-            UpdateTreeNodeSizeAndPosition();
-
-            // Inform them to update
-            timeline.QueueRedraw();
-            tree.QueueRedraw();
-
-            dirty = false;
-        }
+        RequestRefresh();
     }
 
     public void Update(Dictionary<uint, SpeciesRecordFull> records, int generation,
@@ -257,7 +195,7 @@ public partial class EvolutionaryTree : Control
 
         BuildTree();
 
-        dirty = true;
+        RequestRefresh();
     }
 
     public void Clear()
@@ -268,9 +206,26 @@ public partial class EvolutionaryTree : Control
         speciesNodes.Clear();
         maxSpeciesId = 0;
         latestGeneration = 0;
-        dragOffset = Vector2.Zero;
 
-        tree.QueueFreeChildren();
+        ClearTreeView(cancelDrag: false);
+    }
+
+    protected override void RefreshContent(Vector2 scaledNodeSize)
+    {
+        foreach (var nodeList in speciesNodes.Values)
+        {
+            foreach (var node in nodeList)
+                PlaceNode(node, node.LogicalPosition, scaledNodeSize);
+        }
+
+        timeline.QueueRedraw();
+    }
+
+    protected override Vector2 LimitDragOffset(Vector2 offset, Vector2 visibleSize)
+    {
+        // Allow dragging past the edge to zoom around the cursor, but keep part of the tree visible.
+        // https://github.com/Revolutionary-Games/Thrive/issues/3716
+        return offset.Max(-TreeSize + TreePadding).Min(visibleSize - TreePadding);
     }
 
     protected override void Dispose(bool disposing)
@@ -314,21 +269,6 @@ public partial class EvolutionaryTree : Control
 
         speciesNodeList.Add(node);
         tree.AddChild(node);
-    }
-
-    private void UpdateTreeNodeSizeAndPosition()
-    {
-        var treeNodeSize = sizeFactor * TreeNodeSize;
-
-        foreach (var node in speciesNodes.Values.SelectMany(l => l))
-        {
-            node.CustomMinimumSize = treeNodeSize;
-
-            // RectSize needs to be adjusted explicitly to force the size to change
-            node.Size = treeNodeSize;
-
-            node.Position = sizeFactor * (node.LogicalPosition + dragOffset);
-        }
     }
 
     private void BuildTree()
@@ -378,22 +318,22 @@ public partial class EvolutionaryTree : Control
         timeline.DrawLine(new Vector2(0, TIMELINE_AXIS_Y),
             new Vector2(Size.X, TIMELINE_AXIS_Y), Colors.Cyan, TIMELINE_LINE_THICKNESS);
 
-        int increment = (int)Math.Ceiling(1 / sizeFactor);
+        int increment = (int)Math.Ceiling(1 / SizeFactor);
 
         // Draw time marks
         int firstVisibleGeneration =
-            (int)Math.Ceiling((-dragOffset.X - TreeNodeSize.X / 2) / GENERATION_SEPARATION / increment);
+            (int)Math.Ceiling((-DragOffset.X - TreeNodeSize.X / 2) / GENERATION_SEPARATION / increment);
 
         // Don't draw lines past the first generation
         int firstDrawnGeneration = Math.Max(0, firstVisibleGeneration) * increment;
 
         int lastDrawnGeneration =
-            Math.Min((int)Math.Floor((Size.X / sizeFactor - dragOffset.X - TreeNodeSize.X / 2) /
+            Math.Min((int)Math.Floor((Size.X / SizeFactor - DragOffset.X - TreeNodeSize.X / 2) /
                 GENERATION_SEPARATION), latestGeneration);
 
         for (int i = firstDrawnGeneration; i <= lastDrawnGeneration; i += increment)
         {
-            var x = sizeFactor * (dragOffset.X + i * GENERATION_SEPARATION + TreeNodeSize.X / 2);
+            var x = ToCanvasX(i * GENERATION_SEPARATION, TreeNodeSize.X / 2);
 
             timeline.DrawLine(new Vector2(x, TIMELINE_AXIS_Y), new Vector2(x, TIMELINE_AXIS_Y + TIMELINE_MARK_LENGTH),
                 Colors.Cyan, TIMELINE_LINE_THICKNESS);
@@ -413,73 +353,7 @@ public partial class EvolutionaryTree : Control
     }
 
     /// <summary>
-    ///   _GUIInput for <see cref="timeline"/> and <see cref="tree"/>.
-    /// </summary>
-    /// <param name="event">Godot input event, see <see cref="Control._GuiInput"/></param>
-    /// <param name="horizontalOnly">
-    ///   Binding parameter. If set to true, only horizontal offset will be considered.
-    /// </param>
-    private void GUIInput(InputEvent @event, bool horizontalOnly)
-    {
-        if (@event is not InputEventMouse)
-            return;
-
-        if (@event is InputEventMouseButton buttonEvent)
-        {
-            dragging = (buttonEvent.ButtonMask & (MouseButtonMask.Left | MouseButtonMask.Right)) != 0;
-            if (dragging)
-                lastMousePosition = buttonEvent.Position;
-
-            if (buttonEvent.Pressed && buttonEvent.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp)
-            {
-                bool zoomIn = buttonEvent.ButtonIndex == MouseButton.WheelUp;
-
-                // The current mouse position relative to tree
-                var mouseTreePosition = buttonEvent.Position / sizeFactor - dragOffset;
-
-                // Update size factor
-                sizeFactor =
-                    Math.Clamp(sizeFactor * (float)Math.Pow(ZOOM_FACTOR, buttonEvent.Factor * (zoomIn ? -1 : 1)),
-                        SIZE_FACTOR_MIN, SIZE_FACTOR_MAX);
-
-                // Update drag offset so that the mouseTreePosition stays the same
-                dragOffset = buttonEvent.Position / sizeFactor - mouseTreePosition;
-
-                BindOffsetToTreeSize();
-                dirty = true;
-            }
-        }
-        else if (@event is InputEventMouseMotion motionEvent)
-        {
-            if (dragging)
-            {
-                var delta = (motionEvent.Position - lastMousePosition) / sizeFactor;
-                dragOffset += horizontalOnly ? new Vector2(delta.X, 0) : delta;
-                lastMousePosition = motionEvent.Position;
-                BindOffsetToTreeSize();
-                dirty = true;
-            }
-        }
-    }
-
-    private void BindOffsetToTreeSize()
-    {
-        // The drag offset should go past the edge of the tree to allow zooming around the cursor:
-        // https://github.com/Revolutionary-Games/Thrive/issues/3716
-        // However some part of the tree should remain visible as determined by TREE_PADDING.
-        dragOffset = dragOffset.Max(-TreeSize + TreePadding).Min(tree.Size / sizeFactor - TreePadding);
-    }
-
-    /// <summary>
-    ///   Stop dragging when mouse exit <see cref="timeline"/> or <see cref="tree"/>
-    /// </summary>
-    private void MouseExit()
-    {
-        dragging = false;
-    }
-
-    /// <summary>
-    ///   <see cref="Control._Draw"/> of <see cref="tree"/>
+    ///   <see cref="Control._Draw"/> of <see cref="AutoEvoTree.tree"/>
     /// </summary>
     private void TreeDraw()
     {
@@ -503,8 +377,7 @@ public partial class EvolutionaryTree : Control
             TreeDrawLine(node.ParentNode.Center, node.Center);
         }
 
-        float treeRightPosition =
-            sizeFactor * (dragOffset.X + GENERATION_SEPARATION * latestGeneration + TreeNodeSize.X);
+        float treeRightPosition = ToCanvasX(latestGeneration * GENERATION_SEPARATION, TreeNodeSize.X);
 
         // Draw horizontal lines
         foreach (var nodeList in speciesNodes.Values)
@@ -525,9 +398,9 @@ public partial class EvolutionaryTree : Control
             TreeDrawLine(lineStart, lineEnd);
         }
 
-        var size = sizeFactor * smallFontSize;
+        var size = SizeFactor * smallFontSize;
 
-        float speciesNameOffset = sizeFactor * SPECIES_NAME_OFFSET;
+        float speciesNameOffset = SizeFactor * SPECIES_NAME_OFFSET;
 
         // Draw species name
         foreach (var pair in speciesNodes)
@@ -541,7 +414,7 @@ public partial class EvolutionaryTree : Control
             if (lastNode.LastGeneration)
             {
                 tree.DrawString(bodyItalicFont.Font,
-                    new Vector2(lastNode.Position.X + sizeFactor * TreeNodeSize.X + speciesNameOffset,
+                    new Vector2(lastNode.Position.X + SizeFactor * TreeNodeSize.X + speciesNameOffset,
                         lastNode.Center.Y), speciesNames[pair.Key], HorizontalAlignment.Left, -1,
                     MathUtils.RoundToInt(size), Colors.DarkRed);
             }
@@ -555,7 +428,7 @@ public partial class EvolutionaryTree : Control
     }
 
     /// <summary>
-    ///   Draw a line in <see cref="tree"/>. Separate a normal line into 2 horizontal ones and a vertical one.
+    ///   Draw a line in <see cref="AutoEvoTree.tree"/>. For bends, join two horizontal segments with a vertical one.
     /// </summary>
     /// <remarks>
     ///   <para>
@@ -564,7 +437,7 @@ public partial class EvolutionaryTree : Control
     /// </remarks>
     private void TreeDrawLine(Vector2 from, Vector2 to)
     {
-        var lineWidth = sizeFactor * TREE_LINE_THICKNESS;
+        var lineWidth = SizeFactor * TREE_LINE_THICKNESS;
         var halfLineWidth = lineWidth / 2;
 
         if (to.Y - from.Y < MathUtils.EPSILON)
@@ -573,7 +446,7 @@ public partial class EvolutionaryTree : Control
         }
         else
         {
-            var mid = to - new Vector2(sizeFactor * GENERATION_SEPARATION / 2.0f, 0);
+            var mid = to - new Vector2(SizeFactor * GENERATION_SEPARATION / 2.0f, 0);
             tree.DrawLine(from, new Vector2(mid.X, from.Y), Colors.DarkCyan, lineWidth);
 
             // We draw vertical line a little longer so the turning point looks better.

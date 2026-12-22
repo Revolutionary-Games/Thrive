@@ -12,12 +12,10 @@ using Godot;
 ///     Don't put this under a draggable controller.
 ///   </para>
 /// </remarks>
-public partial class MicheTree : Control
+public partial class MicheTree : AutoEvoTree
 {
-    // TODO: See if this class and EvolutionaryTree can be combined into a parent class
-    // https://github.com/Revolutionary-Games/Thrive/issues/5373
-
     private const float TREE_LINE_THICKNESS = 4.0f;
+    private const float MINIMUM_LINE_WIDTH = 1.0f;
 
     /// <summary>
     ///   Vertical separation between depths.
@@ -30,23 +28,9 @@ public partial class MicheTree : Control
     private const float LEAF_SEPARATION = 50.0f;
 
     /// <summary>
-    ///   Each time the control is zoomed, sizeFactor gets multiplied (or divided) by this factor.
-    ///   This allows for smooth zooming, that zoom will not seem too quick when small, nor too slow when big.
-    /// </summary>
-    private const float ZOOM_FACTOR = 0.9f;
-
-    private const float SIZE_FACTOR_MIN = 0.2f;
-    private const float SIZE_FACTOR_MAX = 1.0f;
-
-    /// <summary>
     ///   Draws outside this margin will be omitted to improve performance.
     /// </summary>
     private const float DRAW_MARGIN = 30.0f;
-
-    /// <summary>
-    ///   Default size of <see cref="MicheTreeNode"/>.
-    /// </summary>
-    private static readonly Vector2 TreeNodeSize = new(30, 30);
 
     private readonly List<MicheTreeNode> nodes = new();
 
@@ -58,40 +42,11 @@ public partial class MicheTree : Control
 #pragma warning disable CA2213
     private Miche? rootMiche;
 
-    /// <summary>
-    ///   Contains the buttons and draws their connecting lines.
-    /// </summary>
-    [Export]
-    private Control tree = null!;
-
     private PackedScene treeNodeScene = null!;
 #pragma warning restore CA2213
 
     private int treeDepth;
     private float treeWidth;
-
-    /// <summary>
-    ///   Drag offset relative to tree.
-    /// </summary>
-    private Vector2 dragOffset;
-
-    private bool dragging;
-    private Vector2 lastMousePosition;
-
-    /// <summary>
-    ///   The tree's size factor.
-    /// </summary>
-    /// <remarks>
-    ///   <para>
-    ///     <see cref="Control.Scale"/> is not used here so that we know the drawn parts.
-    ///   </para>
-    /// </remarks>
-    private float sizeFactor = 1.0f;
-
-    /// <summary>
-    ///   If redraw is needed.
-    /// </summary>
-    private bool dirty;
 
     [Signal]
     public delegate void MicheSelectedEventHandler(MicheTreeNode node);
@@ -103,21 +58,6 @@ public partial class MicheTree : Control
         base._Ready();
 
         treeNodeScene = GD.Load<PackedScene>("res://src/auto-evo/MicheTreeNode.tscn");
-    }
-
-    public override void _Process(double delta)
-    {
-        base._Process(delta);
-
-        if (dirty)
-        {
-            UpdateTreeNodeSizeAndPosition();
-
-            // Inform them to update
-            tree.QueueRedraw();
-
-            dirty = false;
-        }
     }
 
     /// <summary>
@@ -142,10 +82,22 @@ public partial class MicheTree : Control
         treeDepth = 0;
         treeWidth = 0;
         nodes.Clear();
-        dragOffset = Vector2.Zero;
-        dragging = false;
-        tree.QueueFreeChildren();
-        dirty = true;
+
+        ClearTreeView(cancelDrag: true);
+        RequestRefresh();
+    }
+
+    protected override void RefreshContent(Vector2 scaledNodeSize)
+    {
+        foreach (var node in nodes)
+            PlaceNode(node, node.LogicalPosition, scaledNodeSize);
+    }
+
+    protected override Vector2 LimitDragOffset(Vector2 offset, Vector2 visibleSize)
+    {
+        // TreeSize can be smaller than the visible area, so the lower bound can exceed zero.
+        // Apply the upper bound last to keep the offset non-positive on both axes.
+        return offset.Max(visibleSize - TreeSize).Min(Vector2.Zero);
     }
 
     protected override void Dispose(bool disposing)
@@ -195,98 +147,8 @@ public partial class MicheTree : Control
         return width;
     }
 
-    private void UpdateTreeNodeSizeAndPosition()
-    {
-        var treeNodeSize = sizeFactor * TreeNodeSize;
-
-        foreach (var node in nodes)
-        {
-            node.CustomMinimumSize = treeNodeSize;
-
-            // RectSize needs to be adjusted explicitly to force the size to change
-            node.Size = treeNodeSize;
-
-            node.Position = sizeFactor * (node.LogicalPosition + dragOffset);
-        }
-    }
-
     /// <summary>
-    ///   _GUIInput for <see cref="tree"/>.
-    /// </summary>
-    /// <param name="event">Godot input event, see <see cref="Control._GuiInput"/></param>
-    /// <param name="horizontalOnly">
-    ///   Binding parameter. If set to true, only horizontal offset will be considered.
-    /// </param>
-    private void GUIInput(InputEvent @event, bool horizontalOnly)
-    {
-        if (@event is not InputEventMouse)
-            return;
-
-        if (@event is InputEventMouseButton buttonEvent)
-        {
-            dragging = (buttonEvent.ButtonMask & (MouseButtonMask.Left | MouseButtonMask.Right)) != 0;
-            if (dragging)
-                lastMousePosition = buttonEvent.Position;
-
-            if (buttonEvent.Pressed && buttonEvent.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp)
-            {
-                bool zoomIn = buttonEvent.ButtonIndex == MouseButton.WheelUp;
-
-                // The current mouse position relative to tree
-                var mouseTreePosition = buttonEvent.Position / sizeFactor - dragOffset;
-
-                // Update size factor
-                sizeFactor =
-                    Math.Clamp(sizeFactor * (float)Math.Pow(ZOOM_FACTOR, buttonEvent.Factor * (zoomIn ? -1 : 1)),
-                        SIZE_FACTOR_MIN, SIZE_FACTOR_MAX);
-
-                // Update drag offset so that the mouseTreePosition stays the same
-                dragOffset = buttonEvent.Position / sizeFactor - mouseTreePosition;
-
-                BindOffsetToTreeSize();
-                dirty = true;
-            }
-        }
-        else if (@event is InputEventMouseMotion motionEvent)
-        {
-            if (dragging)
-            {
-                var delta = (motionEvent.Position - lastMousePosition) / sizeFactor;
-                dragOffset += horizontalOnly ? new Vector2(delta.X, 0) : delta;
-                lastMousePosition = motionEvent.Position;
-                BindOffsetToTreeSize();
-                dirty = true;
-            }
-        }
-    }
-
-    private void BindOffsetToTreeSize()
-    {
-        // TreeSize may be less than RectSize, so the later Min and Max is not merged into Clamp.
-        // Note that dragOffset's x and y should both be negative.
-        var start = tree.Size / sizeFactor - TreeSize;
-
-        float x = dragOffset.X;
-        x = Math.Max(x, start.X);
-        x = Math.Min(x, 0);
-
-        float y = dragOffset.Y;
-        y = Math.Max(y, start.Y);
-        y = Math.Min(y, 0);
-
-        dragOffset = new Vector2(x, y);
-    }
-
-    /// <summary>
-    ///   Stop dragging when mouse exit <see cref="tree"/>
-    /// </summary>
-    private void MouseExit()
-    {
-        dragging = false;
-    }
-
-    /// <summary>
-    ///   <see cref="Control._Draw"/> of <see cref="tree"/>
+    ///   <see cref="Control._Draw"/> of <see cref="AutoEvoTree.tree"/>
     /// </summary>
     private void TreeDraw()
     {
@@ -309,11 +171,12 @@ public partial class MicheTree : Control
     }
 
     /// <summary>
-    ///   Draw a line in <see cref="tree"/>. Separate a normal line into 2 vertical ones and a horizontal one.
+    ///   Draw a line in <see cref="AutoEvoTree.tree"/>. For bends, join two vertical segments with a horizontal one.
     /// </summary>
     private void TreeDrawLine(Vector2 from, Vector2 to)
     {
-        var lineWidth = sizeFactor * TREE_LINE_THICKNESS;
+        // A subpixel line can disappear when it falls between pixel centers
+        var lineWidth = Math.Max(SizeFactor * TREE_LINE_THICKNESS, MINIMUM_LINE_WIDTH);
         var halfLineWidth = lineWidth / 2;
 
         if (MathF.Abs(to.X - from.X) < MathUtils.EPSILON)
@@ -322,7 +185,7 @@ public partial class MicheTree : Control
         }
         else
         {
-            var mid = from + new Vector2(0, sizeFactor * DEPTH_SEPARATION / 2.0f);
+            var mid = from + new Vector2(0, SizeFactor * DEPTH_SEPARATION / 2.0f);
             tree.DrawLine(from, new Vector2(mid.X, mid.Y), Colors.DarkCyan, lineWidth);
 
             if (mid.X > to.X)
