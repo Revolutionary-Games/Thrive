@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-22 16:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -521,11 +521,11 @@ msgstr ""
 msgid "AUTO_EVO_RESULTS"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1286
+#: ../src/auto-evo/RunResults.cs:1169
 msgid "AUTO_EVO_RESULTS_GLOBAL_TITLE"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1227
+#: ../src/auto-evo/RunResults.cs:1110
 msgid "AUTO_EVO_RESULTS_PATCH_TITLE"
 msgstr ""
 
@@ -3822,7 +3822,7 @@ msgstr ""
 msgid "GLOBAL_POPULATION_COLON"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1458
+#: ../src/auto-evo/RunResults.cs:1304
 msgid "GLOBAL_TIMELINE_SPECIES_MIGRATED_TO"
 msgstr ""
 
@@ -7823,11 +7823,11 @@ msgstr ""
 msgid "POPULATION_CAPITAL"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:949
+#: ../src/auto-evo/RunResults.cs:881
 msgid "POPULATION_COLON"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1081
+#: ../src/auto-evo/RunResults.cs:986
 msgid "POPULATION_IN_PATCHES"
 msgstr ""
 
@@ -7907,7 +7907,7 @@ msgstr ""
 msgid "PREVIEW_IMAGE_IS_TOO_LARGE"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:962
+#: ../src/auto-evo/RunResults.cs:894
 msgid "PREVIOUS_COLON"
 msgstr ""
 
@@ -8386,28 +8386,24 @@ msgstr ""
 msgid "RUN_ONE_STEP"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1062
+#: ../src/auto-evo/RunResults.cs:967
 msgid "RUN_RESULT_BY_SENDING_POPULATION"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1679
+#: ../src/auto-evo/RunResults.cs:1487
 msgid "RUN_RESULT_GENE_CODE"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:993
+#: ../src/auto-evo/RunResults.cs:925
 msgid "RUN_RESULT_NICHE_FILL"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:996
+#: ../src/auto-evo/RunResults.cs:928
 msgid "RUN_RESULT_SELECTION_PRESSURE_SPLIT"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:980
+#: ../src/auto-evo/RunResults.cs:912
 msgid "RUN_RESULT_SPLIT_FROM"
-msgstr ""
-
-#: ../src/auto-evo/RunResults.cs:1013
-msgid "RUN_RESULT_SPLIT_OFF_TO"
 msgstr ""
 
 #: ../src/auto-evo/AutoEvoExploringTool.cs:550
@@ -9141,7 +9137,7 @@ msgstr ""
 msgid "SPECIES_DETAIL_TEXT"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1037
+#: ../src/auto-evo/RunResults.cs:942
 msgid "SPECIES_HAS_A_MUTATION"
 msgstr ""
 
@@ -9204,7 +9200,7 @@ msgstr ""
 msgid "SPORE_REPRODUCTION_METHOD_EXPLANATION"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1054
+#: ../src/auto-evo/RunResults.cs:959
 msgid "SPREAD_TO_PATCHES"
 msgstr ""
 
@@ -9823,7 +9819,7 @@ msgstr ""
 msgid "TIMELINE_LOCAL_FILTER_TOOLTIP"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1483
+#: ../src/auto-evo/RunResults.cs:1329
 msgid "TIMELINE_NICHE_FILL"
 msgstr ""
 
@@ -9835,7 +9831,7 @@ msgstr ""
 msgid "TIMELINE_PLAYER_MIGRATED_TO"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1490
+#: ../src/auto-evo/RunResults.cs:1336
 msgid "TIMELINE_SELECTION_PRESSURE_SPLIT"
 msgstr ""
 
@@ -9844,11 +9840,11 @@ msgstr ""
 msgid "TIMELINE_SPECIES_BECAME_MULTICELLULAR"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1404
+#: ../src/auto-evo/RunResults.cs:1250
 msgid "TIMELINE_SPECIES_EXTINCT"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1427
+#: ../src/auto-evo/RunResults.cs:1273
 msgid "TIMELINE_SPECIES_EXTINCT_LOCAL"
 msgstr ""
 
@@ -9856,19 +9852,19 @@ msgstr ""
 msgid "TIMELINE_SPECIES_FOLLOWED"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1453
+#: ../src/auto-evo/RunResults.cs:1299
 msgid "TIMELINE_SPECIES_MIGRATED_FROM"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1464
+#: ../src/auto-evo/RunResults.cs:1310
 msgid "TIMELINE_SPECIES_MIGRATED_TO"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1420 ../src/auto-evo/RunResults.cs:1441
+#: ../src/auto-evo/RunResults.cs:1266 ../src/auto-evo/RunResults.cs:1287
 msgid "TIMELINE_SPECIES_POPULATION_DECREASE"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1414 ../src/auto-evo/RunResults.cs:1435
+#: ../src/auto-evo/RunResults.cs:1260 ../src/auto-evo/RunResults.cs:1281
 msgid "TIMELINE_SPECIES_POPULATION_INCREASE"
 msgstr ""
 
@@ -10867,11 +10863,11 @@ msgstr ""
 msgid "WELCOME_TO_THRIVEOPEDIA"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:1160
+#: ../src/auto-evo/RunResults.cs:1044
 msgid "WENT_EXTINCT_FROM_PLANET"
 msgstr ""
 
-#: ../src/auto-evo/RunResults.cs:958
+#: ../src/auto-evo/RunResults.cs:890
 msgid "WENT_EXTINCT_IN"
 msgstr ""
 
