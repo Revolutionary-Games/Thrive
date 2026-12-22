@@ -174,30 +174,6 @@ public class RunResults : IArchivable
     }
 
     /// <summary>
-    ///   Removes migrations specified for species for to/from patches where it split
-    /// </summary>
-    /// <param name="species">The species to check</param>
-    public void RemoveMigrationsForSplitPatches(Species species)
-    {
-        SpeciesResult? result;
-
-        lock (results)
-        {
-            if (!results.TryGetValue(species, out result))
-                return;
-        }
-
-        if (result.SplitOffPatches == null)
-            return;
-
-        lock (result.SpreadToPatches)
-        {
-            result.SpreadToPatches.RemoveAll(s =>
-                result.SplitOffPatches.Contains(s.From) || result.SplitOffPatches.Contains(s.To));
-        }
-    }
-
-    /// <summary>
     ///   Makes sure that the species doesn't attempt to migrate to one patch from multiple source patches as this is
     ///   currently not supported by <see cref="GetMigrationsTo"/>
     /// </summary>
@@ -473,7 +449,6 @@ public class RunResults : IArchivable
 
             ApplyBasePopulations(world, entry.Key, entry.Value);
             ApplyMigrations(world, entry.Key, entry.Value);
-            ApplySpeciesSplit(world, entry.Key, entry.Value);
         }
 
 #if DEBUG
@@ -579,16 +554,15 @@ public class RunResults : IArchivable
     /// </summary>
     /// <param name="species">The species to calculate population for</param>
     /// <param name="resolveMigrations">If true migrations effects on population are taken into account</param>
-    /// <param name="resolveSplits">If true species splits are taken into account in population numbers</param>
     /// <returns>The global population</returns>
     /// <remarks>
     ///   <para>
     ///     Throws an exception if no population result is found for the species
     ///   </para>
     /// </remarks>
-    public long GetGlobalPopulation(Species species, bool resolveMigrations = false, bool resolveSplits = false)
+    public long GetGlobalPopulation(Species species, bool resolveMigrations = false)
     {
-        return GetSpeciesPopulationsByPatch(species, resolveMigrations, resolveSplits).Sum(e => e.Value);
+        return GetSpeciesPopulationsByPatch(species, resolveMigrations).Sum(e => e.Value);
     }
 
     /// <summary>
@@ -635,15 +609,13 @@ public class RunResults : IArchivable
     ///   Computes the final population of all species, by patch.
     /// </summary>
     /// <param name="resolveMigrations">If true migrations effects on population are taken into account</param>
-    /// <param name="resolveSplits">If true species splits are taken into account in population numbers</param>
     /// <returns>The global population</returns>
-    public Dictionary<Patch, Dictionary<Species, long>> GetPopulationsByPatch(bool resolveMigrations = false,
-        bool resolveSplits = false)
+    public Dictionary<Patch, Dictionary<Species, long>> GetPopulationsByPatch(bool resolveMigrations = false)
     {
         var speciesInPatches = new Dictionary<Patch, Dictionary<Species, long>>();
         foreach (var species in results.Keys)
         {
-            var populations = GetSpeciesPopulationsByPatch(species, resolveMigrations, resolveSplits);
+            var populations = GetSpeciesPopulationsByPatch(species, resolveMigrations);
             foreach (var patchEntry in populations)
             {
                 if (!speciesInPatches.TryGetValue(patchEntry.Key, out var populationsInPatch))
@@ -670,12 +642,10 @@ public class RunResults : IArchivable
     /// </remarks>
     /// <param name="species">The species to calculate population for</param>
     /// <param name="resolveMigrations">If true migrations effects on population are taken into account</param>
-    /// <param name="resolveSplits">If true species splits are taken into account in population numbers</param>
     /// <exception cref="ArgumentException">If the given species has no results</exception>
     /// <exception cref="InvalidOperationException">If there is invalid results data encountered</exception>
     /// <returns>A dictionary of patch and the populations in that patch for species</returns>
-    public Dictionary<Patch, long> GetSpeciesPopulationsByPatch(Species species,
-        bool resolveMigrations = false, bool resolveSplits = false)
+    public Dictionary<Patch, long> GetSpeciesPopulationsByPatch(Species species, bool resolveMigrations = false)
     {
         var populationResults = new Dictionary<Patch, long>();
 
@@ -687,9 +657,6 @@ public class RunResults : IArchivable
         {
             // This check is first so that empty patches are not returned as per the remarks
             if (patchPopulationEntry.Value <= 0)
-                continue;
-
-            if (resolveSplits && results[species].SplitOffPatches?.Contains(patchPopulationEntry.Key) == true)
                 continue;
 
             populationResults[patchPopulationEntry.Key] = patchPopulationEntry.Value;
@@ -837,12 +804,10 @@ public class RunResults : IArchivable
     }
 
     /// <summary>
-    ///   Calculates the final new population for a species in the given patch while taking migrations and splits into
-    ///   account.
+    ///   Calculates the new population for a species in the given patch, optionally accounting for migrations.
     /// </summary>
     /// <returns>New population or 0</returns>
-    public long GetNewSpeciesPopulationInPatch(SpeciesResult entry, Patch forPatch, bool resolveMigrations = true,
-        bool resolveSplits = true)
+    public long GetNewSpeciesPopulationInPatch(SpeciesResult entry, Patch forPatch, bool resolveMigrations = true)
     {
         entry.NewPopulationInPatches.TryGetValue(forPatch, out var newPopulation);
 
@@ -855,36 +820,6 @@ public class RunResults : IArchivable
             // here so we need to clamp things to not be negative here as it would look pretty wierd.
             if (newPopulation < 0)
                 newPopulation = 0;
-        }
-
-        if (resolveSplits)
-        {
-            if (entry.SplitOffPatches?.Contains(forPatch) == true)
-            {
-                // All population splits off
-                newPopulation = 0;
-            }
-
-            if (entry.SplitFrom != null)
-            {
-                var splitFrom = results[entry.SplitFrom];
-
-                // Get population from where this split-off
-                if (splitFrom.SplitOff == entry.Species)
-                {
-                    if (splitFrom.SplitOffPatches == null)
-                        throw new Exception("Split off patches is null for a split species");
-
-                    foreach (var patchPopulation in splitFrom.SplitOffPatches)
-                    {
-                        if (patchPopulation == forPatch)
-                        {
-                            newPopulation += splitFrom.NewPopulationInPatches[patchPopulation];
-                            break;
-                        }
-                    }
-                }
-            }
         }
 
         return newPopulation;
@@ -903,11 +838,8 @@ public class RunResults : IArchivable
     /// <returns>The generated summary text</returns>
     public LocalizedStringBuilder MakeSummary(bool playerReadable = false)
     {
-        // Splits have to be calculated here as this uses the results population numbers which aren't adjusted when
-        // applying the results. So if this didn't want to have to resolve those, we'd need to adjust the result data
-        // when applying the results to have the most up-to-date data available directly here.
+        // Migrations are stored separately from the population results, even after applying them to the map
         const bool resolveMigrations = true;
-        const bool resolveSplits = true;
 
         var builder = new LocalizedStringBuilder(500);
 
@@ -1004,33 +936,6 @@ public class RunResults : IArchivable
                 builder.Append('\n');
             }
 
-            if (entry.SplitOff != null)
-            {
-                if (entry.SplitOffPatches == null)
-                    throw new InvalidOperationException("List of split off patches is null");
-
-                builder.Append(' ');
-                builder.Append(new LocalizedString("RUN_RESULT_SPLIT_OFF_TO",
-                    playerReadable ? entry.SplitOff.FormattedNameBbCode : entry.SplitOff.FormattedIdentifier));
-                builder.Append('\n');
-
-                foreach (var patch in entry.SplitOffPatches)
-                {
-                    builder.Append("   ");
-
-                    if (playerReadable)
-                    {
-                        builder.Append(patch.VisibleName);
-                    }
-                    else
-                    {
-                        builder.Append(patch.Name);
-                    }
-
-                    builder.Append('\n');
-                }
-            }
-
             if (entry.MutatedProperties != null)
             {
                 builder.Append(' ');
@@ -1084,7 +989,7 @@ public class RunResults : IArchivable
             foreach (var patchPopulation in entry.NewPopulationInPatches)
             {
                 long adjustedPopulation =
-                    GetNewSpeciesPopulationInPatch(entry, patchPopulation.Key, resolveMigrations, resolveSplits);
+                    GetNewSpeciesPopulationInPatch(entry, patchPopulation.Key, resolveMigrations);
 
                 // As the populations are added to all patches, even when the species is not there, we remove those
                 // from output if there is currently no population in a patch and there isn't one in
@@ -1133,28 +1038,7 @@ public class RunResults : IArchivable
                 }
             }
 
-            // Print populations from splits
-            // Warning suppressed on resolveSplits to allow keeping the variable
-            // ReSharper disable once RedundantLogicalConditionalExpressionOperand
-            if (resolveSplits && entry.SplitFrom != null)
-            {
-                var splitFrom = results[entry.SplitFrom];
-
-                // Skip if the SplitFrom variable was used just to indicate this didn't pop out of thin air
-                if (splitFrom.SplitOff == entry.Species)
-                {
-                    if (splitFrom.SplitOffPatches == null)
-                        throw new Exception("Split off patches is null for a split species");
-
-                    foreach (var patchPopulation in splitFrom.SplitOffPatches)
-                    {
-                        OutputPopulationForPatch(entry.Species, patchPopulation,
-                            splitFrom.NewPopulationInPatches[patchPopulation]);
-                    }
-                }
-            }
-
-            if (GetGlobalPopulation(entry.Species, resolveMigrations, resolveSplits) <= 0)
+            if (GetGlobalPopulation(entry.Species, resolveMigrations) <= 0)
             {
                 builder.Append(' ');
                 builder.Append(new LocalizedString("WENT_EXTINCT_FROM_PLANET"));
@@ -1189,7 +1073,6 @@ public class RunResults : IArchivable
         // As this reads data from the results and not an up-to-date map, this doesn't have all population effects
         // resolved by default, so we need to do those here
         const bool resolveMigrations = true;
-        const bool resolveSplits = true;
 
         bool IsRelevantForResults(Patch patch, SpeciesResult result)
         {
@@ -1252,7 +1135,7 @@ public class RunResults : IArchivable
 
             entry.OldPopulationInPatches.TryGetValue(forPatch, out var oldPopulation);
 
-            var newPopulation = GetNewSpeciesPopulationInPatch(entry, forPatch, resolveMigrations, resolveSplits);
+            var newPopulation = GetNewSpeciesPopulationInPatch(entry, forPatch, resolveMigrations);
 
             resultDisplay.DisplayPopulation(newPopulation, oldPopulation, true);
 
@@ -1325,38 +1208,7 @@ public class RunResults : IArchivable
                     totalNewPopulation += populationEntry.Value;
             }
 
-            // For global populations migrations just move stuff around, so it doesn't matter here
-
-            // But splits do matter
-            if (resolveSplits)
-            {
-                if (entry.SplitOffPatches != null)
-                {
-                    foreach (var splitOffPatch in entry.SplitOffPatches)
-                    {
-                        if (entry.NewPopulationInPatches.TryGetValue(splitOffPatch, out var adjustment))
-                            totalNewPopulation -= adjustment;
-                    }
-                }
-
-                if (entry.SplitFrom != null)
-                {
-                    var splitFrom = results[entry.SplitFrom];
-
-                    // Get population from where this split-off
-                    if (splitFrom.SplitOff == entry.Species)
-                    {
-                        if (splitFrom.SplitOffPatches == null)
-                            throw new Exception("Split off patches is null for a split species");
-
-                        foreach (var patchPopulation in splitFrom.SplitOffPatches)
-                        {
-                            totalNewPopulation += splitFrom.NewPopulationInPatches[patchPopulation];
-                        }
-                    }
-                }
-            }
-
+            // Migrations between patches do not change the global total
             resultDisplay.DisplayPopulation(totalNewPopulation, totalOldPopulation, false);
 
             // Definitely don't want to show the extra global population line here
@@ -1382,7 +1234,7 @@ public class RunResults : IArchivable
         {
             foreach (var species in patch.SpeciesInPatch.Keys)
             {
-                long globalPopulation = GetGlobalPopulation(species, true, true);
+                long globalPopulation = GetGlobalPopulation(species, true);
 
                 var previousGlobalPopulation = world.Map.GetSpeciesGlobalSimulationPopulation(species);
 
@@ -1391,12 +1243,6 @@ public class RunResults : IArchivable
                 var previousPatchPopulation = patch.GetSpeciesSimulationPopulation(species);
 
                 finalPatchPopulation += CountSpeciesSpreadPopulation(species, patch);
-
-                if (results[species].SplitOffPatches?.Contains(patch) == true)
-                {
-                    // All population splits off
-                    finalPatchPopulation = 0;
-                }
 
                 if (globalPopulation <= 0)
                 {
@@ -1468,7 +1314,7 @@ public class RunResults : IArchivable
 
             foreach (var newSpeciesEntry in newSpecies)
             {
-                GetSpeciesPopulationsByPatch(newSpeciesEntry, true, true).TryGetValue(patch, out var population);
+                GetSpeciesPopulationsByPatch(newSpeciesEntry, true).TryGetValue(patch, out var population);
 
                 var speciesResult = results[newSpeciesEntry];
 
@@ -1548,47 +1394,9 @@ public class RunResults : IArchivable
         }
     }
 
-    private static void ApplySpeciesSplit(GameWorld world, Species species, SpeciesResult result)
+    private static void ApplyBasePopulations(GameWorld world, Species species, SpeciesResult result)
     {
-        if (result.SplitOff == null)
-            return;
-
-        if (result.SplitOffPatches == null)
-        {
-            GD.PrintErr("List of split off patches is null, can't actually perform the split");
-            return;
-        }
-
-        // Set populations to 0 for the patches that split off and use the populations for the split-off
-        // species
-        foreach (var splitOffPatch in result.SplitOffPatches)
-        {
-            var patch = world.Map.GetPatch(splitOffPatch.ID);
-
-            var population = patch.GetSpeciesSimulationPopulation(species);
-
-            if (population <= 0)
-                continue;
-
-            if (!patch.UpdateSpeciesSimulationPopulation(species, 0))
-            {
-                GD.PrintErr("RunResults failed to update population for a species that split");
-            }
-
-            if (!patch.AddSpecies(result.SplitOff, population))
-            {
-                GD.PrintErr("RunResults failed to add species to patch that split off");
-            }
-        }
-    }
-
-    private void ApplyBasePopulations(GameWorld world, Species species, SpeciesResult result)
-    {
-        // New species need adding here unless they receive their population through a split
-        bool addSpeciesToPatches = result.NewlyCreated != null &&
-            (result.SplitFrom == null || results[result.SplitFrom].SplitOff != species);
-
-        if (addSpeciesToPatches)
+        if (result.NewlyCreated != null)
         {
             foreach (var populationEntry in result.NewPopulationInPatches)
             {
@@ -1698,7 +1506,7 @@ public class RunResults : IArchivable
         /// </summary>
         /// <remarks>
         ///   <para>
-        ///     Does not consider migrations nor split-offs.
+        ///     Does not include migrations.
         ///   </para>
         /// </remarks>
         public Dictionary<Patch, long> NewPopulationInPatches;
@@ -1723,20 +1531,8 @@ public class RunResults : IArchivable
         /// </summary>
         public NewSpeciesType? NewlyCreated;
 
-        // TODO: NEW AUTO-EVO NEEDS TO BE FIXED TO USE THE FOLLOWING TO VARIABLES (check, might already work):
         /// <summary>
-        ///   If set, the specified species split off from this species taking all the population listed in
-        ///   <see cref="SplitOffPatches"/>
-        /// </summary>
-        public Species? SplitOff;
-
-        /// <summary>
-        ///   Patches that moved to the split off population
-        /// </summary>
-        public List<Patch>? SplitOffPatches;
-
-        /// <summary>
-        ///   Info on which species this split from. Not used for anything other than informational display
+        ///   Parent species used in reports and the evolutionary tree
         /// </summary>
         public Species? SplitFrom;
 
@@ -1789,16 +1585,21 @@ public class RunResults : IArchivable
             if (version is > SERIALIZATION_VERSION_RESULT or <= 0)
                 throw new InvalidArchiveVersionException(version, SERIALIZATION_VERSION_RESULT);
 
-            return new SpeciesResult(reader.ReadObject<Species>(), reader.ReadObject<Dictionary<Patch, long>>(),
+            var result = new SpeciesResult(reader.ReadObject<Species>(), reader.ReadObject<Dictionary<Patch, long>>(),
                 reader.ReadObject<Dictionary<Patch, long>>(), reader.ReadObject<List<SpeciesMigration>>(),
                 reader.ReadObject<Dictionary<Patch, SpeciesPatchEnergyResults>>())
             {
                 MutatedProperties = reader.ReadObjectOrNull<Species>(),
                 NewlyCreated = reader.ReadBool() ? (NewSpeciesType)reader.ReadInt8() : null,
-                SplitOff = reader.ReadObjectOrNull<Species>(),
-                SplitFrom = reader.ReadObjectOrNull<Species>(),
-                SplitOffPatches = reader.ReadObjectOrNull<List<Patch>>(),
             };
+
+            // Version 1 stores the old split species and patch list on either side of the parent species.
+            // Read both objects so that any references in the archive are still registered.
+            _ = reader.ReadObjectOrNull<Species>();
+            result.SplitFrom = reader.ReadObjectOrNull<Species>();
+            _ = reader.ReadObjectOrNull<List<Patch>>();
+
+            return result;
         }
 
         public void WriteToArchive(ISArchiveWriter writer)
@@ -1815,9 +1616,10 @@ public class RunResults : IArchivable
                 writer.Write((byte)NewlyCreated.Value);
             }
 
-            writer.WriteObjectOrNull(SplitOff);
+            // Keep the two unused slots around the parent species for version 1 saves
+            writer.WriteNullObject();
             writer.WriteObjectOrNull(SplitFrom);
-            writer.WriteObjectOrNull(SplitOffPatches);
+            writer.WriteNullObject();
         }
 
         public SpeciesPatchEnergyResults GetEnergyResults(Patch patch)
