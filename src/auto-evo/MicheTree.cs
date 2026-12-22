@@ -83,7 +83,7 @@ public partial class MicheTree : AutoEvoTree
         treeWidth = 0;
         nodes.Clear();
 
-        ClearTreeView(cancelDrag: true);
+        ClearTreeView(true);
         RequestRefresh();
     }
 

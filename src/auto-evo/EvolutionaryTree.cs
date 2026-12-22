@@ -207,7 +207,7 @@ public partial class EvolutionaryTree : AutoEvoTree
         maxSpeciesId = 0;
         latestGeneration = 0;
 
-        ClearTreeView(cancelDrag: false);
+        ClearTreeView(false);
     }
 
     protected override void RefreshContent(Vector2 scaledNodeSize)
