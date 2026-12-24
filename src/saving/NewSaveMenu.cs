@@ -25,6 +25,8 @@ public partial class NewSaveMenu : Control
 
     [Export]
     private CustomConfirmationDialog attemptWriteFailAccept = null!;
+
+    private SaveListItem? lastSelected;
 #pragma warning restore CA2213
 
     private bool usingSelectedSaveName;
@@ -141,6 +143,8 @@ public partial class NewSaveMenu : Control
         var selected = saveList.GetSelectedItems().ToList();
         if (selected.Count < 1)
         {
+            lastSelected = null;
+
             if (usingSelectedSaveName)
             {
                 saveNameBox.Text = string.Empty;
@@ -150,16 +154,18 @@ public partial class NewSaveMenu : Control
             return;
         }
 
-        // Deselect all except the last one
-        if (selected.Count > 1)
+        // Deselect all except the latest clicked one. Note that the items are in list order, not in click order.
+        var latest = selected.First(i => i != lastSelected);
+
+        foreach (var item in selected)
         {
-            for (int i = 0; i < selected.Count - 1; ++i)
-            {
-                selected[i].Selected = false;
-            }
+            if (item != latest)
+                item.Selected = false;
         }
 
-        saveNameBox.Text = selected.Last().SaveName.Replace(Constants.SAVE_EXTENSION_WITH_DOT, string.Empty);
+        lastSelected = latest;
+
+        saveNameBox.Text = latest.SaveName.Replace(Constants.SAVE_EXTENSION_WITH_DOT, string.Empty);
         usingSelectedSaveName = true;
     }
 
