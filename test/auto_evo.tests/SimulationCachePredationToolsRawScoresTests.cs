@@ -176,6 +176,24 @@ public class SimulationCachePredationToolsRawScoresTests
     }
 
     /// <summary>
+    ///   Toxin types are produced at different rates, so the scores need to use the processes of the active upgrade.
+    /// </summary>
+    [TestCase("oxytoxy", "macrolideSynthesis", "channelInhibitorSynthesis", false)]
+    [TestCase("oxytoxy", "macrolideSynthesis", "channelInhibitorSynthesis", true)]
+    [TestCase("oxytoxyProteins", "bacterial_macrolideSynthesis", "bacterial_channelInhibitorSynthesis", false)]
+    [TestCase("oxytoxyProteins", "bacterial_macrolideSynthesis", "bacterial_channelInhibitorSynthesis", true)]
+    public void ToxinScoresUseUpgradedProduction(string organelle, string macrolideProcess,
+        string channelInhibitorProcess, bool multicellular)
+    {
+        var macrolide = GetToxinScores(organelle, ToxinType.Macrolide, multicellular);
+        var channelInhibitor = GetToxinScores(organelle, ToxinType.ChannelInhibitor, multicellular);
+
+        AssertThat(channelInhibitor.ChannelInhibitorScore).IsGreater(0.0f);
+        AssertThat(macrolide.MacrolideScore / channelInhibitor.ChannelInhibitorScore).IsEqualApprox(
+            GetToxinOutput(macrolideProcess) / GetToxinOutput(channelInhibitorProcess), 0.001f);
+    }
+
+    /// <summary>
     ///   Only the two aligned jets contribute their specialised scores. A misaligned jet and a support cell
     ///   without jets must neither add propulsion nor dilute it.
     /// </summary>
@@ -215,6 +233,32 @@ public class SimulationCachePredationToolsRawScoresTests
         species.CellTypeSpecializationBonus = specializationBonus;
 
         return species;
+    }
+
+    private static SimulationCache.PredationToolsRawScores GetToxinScores(string organelle, ToxinType type,
+        bool multicellular)
+    {
+        var toxin = CreateOrganelle(organelle, new Hex(0, 4), ToxinUpgradeNames.ToxinNameFromType(type));
+        toxin.ModifiableUpgrades!.CustomUpgradeData = new ToxinUpgrades(type, 0);
+
+        if (multicellular)
+        {
+            var cellType = CreateCellType("Toxin", "single", CreateOrganelle("cytoplasm", new Hex(0, 0)), toxin);
+            return CreateCache().GetPredationToolsRawScores(
+                CreateMulticellular(109, "UpgradedToxin", (cellType, new Hex(0, 0))));
+        }
+
+        var species = CreateMicrobe(109, "UpgradedToxin", "single", "cytoplasm");
+        species.Organelles.Add(toxin);
+        species.OnEdited();
+        return CreateCache().GetPredationToolsRawScores(species);
+    }
+
+    private static float GetToxinOutput(string process)
+    {
+        var simulationParameters = SimulationParameters.Instance;
+        return simulationParameters.GetBioProcess(process).Outputs[
+            simulationParameters.GetCompoundDefinition(Compound.Oxytoxy)];
     }
 
     private static (MulticellularSpecies Species, CellType ContributingCellType) CreateMulticellularSpecies(uint id)
