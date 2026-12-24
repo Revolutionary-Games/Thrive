@@ -155,7 +155,7 @@ public partial class NewSaveMenu : Control
         }
 
         // Deselect all except the latest clicked one. Note that the items are in list order, not in click order.
-        var latest = selected.Find(i => i != lastSelected) ?? selected[0];
+        var latest = selected.First(i => i != lastSelected);
 
         foreach (var item in selected)
         {
