@@ -38,7 +38,7 @@ public class ShaderVariantCompiler
         newShader.CopyFromResource(defaultShader);
         newShader.Code = $"#define SHADER_QUALITY {qualityId}\n" + newShader.Code;
 
-        variants[shaderName] = new Shader?[variantCount];
+        variants[shaderName] ??= new Shader?[variantCount];
         variants[shaderName][qualityId] = newShader;
 
         return newShader;
