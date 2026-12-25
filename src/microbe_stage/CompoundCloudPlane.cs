@@ -306,7 +306,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     {
         base._EnterTree();
 
-        originalShader = Material.Shader;
+        originalShader ??= Material.Shader;
         Settings.Instance.ShaderQuality.OnChanged += OnShaderQualityChanged;
         OnShaderQualityChanged(Settings.Instance.ShaderQuality);
     }
