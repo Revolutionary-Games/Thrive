@@ -88,6 +88,8 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 
 #pragma warning disable CA2213
     private ShaderMaterial? material;
+
+    private Shader? originalShader;
 #pragma warning restore CA2213
 
     public int CloudResolution { get; private set; }
@@ -304,6 +306,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     {
         base._EnterTree();
 
+        originalShader = Material.Shader;
         Settings.Instance.ShaderQuality.OnChanged += OnShaderQualityChanged;
         OnShaderQualityChanged(Settings.Instance.ShaderQuality);
     }
@@ -509,56 +512,56 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
         switch (compoundIndex)
         {
             case 0:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].X;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].X, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].X;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].X, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                break;
-            }
+                    break;
+                }
 
             case 1:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].Y;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Y, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].Y;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Y, newValue,
+                            seenCurrentAmount) != seenCurrentAmount);
 
-                break;
-            }
+                    break;
+                }
 
             case 2:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].Z;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Z, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].Z;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Z, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                break;
-            }
+                    break;
+                }
 
             case 3:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].W;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].W, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].W;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].W, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                break;
-            }
+                    break;
+                }
 
             default:
                 throw new ArgumentException("This cloud doesn't handle the given compound type");
@@ -583,56 +586,56 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
         switch (compoundIndex)
         {
             case 0:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].X;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].X, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].X;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].X, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                return true;
-            }
+                    return true;
+                }
 
             case 1:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].Y;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Y, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].Y;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Y, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                return true;
-            }
+                    return true;
+                }
 
             case 2:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].Z;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Z, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].Z;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Z, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                return true;
-            }
+                    return true;
+                }
 
             case 3:
-            {
-                do
                 {
-                    seenCurrentAmount = Density[x + y * PlaneSize].W;
-                    newValue = seenCurrentAmount + density;
-                }
-                while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].W, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                    do
+                    {
+                        seenCurrentAmount = Density[x + y * PlaneSize].W;
+                        newValue = seenCurrentAmount + density;
+                    }
+                    while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].W, newValue,
+                               seenCurrentAmount) != seenCurrentAmount);
 
-                return true;
-            }
+                    return true;
+                }
 
             default:
                 return false;
@@ -1411,5 +1414,14 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     {
         Material.SetShaderParameter(useCubicBSplineParameterName,
             value == Settings.ShaderQualityEnum.Low ? false : true);
+
+        if (originalShader == null)
+        {
+            throw new Exception(
+                "Compound cloud's original (unmodified) shader was null while trying to switch quality");
+        }
+
+        Material.Shader = ShaderVariantCompiler.Instance.GetOrCreateShaderVariant(originalShader, "compoundCloudPlane",
+        value);
     }
 }
