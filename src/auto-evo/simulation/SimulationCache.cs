@@ -1240,7 +1240,7 @@ public class SimulationCache
                 }
             }
 
-            foreach (var process in organelleDefinition.RunnableProcesses)
+            foreach (var process in ProcessSystem.GetOrganelleProcesses(organelle))
             {
                 if (process.Process.Outputs.TryGetValue(oxytoxy, out var toxinAmount))
                 {
@@ -1381,7 +1381,7 @@ public class SimulationCache
                     }
                 }
 
-                foreach (var process in organelleDefinition.RunnableProcesses)
+                foreach (var process in ProcessSystem.GetOrganelleProcesses(organelle))
                 {
                     if (process.Process.Outputs.TryGetValue(oxytoxy, out var toxinAmount))
                     {
