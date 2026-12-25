@@ -192,9 +192,19 @@ public class RunOnKeyAttribute : InputAttribute
         return InputManager.GetMatchingModifiers(InputName, input, modifiers).Count;
     }
 
+    internal override void OnUnblockedAfterPause()
+    {
+        base.OnUnblockedAfterPause();
+
+        // HeldDown is kept as it was tracked while paused, so a held key continues to work after the pause
+
+        primed = false;
+    }
+
     protected void Prime()
     {
-        if (!UsesPriming)
+        // A press while blocked must not trigger a callback once unblocked
+        if (!UsesPriming || InputBlocked)
             return;
 
         primed = true;

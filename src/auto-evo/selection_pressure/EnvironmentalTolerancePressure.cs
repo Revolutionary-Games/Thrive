@@ -50,7 +50,7 @@ public class EnvironmentalTolerancePressure : SelectionPressure
         if (species is MulticellularSpecies multicellularSpecies)
         {
             return (float)MicrobeEnvironmentalToleranceCalculations.CalculateTotalToleranceScore(multicellularSpecies,
-                patch.Biome);
+                patch.Biome, cache.WorldSettings);
         }
 
         // throw an exception if given species type is unhandled.

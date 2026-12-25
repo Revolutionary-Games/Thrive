@@ -13,8 +13,11 @@ public class AmmoniaProductionEffect : IWorldEffect
     public const ushort SERIALIZATION_VERSION = 1;
 
     private readonly List<TweakedProcess> microbeProcesses = new();
+    private readonly WorldEffectSupplyLimits microbeSupplyLimits = new();
 
     private readonly GameWorld targetWorld;
+
+    private Dictionary<Compound, float>? cellCompositionWorkMemory;
 
     public AmmoniaProductionEffect(GameWorld targetWorld)
     {
@@ -38,8 +41,8 @@ public class AmmoniaProductionEffect : IWorldEffect
     }
 
     public static float GetSpeciesModifiersForEffect(Species species, out ResolvedMicrobeTolerances resolvedTolerances,
-        out float specialization, List<TweakedProcess> microbeProcesses, IBiomeConditions biome,
-        WorldGenerationSettings worldGenerationSettings)
+        out float specialization, List<TweakedProcess> microbeProcesses, WorldEffectSupplyLimits supplyLimits,
+        IBiomeConditions biome, WorldGenerationSettings worldGenerationSettings)
     {
         resolvedTolerances = new ResolvedMicrobeTolerances
         {
@@ -60,10 +63,11 @@ public class AmmoniaProductionEffect : IWorldEffect
         else if (species is MulticellularSpecies multicellularSpecies)
         {
             resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biome));
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, biome,
+                    worldGenerationSettings));
 
             specialization = multicellularSpecies.CalculateAverageSpecialization() *
-                multicellularSpecies.SizePenaltyMultiplier;
+                multicellularSpecies.GetSizePenaltyMultiplier(worldGenerationSettings);
         }
 
         if (specialization <= 0)
@@ -74,7 +78,7 @@ public class AmmoniaProductionEffect : IWorldEffect
         // TODO: this also doesn't work for multicellular species!
         // TODO: https://github.com/Revolutionary-Games/Thrive/issues/6758
         return ProcessSystem.CalculateSpeciesActiveProcessListForEffect(species,
-            microbeProcesses, biome, resolvedTolerances, specialization, worldGenerationSettings);
+            microbeProcesses, supplyLimits, biome, resolvedTolerances, specialization, worldGenerationSettings);
     }
 
     public void WriteToArchive(ISArchiveWriter writer)
@@ -110,11 +114,13 @@ public class AmmoniaProductionEffect : IWorldEffect
             foreach (var species in patch.SpeciesInPatch)
             {
                 var balanceModifier = GetSpeciesModifiersForEffect(species.Key, out var resolvedTolerances,
-                    out var specialization, microbeProcesses, patch.Biome, targetWorld.WorldSettings);
+                    out var specialization, microbeProcesses, microbeSupplyLimits, patch.Biome,
+                    targetWorld.WorldSettings);
 
                 // Ammonia consumption of this species based on reproduction cost of all individuals
+                var reproductionCost = species.Key.GetTotalReproductionCost(ref cellCompositionWorkMemory);
                 ammoniaBalance -= (float)(Constants.AMMONIA_ENVIRONMENT_CONSUMPTION_MULTIPLIER * species.Value *
-                    species.Key.TotalReproductionCost[Compound.Ammonia]);
+                    reproductionCost[Compound.Ammonia]);
 
                 // Process-related production of Ammonia
                 foreach (var process in microbeProcesses)
@@ -125,7 +131,7 @@ public class AmmoniaProductionEffect : IWorldEffect
 
                     var effectiveSpeed =
                         ProcessSystem.CalculateEffectiveProcessSpeedForEffect(process, balanceModifier, patch.Biome,
-                            resolvedTolerances.ProcessSpeedModifier, specialization);
+                            resolvedTolerances.ProcessSpeedModifier, specialization, microbeSupplyLimits.Biome);
 
                     if (effectiveSpeed <= 0)
                         continue;
@@ -154,6 +160,12 @@ public class AmmoniaProductionEffect : IWorldEffect
             ammoniaBalance *= Constants.AMMONIA_ENVIRONMENT_SPEED_MULTIPLIER;
 
             ammonia.Density += ammoniaBalance;
+
+            // A patch without ammonia clouds (for example when ammonia is set to none in the world settings) has a
+            // cloud size of zero, so it needs to be set for the produced ammonia to form clouds. Other events adding
+            // compounds do a similar safety check.
+            if (ammonia.Density > 0 && ammonia.Amount <= 0)
+                ammonia.Amount = Constants.AMMONIA_PRODUCTION_DEFAULT_CLOUD_AMOUNT;
 
             patch.Biome.ModifyLongTermCondition(Compound.Ammonia, ammonia);
         }

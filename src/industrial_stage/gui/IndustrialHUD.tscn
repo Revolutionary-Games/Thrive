@@ -8,14 +8,14 @@
 script = ExtResource("2")
 cityScreenPopup = NodePath("CityScreen")
 
-[node name="BottomRight" parent="." index="0"]
+[node name="BottomRight" parent="." index="0" unique_id=498656607]
 visible = false
 
-[node name="Build" parent="ScrollContainer/HotBar" index="0"]
+[node name="Build" parent="ScrollContainer/HotBar" parent_id_path=PackedInt32Array(1923250640) index="0" unique_id=1422302971]
 tooltip_text = "BUILD_CITY"
 disabled = true
 
-[node name="ResearchScreen" parent="." index="4"]
+[node name="ResearchScreen" parent="." index="4" unique_id=1763704584]
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0

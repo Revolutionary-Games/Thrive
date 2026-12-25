@@ -56,6 +56,18 @@ public abstract class InputAttribute : Attribute
     public ActiveInputMethod LastUsedInputMethod { get; protected set; } = ActiveInputMethod.Keyboard;
 
     /// <summary>
+    ///   True while this attribute is given an input event that it may only use to update its tracked input state
+    ///   (for example which keys are held down). The callback method is not called while this is true.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This is used while the game is paused for attributes that don't have <see cref="RunWhilePaused"/> set.
+    ///     This way held keys are known when the game is resumed.
+    ///   </para>
+    /// </remarks>
+    public bool InputBlocked { get; private set; }
+
+    /// <summary>
     ///   Processes input event for this attribute
     /// </summary>
     /// <param name="input">The event fired by the user</param>
@@ -69,7 +81,7 @@ public abstract class InputAttribute : Attribute
     public abstract void OnProcess(double delta);
 
     /// <summary>
-    ///   Resets the input to its unpressed state after focus loss or a pause that blocked this attribute
+    ///   Resets the input to its unpressed state after focus loss
     /// </summary>
     public abstract void FocusLost();
 
@@ -115,6 +127,23 @@ public abstract class InputAttribute : Attribute
     internal virtual bool OnInput(InputEvent input, KeyModifierMask modifiers, int modifierCount)
     {
         return OnInput(input);
+    }
+
+    /// <summary>
+    ///   Sets <see cref="InputBlocked"/>. Attributes containing other attributes need to pass this on to them.
+    /// </summary>
+    internal virtual void SetInputBlocked(bool blocked)
+    {
+        InputBlocked = blocked;
+    }
+
+    /// <summary>
+    ///   Called when the game resumes from a pause that blocked this attribute's callbacks. The held state of keys
+    ///   is kept (as the key events were still tracked), but input buffered for a callback that was skipped while
+    ///   paused needs to be discarded here.
+    /// </summary>
+    internal virtual void OnUnblockedAfterPause()
+    {
     }
 
     /// <summary>

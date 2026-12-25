@@ -39,15 +39,19 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
     /// <summary>
     ///   The base compounds needed to reproduce an individual of this species. Do not modify the returned value.
     /// </summary>
-    public IReadOnlyDictionary<Compound, float> BaseReproductionCost =>
-        cachedBaseReproductionCost ??= CalculateBaseReproductionCost();
+    public IReadOnlyDictionary<Compound, float> BaseReproductionCost
+    {
+        get
+        {
+            if (cachedBaseReproductionCost != null)
+                return cachedBaseReproductionCost;
 
-    /// <summary>
-    ///   The total compounds (including organelles, etc. when applicable) needed to reproduce an individual
-    ///   of this species.
-    /// </summary>
-    public IReadOnlyDictionary<Compound, float> TotalReproductionCost =>
-        cachedTotalReproductionCost ??= CalculateTotalReproductionCost();
+            var result = new Dictionary<Compound, float>();
+            CalculateBaseReproductionCost(result);
+            cachedBaseReproductionCost = result;
+            return result;
+        }
+    }
 
     /// <summary>
     ///   Unique id of this species, used to identify this
@@ -337,6 +341,15 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
     }
 
     /// <summary>
+    ///   Gets the size cost multiplier from the difficulty that applies to this species (player and AI species can
+    ///   have different values)
+    /// </summary>
+    public float GetSizeCostMultiplier(WorldGenerationSettings worldSettings)
+    {
+        return worldSettings.GetSizeCostMultiplier(PlayerSpecies);
+    }
+
+    /// <summary>
     ///   Gets info specific to the species for storing into a new container class.
     ///   Used for patch snapshots, but could be expanded
     /// </summary>
@@ -406,6 +419,43 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
     /// </summary>
     /// <returns>Size factor of this species</returns>
     public abstract float GetPredationTargetSizeFactor();
+
+    /// <summary>
+    ///   Returns the cached total reproduction cost, calculating it on the first read after an edit.
+    ///   The returned dictionary belongs to this species and must not be modified.
+    /// </summary>
+    /// <param name="workMemory">Exclusive temporary storage as in <see cref="CalculateTotalReproductionCost"/>.</param>
+    public IReadOnlyDictionary<Compound, float> GetTotalReproductionCost(ref Dictionary<Compound, float>? workMemory)
+    {
+        if (cachedTotalReproductionCost != null)
+            return cachedTotalReproductionCost;
+
+        var result = new Dictionary<Compound, float>();
+        CalculateTotalReproductionCost(result, ref workMemory);
+        cachedTotalReproductionCost = result;
+        return result;
+    }
+
+    /// <summary>
+    ///   Replaces the contents of a caller-owned dictionary with the total reproduction cost, including organelles.
+    ///   This does not read or update the cached costs.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     The two dictionaries must be distinct, exclusively owned by the caller and separate from the input data.
+    ///     Do not reuse <paramref name="workMemory"/> until this method returns.
+    ///   </para>
+    /// </remarks>
+    /// <param name="result">Receives the complete cost.</param>
+    /// <param name="workMemory">Temporary storage allocated if needed. Its contents may be overwritten.</param>
+    public virtual void CalculateTotalReproductionCost(Dictionary<Compound, float> result,
+        ref Dictionary<Compound, float>? workMemory)
+    {
+        if (ReferenceEquals(result, workMemory))
+            throw new ArgumentException("Result and work memory must be different dictionaries", nameof(workMemory));
+
+        CalculateBaseReproductionCost(result);
+    }
 
     /// <summary>
     ///   Creates a cloned version of the species. This should only
@@ -525,9 +575,13 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
         reader.ReadObjectProperties(ModifiableTolerances);
     }
 
-    protected virtual Dictionary<Compound, float> CalculateBaseReproductionCost()
+    /// <summary>
+    ///   Replaces the contents of <paramref name="result"/> with the base reproduction cost only.
+    ///   This method does not calculate organelle costs or other additional costs.
+    /// </summary>
+    protected virtual void CalculateBaseReproductionCost(Dictionary<Compound, float> result)
     {
-        var result = new Dictionary<Compound, float>();
+        result.Clear();
 
         if (Constants.MICROBE_REPRODUCTION_COST_BASE_AMMONIA > 0)
         {
@@ -539,14 +593,6 @@ public abstract class Species : ICloneable, IArchivable, IReadOnlySpecies
         {
             result.Add(Compound.Phosphates, Constants.MICROBE_REPRODUCTION_COST_BASE_PHOSPHATES);
         }
-
-        return result;
-    }
-
-    protected virtual Dictionary<Compound, float> CalculateTotalReproductionCost()
-    {
-        // Everything over the base reproduction cost is determined individually by each species type
-        return CalculateBaseReproductionCost();
     }
 
     private void ThrowPopulationChangeErrorIfNotPlayer()

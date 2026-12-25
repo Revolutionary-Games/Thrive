@@ -116,7 +116,7 @@ public class MulticellularSpeciesTests
                 HealthModifier = 1,
                 OsmoregulationModifier = 1,
                 ProcessSpeedModifier = 1,
-            }, 1, CompoundAmountType.Biome, false, glucoseBalance);
+            }, 1, CompoundAmountType.Biome, false, null, glucoseBalance);
 
         AssertThat(glucoseBalance[Compound.Glucose].Production)
             .IsGreater(glucoseBalance[Compound.Glucose].Consumption);

@@ -44,9 +44,7 @@ public class AddOrganelleAnywhere : IMutationStrategy<Species>
     public static AddOrganelleAnywhere ThatCreateCompound(CompoundDefinition compound,
         Direction direction = Direction.Neutral)
     {
-        return new AddOrganelleAnywhere(organelle =>
-                Enumerable.Any(organelle.RunnableProcesses, proc => proc.Process.Outputs.ContainsKey(compound)),
-            direction);
+        return new AddOrganelleAnywhere(organelle => organelle.HasDefaultProcessOutput(compound), direction);
     }
 
     public static AddOrganelleAnywhere ThatCreateCompound(Compound compound,

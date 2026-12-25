@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
@@ -28,6 +29,9 @@ public partial class VacuoleUpgradeGUI : VBoxContainer, IOrganelleUpgrader
 #pragma warning restore CA2213
 
     private List<CompoundDefinition>? shownChoices;
+
+    /// <inheritdoc/>
+    public event Action? OnSettingsChanged;
 
     public override void _Ready()
     {
@@ -105,6 +109,13 @@ public partial class VacuoleUpgradeGUI : VBoxContainer, IOrganelleUpgrader
     {
         _ = isSpecialized;
         UpdateGUI();
+        OnSettingsChanged?.Invoke();
+    }
+
+    private void OnCompoundSelected(int index)
+    {
+        _ = index;
+        OnSettingsChanged?.Invoke();
     }
 
     private void UpdateGUI()

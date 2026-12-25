@@ -124,6 +124,11 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
     protected override bool HasInProgressAction => CanCancelAction;
 
+    /// <summary>
+    ///   Size cost multiplier for the edited species
+    /// </summary>
+    private float SizeCostMultiplier => EditedBaseSpecies.GetSizeCostMultiplier(CurrentGame.GameWorld.WorldSettings);
+
     public static void WriteToArchive(ISArchiveWriter writer, ArchiveObjectType type, object obj)
     {
         if (type != (ArchiveObjectType)ThriveArchiveObjectType.MulticellularEditor)
@@ -375,13 +380,14 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
     public EnvironmentalTolerances GetOptimalTolerancesForCurrentPatch()
     {
-        return CurrentPatch.GenerateTolerancesForMicrobe(bodyPlanEditorTab.GetCurrentCellsWithLatestTypes());
+        return CurrentPatch.GenerateTolerancesForMicrobe(bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(),
+            SizeCostMultiplier);
     }
 
     public ToleranceResult CalculateCurrentTolerances(EnvironmentalTolerances calculationTolerances)
     {
         return MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(calculationTolerances,
-            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), CurrentPatch.Biome);
+            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), SizeCostMultiplier, CurrentPatch.Biome);
     }
 
     public void GetCurrentToleranceSummaryByElement(ToleranceModifier toleranceCategory,
@@ -395,7 +401,7 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         ref MicrobeEnvironmentalToleranceCalculations.ToleranceValues modifiedTolerances)
     {
         MicrobeEnvironmentalToleranceCalculations.ApplyCellEffectsOnTolerances(
-            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), ref modifiedTolerances);
+            bodyPlanEditorTab.GetCurrentCellsWithLatestTypes(), SizeCostMultiplier, ref modifiedTolerances);
     }
 
     public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
@@ -434,6 +440,61 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         }
 
         return true;
+    }
+
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
+    {
+        editedCellGroup = 0;
+
+        if (selectedCellTypeToEdit == null)
+            return false;
+
+        var originalType = cellTypeEditsHolder.GetOriginalType(selectedCellTypeToEdit);
+
+        var cells = bodyPlanEditorTab.GetCurrentCellsWithLatestTypes();
+
+        // Cell types not in the body plan (spores and gametes) live on their own, so they can only use compounds they
+        // make themselves. So those are calculated like a single cell.
+        bool placed = false;
+        foreach (var cell in cells)
+        {
+            if (ReferenceEquals(cellTypeEditsHolder.GetOriginalType(cell.Data!.ModifiableCellType), originalType))
+            {
+                placed = true;
+                break;
+            }
+        }
+
+        if (!placed)
+            return false;
+
+        // Reproductive cell types are exempt from the size penalty, but the other cells still have it
+        if (!TryCalculateOrganismHexCountWithEditedCell(editedOrganelles, out var totalHexCount))
+            totalHexCount = CellBodyPlanInternalCalculations.CalculateTotalHexCount(cells);
+
+        var sizePenalty =
+            CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, SizeCostMultiplier);
+
+        var cellTypeGroups = new Dictionary<CellType, int>();
+
+        // Edits are only applied to the type when exiting the cell editor, so the in-progress organelles are used
+        // for the edited type
+        CellBodyPlanInternalCalculations.CalculateBodyPlanSupplyLimits(cells, tolerances, sizePenalty, moving, true,
+            biome, CurrentGame.GameWorld.WorldSettings, target, cellTypeGroups,
+            t => ReferenceEquals(cellTypeEditsHolder.GetOriginalType(t), originalType), editedOrganelles);
+
+        foreach (var entry in cellTypeGroups)
+        {
+            if (ReferenceEquals(cellTypeEditsHolder.GetOriginalType(entry.Key), originalType))
+            {
+                editedCellGroup = entry.Value;
+                return true;
+            }
+        }
+
+        throw new InvalidOperationException("Edited cell type is in the body plan but didn't get a supply group");
     }
 
     protected override void ResolveDerivedTypeNodeReferences()
@@ -952,15 +1013,44 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         var energyBalance = new EnergyBalanceInfoSimple();
 
         var tolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
-            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(editedSpecies, CurrentPatch.Biome));
+            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(editedSpecies, CurrentPatch.Biome,
+                CurrentGame.GameWorld.WorldSettings));
 
-        var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier();
+        var sizePenalty = editedSpecies.CalculateSizePenaltyMultiplier(CurrentGame.GameWorld.WorldSettings);
 
-        foreach (var cellType in editedSpecies.ModifiableCellTypes)
+        var cellTypes = editedSpecies.ModifiableCellTypes;
+
+        // Compounds shared within the organism are calculated for the whole body plan. Groups are the cell type
+        // indexes.
+        var supplySolver = new SelfSupplySolver();
+        supplySolver.Begin(CurrentPatch.Biome);
+
+        foreach (var cell in editedSpecies.EditorCells)
         {
+            var group = editedSpecies.GetCellTypeIndex(cell.Data!.CellType);
+            if (group < 0)
+                continue;
+
+            var cellType = cellTypes[group];
+
+            var cellSpecialization = CellBodyPlanInternalCalculations.GetTotalSpecializationFromBodyPlan(cell.Data,
+                MicrobeInternalCalculations.CalculateSpecializationBonus(cellType.ModifiableOrganelles.Organelles,
+                    tempMemory1), editedSpecies.EditorCells, sizePenalty);
+
+            supplySolver.AddOrganelles(cellType.ModifiableOrganelles.Organelles,
+                tolerances.ProcessSpeedModifier * cellSpecialization, group);
+        }
+
+        var supplyLimits = new SelfSupplyLimits();
+        supplySolver.Solve(CompoundAmountType.Maximum, supplyLimits);
+
+        for (int i = 0; i < cellTypes.Count; ++i)
+        {
+            var cellType = cellTypes[i];
+
             // We could calculate the max specialization, but for simplicity we just find the first one
             var placedCell =
-                editedSpecies.EditorCells.FirstOrDefault(c => c.Data!.CellType.CellTypeName == cellType.CellTypeName);
+                editedSpecies.EditorCells.FirstOrDefault(c => ReferenceEquals(c.Data!.CellType, cellType));
 
             if (placedCell == null)
             {
@@ -979,12 +1069,14 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
 
             ProcessSystem.ComputeEnergyBalanceSimple(cellType.ModifiableOrganelles.Organelles, CurrentPatch.Biome,
                 in tolerances, totalSpecialization, cellType.MembraneType, Vector3.Zero, false, true,
-                CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, null, cellEnergyBalance);
+                CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, supplyLimits.GetGroupLimits(i),
+                null, cellEnergyBalance);
 
             GetBestEnergyBalanceProperties(energyBalance, cellEnergyBalance);
         }
 
-        return new MulticellularUnlocksData(editedSpecies.ModifiableEditorCells, energyBalance);
+        return new MulticellularUnlocksData(editedSpecies.ModifiableEditorCells, energyBalance,
+            editedSpecies.GetSizeCostMultiplier(CurrentGame.GameWorld.WorldSettings));
     }
 
     private void GetBestEnergyBalanceProperties(EnergyBalanceInfoSimple energyBalance, EnergyBalanceInfoSimple toAdd)
@@ -1013,10 +1105,11 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
         public IReadOnlyList<HexWithData<CellTemplate>>? CellLayout;
 
         public MulticellularUnlocksData(IReadOnlyList<HexWithData<CellTemplate>>? cellLayout,
-            EnergyBalanceInfoSimple? energyBalance)
+            EnergyBalanceInfoSimple? energyBalance, float sizeCostMultiplier)
         {
             CellLayout = cellLayout;
             EnergyBalance = energyBalance;
+            Speed = sizeCostMultiplier;
         }
 
         public EnergyBalanceInfoSimple? EnergyBalance { get; set; }
@@ -1029,7 +1122,7 @@ public partial class MulticellularEditor : EditorBase<EditorAction, MicrobeStage
                     return 0;
 
                 return MicrobeInternalCalculations.SpeedToUserReadableNumber(
-                    CellBodyPlanInternalCalculations.CalculateSpeed(CellLayout));
+                    CellBodyPlanInternalCalculations.CalculateSpeed(CellLayout, field));
             }
         }
     }

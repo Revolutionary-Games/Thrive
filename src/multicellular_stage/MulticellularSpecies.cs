@@ -23,9 +23,10 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     private IndividualHexLayout<CellTemplate>? modifiableEditorCells;
 
     /// <summary>
-    ///   Cached value of <see cref="SizePenaltyMultiplier"/>, negative when not calculated
+    ///   Cached size penalty strength (before the difficulty multiplier) used by
+    ///   <see cref="GetSizePenaltyMultiplier(WorldGenerationSettings)"/>, negative when not calculated
     /// </summary>
-    private float cachedSizePenalty = -1;
+    private float cachedSizePenaltyStrength = -1;
 
     public MulticellularSpecies(uint id, string genus, string epithet) : base(id, genus, epithet)
     {
@@ -88,7 +89,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         set
         {
             modifiableEditorCells = value;
-            cachedSizePenalty = -1;
+            cachedSizePenaltyStrength = -1;
         }
     }
 
@@ -137,32 +138,6 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         (ArchiveObjectType)ThriveArchiveObjectType.MulticellularSpecies;
 
     /// <summary>
-    ///   Cached version of <see cref="CalculateSizePenaltyMultiplier"/> for use in gameplay code that needs this
-    ///   often (for example when spawning cells).
-    /// </summary>
-    /// <remarks>
-    ///   <para>
-    ///     The cache is reset when the species is edited or mutated. Code that modifies the body plan without
-    ///     those (for example the editor before applying the changes) should call
-    ///     <see cref="CalculateSizePenaltyMultiplier"/> instead.
-    ///   </para>
-    /// </remarks>
-    public float SizePenaltyMultiplier
-    {
-        get
-        {
-            var cached = cachedSizePenalty;
-            if (cached >= 0)
-                return cached;
-
-            // Multiple threads may calculate this at once, but they'll all just store the same value
-            cached = CalculateSizePenaltyMultiplier();
-            cachedSizePenalty = cached;
-            return cached;
-        }
-    }
-
-    /// <summary>
     ///   Total hex size of all cells in the species put together
     /// </summary>
     public float BaseHexSize
@@ -199,21 +174,6 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             }
 
             return totalSize;
-        }
-    }
-
-    // TODO: precalculate this as it'll help auto-evo quite a bit
-    /// <summary>
-    ///   Compound capacities members of this species can store in their default configurations
-    /// </summary>
-    public (float Nominal, Dictionary<Compound, float> Specific) StorageCapacities
-    {
-        get
-        {
-            var specific =
-                CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(ModifiableEditorCells, out var nominal);
-
-            return (nominal, specific);
         }
     }
 
@@ -357,7 +317,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     {
         base.OnEdited();
 
-        cachedSizePenalty = -1;
+        cachedSizePenaltyStrength = -1;
 
         // TODO: do we need to reposition for auto-evo?
         RepositionToOrigin();
@@ -548,7 +508,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     {
         base.OnAttemptedInAutoEvo(refreshCache, updateInitialCompounds);
 
-        cachedSizePenalty = -1;
+        cachedSizePenaltyStrength = -1;
 
         // Refresh specialization calculations for all cell types
         for (int i = 0; i < CellTypes.Count; ++i)
@@ -644,7 +604,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                     throw new ArgumentException("editor layout hex does not contain cell template");
 
                 ProcessSystem.ComputeCompoundBalance(cellTemplate.ModifiableOrganelles,
-                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, compoundBalances);
+                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, null,
+                    compoundBalances);
 
                 storageCapacity += MicrobeInternalCalculations.CalculateCapacity(cellTemplate.ModifiableOrganelles);
             }
@@ -654,7 +615,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             for (int i = 0; i < initialCellCount; ++i)
             {
                 ProcessSystem.ComputeCompoundBalance(ModifiableGameplayCells[i].ModifiableOrganelles,
-                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, compoundBalances);
+                    biomeConditions, environmentalTolerances, 1, CompoundAmountType.Biome, false, null,
+                    compoundBalances);
 
                 storageCapacity +=
                     MicrobeInternalCalculations.CalculateCapacity(ModifiableGameplayCells[i].ModifiableOrganelles);
@@ -713,7 +675,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
 
         // TODO: can we do caching somehow here?
         var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
-            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(this, microbeSpawnEnvironment.CurrentBiome));
+            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(this, microbeSpawnEnvironment.CurrentBiome,
+                microbeSpawnEnvironment.WorldSettings));
 
         Dictionary<Compound, (float TimeToFill, float Storage)>? compoundTimes;
 
@@ -856,7 +819,7 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
         readonlyIndividualLayoutAdapter = null;
 
         cachedFillTimes.Clear();
-        cachedSizePenalty = -1;
+        cachedSizePenaltyStrength = -1;
     }
 
     public override float GetPredationTargetSizeFactor()
@@ -885,8 +848,8 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
 
     /// <summary>
     ///   Calculates the average specialization (including adjacency bonuses) of all cells. This does not include the
-    ///   organism size penalty (<see cref="SizePenaltyMultiplier"/>), which needs to be applied separately when
-    ///   calculating effective values.
+    ///   organism size penalty (<see cref="GetSizePenaltyMultiplier(WorldGenerationSettings)"/>), which needs to be
+    ///   applied separately when calculating effective values.
     /// </summary>
     public float CalculateAverageSpecialization()
     {
@@ -917,16 +880,52 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     }
 
     /// <summary>
+    ///   Gets the index of a cell type (by reference) in <see cref="CellTypes"/>
+    /// </summary>
+    /// <returns>The index or -1 if not found</returns>
+    public int GetCellTypeIndex(IReadOnlyCellTypeDefinition cellType)
+    {
+        var cellTypes = ModifiableCellTypes;
+        for (int i = 0; i < cellTypes.Count; ++i)
+        {
+            if (ReferenceEquals(cellTypes[i], cellType))
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    ///   Checks if the body plan has cells of the given type. Reproductive cell types (spores and gametes) are often
+    ///   not in the body plan.
+    /// </summary>
+    public bool HasCellsOfType(IReadOnlyCellTypeDefinition cellType)
+    {
+        // We use a count to avoid enumerator allocations
+        var cells = ModifiableEditorCells;
+        var count = cells.Count;
+        for (int i = 0; i < count; ++i)
+        {
+            if (ReferenceEquals(cells[i].Data?.CellType, cellType))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     ///   Calculates the total specialization of a cell in the full body plan of this species, including the cell
     ///   type's bonus, the adjacency bonus and the organism size penalty
     /// </summary>
     /// <param name="cellIndexInBodyPlan">Index of the cell in the body plan</param>
     /// <param name="cellType">The type the cell is</param>
+    /// <param name="worldSettings">World settings to get the difficulty size cost multiplier from</param>
     /// <returns>The total specialization multiplier</returns>
-    public float GetTotalSpecializationBonus(int cellIndexInBodyPlan, IReadOnlyCellTypeDefinition cellType)
+    public float GetTotalSpecializationBonus(int cellIndexInBodyPlan, IReadOnlyCellTypeDefinition cellType,
+        WorldGenerationSettings worldSettings)
     {
         return cellType.CellTypeSpecializationBonus * GetAdjacencySpecializationBonus(cellIndexInBodyPlan) *
-            SizePenaltyMultiplier;
+            GetSizePenaltyMultiplier(worldSettings);
     }
 
     /// <summary>
@@ -940,10 +939,62 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
     ///     grown (the same way as the adjacency bonus).
     ///   </para>
     /// </remarks>
+    /// <param name="worldSettings">World settings to get the difficulty size cost multiplier from</param>
     /// <returns>The penalty multiplier, 1 if there is no penalty</returns>
-    public float CalculateSizePenaltyMultiplier()
+    public float CalculateSizePenaltyMultiplier(WorldGenerationSettings worldSettings)
     {
-        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(ModifiableEditorCells);
+        return CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(ModifiableEditorCells,
+            GetSizeCostMultiplier(worldSettings));
+    }
+
+    /// <summary>
+    ///   Cached version of <see cref="CalculateSizePenaltyMultiplier"/> for use in gameplay code that needs this
+    ///   often (for example when spawning cells).
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     The cache is reset when the species is edited or mutated. Code that modifies the body plan without
+    ///     those (for example the editor before applying the changes) should call
+    ///     <see cref="CalculateSizePenaltyMultiplier"/> instead.
+    ///   </para>
+    ///   <para>
+    ///     The difficulty multiplier is applied after the cache so the cached value doesn't depend on it.
+    ///   </para>
+    /// </remarks>
+    public float GetSizePenaltyMultiplier(WorldGenerationSettings worldSettings)
+    {
+        return GetSizePenaltyMultiplier(GetSizeCostMultiplier(worldSettings));
+    }
+
+    /// <summary>
+    ///   Variant of the other <c>GetSizePenaltyMultiplier</c> that takes the size cost multiplier directly. Normal
+    ///   code should use the other variant to get the right multiplier for the species.
+    /// </summary>
+    public float GetSizePenaltyMultiplier(float sizeCostMultiplier)
+    {
+        var cached = cachedSizePenaltyStrength;
+        if (cached < 0)
+        {
+            // Multiple threads may calculate this at once, but they'll all just store the same value
+            cached = CellBodyPlanInternalCalculations.CalculateSizePenaltyStrength(
+                CellBodyPlanInternalCalculations.CalculateTotalHexCount(ModifiableEditorCells));
+            cachedSizePenaltyStrength = cached;
+        }
+
+        return CellBodyPlanInternalCalculations.SizePenaltyStrengthToMultiplier(cached, sizeCostMultiplier);
+    }
+
+    // TODO: precalculate this as it'll help auto-evo quite a bit
+    /// <summary>
+    ///   Compound capacities members of this species can store in their default configurations
+    /// </summary>
+    public (float Nominal, Dictionary<Compound, float> Specific) GetStorageCapacities(
+        WorldGenerationSettings worldSettings)
+    {
+        var specific = CellBodyPlanInternalCalculations.GetTotalSpecificCapacity(ModifiableEditorCells,
+            GetSizeCostMultiplier(worldSettings), out var nominal);
+
+        return (nominal, specific);
     }
 
     /// <summary>
@@ -1082,6 +1133,30 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
             modifiableEditorCells.AddFast(new HexWithData<CellTemplate>(
                 new CellTemplate(cellType, cell.Position, cell.Orientation, cell.Data!.IsCavity),
                 cell.Position, cell.Orientation), hexTemporaryMemory, hexTemporaryMemory2);
+        }
+    }
+
+    public override void CalculateTotalReproductionCost(Dictionary<Compound, float> result,
+        ref Dictionary<Compound, float>? workMemory)
+    {
+        base.CalculateTotalReproductionCost(result, ref workMemory);
+
+        workMemory ??= new Dictionary<Compound, float>();
+
+        // For auto-evo purposes, check if Editor cells can be used.
+        var useEditorCells = modifiableEditorCells != null;
+        int count = useEditorCells ? ModifiableEditorCells.Count : ModifiableGameplayCells.Count;
+
+        for (int i = 0; i < count; ++i)
+        {
+            var cell = useEditorCells ?
+                ModifiableEditorCells[i].Data ??
+                throw new ArgumentException("editor layout hex does not contain cell template") :
+                ModifiableGameplayCells[i];
+
+            // Sum each cell separately to preserve the order of floating-point additions.
+            cell.CalculateTotalComposition(workMemory);
+            result.Merge(workMemory);
         }
     }
 
@@ -1239,12 +1314,9 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
                 Math.Round((Tolerances.UVResistance + Constants.TOLERANCE_UV_DEFAULT_VALUE) * 100, 2));
     }
 
-    protected override Dictionary<Compound, float> CalculateBaseReproductionCost()
+    protected override void CalculateBaseReproductionCost(Dictionary<Compound, float> result)
     {
-        var baseReproductionCost = base.CalculateBaseReproductionCost();
-
-        // Apply the multiplier to the costs for being multicellular
-        var result = new Dictionary<Compound, float>();
+        base.CalculateBaseReproductionCost(result);
 
         // For auto-evo purposes, check if Editor cells can be used.
         int cellCount;
@@ -1259,44 +1331,14 @@ public class MulticellularSpecies : Species, IReadOnlyMulticellularSpecies, ISim
 
         var fromCellsMultiplier = cellCount * Constants.MULTICELLULAR_BASE_REPRODUCTION_COST_MULTIPLIER_PER_CELL;
 
-        foreach (var entry in baseReproductionCost)
+        // Apply the multicellular multiplier to the existing base costs.
+        foreach (var entry in result)
         {
             var multicellCost = entry.Value * Constants.MULTICELLULAR_BASE_REPRODUCTION_COST_MULTIPLIER;
 
             var cellExtra = fromCellsMultiplier * multicellCost;
             result[entry.Key] = multicellCost + cellExtra;
         }
-
-        return result;
-    }
-
-    protected override Dictionary<Compound, float> CalculateTotalReproductionCost()
-    {
-        var result = base.CalculateTotalReproductionCost();
-
-        // For auto-evo purposes, check if Editor cells can be used.
-        if (modifiableEditorCells != null)
-        {
-            int count = ModifiableEditorCells.Count;
-            for (int i = 0; i < count; ++i)
-            {
-                var cellTemplate = ModifiableEditorCells[i].Data;
-                if (cellTemplate == null)
-                    throw new ArgumentException("editor layout hex does not contain cell template");
-
-                result.Merge(cellTemplate.CalculateTotalComposition());
-            }
-        }
-        else
-        {
-            int count = ModifiableGameplayCells.Count;
-            for (int i = 0; i < count; ++i)
-            {
-                result.Merge(ModifiableGameplayCells[i].CalculateTotalComposition());
-            }
-        }
-
-        return result;
     }
 
     private bool RepositionGameplayCells()

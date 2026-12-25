@@ -105,7 +105,10 @@ public partial class DebugOverlays
 
         // Only one world at a time can show labels so clear as existing labels if the world changes
         if (worldSimulation != labelsActiveForSimulation)
+        {
             ClearEntityLabels();
+            labelsActiveForSimulation = worldSimulation;
+        }
 
         // Detect new entities
         foreach (var archetype in worldSimulation.EntitySystem)
@@ -121,7 +124,7 @@ public partial class DebugOverlays
 
                     // Only display positional entities
                     if (!entity.Has<WorldPosition>())
-                        return;
+                        continue;
 
                     seenEntities.Add(entity);
 

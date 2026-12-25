@@ -53,6 +53,9 @@ public class DifficultyPreset : RegistryType, IDifficulty
     public float EnergyCostMultiplier { get; private set; }
 
     [JsonProperty]
+    public float SizeCostMultiplier { get; private set; }
+
+    [JsonProperty]
     public float PlayerAutoEvoStrength { get; private set; }
 
     [JsonProperty]
@@ -166,6 +169,12 @@ public class DifficultyPreset : RegistryType, IDifficulty
         {
             throw new InvalidRegistryDataException(name, GetType().Name,
                 $"Invalid energy cost multiplier: {EnergyCostMultiplier}");
+        }
+
+        if (SizeCostMultiplier is > Constants.MAX_SIZE_COST_MULTIPLIER or < Constants.MIN_SIZE_COST_MULTIPLIER)
+        {
+            throw new InvalidRegistryDataException(name, GetType().Name,
+                $"Invalid size cost multiplier: {SizeCostMultiplier}");
         }
 
         if (PlayerAutoEvoStrength is < 0 or > 1)

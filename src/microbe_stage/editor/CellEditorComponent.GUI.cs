@@ -478,8 +478,12 @@ public partial class CellEditorComponent
         if (Editor.TryCalculateOrganismHexCountWithEditedCell(editedMicrobeOrganelles.Organelles,
                 out var totalHexCount))
         {
+            var sizeCostMultiplier =
+                Editor.EditedBaseSpecies.GetSizeCostMultiplier(Editor.CurrentGame.GameWorld.WorldSettings);
+
             organismStatisticsPanel.UpdateSizePenalty(
-                CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount), totalHexCount);
+                CellBodyPlanInternalCalculations.CalculateSizePenaltyMultiplier(totalHexCount, sizeCostMultiplier),
+                totalHexCount);
         }
         else
         {

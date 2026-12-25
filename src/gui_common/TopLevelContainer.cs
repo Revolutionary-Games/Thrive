@@ -69,6 +69,12 @@ public partial class TopLevelContainer : Control
     public bool PreventsMouseCaptureWhileOpen { get; set; } = true;
 
     /// <summary>
+    ///   If true, this is automatically closed when another modal is opened while this is open as a modal.
+    ///   This is meant for things like context menus that shouldn't stay open under other popups.
+    /// </summary>
+    public virtual bool CloseWhenOtherModalOpens => false;
+
+    /// <summary>
     ///   If true, the window size is locked to the size of the viewport.
     /// </summary>
     [Export]

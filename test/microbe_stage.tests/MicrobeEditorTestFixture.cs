@@ -24,6 +24,13 @@ public sealed class MicrobeEditorTestFixture : IDisposable
     private readonly Dictionary<CellType, OrganelleLayout<OrganelleTemplate>> cellLayouts =
         new(ReferenceEqualityComparer.Instance);
 
+    private readonly MicrobeSpecies baseSpecies = new(1, "Test", "species");
+
+#pragma warning disable CA2213 // Owned by the editor scene, which is freed in Dispose.
+    private readonly BehaviourEditorSubComponent? behaviourEditor;
+    private readonly TolerancesEditorSubComponent? tolerancesEditor;
+#pragma warning restore CA2213
+
     private CellType? selectedCellType;
 
     public MicrobeEditorTestFixture(bool multicellular = true, bool reopenBetweenActions = false)
@@ -45,17 +52,41 @@ public sealed class MicrobeEditorTestFixture : IDisposable
         ((EditorData)owner).Fixture = this;
 #pragma warning restore S3366
 
-        typeof(EditorComponentBase<ICellEditorData>).GetField("editor",
-            BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(editor, owner);
+        var editorField = typeof(EditorComponentBase<ICellEditorData>).GetField("editor",
+            BindingFlags.Instance | BindingFlags.NonPublic)!;
+        editorField.SetValue(editor, owner);
         typeof(CellEditorComponent).GetProperty(nameof(CellEditorComponent.Membrane))!
             .SetValue(editor, SimulationParameters.Instance.GetMembrane("single"));
 
         editor.Colour = Colors.White;
+
+        // Normally set in _Ready, which isn't ran as the editor isn't added to the scene tree
+        foreach (var definition in new[] { "nucleus", "bindingAgent", "cytoplasm" })
+        {
+            typeof(CellEditorComponent).GetField(definition, BindingFlags.Instance | BindingFlags.NonPublic)!
+                .SetValue(editor, SimulationParameters.Instance.GetOrganelleType(definition));
+        }
+
         Invoke("LoadScenes");
         Invoke("LoadHexMaterials");
         SetLayout(new OrganelleLayout<OrganelleTemplate>());
         if (multicellular)
+        {
             SelectCellType("First");
+        }
+        else
+        {
+            // The single-cell new cell action also resets behaviour and tolerances, so those sub-editors need
+            // the owner as well
+            behaviourEditor = GetSubEditor<BehaviourEditorSubComponent>("behaviourEditor");
+            tolerancesEditor = GetSubEditor<TolerancesEditorSubComponent>("tolerancesEditor");
+            editorField.SetValue(behaviourEditor, owner);
+            editorField.SetValue(tolerancesEditor, owner);
+            behaviourEditor.ResetBehaviour();
+
+            // The editor isn't in the scene tree, so this sets up the data the tolerance value displays need
+            tolerancesEditor._Ready();
+        }
     }
 
     public EditorActionHistory<EditorAction> History { get; } = new();
@@ -91,6 +122,15 @@ public sealed class MicrobeEditorTestFixture : IDisposable
         return (EditorAction)Invoke("CreateOrganelleMoveAction", At(fromQ, fromR), new Hex(toQ, toR), rotation)!;
     }
 
+    /// <summary>
+    ///   Creates the same combined action as the player placing an organelle, including the separate removal of any
+    ///   cytoplasm the new organelle replaces
+    /// </summary>
+    public EditorAction PlayerPlacement(string type, int q, int r = 0, int rotation = 0)
+    {
+        return (EditorAction)Invoke("CreateAddOrganelleAction", Template(type, q, r, rotation))!;
+    }
+
     public EditorAction Removal(int q, int r = 0)
     {
         // The callback allows null tutorial state, so this also exercises ordinary (non-replacement) removals.
@@ -104,7 +144,8 @@ public sealed class MicrobeEditorTestFixture : IDisposable
         var oldLayout = new OrganelleLayout<OrganelleTemplate>();
         foreach (var organelle in Layout)
             oldLayout.AddFast(organelle, [], []);
-        var data = new NewMicrobeActionData(oldLayout, editor.Membrane, editor.Rigidity, editor.Colour, null, null);
+        var data = new NewMicrobeActionData(oldLayout, editor.Membrane, editor.Rigidity, editor.Colour,
+            behaviourEditor?.Behaviour, tolerancesEditor?.CurrentTolerances);
         return new SingleEditorAction<NewMicrobeActionData>(d => Invoke("DoNewMicrobeAction", d),
             d => Invoke("UndoNewMicrobeAction", d), data);
     }
@@ -206,6 +247,12 @@ public sealed class MicrobeEditorTestFixture : IDisposable
         visuals.Free();
     }
 
+    private T GetSubEditor<T>(string fieldName)
+    {
+        return (T)typeof(CellEditorComponent).GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic)!
+            .GetValue(editor)!;
+    }
+
     private void SelectCellType(CellType type)
     {
         if (ReferenceEquals(selectedCellType, type))
@@ -258,6 +305,7 @@ public sealed class MicrobeEditorTestFixture : IDisposable
             {
                 "get_RootOfDynamicallySpawned" => Fixture.visuals,
                 "get_CurrentPatch" => Fixture.patch,
+                "get_EditedBaseSpecies" => Fixture.baseSpecies,
                 "HexPlacedThisSession" => Fixture.History.HexPlacedThisSession<OrganelleTemplate, CellType>(
                     (OrganelleTemplate)args![0]!),
                 "CalculateRawTolerances" => new ToleranceResult { OverallScore = 1 },

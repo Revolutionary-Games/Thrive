@@ -34,8 +34,7 @@ public class RemoveOrganelle : IMutationStrategy<Species>
 
     public static RemoveOrganelle ThatCreateCompound(CompoundDefinition compound)
     {
-        return new RemoveOrganelle(organelle =>
-            Enumerable.Any(organelle.RunnableProcesses, proc => proc.Process.Outputs.ContainsKey(compound)));
+        return new RemoveOrganelle(organelle => organelle.HasDefaultProcessOutput(compound));
     }
 
     public static RemoveOrganelle ThatCreateCompound(Compound compound)

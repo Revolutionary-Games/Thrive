@@ -83,7 +83,7 @@ public class ReproductionCompoundPressure : SelectionPressure
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
-            nominalStorageCapacity = multicellularSpecies.StorageCapacities.Nominal;
+            nominalStorageCapacity = multicellularSpecies.GetStorageCapacities(cache.WorldSettings).Nominal;
         }
         else
         {
@@ -238,7 +238,7 @@ public class ReproductionCompoundPressure : SelectionPressure
         }
 
         // Take into account how much compound the species needs to collect
-        finalScore /= species.TotalReproductionCost[compound] * mildingModifier;
+        finalScore /= cache.GetTotalReproductionCost(species)[compound] * mildingModifier;
 
         return finalScore;
     }

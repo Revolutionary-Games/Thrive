@@ -377,7 +377,7 @@ public class ChunkCompoundPressureTests
         if (species is MicrobeSpecies microbe)
             return microbe.NominalStorageCapacity;
 
-        return ((MulticellularSpecies)species).StorageCapacities.Nominal;
+        return ((MulticellularSpecies)species).GetStorageCapacities(new WorldGenerationSettings()).Nominal;
     }
 
     private static void AssertFeedingModesAreDistinguishable()

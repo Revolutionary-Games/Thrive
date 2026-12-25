@@ -5,6 +5,15 @@ using System.Collections.Generic;
 /// <summary>
 ///   Step that selects the best mutation for each species and registers all new species in results
 /// </summary>
+/// <remarks>
+///   <para>
+///     This uses the miche tree occupants to find out which species went extinct, so this must run after all
+///     <see cref="ModifyExistingSpecies"/> steps have finished. This changes the modifiable miche trees by putting
+///     back the parent species in place of the mutations that are applied to them. So later steps won't see those
+///     mutated species as occupants. This must only be ran once per run, as running this again on the same results
+///     would add the mutation populations again and would use the already changed miche trees.
+///   </para>
+/// </remarks>
 public class RegisterNewSpecies : IRunStep
 {
     private readonly GameWorld world;

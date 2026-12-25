@@ -179,7 +179,7 @@ public class ChunkCompoundPressure : SelectionPressure
         }
         else if (species is MulticellularSpecies multicellularSpecies)
         {
-            nominalStorageCapacity = multicellularSpecies.StorageCapacities.Nominal;
+            nominalStorageCapacity = multicellularSpecies.GetStorageCapacities(cache.WorldSettings).Nominal;
 
             var cellTypes = multicellularSpecies.CellTypes;
             for (var i = 0; i < cellTypes.Count; ++i)

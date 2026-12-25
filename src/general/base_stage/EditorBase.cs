@@ -258,7 +258,9 @@ public partial class EditorBase<TAction, TStage> : NodeWithInput, IEditor, ILoad
             if (ReturnToStage?.GetParent() != null)
                 GD.PrintErr("ReturnToStage has a parent when editor is wanting to free it");
 
-            ReturnToStage?.QueueFree();
+            // This ensures that the stage is freed before the native library shutdown if the game is quitting
+            if (ReturnToStage != null)
+                SceneManager.QueueFreeDetachedScene(ReturnToStage);
         }
         catch (ObjectDisposedException)
         {

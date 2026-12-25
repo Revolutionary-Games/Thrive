@@ -53,6 +53,14 @@ public abstract class WorldSimulation : IWorldSimulation, IGodotEarlyNodeResolve
     private int successfulUpdates;
 
     /// <summary>
+    ///   Name of the previous point where world consistency was checked, used to narrow down what part of the update
+    ///   breaks the ECS world data. See <see cref="EntityWorldConsistencyChecks"/>.
+    /// </summary>
+    private string previousConsistencyCheckpoint = "simulation start";
+
+    private bool worldInconsistencyDetected;
+
+    /// <summary>
     ///   Used to trigger warnings about <see cref="WorldTimeScale"/> being so high we can't process the game fast
     ///   enough
     /// </summary>
@@ -215,14 +223,21 @@ public abstract class WorldSimulation : IWorldSimulation, IGodotEarlyNodeResolve
             ++successfulUpdates;
         }
 
+        // This detects if something outside the world simulation updates messes with the world data
+        CheckWorldConsistency("start of logic update");
+
         Processing = true;
 
         // Make sure all commands are flushed if someone added some in the time between updates
         ApplyRecordedCommands();
 
+        CheckWorldConsistency("applied commands before system update");
+
         // And that all deletes are processed as they can be related to the recorded commands
         // Fixes a crashing bug when continuing a save made in the multicellular editor
         ProcessDestroyQueue();
+
+        CheckWorldConsistency("processed destroy queue before system update");
 
         // See the similar check in ProcessAll to see what this is about (this is about special component debug mode)
         bool useNormalPhysics = disableComponentChecking || !GenerateThreadedSystems.UseCheckedComponentAccess;
@@ -257,9 +272,15 @@ public abstract class WorldSimulation : IWorldSimulation, IGodotEarlyNodeResolve
         if (!disableComponentChecking)
             ComponentAccessChecks.ReportSimulationActive(false);
 
+        CheckWorldConsistency("system update");
+
         ApplyRecordedCommands();
 
+        CheckWorldConsistency("applied commands after system update");
+
         ProcessDestroyQueue();
+
+        CheckWorldConsistency("processed destroy queue after system update");
 
         bool hadInvokes = false;
 
@@ -288,6 +309,8 @@ public abstract class WorldSimulation : IWorldSimulation, IGodotEarlyNodeResolve
         {
             ApplyRecordedCommands();
             ProcessDestroyQueue();
+
+            CheckWorldConsistency("queued invokes");
         }
 
         if (useNormalPhysics)
@@ -324,6 +347,8 @@ public abstract class WorldSimulation : IWorldSimulation, IGodotEarlyNodeResolve
             ComponentAccessChecks.ReportSimulationActive(true);
 
         OnProcessFrameLogic(delta);
+
+        CheckWorldConsistency("frame logic");
 
         Processing = false;
         if (!disableComponentChecking)
@@ -676,6 +701,42 @@ public abstract class WorldSimulation : IWorldSimulation, IGodotEarlyNodeResolve
 
     protected virtual void OnPlayerPositionSet(Vector3 playerPosition)
     {
+    }
+
+    /// <summary>
+    ///   Checks the ECS world internal data consistency (when enabled) and reports in which part of the update the
+    ///   data became inconsistent. Must not be called while systems are running.
+    /// </summary>
+    /// <param name="checkpoint">Name of the update phase that just finished</param>
+    protected void CheckWorldConsistency(string checkpoint)
+    {
+        if (!EntityWorldConsistencyChecks.PerUpdateChecksEnabled)
+            return;
+
+        // Only print the individual problems the first time to not spam the log each update
+        int problems = EntityWorldConsistencyChecks.CheckWorld(Entities, checkpoint,
+            worldInconsistencyDetected ? 0 : 5);
+
+        if (problems > 0 && !worldInconsistencyDetected)
+        {
+            worldInconsistencyDetected = true;
+
+            GD.PrintErr($"ECS world data became inconsistent ({problems} problem(s)) between checkpoint " +
+                $"'{previousConsistencyCheckpoint}' and '{checkpoint}' in {GetType().Name}");
+
+#if DEBUG
+            if (Debugger.IsAttached)
+                Debugger.Break();
+#endif
+        }
+        else if (problems == 0 && worldInconsistencyDetected)
+        {
+            worldInconsistencyDetected = false;
+
+            GD.Print($"ECS world data is consistent again after '{checkpoint}' in {GetType().Name}");
+        }
+
+        previousConsistencyCheckpoint = checkpoint;
     }
 
     protected void PerformEntityDestroy(Entity entity)

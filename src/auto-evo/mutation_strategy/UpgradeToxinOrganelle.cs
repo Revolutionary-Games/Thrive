@@ -44,21 +44,11 @@ public class UpgradeToxinOrganelle : ModifyOrganelleBase
 
     protected override bool CanModifyOrganelle(OrganelleTemplate organelle, double mpRemaining)
     {
-        double mpCost = 0;
-        bool canUpgrade = false;
+        var upgrade = GetUnselectedUpgrade(organelle);
 
-        foreach (var availableUpgrade in organelle.Definition.AvailableUpgrades)
-        {
-            // Filter to just applicable upgrades
-            if (availableUpgrade.Key == upgradeName && !IsUpgradeSelected(organelle))
-            {
-                mpCost += availableUpgrade.Value.MPCost;
-                canUpgrade = true;
-                break;
-            }
-        }
-
-        if (mpCost > mpRemaining || !canUpgrade)
+        // Keep the original comparison to preserve behaviour when mpRemaining is NaN.
+        // Using <= instead would reject the upgrade in that case.
+        if (upgrade == null || upgrade.MPCost > mpRemaining)
             return false;
 
         return true;
@@ -67,21 +57,17 @@ public class UpgradeToxinOrganelle : ModifyOrganelleBase
     protected override bool ApplyOrganelleUpgrade(double mpRemaining, OrganelleTemplate originalOrganelle,
         ref double mpCost, [NotNullWhen(true)] out OrganelleTemplate? upgradedOrganelle, Random random)
     {
-        ToxinType toxinType = ToxinType.Oxytoxy;
-        bool canUpgrade = false;
-
-        foreach (var availableUpgrade in originalOrganelle.Definition.AvailableUpgrades)
+        var upgrade = GetUnselectedUpgrade(originalOrganelle);
+        if (upgrade == null)
         {
-            if (availableUpgrade.Key == upgradeName && !IsUpgradeSelected(originalOrganelle))
-            {
-                toxinType = ToxinUpgradeNames.ToxinTypeFromName(availableUpgrade.Key);
-                mpCost += availableUpgrade.Value.MPCost;
-                canUpgrade = true;
-                break;
-            }
+            upgradedOrganelle = null;
+            return false;
         }
 
-        if (mpCost > mpRemaining || !canUpgrade)
+        var toxinType = ToxinUpgradeNames.ToxinTypeFromName(upgradeName);
+        mpCost += upgrade.MPCost;
+
+        if (mpCost > mpRemaining)
         {
             upgradedOrganelle = null;
             return false;
@@ -107,14 +93,11 @@ public class UpgradeToxinOrganelle : ModifyOrganelleBase
             toxinData.BaseType = toxinType;
         }
 
-        if (canUpgrade)
+        // Don't stack all of the toxin types, only one can be active at a time
+        upgradedOrganelle.ModifiableUpgrades.ModifiableUnlockedFeatures.Clear();
+        if (!isDefault)
         {
-            // Don't stack all of the toxin types, only one can be active at a time
-            upgradedOrganelle.ModifiableUpgrades.ModifiableUnlockedFeatures.Clear();
-            if (!isDefault)
-            {
-                upgradedOrganelle.ModifiableUpgrades.ModifiableUnlockedFeatures.Add(upgradeName);
-            }
+            upgradedOrganelle.ModifiableUpgrades.ModifiableUnlockedFeatures.Add(upgradeName);
         }
 
         // Adjust toxicity
@@ -137,6 +120,17 @@ public class UpgradeToxinOrganelle : ModifyOrganelleBase
         }
 
         return true;
+    }
+
+    private AvailableUpgrade? GetUnselectedUpgrade(OrganelleTemplate organelle)
+    {
+        if (!organelle.Definition.AvailableUpgrades.TryGetValue(upgradeName, out var upgrade) ||
+            IsUpgradeSelected(organelle))
+        {
+            return null;
+        }
+
+        return upgrade;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

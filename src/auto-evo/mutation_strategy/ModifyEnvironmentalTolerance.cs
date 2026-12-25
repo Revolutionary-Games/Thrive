@@ -37,7 +37,7 @@ public class ModifyEnvironmentalTolerance : IMutationStrategy<Species>
         if (baseSpecies is MulticellularSpecies baseMulticellularSpecies)
         {
             score = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(baseMulticellularSpecies,
-                biomeToConsider);
+                biomeToConsider, cache.WorldSettings);
         }
 
         // This is outside the if statement to have a slightly more consistent number of random calls (though this
@@ -245,7 +245,7 @@ public class ModifyEnvironmentalTolerance : IMutationStrategy<Species>
         if (newSpecies is MulticellularSpecies newMulticellularSpecies)
         {
             newScore = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(newMulticellularSpecies,
-                biomeToConsider);
+                biomeToConsider, cache.WorldSettings);
         }
 
         // As auto-evo can evolve to *reduce* perfect adaptability, only check that the score improved if the scores

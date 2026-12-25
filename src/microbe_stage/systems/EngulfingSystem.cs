@@ -47,6 +47,7 @@ using World = Arch.Core.World;
 [ReadsComponent(typeof(EntityRadiusInfo))]
 [ReadsComponent(typeof(SpeciesMember))]
 [ReadsComponent(typeof(EntityMaterial))]
+[ReadsComponent(typeof(MicrobeColonyMember))]
 [RunsAfter(typeof(ColonyCompoundDistributionSystem))]
 [RunsAfter(typeof(PilusDamageSystem))]
 [RunsAfter(typeof(MicrobeVisualsSystem))]
@@ -681,6 +682,148 @@ public partial class EngulfingSystem : BaseSystem<World, float>
         animation.Interpolate = false;
 
         animation.AnimationTimeElapsed = 0;
+    }
+
+    /// <summary>
+    ///   Calculates the point (in the engulfer's local space) towards which engulfed objects are ejected. Normally
+    ///   this is the back of the cell, but for colony members (including multicellular) a direction is selected that
+    ///   doesn't point into other cells of the colony. Or if all directions are blocked, the one that exits the
+    ///   colony the earliest.
+    /// </summary>
+    /// <param name="engulferEntity">The ejecting entity</param>
+    /// <returns>Point to find the nearest membrane point to for ejecting things</returns>
+    private static Vector3 CalculateEjectionExitPoint(in Entity engulferEntity)
+    {
+        // The back of the microbe is the default
+        var defaultExit = Hex.AxialToCartesian(new Hex(0, 1));
+
+        Entity colonyEntity;
+        if (engulferEntity.Has<MicrobeColony>())
+        {
+            colonyEntity = engulferEntity;
+        }
+        else if (!engulferEntity.Has<MicrobeColonyMember>() ||
+                 !engulferEntity.Get<MicrobeColonyMember>().GetColonyFromMember(out colonyEntity))
+        {
+            return defaultExit;
+        }
+
+        ref var colony = ref colonyEntity.Get<MicrobeColony>();
+
+        if (colony.ColonyMembers.Length < 2)
+            return defaultExit;
+
+        // Position of the engulfer relative to the colony leader (all members are attached directly to the leader)
+        var engulferPosition = Vector3.Zero;
+        var engulferRotation = Quaternion.Identity;
+
+        if (engulferEntity != colony.Leader)
+        {
+            if (!engulferEntity.Has<AttachedToEntity>())
+                return defaultExit;
+
+            ref var attached = ref engulferEntity.Get<AttachedToEntity>();
+            engulferPosition = attached.RelativePosition;
+            engulferRotation = attached.RelativeRotation;
+        }
+
+        var toEngulferLocal = engulferRotation.Inverse();
+        float exitDistance = defaultExit.Length();
+        var backDirection = defaultExit / exitDistance;
+
+        var bestDirection = backDirection;
+        float bestBlockedDistance = float.MaxValue;
+
+        int candidates = Constants.ENGULF_EJECTION_COLONY_DIRECTION_CANDIDATES;
+        float angleStep = MathF.Tau / candidates;
+
+        for (int i = 0; i < candidates; ++i)
+        {
+            // Check directions alternating between sides starting from straight back to prefer directions that are
+            // closest to the back of the cell
+            int steps = (i + 1) / 2;
+            float angle = i % 2 == 0 ? steps * angleStep : -steps * angleStep;
+
+            var direction = backDirection.Rotated(Vector3.Up, angle);
+
+            float blockedDistance = CalculateEjectionBlockedDistance(ref colony, engulferEntity, direction,
+                engulferPosition, toEngulferLocal);
+
+            // A free direction, take it directly as it is the closest one to the back of the cell
+            if (blockedDistance <= 0)
+                return direction * exitDistance;
+
+            if (blockedDistance < bestBlockedDistance)
+            {
+                bestBlockedDistance = blockedDistance;
+                bestDirection = direction;
+            }
+        }
+
+        return bestDirection * exitDistance;
+    }
+
+    /// <summary>
+    ///   Calculates how far from the engulfer's centre a ray in a direction stays inside other colony members
+    /// </summary>
+    /// <returns>
+    ///   0 if the direction isn't blocked by any other member, otherwise the distance at which the ray exits the
+    ///   furthest other member it hits
+    /// </returns>
+    private static float CalculateEjectionBlockedDistance(ref MicrobeColony colony, in Entity engulferEntity,
+        Vector3 direction, Vector3 engulferPosition, Quaternion toEngulferLocal)
+    {
+        float blockedDistance = 0;
+
+        foreach (var member in colony.ColonyMembers)
+        {
+            if (member == engulferEntity || !member.Has<CellProperties>())
+                continue;
+
+            // TODO: should we precalculate the radii and relative vectors just once rather than doing so for
+            // each point?
+            float radius = member.Get<CellProperties>().Radius;
+
+            // Membrane not ready yet
+            if (radius <= 0)
+                continue;
+
+            radius += Constants.ENGULF_EJECTION_COLONY_CLEARANCE;
+
+            var memberPosition = Vector3.Zero;
+
+            if (member != colony.Leader)
+            {
+                if (!member.Has<AttachedToEntity>())
+                    continue;
+
+                memberPosition = member.Get<AttachedToEntity>().RelativePosition;
+            }
+
+            // Other cell's position in the engulfer's local space
+            var offset = toEngulferLocal * (memberPosition - engulferPosition);
+            offset.Y = 0;
+
+            // Distance along the ray to the point closest to the other cell's centre
+            float along = offset.Dot(direction);
+
+            float perpendicularDistanceSquared = offset.LengthSquared() - along * along;
+            float radiusSquared = radius * radius;
+
+            if (perpendicularDistanceSquared >= radiusSquared)
+                continue;
+
+            // The other cell is behind us, unless we are within its radius (in which case the ray exits it)
+            float exitAlongRay = along + MathF.Sqrt(radiusSquared - perpendicularDistanceSquared);
+
+            if (exitAlongRay <= 0)
+                continue;
+
+            if (exitAlongRay > blockedDistance)
+                blockedDistance = exitAlongRay;
+        }
+
+        return blockedDistance;
     }
 
     [Query]
@@ -1490,8 +1633,18 @@ public partial class EngulfingSystem : BaseSystem<World, float>
 
         engulfable.PhagocytosisStep = PhagocytosisPhase.Exocytosis;
 
-        // The back of the microbe
-        var exit = Hex.AxialToCartesian(new Hex(0, 1));
+        // The back of the microbe, unless in a colony where the back is blocked by other cells
+        Vector3 exit;
+        try
+        {
+            exit = CalculateEjectionExitPoint(entity);
+        }
+        catch (Exception e)
+        {
+            GD.PrintErr("Failed to calculate proper ejection direction, using fallback, error: ", e);
+            exit = Hex.AxialToCartesian(new Hex(0, 1));
+        }
+
         var nearestPointOfMembraneToTarget =
             engulferCellProperties.CreatedMembrane.GetVectorTowardsNearestPointOfMembrane(exit.X, exit.Z);
 

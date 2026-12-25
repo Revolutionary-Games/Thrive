@@ -82,7 +82,6 @@ text = "MINIMUM_AMOUNT_TO_FIND"
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "CHEMORECEPTOR_MINIMUM_AMOUNT_TOOLTIP"
-step = 1.0
 scrollable = false
 tick_count = 8
 ticks_on_borders = true
@@ -102,3 +101,6 @@ edit_alpha = false
 [connection signal="item_selected" from="TargetType" to="." method="TypeChanged"]
 [connection signal="item_selected" from="Compound" to="." method="SelectionChanged"]
 [connection signal="item_selected" from="Species" to="." method="SelectionChanged"]
+[connection signal="value_changed" from="Distance" to="." method="OnSliderValueChanged"]
+[connection signal="value_changed" from="MinimumAmount" to="." method="OnSliderValueChanged"]
+[connection signal="color_changed" from="Colour" to="." method="OnColourChanged"]

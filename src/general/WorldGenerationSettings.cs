@@ -8,7 +8,7 @@ using Xoshiro.PRNG64;
 /// </summary>
 public class WorldGenerationSettings : IArchivable
 {
-    public const ushort SERIALIZATION_VERSION = 3;
+    public const ushort SERIALIZATION_VERSION = 4;
 
     public WorldGenerationSettings()
     {
@@ -278,6 +278,21 @@ public class WorldGenerationSettings : IArchivable
     public float PlayerDeathPopulationPenalty => Difficulty.PlayerDeathPopulationPenalty;
     public float GlucoseDecay => Difficulty.GlucoseDecay;
     public float EnergyCostMultiplier => Difficulty.EnergyCostMultiplier;
+
+    /// <summary>
+    ///   Size related cost multiplier. This applies to all species, but AI species should use
+    ///   <see cref="AISizeCostMultiplier"/> (or <see cref="GetSizeCostMultiplier"/>) to allow differentiating them in
+    ///   the future.
+    /// </summary>
+    public float SizeCostMultiplier => Difficulty.SizeCostMultiplier;
+
+    /// <summary>
+    ///   Size cost multiplier for non-player species. For now this is the same as <see cref="SizeCostMultiplier"/>
+    ///   as auto-evo can't make effective species similar to the player if the costs differ, but this exists so
+    ///   that a separate AI value is easy to add if needed.
+    /// </summary>
+    public float AISizeCostMultiplier => SizeCostMultiplier;
+
     public float PlayerAutoEvoStrength => Difficulty.PlayerAutoEvoStrength;
     public FogOfWarMode FogOfWarMode => Difficulty.FogOfWarMode;
     public bool FreeGlucoseCloud => Difficulty.FreeGlucoseCloud;
@@ -326,7 +341,18 @@ public class WorldGenerationSettings : IArchivable
         if (version is > SERIALIZATION_VERSION or <= 0)
             throw new InvalidArchiveVersionException(version, SERIALIZATION_VERSION);
 
-        var instance = new WorldGenerationSettings(reader.ReadObject<IDifficulty>());
+        var difficulty = reader.ReadObject<IDifficulty>();
+
+        // Older saves didn't have the size cost multiplier so they need to have it fixed at 1 to not change the
+        // balance (custom difficulty already defaults to 1 when loading an old version)
+        if (version < 4 && Math.Abs(difficulty.SizeCostMultiplier - 1) > MathUtils.EPSILON)
+        {
+            var upgraded = difficulty.Clone();
+            upgraded.SizeCostMultiplier = 1;
+            difficulty = upgraded;
+        }
+
+        var instance = new WorldGenerationSettings(difficulty);
 
         reader.ReportObjectConstructorDone(instance, referenceId);
 
@@ -424,6 +450,16 @@ public class WorldGenerationSettings : IArchivable
     }
 
     /// <summary>
+    ///   Gets the size cost multiplier to use for a species
+    /// </summary>
+    /// <param name="isPlayerSpecies">True when the species is the player species</param>
+    /// <returns>The multiplier to use</returns>
+    public float GetSizeCostMultiplier(bool isPlayerSpecies)
+    {
+        return isPlayerSpecies ? SizeCostMultiplier : AISizeCostMultiplier;
+    }
+
+    /// <summary>
     ///   Generates a formatted string containing translated difficulty details.
     /// </summary>
     public string GetTranslatedDifficultyString()
@@ -432,7 +468,7 @@ public class WorldGenerationSettings : IArchivable
             difficulty.Name :
             Localization.Translate("DIFFICULTY_PRESET_CUSTOM");
 
-        return Localization.Translate("DIFFICULTY_DETAILS_STRING").FormatSafe(translatedDifficulty,
+        var mainDetails = Localization.Translate("DIFFICULTY_DETAILS_STRING").FormatSafe(translatedDifficulty,
             MPMultiplier,
             AIMutationMultiplier,
             CompoundDensity,
@@ -441,6 +477,10 @@ public class WorldGenerationSettings : IArchivable
             EnergyCostMultiplier,
             TranslationHelper.TranslateFeatureFlag(FreeGlucoseCloud),
             TranslationHelper.TranslateFeatureFlag(LimitReproductionCompoundUseSpeed));
+
+        // This is a separate string to not need to invalidate all existing translations of the main string
+        return mainDetails + "\n" + Localization.Translate("DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER").FormatSafe(
+            Localization.Translate("PERCENTAGE_VALUE").FormatSafe(Math.Round(SizeCostMultiplier * 100)));
     }
 
     /// <summary>

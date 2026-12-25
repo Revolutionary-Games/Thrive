@@ -49,3 +49,4 @@ text = "DESCRIPTION GOES HERE"
 label_settings = ExtResource("3_h8r74")
 
 [connection signal="toggled" from="CheckBox" to="." method="OnIsSpecializedToggled"]
+[connection signal="item_selected" from="CompoundSelection/OptionButton" to="." method="OnCompoundSelected"]

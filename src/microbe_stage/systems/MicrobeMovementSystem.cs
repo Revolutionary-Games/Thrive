@@ -508,6 +508,15 @@ public partial class MicrobeMovementSystem : BaseSystem<World, float>
 
             if (organelles.ThrustComponents != null)
             {
+                if (!colonyMember.IsAliveAndHas<AttachedToEntity>())
+                {
+                    // A colony member without AttachedToEntity component is totally invalid so this is a serious error
+                    GD.PrintErr(
+                        "A colony member without AttachedToEntity component in movement force thrust component " +
+                        "calculation: " + colonyMember);
+                    throw new Exception("Invalid colony member in colony member movement calculation: " + colonyMember);
+                }
+
                 var relativeRotation = colonyMember.Get<AttachedToEntity>().RelativeRotation;
 
                 foreach (var flagellum in organelles.ThrustComponents)

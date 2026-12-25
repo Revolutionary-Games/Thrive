@@ -689,11 +689,13 @@ public class Patch : IArchivable
         return result;
     }
 
-    public EnvironmentalTolerances GenerateTolerancesForMicrobe(IndividualHexLayout<CellTemplate> cells)
+    public EnvironmentalTolerances GenerateTolerancesForMicrobe(IndividualHexLayout<CellTemplate> cells,
+        float sizeCostMultiplier)
     {
         var organelleEffects = default(MicrobeEnvironmentalToleranceCalculations.ToleranceValues);
 
-        MicrobeEnvironmentalToleranceCalculations.ApplyCellEffectsOnTolerances(cells, ref organelleEffects);
+        MicrobeEnvironmentalToleranceCalculations.ApplyCellEffectsOnTolerances(cells, sizeCostMultiplier,
+            ref organelleEffects);
 
         var result = GenerateOptimalTolerances(organelleEffects);
 
@@ -701,7 +703,8 @@ public class Patch : IArchivable
         result.SanityCheck();
 
         var optimalTest =
-            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(result, cells, currentSnapshot.Biome);
+            MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(result, cells, sizeCostMultiplier,
+                currentSnapshot.Biome);
 
         if (optimalTest.OverallScore is < 1 or > 1 + MathUtils.EPSILON)
         {

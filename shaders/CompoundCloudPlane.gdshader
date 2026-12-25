@@ -77,8 +77,8 @@ void fragment() {
     vec2 scaledUV = UV + UVOffset;
     vec2 noiseUV = scaledUV * NoiseScale;
     
-    vec4 concentrations = vec4(0.0f);
-    
+    vec4 concentrations;
+   
     if (UseCubicBSpline)
     {
         // New Cubic B-Spline Sampling

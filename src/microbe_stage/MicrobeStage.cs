@@ -856,7 +856,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
                 return cached;
 
             var tolerances =
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, CurrentBiome);
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, CurrentBiome,
+                    WorldSettings);
 
             cached = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
@@ -1304,7 +1305,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
             var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
                 MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpeciesType.Species,
-                    CurrentBiome));
+                    CurrentBiome, WorldSettings));
 
             // Allow updating the first cell type to reproduce (reproduction order changed)
             multicellularSpeciesType.MulticellularCellType = multicellularSpeciesType.Species.FirstCellTypeToSpawn();
@@ -1328,7 +1329,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             {
                 growth.IsASpore = false;
 
-                sizePenalty = multicellularSpeciesType.Species.SizePenaltyMultiplier;
+                sizePenalty = multicellularSpeciesType.Species.GetSizePenaltyMultiplier(WorldSettings);
 
                 if (multicellularSpeciesType.Species.ReproductionMethod is MulticellularReproductionMethod.Budding
                     or MulticellularReproductionMethod.MassBudding)

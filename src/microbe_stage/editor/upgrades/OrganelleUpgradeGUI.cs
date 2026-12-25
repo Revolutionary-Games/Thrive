@@ -54,6 +54,10 @@ public partial class OrganelleUpgradeGUI : Control
         ICellEditorComponent editorComponent, ICellEditorData editorData,
         float costMultiplier, GameProperties currentGame)
     {
+        // Clear the previous editor to not send cost previews for it while setting up
+        storedEditor?.EndOrganelleUpgradeCostPreview();
+        storedEditor = null;
+
         openedForOrganelle = organelle;
 
         // Organelles that have no special upgrades, specify no scene, but they must have general upgrades in that case
@@ -73,6 +77,7 @@ public partial class OrganelleUpgradeGUI : Control
 
             var instance = scene.Instantiate();
             upgrader = (IOrganelleUpgrader)instance;
+            upgrader.OnSettingsChanged += UpdateCostPreview;
 
             organelleSpecificContent.FreeChildren();
             organelleSpecificContent.AddChild(instance);
@@ -167,6 +172,8 @@ public partial class OrganelleUpgradeGUI : Control
         scrollContainer.ScrollVertical = 0;
         upgrader?.OnStartFor(organelle, currentGame, costMultiplier);
         storedEditor = editorComponent;
+
+        UpdateCostPreview();
     }
 
     protected override void Dispose(bool disposing)
@@ -191,6 +198,7 @@ public partial class OrganelleUpgradeGUI : Control
             currentlySelectedGeneralUpgrades.Add(upgradeName);
 
         UpdateSelectedUpgradeButton();
+        UpdateCostPreview();
     }
 
     private void OnAccept()
@@ -203,23 +211,53 @@ public partial class OrganelleUpgradeGUI : Control
 
         GUICommon.Instance.PlayButtonPressSound();
 
+        if (!TryCreateUpgradeAction(out var action))
+        {
+            GD.Print("Upgrader can't apply changes, not closing upgrade GUI");
+            return;
+        }
+
+        // The preview must not be included in the cost calculations once the real action is applied
+        storedEditor.EndOrganelleUpgradeCostPreview();
+
+        // Only create an action and apply changes if changes were actually made
+        if (action != null && !storedEditor.ApplyOrganelleUpgrade(action))
+        {
+            GD.Print("Can't apply organelle upgrade action");
+            return;
+        }
+
+        EmitSignal(SignalName.Accepted);
+    }
+
+    /// <summary>
+    ///   Creates the upgrade action matching the current GUI state
+    /// </summary>
+    /// <param name="action">
+    ///   The created action, null if there is nothing to change compared to the current organelle state
+    /// </param>
+    /// <returns>False if the current settings can't be applied</returns>
+    private bool TryCreateUpgradeAction(out OrganelleUpgradeActionData? action)
+    {
+        action = null;
+
+        if (storedEditor == null || openedForOrganelle == null)
+            return false;
+
         // Use the existing data as the old data or create new data if the organelle didn't have upgrades data yet
         var oldUpgrades = openedForOrganelle.ModifiableUpgrades ?? new OrganelleUpgrades();
         var newUpgrades = oldUpgrades.Clone();
 
         if (currentlySelectedGeneralUpgrades != null)
         {
-            // Apply the general upgrades
-            newUpgrades.ModifiableUnlockedFeatures = currentlySelectedGeneralUpgrades;
+            // Apply the general upgrades. A copy is used so that the action doesn't share the list with this GUI.
+            newUpgrades.ModifiableUnlockedFeatures = new List<string>(currentlySelectedGeneralUpgrades);
         }
 
         if (upgrader != null)
         {
             if (!upgrader.ApplyChanges(storedEditor, newUpgrades))
-            {
-                GD.Print("Upgrader can't apply changes, not closing upgrade GUI");
-                return;
-            }
+                return false;
         }
 
         // If there was no previous upgrade, we want to skip creating an upgrade if the GUI was left in the default
@@ -228,28 +266,39 @@ public partial class OrganelleUpgradeGUI : Control
         if (openedForOrganelle.ModifiableUpgrades == null && newUpgrades.UnlockedFeatures.Count < 1 &&
             (upgrader == null || upgrader.IsCurrentStateDefault()))
         {
-            EmitSignal(SignalName.Accepted);
-            return;
+            return true;
         }
 
-        // Only create an action and apply changes if changes were actually made
+        // Only create an action if changes were actually made
         if (!newUpgrades.Equals(oldUpgrades))
-        {
-            var action = new OrganelleUpgradeActionData(oldUpgrades, newUpgrades, openedForOrganelle);
+            action = new OrganelleUpgradeActionData(oldUpgrades, newUpgrades, openedForOrganelle);
 
-            if (!storedEditor.ApplyOrganelleUpgrade(action))
-            {
-                GD.Print("Can't apply organelle upgrade action");
-                return;
-            }
-        }
-
-        EmitSignal(SignalName.Accepted);
+        return true;
     }
 
+    /// <summary>
+    ///   Shows the cost of the currently selected upgrades in the editor's MP bar
+    /// </summary>
+    private void UpdateCostPreview()
+    {
+        if (storedEditor == null || openedForOrganelle == null)
+            return;
+
+        // Failure to create the action just means no cost can be shown (usually due to invalid settings that are
+        // currenly picked by the player)
+        TryCreateUpgradeAction(out var action);
+
+        storedEditor.ShowOrganelleUpgradeCostPreview(action);
+    }
+
+    /// <summary>
+    ///   Called whenever the popup is hidden, also after accepting
+    /// </summary>
     private void OnCancel()
     {
         GUICommon.Instance.PlayButtonPressSound();
+
+        storedEditor?.EndOrganelleUpgradeCostPreview();
     }
 
     private void UpdateSelectedUpgradeButton()

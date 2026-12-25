@@ -25,6 +25,11 @@ public static class CreditsUpdater
     private const string DEVELOPERS_PAGE = "https://wiki.revolutionarygamesstudio.com/wiki/Team_Members";
     private const string DONATIONS_PAGE = "https://wiki.revolutionarygamesstudio.com/wiki/Donations";
 
+    /// <summary>
+    ///   Selects the top-level elements of the main page content on the wiki
+    /// </summary>
+    private const string WIKI_CONTENT_ELEMENTS = "article.wiki-content > *";
+
     private const string PATRONS_FILE = "Scripts/patrons.json";
     private const string PATRONS_DOWNLOAD = "https://dev.revolutionarygamesstudio.com/admin/patreon";
 
@@ -201,13 +206,13 @@ public static class CreditsUpdater
         Dictionary<string, List<Credits.DeveloperPerson>>? activeSection = null;
         string? team = null;
 
-        foreach (var element in document.Body!.QuerySelectorAll(".mw-parser-output > *"))
+        foreach (var element in document.Body!.QuerySelectorAll(WIKI_CONTENT_ELEMENTS))
         {
             if (element is IHtmlHeadingElement)
             {
                 if (element.TagName == "H2")
                 {
-                    switch (element.TextContent)
+                    switch (element.TextContent.Trim())
                     {
                         case "Current Team":
                             activeSection = result.Current;
@@ -224,7 +229,7 @@ public static class CreditsUpdater
                 }
                 else if (element.TagName == "H3")
                 {
-                    team = element.TextContent;
+                    team = element.TextContent.Trim();
                     continue;
                 }
             }
@@ -237,7 +242,8 @@ public static class CreditsUpdater
 
             foreach (var listElement in unorderedListElement.QuerySelectorAll("li"))
             {
-                bool lead = listElement.QuerySelector("b") != null;
+                // The wiki marks leads in bold, which can be either of these tags
+                bool lead = listElement.QuerySelector("strong, b") != null;
                 var name = listElement.TextContent.Trim();
 
                 if (!activeSection.TryGetValue(team, out var teamMembers))
@@ -248,6 +254,13 @@ public static class CreditsUpdater
 
                 teamMembers.Add(new Credits.DeveloperPerson(name, lead));
             }
+        }
+
+        // Fail instead of clearing the credits if the wiki page structure has changed
+        if (result.Current.Count < 1 || result.Past.Count < 1 || result.Outside.Count < 1)
+        {
+            throw new Exception(
+                $"Failed to find all developer sections on {DEVELOPERS_PAGE}, has the page structure changed?");
         }
 
         return result;
@@ -269,13 +282,13 @@ public static class CreditsUpdater
         int? year = null;
         string? month = null;
 
-        foreach (var element in document.Body!.QuerySelectorAll(".mw-parser-output > *"))
+        foreach (var element in document.Body!.QuerySelectorAll(WIKI_CONTENT_ELEMENTS))
         {
             if (element is IHtmlHeadingElement)
             {
                 if (element.TagName == "H2")
                 {
-                    inDonators = element.TextContent == "Donators";
+                    inDonators = element.TextContent.Trim() == "Donators";
                 }
             }
 
@@ -284,14 +297,14 @@ public static class CreditsUpdater
 
             if (element.TagName == "H3")
             {
-                year = int.Parse(element.TextContent);
+                year = int.Parse(element.TextContent.Trim(), CultureInfo.InvariantCulture);
                 month = null;
                 continue;
             }
 
             if (element.TagName == "H4")
             {
-                month = element.TextContent;
+                month = element.TextContent.Trim();
                 continue;
             }
 
@@ -319,6 +332,11 @@ public static class CreditsUpdater
 
                 monthData.Add(name);
             }
+        }
+
+        if (result.Count < 1)
+        {
+            throw new Exception($"Failed to find any donations on {DONATIONS_PAGE}, has the page structure changed?");
         }
 
         return result;

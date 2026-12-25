@@ -906,6 +906,20 @@ public class OrganelleDefinition : RegistryType, IPlayerReadableName
         return Name + " Organelle";
     }
 
+    /// <summary>
+    ///   Checks whether any default process lists the given compound as an output.
+    /// </summary>
+    internal bool HasDefaultProcessOutput(CompoundDefinition compound)
+    {
+        foreach (var process in RunnableProcesses)
+        {
+            if (process.Process.Outputs.ContainsKey(compound))
+                return true;
+        }
+
+        return false;
+    }
+
     private void ComputeFactoryCache()
     {
         HasPilusComponent = HasFeatureTag(OrganelleFeatureTag.Pilus);

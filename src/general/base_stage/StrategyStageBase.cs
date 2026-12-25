@@ -75,6 +75,11 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
         BaseHUD.UpdateResourceDisplay(resourceStorage);
     }
 
+    public override float GetWorldTimeMultiplier()
+    {
+        return BaseHUD.GetCurrentSpeedMode() ? Settings.Instance.AlternativeTimescale.Value : 1;
+    }
+
     public Vector3 GetPlayerCursorPointedWorldPosition()
     {
         return strategicCamera.CursorWorldPos;
@@ -86,6 +91,15 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
             "Saving for this late stage is not implemented, remove this exception once added");
     }
 
+    public override void OnBlankScreenBeforeFadeIn()
+    {
+        base.OnBlankScreenBeforeFadeIn();
+
+        // Allow the player to zoom and pan the camera even while the game is paused. This is only enabled once
+        // loading is done as Always overrides the disabled process mode of the world while loading.
+        strategicCamera.ProcessMode = ProcessModeEnum.Always;
+    }
+
     [RunOnKeyDown("g_pause", RunWhilePaused = true)]
     public void PauseKeyPressed()
     {
@@ -94,6 +108,12 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
         {
             BaseHUD.PauseButtonPressed(!BaseHUD.Paused);
         }
+    }
+
+    [RunOnKeyDown("g_toggle_speed_mode")]
+    public void ToggleSpeedMode()
+    {
+        BaseHUD.ApplySpeedMode(!BaseHUD.GetCurrentSpeedMode());
     }
 
     public void ToggleResearchScreen()
@@ -157,6 +177,14 @@ public partial class StrategyStageBase : StageBase, IStrategyStage
     protected override void StartGUIStageTransition(bool longDuration, bool returnFromEditor)
     {
         BaseHUD.OnEnterStageLoadingScreen(longDuration, returnFromEditor);
+    }
+
+    protected override void OnStartLoading()
+    {
+        base.OnStartLoading();
+
+        // Make the camera stop processing along with the rest of the world while loading
+        strategicCamera.ProcessMode = ProcessModeEnum.Inherit;
     }
 
     protected override void OnTriggerHUDFinalLoadFadeIn()

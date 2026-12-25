@@ -831,7 +831,7 @@ public partial class OptionsMenu : ControlWithInput
         UpdateShownCommit();
 
         // Lock out some graphics settings based on the used renderer
-        if (FeatureInformation.GetVideoDriver() == OS.RenderingDriver.Opengl3)
+        if (FeatureInformation.GetVideoDriver() == FeatureInformation.VideoDriver.Opengl3)
         {
             upscalingMethod.Disabled = true;
             upscalingSharpening.Editable = false;
@@ -967,16 +967,16 @@ public partial class OptionsMenu : ControlWithInput
 
         switch (FeatureInformation.GetVideoDriver())
         {
-            case OS.RenderingDriver.Vulkan:
+            case FeatureInformation.VideoDriver.Vulkan:
                 usedRendererName.Text = Localization.Translate("DISPLAY_DRIVER_VULKAN");
                 break;
-            case OS.RenderingDriver.Opengl3:
+            case FeatureInformation.VideoDriver.Opengl3:
                 usedRendererName.Text = Localization.Translate("DISPLAY_DRIVER_OPENGL");
                 break;
-            case OS.RenderingDriver.D3D12:
+            case FeatureInformation.VideoDriver.D3D12:
                 usedRendererName.Text = Localization.Translate("DISPLAY_DRIVER_DIRECT3D");
                 break;
-            case OS.RenderingDriver.Metal:
+            case FeatureInformation.VideoDriver.Metal:
                 usedRendererName.Text = Localization.Translate("DISPLAY_DRIVER_METAL");
                 break;
             default:

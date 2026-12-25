@@ -139,7 +139,8 @@ public class GameProperties : IArchivable
             var finalSpecies = game.GameWorld.ChangeSpeciesToMulticellular(playerSpecies, !freebuild);
 
             // Make the player species match tolerances as they may have changed due to the species change
-            GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null);
+            GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null,
+                game.GameWorld.WorldSettings);
         }
 
         // TODO: generate multicellular species for freebuild
@@ -171,7 +172,8 @@ public class GameProperties : IArchivable
         MakeCellPlacementMakeSenseForMacroscopic(earlySpecies);
         var finalSpecies = game.GameWorld.ChangeSpeciesToMacroscopic(earlySpecies);
 
-        GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null);
+        GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null,
+            game.GameWorld.WorldSettings);
 
         game.EnterPrototypes();
 

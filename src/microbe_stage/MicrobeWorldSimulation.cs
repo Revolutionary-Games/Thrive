@@ -601,7 +601,9 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
             if (cell.Has<MulticellularGrowth>() && cell.Get<MulticellularGrowth>().IsASpore)
                 continue;
 
-            var sizePenalty = cell.Get<MulticellularSpeciesMember>().Species.SizePenaltyMultiplier;
+            // Old saves are always upgraded to have a size cost multiplier of 1 (see WorldGenerationSettings), so
+            // that is used here as world settings are not available here
+            var sizePenalty = cell.Get<MulticellularSpeciesMember>().Species.GetSizePenaltyMultiplier(1.0f);
 
             ref var specialization = ref cell.Get<SpecializationFactor>();
             specialization.TotalSpecializationBonus *= sizePenalty;

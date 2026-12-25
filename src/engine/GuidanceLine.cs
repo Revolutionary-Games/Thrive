@@ -115,7 +115,7 @@ public partial class GuidanceLine : MeshInstance3D
 
         mesh.SurfaceBegin(Mesh.PrimitiveType.Triangles);
 
-        if (FeatureInformation.GetVideoDriver() != OS.RenderingDriver.Opengl3)
+        if (FeatureInformation.GetVideoDriver() != FeatureInformation.VideoDriver.Opengl3)
         {
             // This needs to be darkened a ton here to make up for the unlit rendering mode now used on the material
             // (which was changed to make exported game properly display the material)

@@ -99,10 +99,7 @@ stretch_mode = 5
 
 [node name="HUDBottomBar" parent="." unique_id=505732405 instance=ExtResource("16")]
 layout_mode = 1
-offset_left = 0.0
-offset_top = -35.0
 offset_right = 445.0
-offset_bottom = 0.0
 ShowCompoundPanelToggles = false
 ShowSuicideButton = false
 ShowProcessesButton = false
@@ -221,6 +218,7 @@ layout_mode = 2
 
 [connection signal="OnPausePressed" from="HUDBottomBar" to="." method="PauseButtonPressed"]
 [connection signal="OnProcessesPressed" from="HUDBottomBar" to="." method="OpenResearchScreen"]
+[connection signal="OnSpeedModeToggled" from="HUDBottomBar" to="." method="SpeedModeButtonPressed"]
 [connection signal="pressed" from="ScrollContainer/HotBar/Build" to="." method="ForwardBuildingPlacingRequest"]
 [connection signal="pressed" from="ScrollContainer/HotBar/Research" to="." method="OpenResearchScreen"]
 [connection signal="Closed" from="ResearchScreen" to="." method="ResearchScreenClosed"]

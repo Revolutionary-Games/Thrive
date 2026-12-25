@@ -24,7 +24,7 @@ Prerequisites
 Godot .NET version
 ------------------
 
-The currently used Godot version is __4.7.2 .NET__. The regular version
+The currently used Godot version is __4.8 .NET__. The regular version
 will not work. You can download Godot here: https://godotengine.org/download/
 if it is still the latest stable version. If a new version of Godot has
 been released but Thrive has not been updated yet, you need to look
@@ -90,14 +90,12 @@ https://www.youtube.com/watch?v=HVsySz-h9r4
 .NET SDK
 ----------
 
-Next you need the .NET SDK. Recommended version currently is 10.0, but a
-newer version may also work. You also need *runtime* 8.0 to run Thrive
-tests. This can be installed either with the sdk version 8.0 or just
-the plain runtime which saves some disk space.
+Next you need the .NET SDK. Recommended version currently is 11.0, but a
+newer version may also work.
 
 On Linux you can use your package manager to install .NET. The package
-might be called `dotnet-sdk-10.0`. For example on Fedora this can be
-installed with: `sudo dnf install dotnet-sdk-10.0 dotnet-runtime-8.0`
+might be called `dotnet-sdk-11.0`. For example on Fedora this can be
+installed with: `sudo dnf install dotnet-sdk-11.0`
 
 On Windows you can download the .NET installer from:
 https://dotnet.microsoft.com/en-us/download
@@ -343,10 +341,13 @@ Thrive GDExtension to work. The above command installs both variants.
 
 You can compile these libraries locally after installing C++
 development tools: CMake 3.20 or newer, and a compiler. On Linux clang is
-recommended (and used by default). Also the build is configured to use
-the gold linker which might not be installed by default so that also
-needs to be installed (package name is probably something like
-`binutils-gold`). On Windows Visual Studio probably works best, but
+recommended (and used by default). With clang the build is configured
+to use the lld linker which might not be installed by default so that
+also needs to be installed (package name is probably `lld`). With
+other compilers their default linker is used. A specific linker can be
+forced with the CMake option `THRIVE_LINKER` (for example
+`-DTHRIVE_LINKER=lld`), but note that it must be able to handle the
+compiler's LTO objects (lld doesn't support GCC LTO). On Windows Visual Studio probably works best, but
 technically clang should work (please send us a PR if you can tweak it
 to work). On Mac Xcode (or at least the command line tools for it)
 should be used. The command line tools can be installed with
@@ -373,6 +374,26 @@ To compile inside a container the native libraries:
 dotnet run --project Scripts -- native Package
 ```
 
+To create the release (distributable) versions of the libraries,
+[podman](https://podman.io/) is required to be installed and the
+builder images to be built locally first. The images only need to be
+rebuilt when the builder Dockerfile (`podman/native_builder/Dockerfile`)
+changes. To build the Linux builder image run:
+```sh
+dotnet run --project Scripts -- container --image NativeBuilder
+```
+
+And to build the image used to cross compile the Windows libraries:
+```sh
+dotnet run --project Scripts -- container --image NativeBuilderCross
+```
+
+These build and tag the images as `thrive/native-builder:latest` and
+`thrive/native-builder-cross:latest`, which is what the package
+command uses. Building the images takes a long time (and quite a lot
+of RAM, the build is tuned for a 64 GB system) as they compile a
+custom version of LLVM.
+
 For a non-container, local compile install the native libraries for the Godot Editor
 in the Thrive folder with the following script:
 ```sh
@@ -398,7 +419,9 @@ libraries. If desired to only work on one variant of libraries the
 Debug versions offer easier native code development / more robust
 error condition checking. And the GDExtension library is required in
 debug mode when running Thrive through Godot without exporting the
-game.
+game. When working on anything physics related, always use the debug
+libraries, see [Working with
+Physics](architecture.md#working-with-physics) for more info.
 
 Note that the way to prepare the libraries for distribution requires
 two computers: a computer with Linux (a virtual machine likely works),
@@ -586,6 +609,34 @@ Unfortunately custom merge drivers are not supported by most IDE's GUI-version g
 so you need to do the merge from the command line. If for some reason the merge driver
 doesn't work, make sure the `merge_drivers/merge-po-smart.sh` file is executable
 (`chmod +x merge_drivers/merge-po-smart.sh`).
+
+## Running Tests
+
+The Godot tests need the Godot assets to be imported, so open the
+project in the Godot editor once (after cloning or after pulling
+asset changes) before running them. They also need Godot .NET to be
+in `PATH` as `godot-mono` or `godot`, and the [native
+libraries](#native-libraries) to be installed.
+
+To run all tests:
+
+```sh
+dotnet run --project Scripts -- test
+```
+
+To run only the code-only tests (which don't need Godot) or only the
+Godot tests:
+
+```sh
+dotnet run --project Scripts -- test --godot false
+dotnet run --project Scripts -- test --godot true
+```
+
+To only run some tests, add a filter, for example: `--filter
+"FullyQualifiedName~MicrobeSpeciesTests"`.
+
+For more details, including running the tests from an IDE or the
+Godot editor and troubleshooting, see [testing.md](testing.md).
 
 ## Running the Format Checks
 
