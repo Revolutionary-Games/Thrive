@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-18 14:41+0200\n"
-"PO-Revision-Date: 2026-12-18 15:18+0000\n"
+"PO-Revision-Date: 2026-12-24 22:32+0000\n"
 "Last-Translator: Checo09 <noreply+291@revolutionarygamesstudio.com>\n"
 "Language-Team: Italian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/it/>\n"
 "Language: it\n"
@@ -337,17 +337,14 @@ msgstr ""
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Senza risorse esterne"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
-msgstr "Senza glucosio"
+msgstr "Senza glucosio esterno "
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
-msgstr "Senza Idrogeno solforato"
+msgstr "Senza Idrogeno solforato esterno"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
-msgstr "Senza ferro"
+msgstr "Senza ferro esterno"
 
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Con tutti i composti in questa zona "
@@ -1206,41 +1203,35 @@ msgstr "Tieni tutto"
 msgid "COMPOUND_HANDLE_SPLIT_SISTER"
 msgstr "Dividi con la cellula sorella"
 
-#, fuzzy
 msgid "COMPOUND_HANDLE_TOP_UP"
 msgstr "Ripristina sempre al valore iniziale"
 
-#, fuzzy
 msgid "COMPOUND_HANDLE_TOP_UP_ON_CHANGE"
-msgstr "Ripristina al cambio di zona."
+msgstr "Ripristina al cambio di zona"
 
-#, fuzzy
 msgid "COMPOUND_LEVEL_AVERAGE"
-msgstr "Media"
+msgstr "In media"
 
-#, fuzzy
 msgid "COMPOUND_LEVEL_HIGH"
 msgstr "Elevato"
 
-#, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Basso"
 
-#, fuzzy
 msgid "COMPOUND_LEVEL_NONE"
-msgstr "Basso"
+msgstr "Nessuno"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
-msgstr ""
+msgstr "Effetto degli eventi sul livello dei composti"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
-msgstr ""
+msgstr "Pieno"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
-msgstr ""
+msgstr "Dimezzato"
 
 msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
-msgstr ""
+msgstr "Nessuno"
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Molto alto"
@@ -1325,13 +1316,11 @@ msgstr "Avvia la partita con queste impostazioni"
 msgid "CONFIRM_NEW_GAME_BUTTON_TOOLTIP_DISABLED"
 msgstr "Alcune impostazioni non sono valide"
 
-#, fuzzy
 msgid "CONFIRM_RESET_ACHIEVEMENTS"
-msgstr "Confermi di voler reimpostare gli obiettivi?"
+msgstr "Confermi di voler ripristinare gli obiettivi?"
 
-#, fuzzy
 msgid "CONFIRM_RESET_ACHIEVEMENTS_DESCRIPTION"
-msgstr "Sei davvero sicuro di voler reimpostare TUTTI gli obiettivi e le relative statistiche? Questa operazione è irreversibile. Dovrai ricominciare da capo per ottenere tutti gli obiettivi e tutti i progressi attuali verso gli obiettivi verranno azzerati."
+msgstr "Sei davvero sicuro di voler ripristinare TUTTI gli obiettivi e le relative statistiche? Questa operazione è irreversibile e dovrai ricominciare da capo per ottenere tutti gli obiettivi e tutti i progressi attuali verso gli obiettivi verranno azzerati."
 
 msgid "CONSTRUCTION_UNIT_NAME"
 msgstr "Unità: {0}"
@@ -1627,31 +1616,26 @@ msgstr "Creazione..."
 msgid "CREATING_OBJECTS_FROM_SAVE"
 msgstr "Creazione oggetti da salvataggio"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_COLON"
-msgstr "Tipo:"
+msgstr "Tipo di pelle:"
 
 msgid "CREATURE_SKIN_TYPE_FEATHERS"
-msgstr ""
+msgstr "Piume"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_FUR"
-msgstr "Crea un nuovo tipo di cellula"
+msgstr "Pelo"
 
 msgid "CREATURE_SKIN_TYPE_PEPPER"
 msgstr ""
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_PLAIN"
-msgstr "Puoi creare nuovi tipi di cellula duplicando e rinominando tipi esistenti. Ciascun tipo di cellula può essere modificato affinché si specializzi in un determinato ruolo. Quando modifichi un tipo di cellula, tutte le cellule di quel tipo già posizionate vengono aggiornate."
+msgstr "Uniforme"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_SCALES"
-msgstr "Crea Nuovo Salvataggio"
+msgstr "Scaglie"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_SKIN"
-msgstr "Puoi creare nuovi tipi di cellula duplicando e rinominando tipi esistenti. Ciascun tipo di cellula può essere modificato affinché si specializzi in un determinato ruolo. Quando modifichi un tipo di cellula, tutte le cellule di quel tipo già posizionate vengono aggiornate."
+msgstr "Pelle"
 
 msgid "CREDITS"
 msgstr "Ringraziamenti"
@@ -1668,11 +1652,9 @@ msgstr "Dimensioni di tutti gli elementi della cache attualmente archiviati sul 
 msgid "CURRENT_DEVELOPERS"
 msgstr "Sviluppatori attuali"
 
-#, fuzzy
 msgid "CURRENT_DILUTION"
 msgstr "Evento di diluizione attuale"
 
-#, fuzzy
 msgid "CURRENT_DILUTION_TOOLTIP"
 msgstr ""
 "I composti sono stati diluiti.\n"
@@ -1681,14 +1663,12 @@ msgstr ""
 msgid "CURRENT_LOCATION_CAPITAL"
 msgstr "ZONA ATTUALE"
 
-#, fuzzy
 msgid "CURRENT_PARTICLES_ALL"
 msgstr "Tutti"
 
 msgid "CURRENT_PARTICLES_CIRCLES_ONLY"
 msgstr "Solo cerchi"
 
-#, fuzzy
 msgid "CURRENT_PARTICLES_NONE"
 msgstr "Nessuna"
 
@@ -1772,7 +1752,6 @@ msgstr "Configurazione zona morta"
 msgid "DEATH"
 msgstr "morte"
 
-#, fuzzy
 msgid "DEBUG_CONSOLE"
 msgstr "Console di debug"
 
@@ -1784,7 +1763,6 @@ msgstr ""
 msgid "DEBUG_DRAW_NOT_AVAILABLE"
 msgstr "Il debug della fisica non è disponibile in questa versione"
 
-#, fuzzy
 msgid "DEBUG_HEAT_AT_CURSOR"
 msgstr "Valore termico: {0}"
 
@@ -1800,17 +1778,14 @@ msgstr "Riduci le dimensioni dell'oggetto"
 msgid "DEFAULT_AUDIO_OUTPUT_DEVICE"
 msgstr "Dispositivo di output predefinito"
 
-#, fuzzy
 msgid "DEFAULT_GAMETE_B_CELL_TYPE_NAME"
-msgstr "Crea un nuovo tipo di cellula"
+msgstr "Gamete B"
 
-#, fuzzy
 msgid "DEFAULT_GAMETE_CELL_TYPE_NAME"
-msgstr "Crea un nuovo tipo di cellula"
+msgstr "Gamete"
 
-#, fuzzy
 msgid "DEFAULT_SPORE_CELL_TYPE_NAME"
-msgstr "Crea un nuovo tipo di cellula"
+msgstr "Spora"
 
 msgid "DELETE"
 msgstr "Rimuovi"
