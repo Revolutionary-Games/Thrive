@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-26 02:24+0300\n"
 "PO-Revision-Date: 2026-12-04 14:52+0000\n"
-"Last-Translator: Mr.Pukilar <doskodler@gmail.com>\n"
+"Last-Translator: LordZemiakus <kubo.van@gmail.com>\n"
 "Language-Team: Slovak <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
@@ -6526,6 +6526,15 @@ msgstr "(rýchlosť, akou druhy AI mutujú)"
 msgid "SFX_VOLUME"
 msgstr "Hlasitosť SFX"
 
+msgid "SHADER_QUALITY"
+msgstr ""
+
+msgid "SHADER_QUALITY_HIGH"
+msgstr ""
+
+msgid "SHADER_QUALITY_LOW"
+msgstr ""
+
 msgid "SHADOW_FILTERING"
 msgstr ""
 
@@ -10238,110 +10247,6 @@ msgid "ZOOM_OUT"
 msgstr "Oddialiť"
 
 #, fuzzy
-#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
-#~ msgstr "Spojivo"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
-#~ msgstr "Fáza Mikróbov"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TUTORIAL"
-#~ msgstr "Spojivo"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
-#~ msgstr "Fáza Mikróbov"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_INTRO"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "Štatistika organizmu"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
-#~ msgstr "Editor Mikróbov"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_PARTS"
-#~ msgstr "Fáza Mikróbov"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_CONTROLS"
-#~ msgstr "Chemoreceptor"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_DISTRIBUTION"
-#~ msgstr ""
-#~ "Je tu kolízia s {0}.\n"
-#~ "Chceš odstrániť priradený kláves z {1}?"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_EASTER_EGGS"
-#~ msgstr "Spojivo"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_MODE"
-#~ msgstr "Spojivo"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
-#~ msgstr "Spojivo"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
-#~ msgstr ""
-#~ "Je tu kolízia s {0}.\n"
-#~ "Chceš odstrániť priradený kláves z {1}?"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
-#~ msgstr "Editor Mikróbov"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
-#~ msgstr "Editor Mikróbov"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
-#~ msgstr "Nitrogenáza"
-
-#, fuzzy
 #~ msgid "WIKI_FILEMELANOSOMEICONJPG"
 #~ msgstr "Metabolozómy"
 
@@ -10803,3 +10708,107 @@ msgstr "Oddialiť"
 
 #~ msgid "NOT_RUNNING_DOT"
 #~ msgstr "Nebeží."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Spojivo"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Fáza Mikróbov"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Spojivo"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr "Fáza Mikróbov"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Štatistika organizmu"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Editor Mikróbov"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Fáza Mikróbov"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Chemoreceptor"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr ""
+#~ "Je tu kolízia s {0}.\n"
+#~ "Chceš odstrániť priradený kláves z {1}?"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Spojivo"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "Spojivo"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Spojivo"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr ""
+#~ "Je tu kolízia s {0}.\n"
+#~ "Chceš odstrániť priradený kláves z {1}?"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "Editor Mikróbov"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "Editor Mikróbov"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Nitrogenáza"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Nitrogenáza"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-26 02:24+0300\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: Maksymilian Adamski <gyhat.yt@gmail.com>\n"
 "Language-Team: Polish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/pl/>\n"
@@ -336,19 +336,15 @@ msgstr ""
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Bez zasobów zewnętrznych"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr "Bez glukozy"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr "Bez siarkowodoru (H₂S)"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Bez żelaza"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Ze wszystkimi wymaganymi związkami"
 
@@ -6373,6 +6369,15 @@ msgstr "Ulepsz do Anizogamii ({0} PM)"
 msgid "SFX_VOLUME"
 msgstr "Głośność efektów dźwiękowych"
 
+msgid "SHADER_QUALITY"
+msgstr ""
+
+msgid "SHADER_QUALITY_HIGH"
+msgstr ""
+
+msgid "SHADER_QUALITY_LOW"
+msgstr ""
+
 #, fuzzy
 msgid "SHADOW_FILTERING"
 msgstr "Filtrowanie anizotropowe:"
@@ -8238,14 +8243,12 @@ msgstr "Wkrótce dostępne."
 msgid "WIKI_ASCENSION_INTRO"
 msgstr "W skrócie: Jest to końcowa faza rozgrywki, gdzie możesz do woli przemieszczać się po galaktyce jako metafizyczny byt, obserwując i przekształcając co zechcesz. To była długa podróż, więc na to zasługujesz."
 
-#, fuzzy
 msgid "WIKI_ASCENSION_OVERVIEW"
 msgstr ""
 "Ascendencja jest kluczowym konceptem w Thrive, porównywalnym do \"wygrania gry\" w innych grach wideo. Jest ona stanem, w którym świadomy organizm zostaje przekształcony do postaci energetycznej za pośrednictwem Bramy Ascendentalnej. W efekcie uzyskuje on boskie moce, wykorzystując energię samego wszechświata (w zasadzie czyniąc cudy za darmo).\n"
 "\n"
 "Jeśli zbadałeś technologię Narzędzi Boga, w dowolnym momencie rozgrywki będziesz mieć dostęp do nowego panelu \"Narzędzia Boga\", z którego pomocą będziesz mógł zmienić cokolwiek zechcesz. Od tworzenia całych systemów gwiezdnych do najmniejszych bakterii, od niszczenia całych cywilizacji do opętywania pojedynczego jej członka, wszystko możliwe."
 
-#, fuzzy
 msgid "WIKI_ASCENSION_TRANSITIONS"
 msgstr "Dokonasz Ascendencji, gdy twój gatunek przejdzie przez Bramę Ascendentalną. Prawdopodobnie będziemy chcieli pokazać napisy końcowe gry po cutscence wchodzenia w etap ascendentalny. Po zakończeniu napisów gracz jest ponownie wrzucany do rozgrywki, w Etapie Ascendentalnym, z gratulacyjną wiadomością. By uczynić to ostatnią przeszkodą w grze, do stworzenia i operowania Brama Ascendentalna będzie wymagać mnóstwa badań (w tym wspomnianych wyżej Narzędzi Boga) oraz ogromnej ilości energii, wielokrotnie większej od energii słońca. Inne potencjalnie wrogie gatunki będą miały swoją ostatnią szansę, by zaatakować gracza, zanim uzyska on nieskończoną moc i będzie mógł po prostu usunąć konkurujące imperia międzygwiezdne."
 
@@ -8265,7 +8268,6 @@ msgstr "Faza przebudzenia"
 msgid "WIKI_AWAKENING_STAGE_OVERVIEW"
 msgstr "Etap Przebudzenia jest piątym z dziewięciu etapów Thrive."
 
-#, fuzzy
 msgid "WIKI_AWAKENING_STAGE_TRANSITIONS"
 msgstr ""
 "Etap Przebudzenia rozpoczyna się, gdy gatunek gracza osiąga sapiencję (rozumność). Jednak na tym etapie niewiele się zmienia poza skutecznym zakończeniem ewolucji biologicznej gatunku gracza. Ponieważ skale czasowe ogromnie się skurczyły, od teraz mogą zachodzić tylko niewielkie zmiany ewolucyjne. Tryb Strategii jest nadal zablokowany, Edytor Narodów jest zablokowany, a Centra Społeczne nie istnieją. Początkowe przejście ma charakter głównie symboliczny (poza znacznie ograniczoną możliwością edycji gatunku), a sedno zmiany jest stopniowe.\n"
@@ -8386,14 +8388,12 @@ msgstr "Brak ulepszeń."
 msgid "WIKI_BIOLUMINESCENT_VACUOLE_EFFECTS"
 msgstr "Zwiększa [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 15%."
 
-#, fuzzy
 msgid "WIKI_BIOLUMINESCENT_VACUOLE_INTRO"
 msgstr "Tworzy [thrive:compound type=\"sunlight\"]Światło[/thrive:compound] oraz zwiększa [thrive:compound type=\"oxygen\"][/thrive:compound] komórki, która ją posiada."
 
 msgid "WIKI_BIOLUMINESCENT_VACUOLE_MODIFICATIONS"
 msgstr "Brak modyfikacji."
 
-#, fuzzy
 msgid "WIKI_BIOLUMINESCENT_VACUOLE_PROCESSES"
 msgstr "[b]Synteza Lucyferazy[/b]: [thrive:compound type=\"atp\"][/thrive:compound] + [thrive:compound type=\"oxygen\"][/thrive:compound] → [thrive:compound type=\"sunlight\"][/thrive:compound]"
 
@@ -8477,7 +8477,6 @@ msgstr "Brak wymagań"
 msgid "WIKI_CHEMORECEPTOR_SCIENTIFIC_BACKGROUND"
 msgstr "Brak Danych"
 
-#, fuzzy
 msgid "WIKI_CHEMORECEPTOR_STRATEGY"
 msgstr ""
 "[b]Chemoreceptory[/b] są przydatne we wczesnej rozgrywce jako metoda na znajdywanie [thrive:compound type=\"glucose\"]Glukozy[/thrive:compound]. W późniejszej rozgrywce, mogą okazać się najużyteczniejsze do znajdywania [thrive:compound type=\"phosphates\"]Fosforanów[/thrive:compound], gdyż są one jedynym związkiem którego komórki nie potrafią same wytwarzać.\n"
@@ -8512,7 +8511,6 @@ msgstr ""
 msgid "WIKI_CHEMOSYNTHESIZING_PROTEINS_REQUIREMENTS"
 msgstr "Brak wymagań."
 
-#, fuzzy
 msgid "WIKI_CHEMOSYNTHESIZING_PROTEINS_SCIENTIFIC_BACKGROUND"
 msgstr ""
 "[color=#3796e1][url=https://en.wikipedia.org/wiki/Chemosynthesis]Chemosynteza[/url][/color] to proces metaboliczny występujący u wielu drobnoustrojów w prawdziwym świecie, gdzie zasadniczo służy jako alternatywa dla fotosyntezy. Podczas gdy fotosynteza wykorzystuje fotony ze światła słonecznego do dostarczania energii reakcjom chemicznym, chemosynteza zamiast tego wykorzystuje utlenianie związków nieorganicznych, takich jak żelazo lub siarkowodór, aby dostarczyć energię.\n"
@@ -8538,7 +8536,6 @@ msgstr "Brak ulepszeń."
 msgid "WIKI_CHLOROPLAST_EFFECTS"
 msgstr "Zwiększa [b]Odporność[/b] na [thrive:compound type=\"sunlight\"][/thrive:compound] o 8% oraz zwiększa [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 3,5%."
 
-#, fuzzy
 msgid "WIKI_CHLOROPLAST_INTRO"
 msgstr ""
 "Wypełniony zielonym barwnikiem zwanym chlorofilem, wykorzystuje energię zebraną ze [thrive:compound type=\"sunlight\"][/thrive:compound] do produkcji [thrive:compound type=\"glucose\"][/thrive:compound] z wody i gazowego [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Proces ten nazywa się [b]Fotosyntezą[/b].\n"
@@ -8564,7 +8561,6 @@ msgstr ""
 "\n"
 "[ul]Zawiera co najmniej [b]5[/b] [b][color=#3796e1][url=thriveopedia:chromatophore]Tylakoidów[/url][/color][/b] przez co najmniej [b]7[/b] pokoleń z rzędu.[/ul]"
 
-#, fuzzy
 msgid "WIKI_CHLOROPLAST_SCIENTIFIC_BACKGROUND"
 msgstr ""
 "[color=#3796e1][url=https://pl.wikipedia.org/wiki/Chloroplast]Chloroplasty[/url][/color] to organella otoczone podwójną błoną, występujące w prawdziwych komórkach roślinnych i glonów. Pochodzą od starożytnego zdarzenia endosymbiozy, w którym cyjanobakteria została wchłonięta przez wczesną komórkę eukariotyczną; w wyniku tej historii zawierają one własny genom, odrębny od genomu komórki gospodarza, podobnie jak [b]Mitochondria[/b].\n"
@@ -8628,7 +8624,6 @@ msgstr ""
 "\n"
 "Jedną z czynności, której dokonuje, jest [b]Glikoliza Cytoplazmowa[/b], przemiana [thrive:compound type=\"glucose\"][/thrive:compound] w [thrive:compound type=\"atp\"][/thrive:compound. Komórki nieposiadające organelli do bardziej zaawansowanych procesów metabolicznych polegają na tym procesie. Wykorzystywany jest również jako magazyn substancji oraz do zwiększenia rozmiarów komórki."
 
-#, fuzzy
 msgid "WIKI_COMPOUNDS_TYPES_OF_COMPOUNDS"
 msgstr ""
 "W Thrive istnieje wiele różnych [b]Związków[/b].\n"
@@ -8670,14 +8665,12 @@ msgstr ""
 "\n"
 "[ul][thrive:compound type=\"atp\"][/thrive:compound] jest tworzone głównie z użyciem [thrive:compound type=\"glucose\"][/thrive:compound] i jest potrzebne do utrzymania organizmu przy życiu.[/ul]"
 
-#, fuzzy
 msgid "WIKI_COMPOUND_SYSTEM_DEVELOPMENT_COMPOUNDS_LIST"
 msgstr "Pełną listę związków w Fazie Mikrobu znajdziesz w tabeli Związków na stronie Załączników Fazy Mikrobu."
 
 msgid "WIKI_COMPOUND_SYSTEM_DEVELOPMENT_INTRO"
 msgstr "System związków to jedna z podstawowych mechanik gry leżących u podstaw symulacji w całej grze, zaprojektowana do użycia wszędzie: od homeostazy komórkowej po handel międzygwiezdny."
 
-#, fuzzy
 msgid "WIKI_COMPOUND_SYSTEM_DEVELOPMENT_MICROBE_STAGE"
 msgstr ""
 "[ul]Związki to materiały, z których składają się świat i organizmy. Są to więc takie rzeczy jak związki pierwiastkowe (np. węgiel), zasoby naturalne (sól, woda), związki organiczne (aminokwasy) i polimery organiczne (białka).\n"
@@ -8809,7 +8802,6 @@ msgstr ""
 "Ważne jest też, aby procesy o maksymalnej wydajności 0 w żaden sposób nie wpływały na system.\n"
 "To wszystko! :D[/ul]"
 
-#, fuzzy
 msgid "WIKI_COMPOUND_SYSTEM_DEVELOPMENT_OVERVIEW"
 msgstr ""
 "[ul]W Thrive substancje, z których składają się rzeczy, są nazywane związkami i można je traktować jak zasoby. Nie ograniczają się one do naukowej definicji „związku” jako dwóch lub więcej połączonych pierwiastków. Związki w znaczeniu zasobów mogą być pierwiastkami (jak tlen), związkami (jak amoniak) albo innymi substancjami (agentami chemicznymi lub toksynami).[/ul]\n"
@@ -8866,18 +8858,15 @@ msgstr "Rozwój Gry"
 msgid "WIKI_DEVELOPMENT_INFO_BUTTON"
 msgstr "Szczegóły rozwoju"
 
-#, fuzzy
 msgid "WIKI_DEVELOPMENT_ROOT_INTRO"
 msgstr "To są strony związane z rozwojem Thrive i zawierają informacje o teorii oraz implementacjach"
 
 msgid "WIKI_EDITORS_AND_MUTATIONS_GENERATIONS_AND_EDITOR_SESSIONS"
 msgstr "Za każdym razem, gdy w Thrive wchodzisz do [b]Edytora[/b], przechodzisz o jedno [b]Pokolenie[/b] do przodu. Możesz wtedy wyświetlić statystyki, zmienić lokację lub wprowadzić inne zmiany w swoim gatunku. Jest to nazywane [b]Sesją Edytora[/b]."
 
-#, fuzzy
 msgid "WIKI_EDITORS_AND_MUTATIONS_INTRO"
 msgstr "Główna pętla rozgrywki w Thrive obraca się wokół [color=#3796e1][url=thriveopedia:Reproduction]rozmnażania[/url][/color] i edycji twojego gatunku. Za każdym razem, gdy się rozmnażasz, uzyskujesz dostęp do różnych [b]edytorów[/b] w zależności od swojego etapu. Będziesz mógł wprowadzać zmiany, czyli [b]mutacje[/b], do swojego gatunku."
 
-#, fuzzy
 msgid "WIKI_EDITORS_AND_MUTATIONS_MUTATIONS_AND_MUTATION_POINTS"
 msgstr ""
 "Każda modyfikacja, którą wprowadzasz w swoim gatunku, jest [b]Mutacją[/b]. Obejmuje to umieszczanie organelli, ulepszanie ich oraz, co ważne, [u]nawet ich usuwanie[/u]. \n"
@@ -8920,7 +8909,6 @@ msgstr ""
 "\n"
 "[ul]Zawiera [b][color=#3796e1][url=thriveopedia:rusticyanin]Rustycyjaninę[/url][/color][/b] przez co najmniej [b]6[/b] pokoleń z rzędu.[/ul]"
 
-#, fuzzy
 msgid "WIKI_FERROPLAST_SCIENTIFIC_BACKGROUND"
 msgstr "[b]Ferroplasty[/b] nie zostały odkryte w prawdziwych organizmach, ale teoretyzuje się, że są całkowicie możliwe, bazując na ewolucji endosymbiontów (takich jak [b][color=#3796e1][url=thriveopedia:mitochondrion]Mitochondrium[/url][/color][/b]) oraz istnieniu utleniających żelazo drobnoustrojów, takich jak bakteria [i]<a rel=\"nofollow\" class=\"external text\" href=\"https://en.wikipedia.org/wiki/Acidithiobacillus_ferrooxidans\">Acidithiobacillus ferrooxidans</a>[/i] i archeony z rodzaju [i]<a rel=\"nofollow\" class=\"external text\" href=\"https://en.wikipedia.org/wiki/Ferroplasma\">Ferroplasma</a>[/i]. Te drobnoustroje posiadają białka znane jako [b][color=#3796e1][url=thriveopedia:rusticyanin]Rustycyjaniny[/url][/color][/b], które utleniają żelazo Fe<sup>2+</sup> do żelaza Fe<sup>3+</sup> w celu wytworzenia protonów jako części [color=#3796e1][url=https://en.wikipedia.org/wiki/Electron_transport_chain]łańcucha transportu elektronów[/url][/color]."
 
@@ -9132,7 +9120,6 @@ msgstr ""
 msgid "WIKI_HELP_AND_TIPS_INTRO"
 msgstr "Ta strona posiada trochę podstawowych informacji o rozgrywce i ogólne porady odnośnie gry w Thrive."
 
-#, fuzzy
 msgid "WIKI_HELP_AND_TIPS_MICROBE_PARTS"
 msgstr ""
 "Te części można dodać do komórek aby zwiększyć ich rozmiar, przestrzeń przechowawczą oraz produkcję pokarmu lub energii. \n"
@@ -9196,7 +9183,6 @@ msgstr "Etap Mikroba"
 msgid "WIKI_HELP_AND_TIPS_MORE_GAME_INFO"
 msgstr ""
 
-#, fuzzy
 msgid "WIKI_HYDROGENASE_EFFECTS"
 msgstr "Zmniejsza [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 4%."
 
@@ -9217,7 +9203,6 @@ msgstr "Produkuje [thrive:compound type=\"atp\"][/thrive:compound] używając gr
 msgid "WIKI_HYDROGENASE_REQUIREMENTS"
 msgstr "Cząstka początkowa bez wymagań."
 
-#, fuzzy
 msgid "WIKI_HYDROGENASE_SCIENTIFIC_BACKGROUND"
 msgstr ""
 "[color=#3796e1][url=https://en.wikipedia.org/wiki/Hydrogenase]Hydrogenazy[/url][/color] to klasa enzymów, która katalizuje odwracalne utlenianie molekularnego wodoru (H<sub>2</sub>). Proces ten jest zaangażowany w fermentację pirogronianową, beztlenowy proces, który wytwarza ATP (w przeciwieństwie do oddychania komórkowego, które wymaga tlenu i jest zatem [i]aerobowe[/i]).\n"
@@ -9235,7 +9220,6 @@ msgstr "Termosyntaza jest białkiem które używa konwekcji termicznej by zmieni
 msgid "WIKI_HYDROGENASE_UPGRADES"
 msgstr "Brak ulepszeń."
 
-#, fuzzy
 msgid "WIKI_HYDROGENOSOME_EFFECTS"
 msgstr "Zmniejsza [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 7%."
 
@@ -9253,7 +9237,6 @@ msgstr "Brak modyfikacji."
 msgid "WIKI_HYDROGENOSOME_PROCESSES"
 msgstr "Produkuje [thrive:compound type=\"atp\"][/thrive:compound] używając gradientów temperatury. Tempo skaluje się ze stężeniem [thrive:compound type=\"temperature\"][/thrive:compound]."
 
-#, fuzzy
 msgid "WIKI_HYDROGENOSOME_REQUIREMENTS"
 msgstr ""
 "Komórka musi mieć [b][color=#3796e1][url=thriveopedia:nucleus]Jądro Komórkowe[/url][/color][/b] by wyewoluować [b]Hydrogenosomy[/b].\n"
@@ -9388,18 +9371,15 @@ msgstr "[b]Melanosomy[/b] to [color=#3796e1][url=thriveopedia:OrganellesRoot]org
 msgid "WIKI_MELANOSOME_MODIFICATIONS"
 msgstr "Brak modyfikacji."
 
-#, fuzzy
 msgid "WIKI_MELANOSOME_PROCESSES"
 msgstr ""
 "[b]Radiosynteza[/b]: [b]Promieniowanie[/b]  → [thrive:compound type=\"atp\"][/thrive:compound]\n"
 "\n"
 "Metoda produkcji energii wykorzystująca substancje promieniotwórcze."
 
-#, fuzzy
 msgid "WIKI_MELANOSOME_REQUIREMENTS"
 msgstr "Trzeba otrzymać obrażenia od promieniowania poprzez zbliżenie się do promieniotwórczego odłamka."
 
-#, fuzzy
 msgid "WIKI_MELANOSOME_SCIENTIFIC_BACKGROUND"
 msgstr ""
 "[color=#3796e1][url=https://en.wikipedia.org/wiki/Melanosome]Melanosomy[/url][/color] to organelle występujące w niektórych komórkach zwierzęcych w prawdziwym świecie, gdzie ich główną funkcją jest absorbowanie światła przy użyciu pigmentu zwanego melaniną.\n"
@@ -9412,7 +9392,6 @@ msgstr "Radioaktywne skały są rzadkie, ale obfitują w energię. Zalecanym sty
 msgid "WIKI_MELANOSOME_UPGRADES"
 msgstr "Brak ulepszeń."
 
-#, fuzzy
 msgid "WIKI_METABOLOSOMES_EFFECTS"
 msgstr "Zwiększa [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 3,5%."
 
@@ -9579,7 +9558,6 @@ msgstr ""
 msgid "WIKI_MICROBE_STAGE_BUTTON"
 msgstr "Etap Mikroba"
 
-#, fuzzy
 msgid "WIKI_MICROBE_STAGE_EDITOR"
 msgstr ""
 "Edytor jest strategiczną stroną etapu mikrobowego i jest dostępny za każdym razem, gdy gracz się rozmnaża. To w tym edytorze gracz może ewoluować swój gatunek, umieszczając części z listy dostępnych białek lub organelli na swojej komórce. W każdym pokoleniu gracz otrzymuje 100 Punktów Mutacji (PM), które są używane jako waluta do zakupu tych części. Edytor jest obecnie podzielony na trzy różne okna: stronę raportu, mapę obszarów i właściwy edytor.\n"
@@ -9704,7 +9682,6 @@ msgstr ""
 "\n"
 "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
 
-#, fuzzy
 msgid "WIKI_MITOCHONDRION_EFFECTS"
 msgstr "Zwiększa [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 8%."
 
@@ -9736,7 +9713,6 @@ msgstr "Mukocysta"
 msgid "WIKI_MULTICELLULAR_STAGE_CONCEPT_ART"
 msgstr "Etap Wielokomórkowca"
 
-#, fuzzy
 msgid "WIKI_MULTICELLULAR_STAGE_CURRENT_DEVELOPMENT"
 msgstr "Rozwój etapu wielokomórkowego jest obecnie głównym celem w rozwoju Thrive."
 
@@ -9786,7 +9762,6 @@ msgstr "Brak ulepszeń"
 msgid "WIKI_NATION_EDITOR"
 msgstr "Edytor Narodu"
 
-#, fuzzy
 msgid "WIKI_NITROGENASE_EFFECTS"
 msgstr "Zmniejsza [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 1%."
 
@@ -9805,7 +9780,6 @@ msgstr ""
 msgid "WIKI_NITROGENASE_REQUIREMENTS"
 msgstr ""
 
-#, fuzzy
 msgid "WIKI_NITROGENASE_SCIENTIFIC_BACKGROUND"
 msgstr "[color=#3796e1][url=https://pl.wikipedia.org/wiki/Nitrogenaza]Nitrogenazy[/url][/color] to enzymy występujące u niektórych bakterii wiążących gazowy azot (N<sub>2</sub>) w amoniak (NH<sub>3</sub>). Te drobnoustroje odgrywają kluczową rolę w podtrzymywaniu wszelkiego innego życia na ziemi, ponieważ azot jest niezbędnym składnikiem DNA i białek, ale większość organizmów nie może go łatwo wykorzystać w formie gazowej."
 
@@ -9815,7 +9789,6 @@ msgstr ""
 msgid "WIKI_NITROGENASE_UPGRADES"
 msgstr "Brak ulepszeń."
 
-#, fuzzy
 msgid "WIKI_NITROPLAST_EFFECTS"
 msgstr "Zmniejsza [b]Odporność[/b] na [thrive:compound type=\"oxygen\"][/thrive:compound] o 2%."
 
@@ -9867,7 +9840,6 @@ msgstr "Brak procesów."
 msgid "WIKI_NUCLEUS_REQUIREMENTS"
 msgstr "Brak wymagań, pomijając wystarczającą ilość miejsca."
 
-#, fuzzy
 msgid "WIKI_NUCLEUS_SCIENTIFIC_BACKGROUND"
 msgstr ""
 "[color=#3796e1][url=https://pl.wikipedia.org/wiki/Jądro_komórkowe]Jądra komórkowe[/url][/color] występują w niemal wszystkich komórkach eukariotycznych, gdzie pełnią kluczową rolę w ochronie materiału genetycznego organizmu oraz regulacji ekspresji genów.\n"
@@ -9883,7 +9855,6 @@ msgstr "Brak ulepszeń."
 msgid "WIKI_ORGANELLES_ROOT_INTRO"
 msgstr ""
 
-#, fuzzy
 msgid "WIKI_OXYTOXISOME_EFFECTS"
 msgstr ""
 "Jeśli komórka posiada przynajmniej jeden [b]Toksysom[/b] bądź [b][color=#3796e1][url=thriveopedia:oxytoxy]Toksynową Wakuolę[/url][/color][/b], to jest w stanie wystrzeliwać istne „pociski” z toksyn, opróżniając tym składowane zasoby [thrive:compound type=\"oxytoxy\"]Oksytoksyny[/thrive:compound]. Te „pociski” ranią komórki innych gatunków, nie zadając jednak krzywdy osobnikom gatunku, który je wystrzelił. \n"
@@ -9892,7 +9863,6 @@ msgstr ""
 " \n"
 "Zwiększa [b]Odporność[/b] na szkodliwe działanie [thrive:compound type=\"oxygen\"]Tlenu (O₂)[/thrive:compound] o 0,5%."
 
-#, fuzzy
 msgid "WIKI_OXYTOXISOME_INTRO"
 msgstr "Przekształcony [b][color=#3796e1][url=thriveopedia:metabolosome]Metabolosom[/url][/color][/b], który produkuje [thrive:compound type=\"oxytoxy\"]Oksytoksynę[/thrive:compound] — substancję, którą można wystrzelić jako toksyczny pocisk. Bardziej prymitywny i znacznie mniej wydajny odpowiednik [b][color=#3796e1][url=thriveopedia:oxytoxy]Wakuoli Toksynowej[/url][/color][/b]."
 
@@ -10396,7 +10366,6 @@ msgstr ""
 msgid "WIKI_TOXIN_VACUOLE_INTRO"
 msgstr ""
 
-#, fuzzy
 msgid "WIKI_TOXIN_VACUOLE_MODIFICATIONS"
 msgstr ""
 "[b]Typ Toksyn[/b] \n"
@@ -10635,315 +10604,11 @@ msgstr "Przybliż"
 msgid "ZOOM_OUT"
 msgstr "Oddal"
 
-#, fuzzy
-#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
-#~ msgstr "Podpowiedzi"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "Mutacje i Punkty Mutacji"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
-#~ msgstr "Elementy mikroba"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TUTORIAL"
-#~ msgstr "Interfejs"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
-#~ msgstr ""
-#~ "The Microbe Stage takes place in a 3D environment viewed from a 2D perspective, as if being viewed from a microscope. Here, the player must steer their cell into brightly colored compound clouds to sustain and grow their cell until they can reproduce. At the beginning of the game there will be no predators, the only dangers being starvation and the occasional toxin. However, as the player reproduces, new competing species will branch away from the player's species and steadily become an increasingly dangerous obstacle for the player to overcome. While at first the player is a tiny cell only capable of consuming [thrive:compound type=\"glucose\"][/thrive:compound] [thrive:compound type=\"ammonia\"][/thrive:compound] and [thrive:compound type=\"phosphates\"][/thrive:compound], the player will be able to adapt their cell in any way they choose after every reproduction, granting the player new abilities and options as time goes on. This comes at a cost however, as the player cell becomes larger and more complex, it will require more food to sustain. The player must take care to ensure that their cell is always sustainable or they will quickly starve. Additionally, species that arise from your own will inherit your adaptations, so the player must be cautious of how soon they develop things such as weaponry.\n"
-#~ "\n"
-#~ "[b][u]Controls[/u][/b]\n"
-#~ "\n"
-#~ "The Microbe Stage is played using the keyboard and mouse. The cell always faces the mouse cursor's position, while the WASD keys will propel the cell in a direction relative to the cursor's position. For example, pressing the W key will make the cell travel forward towards the mouse cursor. Whereas pressing the S key will make the cell travel backwards away from the mouse cursor. These controls allow the player to strategically move their cell to dodge toxin projectiles or position themselves to catch as many prey cells as they can.The mouse is also used to interact with the various UI elements on the screen.\n"
-#~ "\n"
-#~ "Pressing the G key will enable Engulfment Mode. In this mode, the cell will begin flashing with a blue overlay and damage any cells smaller than them they come into contact with. All cells have this ability, regardless of adaptations so it would be wise to avoid approaching larger cells if the player does not have any defenses.\n"
-#~ "\n"
-#~ "Pressing the E key will expel a toxin projectile from your cell, should your cell possess toxin generating parts.\n"
-#~ "\n"
-#~ "Za pomocą kółka myszy gracz może przybliżać i oddalać widok dla łatwiejszego odnalezienia się w otoczeniu bądź przyjrzenia się swojej komórce z bliska.\n"
-#~ "\n"
-#~ "Wciśnięcie X spowoduje, że komórka sama będzie się poruszać do przodu. Dzięki temu gracz nie musi cały czas trzymać przycisków ruchu jeśli nie potrzebuje precyzyjnego sterowania komórką. Sterowanie myszą nadal jest możliwe, a wciśnięcie dowolnego klawisza ruchu wyłączy automatyczne poruszanie się.\n"
-#~ "\n"
-#~ "[b][u]Environment[/u][/b]\n"
-#~ "\n"
-#~ "These are unique parameters that relate to the climate of the current patch and act as a passive effect on the cells.\n"
-#~ "\n"
-#~ "[indent]—   [b]Temperature:[/b] The measure of heat in the current environment. Temperature currently has no direct effect on cells, but is needed to generate energy using thermoplasts.[/indent]\n"
-#~ "\n"
-#~ "[indent]—   [b]Pressure:[/b] The amount of crushing force in the environment due to depth. Pressure currently has no effect in the game.[/indent]\n"
-#~ "\n"
-#~ "[indent]—   [b]Lux:[/b] The amount of light reaching the environment. Lux is vital for photosynthesis to function, so photosynthesizers should make sure that the environment they inhabit has enough light to support them. 50% lux and above makes for a perfectly suitable home for photosynthesizers.[/indent]\n"
-#~ "\n"
-#~ "These are gasses that are present within a patch and do not have a physical presence in the game world. These elements act as a passive effect on various processes of the cell and can be required for certain proteins and organelles to function.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"oxygen\"][/thrive:compound] [b]Oxygen:[/b] An important gas for aerobic respiration, [b]Oxygen[/b] is used by parts such as [b][color=#3796e1][url=thriveopedia:metabolosome]Metabolosomes[/url][/color][/b] to perform their purposes. The more [b]Oxygen[/b]  that is present in a patch, the better these parts will perform. Currently, [b]Oxygen[/b]  has no other effect on cells. The concentration starts at 0% in all patches, increases by frequency of photosynthesis, and decreases by frequency of respiration, aerobic [thrive:compound type=\"nitrogen\"][/thrive:compound] fixation and some toxin synthesis.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"nitrogen\"][/thrive:compound] [b]Nitrogen:[/b] A gas used by cells for [b]Nitrogen[/b] fixation in the synthesis of [thrive:compound type=\"ammonia\"][/thrive:compound]. [b]Nitrogen[/b] currently has no other effect on cells. Concentration decreases by frequency of [b]Nitrogen[/b] fixation.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"carbondioxide\"][/thrive:compound] [b]Carbon Dioxide:[/b] An important gas for chemosynthesis and photosynthesis. [b]Carbon Dioxide[/b] currently starts at a concentration from 8% to 30% in different patches. The concentration decreases by frequency of photosynthesis and [thrive:compound type=\"iron\"][/thrive:compound] or [thrive:compound type=\"hydrogensulfide\"][/thrive:compound] chemosyntheis, and increases by frequency of respiration.\n"
-#~ "\n"
-#~ "There are several compounds present in the Microbe Stage. Below is a list of all compounds and their uses.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"glucose\"][/thrive:compound] [b]Glucose:[/b] Primary [thrive:compound type=\"atp\"][/thrive:compound] storage for cells, and initial source of food for the player. [b]Glucose[/b] is consumed by several organelles and proteins to produce [thrive:compound type=\"atp\"][/thrive:compound], the most notable being the [b][color=#3796e1][url=thriveopedia:metabolosome]Metabolosomes[/url][/color][/b] and [b][color=#3796e1][url=thriveopedia:mitochondrion]Mitochondrion[/url][/color][/b] as they are specifically used for [b]Glucose[/b]. When the player dies they will respawn with a reserve of [b]Glucose[/b] within their cell, allowing them to readily resume gameplay without fear of starvation. The player must take care should they rely on the readily available [b]Glucose[/b] found in the environment, as every generation the global [b]Glucose[/b] amounts decrease. [b]Glucose[/b] clouds are white in color.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"ammonia\"][/thrive:compound] [b]Ammonia:[/b] Vital compounds required for reproduction. [b]Ammonia[/b] is used to grow and copy the proteins and organelles within the cell and can be found readily throughout the environment. Parts such as the [b][color=#3796e1][url=thriveopedia:nitrogenase]Nitrogenase[/url][/color][/b] and [b][color=#3796e1][url=thriveopedia:nitrogenfixingplastid]Nitroplast[/url][/color][/b] can produce [b]Ammonia[/b] from [thrive:compound type=\"atp\"][/thrive:compound] and [thrive:compound type=\"nitrogen\"][/thrive:compound], saving the player from having to actively seek it out in the environment to reproduce. [b]Ammonia[/b] clouds are orange in color.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"phosphates\"][/thrive:compound] [b]Phosphate:[/b] Identical in purpose to [thrive:compound type=\"ammonia\"][/thrive:compound], [b]Phosphate[/b] is a requirement for reproduction. Unlike [thrive:compound type=\"ammonia\"][/thrive:compound], however, there are no methods of synthesizing [b]Phosphate[/b] so it can only be found in the environment or from predation. [b]Phosphates[/b] clouds are purple in color. [b]Phosphates[/b] crystals are blue or blue-green.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] [b]Hydrogen Sulfide:[/b] An alternative source of [thrive:compound type=\"glucose\"][/thrive:compound] for cells, that can be found in high quantities in a select few patches. Should a player intend to use [b]Hydrogen Sulfide[/b] for energy, they must take care to ensure that the patch they inhabit contains the compound. [b]Hydrogen Sulfide[/b] is only usable if the player possesses [b][color=#3796e1][url=thriveopedia:chemoSynthesizingProteins]Chemosynthesizing Proteins[/url][/color][/b], otherwise the player cannot take in the compound, and any already stored within the cell will be quickly expelled.\n"
-#~ "\n"
-#~ "[thrive:compound type=\"iron\"][/thrive:compound] [b]Iron:[/b] Another alternative source of [thrive:compound type=\"atp\"][/thrive:compound], [b]Iron[/b] is a relatively uncommon resource found in almost, but not all, patches in the world. Unlike any other compound, [b]Iron[/b] can not only be found in clouds but also as variably sized chunks that trail [b]Iron[/b] clouds as they drift. [b]Iron[/b] can only be used by a cell if it possesses [b][color=#3796e1][url=thriveopedia:rusticyanin]Rusticyanin[/url][/color][/b]. [b]Iron[/b] clouds appear brown in color. The chunks themselves can be engulfed for a significant source of [b]Iron[/b]."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_INTRO"
-#~ msgstr ""
-#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
-#~ "\n"
-#~ "Życia.\n"
-#~ "\n"
-#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
-#~ "\n"
-#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "[b]Informacje o ulepszeniach organelli:[/b]"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
-#~ msgstr "Zabij {0} / {1} mikroby/ów"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_PARTS"
-#~ msgstr "Elementy mikroba"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_CONTROLS"
-#~ msgstr "Grafiki koncepcyjne"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_DISTRIBUTION"
-#~ msgstr "Przejścia"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_EASTER_EGGS"
-#~ msgstr "Funkcjonalności"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_MODE"
-#~ msgstr "Dokument projektu gry"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
-#~ msgstr "Funkcjonalności"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
-#~ msgstr "Przejścia"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
-#~ msgstr "Etap Mikroba"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
-#~ msgstr ""
-#~ "Edytor jest strategiczną stroną etapu mikrobowego i jest dostępny za każdym razem, gdy gracz się rozmnaża. To w tym edytorze gracz może ewoluować swój gatunek, umieszczając części z listy dostępnych białek lub organelli na swojej komórce. W każdym pokoleniu gracz otrzymuje 100 Punktów Mutacji (PM), które są używane jako waluta do zakupu tych części. Edytor jest obecnie podzielony na trzy różne okna: stronę raportu, mapę obszarów i właściwy edytor.\n"
-#~ "\n"
-#~ "[b][u]Raport[/u][/b]\n"
-#~ "\n"
-#~ "Menu raportu to pierwsza strona, którą gracz zobaczy po wejściu do edytora. Ta strona opisuje wszystkie zmiany środowiskowe, które zaszły przed wejściem do edytora, takie jak zmiany populacji gatunków, stężenie związków itp. Informacje podane w raporcie mogą być pomocne, ale nie są niezbędne do dobrej gry, więc gracze nie muszą się martwić o analizowanie ich treści.\n"
-#~ "\n"
-#~ "[b][u]Mapa obszarów[/u][/b]\n"
-#~ "\n"
-#~ "Drugą stroną, którą odwiedzi gracz, jest mapa obszarów. To menu wyświetla w zasadzie mapę świata, gdzie obszary reprezentują biomy, które gracz może odwiedzić, połączone liniami reprezentującymi przemierzalne ścieżki. Gracz może wybrać każdy widoczny obszar, aby wyświetlić statystyki środowiskowe tego biomu, takie jak stężenie związków, obecne gatunki i tak dalej. Jeśli wybrany obszar jest połączony z obszarem zajmowanym przez gracza za pomocą ścieżki, gracz będzie mógł wybrać grę na wybranym obszarze po opuszczeniu edytora. Gracze, którzy zamierzają przenieść się do nowych środowisk, powinni zachować ostrożność i sprawdzić obszar przed przeniesieniem się, aby upewnić się, że są przygotowani na to, co nadejdzie.\n"
-#~ "\n"
-#~ "[b][u]Obszary[/u][/b]\n"
-#~ "\n"
-#~ "Poniżej znajduje się pełna lista różnych rodzajów obszarów obecnych w grze.\n"
-#~ "\n"
-#~ "[ul]Abisal pelagiczny (Otchłań)\n"
-#~ "Batypelagial (Głębiny)\n"
-#~ "Mesopelagial (Średnie głębiny)\n"
-#~ "Epipelagial (Ton wodna)\n"
-#~ "Dno morskie\n"
-#~ "Basen pływowy\n"
-#~ "Estuarium\n"
-#~ "Kominy Hydrotermalne\n"
-#~ "Wybrzeże\n"
-#~ "Lodowiec Szelfowy\n"
-#~ "Jaskinie[/ul]\n"
-#~ "\n"
-#~ "[b][u]Biomy[/u][/b]\n"
-#~ "\n"
-#~ "[i]Artykuł główny: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomy Mikrobow</a>[/i]\n"
-#~ "\n"
-#~ "Każdy obszar reprezentuje określony biom. Biom definiuje właściwości fizyczne tego obszaru, takie jak temperatura, ciśnienie i poziom światła.\n"
-#~ "\n"
-#~ "[b][u]Edytor komórki[/u][/b]\n"
-#~ "\n"
-#~ "Strona edytora to miejsce, gdzie gracz może dostosować swoją komórkę część po części. Większość edytora zajmuje pole heksagonalne, na którym umieszczane są części komórki, przy czym środek zajmuje obecna komórka gracza. Na lewo od tej dużej przestrzeni znajduje się lista części, gdzie gracz wybiera części do umieszczenia na swojej komórce lub zmienia jej właściwości, takie jak kolor lub typ membrany. Prawy górny obszar zajmują statystyki organizmu opisujące, do czego zdolna jest komórka, a także pasek bilansu [thrive:compound type=\"atp\"][/thrive:compound], który informuje gracza o ilości wytwarzanego [thrive:compound type=\"atp\"][/thrive:compound] w porównaniu z ilością zużywaną. Gracz powinien zawsze upewnić się, że czerwony pasek jest krótszy niż zielony, inaczej spotka go przedwczesna śmierć z jego własnego powodu. W prawym dolnym rogu gracze znajdą ekran przewidywań autoewolucji, który szczegółowo opisuje, jak dobrze ich gatunek ma sobie radzić z wprowadzonymi zmianami według algorytmu autoewolucji. Wreszcie, w lewym górnym rogu edytora znajdują się karty używane do nawigacji między poprzednimi stronami, a także pasek PM, który wyświetla obecny stan PM gracza.\n"
-#~ "\n"
-#~ "Gracz może umieszczać nowe części lub heksy przylegające do dowolnego istniejącego zajętego heksa lub na heksie cytoplazmy, aby zastąpić ją nową częścią. Jeśli gracz sobie tego życzy, może usuwać części swojej komórki, klikając prawym przyciskiem myszy umieszczone części, kosztem 10 PM za każde usunięcie. Alternatywnie, gracz może użyć przycisków strzałek znajdujących się na dole ekranu edytora, aby cofnąć lub ponowić poprzednie działania, jednak ta funkcjonalność będzie działać tylko na zmiany made w bieżącej sekcji edytora. Przycisk pośrodku przycisków strzałek to klawisz symetrii, po kliknięciu którego zmienia się obecny tryb symetrii gracza. Wszystkie części można usuwać z wyjątkiem trzech: jądra, czynników wiążących i ostatniego heksa komórki. Części te można jednak nadal przesuwać, więc nie stresuj się, jeśli nie podoba ci się ich obecna pozycja!\n"
-#~ "\n"
-#~ "Edytor komórki zawiera trzy różne karty, każda o unikalnej funkcji.\n"
-#~ "\n"
-#~ "[b][u]Struktury[/u][/b]\n"
-#~ "\n"
-#~ "Karta struktury zawiera wszystkie części, które gracz może wybrać, takie jak białka, organella i struktury zewnątrzkomórkowe, jak pilusy. Gracz musi kliknąć na ikonę żądanej części, aby ją wybrać, a następnie kliknąć, gdzie chce ją umieścić w polu heksagonalnym, aby dodać część do swojego organizmu. Karta struktury jest podzielona na trzy kategorie: [b]struktury prokariotyczne[/b], [b]organella zewnętrzne[/b] i [b]organella wewnętrzne[/b]. Wewnętrznych organelli gracz w szczególności nie może używać, dopóki nie wyewoluuje jądra. Gracz może również swobodnie modyfikować, usuwać lub przenosić umieszczone części podczas korzystania z karty struktury.\n"
-#~ "\n"
-#~ "[b][u]Membrany[/u][/b]\n"
-#~ "\n"
-#~ "Karta membrany zawiera opcje dostosowywania membrany komórkowej. Tutaj graczowi przedstawiona jest lista przycisków reprezentujących różne odmiany membran i ścian komórkowych, każda z unikalnymi statystykami i zdolnościami. Aby wybrać typ membrany, gracz musi tylko upewnić się, że ma wystarczająco dużo PM i kliknąć żądany typ. Gracz otrzymuje również suwak, który reguluje płynność i sztywność kosztem 2 PM za zmianę. Im bardziej płynna jest komórka, tym jest szybsza i kruchsza, podczas gdy sztywne komórki są trwałe, ale wolne. Na dole karty membrany znajduje się koło kolorów, które pozwala graczowi wybrać kolor swojej komórki. Ta funkcja jest całkowicie kosmetyczna i nie kosztuje PM do zmiany.\n"
-#~ "\n"
-#~ "[b][u]Zachowania[/u][/b]\n"
-#~ "\n"
-#~ "Karta zachowania przedstawia graczowi listę skal behawioralnych i suwaków do ich regulacji. Regulacja tych suwaków pozwala graczowi kontrolować, jak sztuczna inteligencja jego gatunku reaguje na świat around, ale obecnie nie wpływa na samego gracza. Każdy suwak reprezentuje dwie skrajności skali osobowości, których pozycja określa, jak bardzo gatunek skłania się w danym nastawieniu.\n"
-#~ "\n"
-#~ "Aktualne skale osobowości to:\n"
-#~ "\n"
-#~ "[ul]Pokojowy/Agresywny: Określa, jak wrogi lub obojętny jest gatunek wobec innych gatunków.\n"
-#~ "Ostrożny/Oportunistyczny: Określa, jak bardzo gatunek jest skłonny narazić się dla potencjalnego zysku.\n"
-#~ "Odważny/Lękliwy: Określa, jak bardzo gatunek jest skłonny uciekać przed postrzeganymi zagrożeniami i jak groźne one muszą być.\n"
-#~ "Osiadły/Aktywny: Określa, jak bardzo gatunek jest skłonny się poruszać, jeśli w ogóle, bez bodźca.\n"
-#~ "Reaktywny/Skoncentrowany: Określa, jak szybko gatunek rezygnuje z realizacji celu, jeśli w ogóle.[/ul]"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
-#~ msgstr ""
-#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
-#~ "\n"
-#~ "Życia.\n"
-#~ "\n"
-#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
-#~ "\n"
-#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
-#~ msgstr "Etap Mikroba"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
-#~ msgstr ""
-#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
-#~ "\n"
-#~ "Życia.\n"
-#~ "\n"
-#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
-#~ "\n"
-#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
-#~ msgstr ""
-#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
-#~ "\n"
-#~ "Życia.\n"
-#~ "\n"
-#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
-#~ "\n"
-#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
-#~ msgstr ""
-#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
-#~ "\n"
-#~ "Życia.\n"
-#~ "\n"
-#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
-#~ "\n"
-#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
-#~ msgstr ""
-#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
-#~ "\n"
-#~ "Życia.\n"
-#~ "\n"
-#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
-#~ "\n"
-#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
-#~ msgstr ""
-#~ "Edytor jest strategiczną stroną etapu mikrobowego i jest dostępny za każdym razem, gdy gracz się rozmnaża. To w tym edytorze gracz może ewoluować swój gatunek, umieszczając części z listy dostępnych białek lub organelli na swojej komórce. W każdym pokoleniu gracz otrzymuje 100 Punktów Mutacji (PM), które są używane jako waluta do zakupu tych części. Edytor jest obecnie podzielony na trzy różne okna: stronę raportu, mapę obszarów i właściwy edytor.\n"
-#~ "\n"
-#~ "[b][u]Raport[/u][/b]\n"
-#~ "\n"
-#~ "Menu raportu to pierwsza strona, którą gracz zobaczy po wejściu do edytora. Ta strona opisuje wszystkie zmiany środowiskowe, które zaszły przed wejściem do edytora, takie jak zmiany populacji gatunków, stężenie związków itp. Informacje podane w raporcie mogą być pomocne, ale nie są niezbędne do dobrej gry, więc gracze nie muszą się martwić o analizowanie ich treści.\n"
-#~ "\n"
-#~ "[b][u]Mapa obszarów[/u][/b]\n"
-#~ "\n"
-#~ "Drugą stroną, którą odwiedzi gracz, jest mapa obszarów. To menu wyświetla w zasadzie mapę świata, gdzie obszary reprezentują biomy, które gracz może odwiedzić, połączone liniami reprezentującymi przemierzalne ścieżki. Gracz może wybrać każdy widoczny obszar, aby wyświetlić statystyki środowiskowe tego biomu, takie jak stężenie związków, obecne gatunki i tak dalej. Jeśli wybrany obszar jest połączony z obszarem zajmowanym przez gracza za pomocą ścieżki, gracz będzie mógł wybrać grę na wybranym obszarze po opuszczeniu edytora. Gracze, którzy zamierzają przenieść się do nowych środowisk, powinni zachować ostrożność i sprawdzić obszar przed przeniesieniem się, aby upewnić się, że są przygotowani na to, co nadejdzie.\n"
-#~ "\n"
-#~ "[b][u]Obszary[/u][/b]\n"
-#~ "\n"
-#~ "Poniżej znajduje się pełna lista różnych rodzajów obszarów obecnych w grze.\n"
-#~ "\n"
-#~ "[ul]Abisal pelagiczny (Otchłań)\n"
-#~ "Batypelagial (Głębiny)\n"
-#~ "Mesopelagial (Średnie głębiny)\n"
-#~ "Epipelagial (Ton wodna)\n"
-#~ "Dno morskie\n"
-#~ "Basen pływowy\n"
-#~ "Estuarium\n"
-#~ "Kominy Hydrotermalne\n"
-#~ "Wybrzeże\n"
-#~ "Lodowiec Szelfowy\n"
-#~ "Jaskinie[/ul]\n"
-#~ "\n"
-#~ "[b][u]Biomy[/u][/b]\n"
-#~ "\n"
-#~ "[i]Artykuł główny: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomy Mikrobow</a>[/i]\n"
-#~ "\n"
-#~ "Każdy obszar reprezentuje określony biom. Biom definiuje właściwości fizyczne tego obszaru, takie jak temperatura, ciśnienie i poziom światła.\n"
-#~ "\n"
-#~ "[b][u]Edytor komórki[/u][/b]\n"
-#~ "\n"
-#~ "Strona edytora to miejsce, gdzie gracz może dostosować swoją komórkę część po części. Większość edytora zajmuje pole heksagonalne, na którym umieszczane są części komórki, przy czym środek zajmuje obecna komórka gracza. Na lewo od tej dużej przestrzeni znajduje się lista części, gdzie gracz wybiera części do umieszczenia na swojej komórce lub zmienia jej właściwości, takie jak kolor lub typ membrany. Prawy górny obszar zajmują statystyki organizmu opisujące, do czego zdolna jest komórka, a także pasek bilansu [thrive:compound type=\"atp\"][/thrive:compound], który informuje gracza o ilości wytwarzanego [thrive:compound type=\"atp\"][/thrive:compound] w porównaniu z ilością zużywaną. Gracz powinien zawsze upewnić się, że czerwony pasek jest krótszy niż zielony, inaczej spotka go przedwczesna śmierć z jego własnego powodu. W prawym dolnym rogu gracze znajdą ekran przewidywań autoewolucji, który szczegółowo opisuje, jak dobrze ich gatunek ma sobie radzić z wprowadzonymi zmianami według algorytmu autoewolucji. Wreszcie, w lewym górnym rogu edytora znajdują się karty używane do nawigacji między poprzednimi stronami, a także pasek PM, który wyświetla obecny stan PM gracza.\n"
-#~ "\n"
-#~ "Gracz może umieszczać nowe części lub heksy przylegające do dowolnego istniejącego zajętego heksa lub na heksie cytoplazmy, aby zastąpić ją nową częścią. Jeśli gracz sobie tego życzy, może usuwać części swojej komórki, klikając prawym przyciskiem myszy umieszczone części, kosztem 10 PM za każde usunięcie. Alternatywnie, gracz może użyć przycisków strzałek znajdujących się na dole ekranu edytora, aby cofnąć lub ponowić poprzednie działania, jednak ta funkcjonalność będzie działać tylko na zmiany made w bieżącej sekcji edytora. Przycisk pośrodku przycisków strzałek to klawisz symetrii, po kliknięciu którego zmienia się obecny tryb symetrii gracza. Wszystkie części można usuwać z wyjątkiem trzech: jądra, czynników wiążących i ostatniego heksa komórki. Części te można jednak nadal przesuwać, więc nie stresuj się, jeśli nie podoba ci się ich obecna pozycja!\n"
-#~ "\n"
-#~ "Edytor komórki zawiera trzy różne karty, każda o unikalnej funkcji.\n"
-#~ "\n"
-#~ "[b][u]Struktury[/u][/b]\n"
-#~ "\n"
-#~ "Karta struktury zawiera wszystkie części, które gracz może wybrać, takie jak białka, organella i struktury zewnątrzkomórkowe, jak pilusy. Gracz musi kliknąć na ikonę żądanej części, aby ją wybrać, a następnie kliknąć, gdzie chce ją umieścić w polu heksagonalnym, aby dodać część do swojego organizmu. Karta struktury jest podzielona na trzy kategorie: [b]struktury prokariotyczne[/b], [b]organella zewnętrzne[/b] i [b]organella wewnętrzne[/b]. Wewnętrznych organelli gracz w szczególności nie może używać, dopóki nie wyewoluuje jądra. Gracz może również swobodnie modyfikować, usuwać lub przenosić umieszczone części podczas korzystania z karty struktury.\n"
-#~ "\n"
-#~ "[b][u]Membrany[/u][/b]\n"
-#~ "\n"
-#~ "Karta membrany zawiera opcje dostosowywania membrany komórkowej. Tutaj graczowi przedstawiona jest lista przycisków reprezentujących różne odmiany membran i ścian komórkowych, każda z unikalnymi statystykami i zdolnościami. Aby wybrać typ membrany, gracz musi tylko upewnić się, że ma wystarczająco dużo PM i kliknąć żądany typ. Gracz otrzymuje również suwak, który reguluje płynność i sztywność kosztem 2 PM za zmianę. Im bardziej płynna jest komórka, tym jest szybsza i kruchsza, podczas gdy sztywne komórki są trwałe, ale wolne. Na dole karty membrany znajduje się koło kolorów, które pozwala graczowi wybrać kolor swojej komórki. Ta funkcja jest całkowicie kosmetyczna i nie kosztuje PM do zmiany.\n"
-#~ "\n"
-#~ "[b][u]Zachowania[/u][/b]\n"
-#~ "\n"
-#~ "Karta zachowania przedstawia graczowi listę skal behawioralnych i suwaków do ich regulacji. Regulacja tych suwaków pozwala graczowi kontrolować, jak sztuczna inteligencja jego gatunku reaguje na świat around, ale obecnie nie wpływa na samego gracza. Każdy suwak reprezentuje dwie skrajności skali osobowości, których pozycja określa, jak bardzo gatunek skłania się w danym nastawieniu.\n"
-#~ "\n"
-#~ "Aktualne skale osobowości to:\n"
-#~ "\n"
-#~ "[ul]Pokojowy/Agresywny: Określa, jak wrogi lub obojętny jest gatunek wobec innych gatunków.\n"
-#~ "Ostrożny/Oportunistyczny: Określa, jak bardzo gatunek jest skłonny narazić się dla potencjalnego zysku.\n"
-#~ "Odważny/Lękliwy: Określa, jak bardzo gatunek jest skłonny uciekać przed postrzeganymi zagrożeniami i jak groźne one muszą być.\n"
-#~ "Osiadły/Aktywny: Określa, jak bardzo gatunek jest skłonny się poruszać, jeśli w ogóle, bez bodźca.\n"
-#~ "Reaktywny/Skoncentrowany: Określa, jak szybko gatunek rezygnuje z realizacji celu, jeśli w ogóle.[/ul]"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
-#~ msgstr "Etap Mikroba"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
-#~ msgstr "Etap Mikroba"
-
 #~ msgid "WIKI_FILEMELANOSOMEICONJPG"
 #~ msgstr "File:MelanosomeIcon.jpg"
+
+#~ msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#~ msgstr "Cykl dnia i nocy"
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "Brak przystosowania do obecnych warunków środowiskowych. Koszt osmoregulacji: {0}%, szybkość bioprocesów: {1}%, zdrowie: {2}%"
@@ -11811,3 +11476,310 @@ msgstr "Oddal"
 
 #~ msgid "DOT_RATE_SCALES"
 #~ msgstr ". Stosunek się skaluje"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Podpowiedzi"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutacje i Punkty Mutacji"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Elementy mikroba"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Interfejs"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "The Microbe Stage takes place in a 3D environment viewed from a 2D perspective, as if being viewed from a microscope. Here, the player must steer their cell into brightly colored compound clouds to sustain and grow their cell until they can reproduce. At the beginning of the game there will be no predators, the only dangers being starvation and the occasional toxin. However, as the player reproduces, new competing species will branch away from the player's species and steadily become an increasingly dangerous obstacle for the player to overcome. While at first the player is a tiny cell only capable of consuming [thrive:compound type=\"glucose\"][/thrive:compound] [thrive:compound type=\"ammonia\"][/thrive:compound] and [thrive:compound type=\"phosphates\"][/thrive:compound], the player will be able to adapt their cell in any way they choose after every reproduction, granting the player new abilities and options as time goes on. This comes at a cost however, as the player cell becomes larger and more complex, it will require more food to sustain. The player must take care to ensure that their cell is always sustainable or they will quickly starve. Additionally, species that arise from your own will inherit your adaptations, so the player must be cautious of how soon they develop things such as weaponry.\n"
+#~ "\n"
+#~ "[b][u]Controls[/u][/b]\n"
+#~ "\n"
+#~ "The Microbe Stage is played using the keyboard and mouse. The cell always faces the mouse cursor's position, while the WASD keys will propel the cell in a direction relative to the cursor's position. For example, pressing the W key will make the cell travel forward towards the mouse cursor. Whereas pressing the S key will make the cell travel backwards away from the mouse cursor. These controls allow the player to strategically move their cell to dodge toxin projectiles or position themselves to catch as many prey cells as they can.The mouse is also used to interact with the various UI elements on the screen.\n"
+#~ "\n"
+#~ "Pressing the G key will enable Engulfment Mode. In this mode, the cell will begin flashing with a blue overlay and damage any cells smaller than them they come into contact with. All cells have this ability, regardless of adaptations so it would be wise to avoid approaching larger cells if the player does not have any defenses.\n"
+#~ "\n"
+#~ "Pressing the E key will expel a toxin projectile from your cell, should your cell possess toxin generating parts.\n"
+#~ "\n"
+#~ "Za pomocą kółka myszy gracz może przybliżać i oddalać widok dla łatwiejszego odnalezienia się w otoczeniu bądź przyjrzenia się swojej komórce z bliska.\n"
+#~ "\n"
+#~ "Wciśnięcie X spowoduje, że komórka sama będzie się poruszać do przodu. Dzięki temu gracz nie musi cały czas trzymać przycisków ruchu jeśli nie potrzebuje precyzyjnego sterowania komórką. Sterowanie myszą nadal jest możliwe, a wciśnięcie dowolnego klawisza ruchu wyłączy automatyczne poruszanie się.\n"
+#~ "\n"
+#~ "[b][u]Environment[/u][/b]\n"
+#~ "\n"
+#~ "These are unique parameters that relate to the climate of the current patch and act as a passive effect on the cells.\n"
+#~ "\n"
+#~ "[indent]—   [b]Temperature:[/b] The measure of heat in the current environment. Temperature currently has no direct effect on cells, but is needed to generate energy using thermoplasts.[/indent]\n"
+#~ "\n"
+#~ "[indent]—   [b]Pressure:[/b] The amount of crushing force in the environment due to depth. Pressure currently has no effect in the game.[/indent]\n"
+#~ "\n"
+#~ "[indent]—   [b]Lux:[/b] The amount of light reaching the environment. Lux is vital for photosynthesis to function, so photosynthesizers should make sure that the environment they inhabit has enough light to support them. 50% lux and above makes for a perfectly suitable home for photosynthesizers.[/indent]\n"
+#~ "\n"
+#~ "These are gasses that are present within a patch and do not have a physical presence in the game world. These elements act as a passive effect on various processes of the cell and can be required for certain proteins and organelles to function.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"oxygen\"][/thrive:compound] [b]Oxygen:[/b] An important gas for aerobic respiration, [b]Oxygen[/b] is used by parts such as [b][color=#3796e1][url=thriveopedia:metabolosome]Metabolosomes[/url][/color][/b] to perform their purposes. The more [b]Oxygen[/b]  that is present in a patch, the better these parts will perform. Currently, [b]Oxygen[/b]  has no other effect on cells. The concentration starts at 0% in all patches, increases by frequency of photosynthesis, and decreases by frequency of respiration, aerobic [thrive:compound type=\"nitrogen\"][/thrive:compound] fixation and some toxin synthesis.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"nitrogen\"][/thrive:compound] [b]Nitrogen:[/b] A gas used by cells for [b]Nitrogen[/b] fixation in the synthesis of [thrive:compound type=\"ammonia\"][/thrive:compound]. [b]Nitrogen[/b] currently has no other effect on cells. Concentration decreases by frequency of [b]Nitrogen[/b] fixation.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"carbondioxide\"][/thrive:compound] [b]Carbon Dioxide:[/b] An important gas for chemosynthesis and photosynthesis. [b]Carbon Dioxide[/b] currently starts at a concentration from 8% to 30% in different patches. The concentration decreases by frequency of photosynthesis and [thrive:compound type=\"iron\"][/thrive:compound] or [thrive:compound type=\"hydrogensulfide\"][/thrive:compound] chemosyntheis, and increases by frequency of respiration.\n"
+#~ "\n"
+#~ "There are several compounds present in the Microbe Stage. Below is a list of all compounds and their uses.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"glucose\"][/thrive:compound] [b]Glucose:[/b] Primary [thrive:compound type=\"atp\"][/thrive:compound] storage for cells, and initial source of food for the player. [b]Glucose[/b] is consumed by several organelles and proteins to produce [thrive:compound type=\"atp\"][/thrive:compound], the most notable being the [b][color=#3796e1][url=thriveopedia:metabolosome]Metabolosomes[/url][/color][/b] and [b][color=#3796e1][url=thriveopedia:mitochondrion]Mitochondrion[/url][/color][/b] as they are specifically used for [b]Glucose[/b]. When the player dies they will respawn with a reserve of [b]Glucose[/b] within their cell, allowing them to readily resume gameplay without fear of starvation. The player must take care should they rely on the readily available [b]Glucose[/b] found in the environment, as every generation the global [b]Glucose[/b] amounts decrease. [b]Glucose[/b] clouds are white in color.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"ammonia\"][/thrive:compound] [b]Ammonia:[/b] Vital compounds required for reproduction. [b]Ammonia[/b] is used to grow and copy the proteins and organelles within the cell and can be found readily throughout the environment. Parts such as the [b][color=#3796e1][url=thriveopedia:nitrogenase]Nitrogenase[/url][/color][/b] and [b][color=#3796e1][url=thriveopedia:nitrogenfixingplastid]Nitroplast[/url][/color][/b] can produce [b]Ammonia[/b] from [thrive:compound type=\"atp\"][/thrive:compound] and [thrive:compound type=\"nitrogen\"][/thrive:compound], saving the player from having to actively seek it out in the environment to reproduce. [b]Ammonia[/b] clouds are orange in color.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"phosphates\"][/thrive:compound] [b]Phosphate:[/b] Identical in purpose to [thrive:compound type=\"ammonia\"][/thrive:compound], [b]Phosphate[/b] is a requirement for reproduction. Unlike [thrive:compound type=\"ammonia\"][/thrive:compound], however, there are no methods of synthesizing [b]Phosphate[/b] so it can only be found in the environment or from predation. [b]Phosphates[/b] clouds are purple in color. [b]Phosphates[/b] crystals are blue or blue-green.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] [b]Hydrogen Sulfide:[/b] An alternative source of [thrive:compound type=\"glucose\"][/thrive:compound] for cells, that can be found in high quantities in a select few patches. Should a player intend to use [b]Hydrogen Sulfide[/b] for energy, they must take care to ensure that the patch they inhabit contains the compound. [b]Hydrogen Sulfide[/b] is only usable if the player possesses [b][color=#3796e1][url=thriveopedia:chemoSynthesizingProteins]Chemosynthesizing Proteins[/url][/color][/b], otherwise the player cannot take in the compound, and any already stored within the cell will be quickly expelled.\n"
+#~ "\n"
+#~ "[thrive:compound type=\"iron\"][/thrive:compound] [b]Iron:[/b] Another alternative source of [thrive:compound type=\"atp\"][/thrive:compound], [b]Iron[/b] is a relatively uncommon resource found in almost, but not all, patches in the world. Unlike any other compound, [b]Iron[/b] can not only be found in clouds but also as variably sized chunks that trail [b]Iron[/b] clouds as they drift. [b]Iron[/b] can only be used by a cell if it possesses [b][color=#3796e1][url=thriveopedia:rusticyanin]Rusticyanin[/url][/color][/b]. [b]Iron[/b] clouds appear brown in color. The chunks themselves can be engulfed for a significant source of [b]Iron[/b]."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
+#~ "\n"
+#~ "Życia.\n"
+#~ "\n"
+#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
+#~ "\n"
+#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]Informacje o ulepszeniach organelli:[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Zabij {0} / {1} mikroby/ów"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Elementy mikroba"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Grafiki koncepcyjne"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Przejścia"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Funkcjonalności"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "Dokument projektu gry"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Funkcjonalności"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Przejścia"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "Etap Mikroba"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr ""
+#~ "Edytor jest strategiczną stroną etapu mikrobowego i jest dostępny za każdym razem, gdy gracz się rozmnaża. To w tym edytorze gracz może ewoluować swój gatunek, umieszczając części z listy dostępnych białek lub organelli na swojej komórce. W każdym pokoleniu gracz otrzymuje 100 Punktów Mutacji (PM), które są używane jako waluta do zakupu tych części. Edytor jest obecnie podzielony na trzy różne okna: stronę raportu, mapę obszarów i właściwy edytor.\n"
+#~ "\n"
+#~ "[b][u]Raport[/u][/b]\n"
+#~ "\n"
+#~ "Menu raportu to pierwsza strona, którą gracz zobaczy po wejściu do edytora. Ta strona opisuje wszystkie zmiany środowiskowe, które zaszły przed wejściem do edytora, takie jak zmiany populacji gatunków, stężenie związków itp. Informacje podane w raporcie mogą być pomocne, ale nie są niezbędne do dobrej gry, więc gracze nie muszą się martwić o analizowanie ich treści.\n"
+#~ "\n"
+#~ "[b][u]Mapa obszarów[/u][/b]\n"
+#~ "\n"
+#~ "Drugą stroną, którą odwiedzi gracz, jest mapa obszarów. To menu wyświetla w zasadzie mapę świata, gdzie obszary reprezentują biomy, które gracz może odwiedzić, połączone liniami reprezentującymi przemierzalne ścieżki. Gracz może wybrać każdy widoczny obszar, aby wyświetlić statystyki środowiskowe tego biomu, takie jak stężenie związków, obecne gatunki i tak dalej. Jeśli wybrany obszar jest połączony z obszarem zajmowanym przez gracza za pomocą ścieżki, gracz będzie mógł wybrać grę na wybranym obszarze po opuszczeniu edytora. Gracze, którzy zamierzają przenieść się do nowych środowisk, powinni zachować ostrożność i sprawdzić obszar przed przeniesieniem się, aby upewnić się, że są przygotowani na to, co nadejdzie.\n"
+#~ "\n"
+#~ "[b][u]Obszary[/u][/b]\n"
+#~ "\n"
+#~ "Poniżej znajduje się pełna lista różnych rodzajów obszarów obecnych w grze.\n"
+#~ "\n"
+#~ "[ul]Abisal pelagiczny (Otchłań)\n"
+#~ "Batypelagial (Głębiny)\n"
+#~ "Mesopelagial (Średnie głębiny)\n"
+#~ "Epipelagial (Ton wodna)\n"
+#~ "Dno morskie\n"
+#~ "Basen pływowy\n"
+#~ "Estuarium\n"
+#~ "Kominy Hydrotermalne\n"
+#~ "Wybrzeże\n"
+#~ "Lodowiec Szelfowy\n"
+#~ "Jaskinie[/ul]\n"
+#~ "\n"
+#~ "[b][u]Biomy[/u][/b]\n"
+#~ "\n"
+#~ "[i]Artykuł główny: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomy Mikrobow</a>[/i]\n"
+#~ "\n"
+#~ "Każdy obszar reprezentuje określony biom. Biom definiuje właściwości fizyczne tego obszaru, takie jak temperatura, ciśnienie i poziom światła.\n"
+#~ "\n"
+#~ "[b][u]Edytor komórki[/u][/b]\n"
+#~ "\n"
+#~ "Strona edytora to miejsce, gdzie gracz może dostosować swoją komórkę część po części. Większość edytora zajmuje pole heksagonalne, na którym umieszczane są części komórki, przy czym środek zajmuje obecna komórka gracza. Na lewo od tej dużej przestrzeni znajduje się lista części, gdzie gracz wybiera części do umieszczenia na swojej komórce lub zmienia jej właściwości, takie jak kolor lub typ membrany. Prawy górny obszar zajmują statystyki organizmu opisujące, do czego zdolna jest komórka, a także pasek bilansu [thrive:compound type=\"atp\"][/thrive:compound], który informuje gracza o ilości wytwarzanego [thrive:compound type=\"atp\"][/thrive:compound] w porównaniu z ilością zużywaną. Gracz powinien zawsze upewnić się, że czerwony pasek jest krótszy niż zielony, inaczej spotka go przedwczesna śmierć z jego własnego powodu. W prawym dolnym rogu gracze znajdą ekran przewidywań autoewolucji, który szczegółowo opisuje, jak dobrze ich gatunek ma sobie radzić z wprowadzonymi zmianami według algorytmu autoewolucji. Wreszcie, w lewym górnym rogu edytora znajdują się karty używane do nawigacji między poprzednimi stronami, a także pasek PM, który wyświetla obecny stan PM gracza.\n"
+#~ "\n"
+#~ "Gracz może umieszczać nowe części lub heksy przylegające do dowolnego istniejącego zajętego heksa lub na heksie cytoplazmy, aby zastąpić ją nową częścią. Jeśli gracz sobie tego życzy, może usuwać części swojej komórki, klikając prawym przyciskiem myszy umieszczone części, kosztem 10 PM za każde usunięcie. Alternatywnie, gracz może użyć przycisków strzałek znajdujących się na dole ekranu edytora, aby cofnąć lub ponowić poprzednie działania, jednak ta funkcjonalność będzie działać tylko na zmiany made w bieżącej sekcji edytora. Przycisk pośrodku przycisków strzałek to klawisz symetrii, po kliknięciu którego zmienia się obecny tryb symetrii gracza. Wszystkie części można usuwać z wyjątkiem trzech: jądra, czynników wiążących i ostatniego heksa komórki. Części te można jednak nadal przesuwać, więc nie stresuj się, jeśli nie podoba ci się ich obecna pozycja!\n"
+#~ "\n"
+#~ "Edytor komórki zawiera trzy różne karty, każda o unikalnej funkcji.\n"
+#~ "\n"
+#~ "[b][u]Struktury[/u][/b]\n"
+#~ "\n"
+#~ "Karta struktury zawiera wszystkie części, które gracz może wybrać, takie jak białka, organella i struktury zewnątrzkomórkowe, jak pilusy. Gracz musi kliknąć na ikonę żądanej części, aby ją wybrać, a następnie kliknąć, gdzie chce ją umieścić w polu heksagonalnym, aby dodać część do swojego organizmu. Karta struktury jest podzielona na trzy kategorie: [b]struktury prokariotyczne[/b], [b]organella zewnętrzne[/b] i [b]organella wewnętrzne[/b]. Wewnętrznych organelli gracz w szczególności nie może używać, dopóki nie wyewoluuje jądra. Gracz może również swobodnie modyfikować, usuwać lub przenosić umieszczone części podczas korzystania z karty struktury.\n"
+#~ "\n"
+#~ "[b][u]Membrany[/u][/b]\n"
+#~ "\n"
+#~ "Karta membrany zawiera opcje dostosowywania membrany komórkowej. Tutaj graczowi przedstawiona jest lista przycisków reprezentujących różne odmiany membran i ścian komórkowych, każda z unikalnymi statystykami i zdolnościami. Aby wybrać typ membrany, gracz musi tylko upewnić się, że ma wystarczająco dużo PM i kliknąć żądany typ. Gracz otrzymuje również suwak, który reguluje płynność i sztywność kosztem 2 PM za zmianę. Im bardziej płynna jest komórka, tym jest szybsza i kruchsza, podczas gdy sztywne komórki są trwałe, ale wolne. Na dole karty membrany znajduje się koło kolorów, które pozwala graczowi wybrać kolor swojej komórki. Ta funkcja jest całkowicie kosmetyczna i nie kosztuje PM do zmiany.\n"
+#~ "\n"
+#~ "[b][u]Zachowania[/u][/b]\n"
+#~ "\n"
+#~ "Karta zachowania przedstawia graczowi listę skal behawioralnych i suwaków do ich regulacji. Regulacja tych suwaków pozwala graczowi kontrolować, jak sztuczna inteligencja jego gatunku reaguje na świat around, ale obecnie nie wpływa na samego gracza. Każdy suwak reprezentuje dwie skrajności skali osobowości, których pozycja określa, jak bardzo gatunek skłania się w danym nastawieniu.\n"
+#~ "\n"
+#~ "Aktualne skale osobowości to:\n"
+#~ "\n"
+#~ "[ul]Pokojowy/Agresywny: Określa, jak wrogi lub obojętny jest gatunek wobec innych gatunków.\n"
+#~ "Ostrożny/Oportunistyczny: Określa, jak bardzo gatunek jest skłonny narazić się dla potencjalnego zysku.\n"
+#~ "Odważny/Lękliwy: Określa, jak bardzo gatunek jest skłonny uciekać przed postrzeganymi zagrożeniami i jak groźne one muszą być.\n"
+#~ "Osiadły/Aktywny: Określa, jak bardzo gatunek jest skłonny się poruszać, jeśli w ogóle, bez bodźca.\n"
+#~ "Reaktywny/Skoncentrowany: Określa, jak szybko gatunek rezygnuje z realizacji celu, jeśli w ogóle.[/ul]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
+#~ "\n"
+#~ "Życia.\n"
+#~ "\n"
+#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
+#~ "\n"
+#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Etap Mikroba"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
+#~ "\n"
+#~ "Życia.\n"
+#~ "\n"
+#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
+#~ "\n"
+#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
+#~ "\n"
+#~ "Życia.\n"
+#~ "\n"
+#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
+#~ "\n"
+#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
+#~ "\n"
+#~ "Życia.\n"
+#~ "\n"
+#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
+#~ "\n"
+#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "Na odległej obcej planecie, eony aktywności wulkanicznej i upadków meteorytów doprowadziły do powstania prawdziwego fenomenu we wszechświecie.\n"
+#~ "\n"
+#~ "Życia.\n"
+#~ "\n"
+#~ "Proste mikroby powstały w głębinach oceanu. Jesteś przodkiem wszelkiego życia na tej planecie.\n"
+#~ "\n"
+#~ "Żeby przetrwać w tym niesprzyjającym świecie, musisz zbierać różne związki chemiczne i ewoluować aby wygrać rywalizację z innymi gatunkami."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr ""
+#~ "Edytor jest strategiczną stroną etapu mikrobowego i jest dostępny za każdym razem, gdy gracz się rozmnaża. To w tym edytorze gracz może ewoluować swój gatunek, umieszczając części z listy dostępnych białek lub organelli na swojej komórce. W każdym pokoleniu gracz otrzymuje 100 Punktów Mutacji (PM), które są używane jako waluta do zakupu tych części. Edytor jest obecnie podzielony na trzy różne okna: stronę raportu, mapę obszarów i właściwy edytor.\n"
+#~ "\n"
+#~ "[b][u]Raport[/u][/b]\n"
+#~ "\n"
+#~ "Menu raportu to pierwsza strona, którą gracz zobaczy po wejściu do edytora. Ta strona opisuje wszystkie zmiany środowiskowe, które zaszły przed wejściem do edytora, takie jak zmiany populacji gatunków, stężenie związków itp. Informacje podane w raporcie mogą być pomocne, ale nie są niezbędne do dobrej gry, więc gracze nie muszą się martwić o analizowanie ich treści.\n"
+#~ "\n"
+#~ "[b][u]Mapa obszarów[/u][/b]\n"
+#~ "\n"
+#~ "Drugą stroną, którą odwiedzi gracz, jest mapa obszarów. To menu wyświetla w zasadzie mapę świata, gdzie obszary reprezentują biomy, które gracz może odwiedzić, połączone liniami reprezentującymi przemierzalne ścieżki. Gracz może wybrać każdy widoczny obszar, aby wyświetlić statystyki środowiskowe tego biomu, takie jak stężenie związków, obecne gatunki i tak dalej. Jeśli wybrany obszar jest połączony z obszarem zajmowanym przez gracza za pomocą ścieżki, gracz będzie mógł wybrać grę na wybranym obszarze po opuszczeniu edytora. Gracze, którzy zamierzają przenieść się do nowych środowisk, powinni zachować ostrożność i sprawdzić obszar przed przeniesieniem się, aby upewnić się, że są przygotowani na to, co nadejdzie.\n"
+#~ "\n"
+#~ "[b][u]Obszary[/u][/b]\n"
+#~ "\n"
+#~ "Poniżej znajduje się pełna lista różnych rodzajów obszarów obecnych w grze.\n"
+#~ "\n"
+#~ "[ul]Abisal pelagiczny (Otchłań)\n"
+#~ "Batypelagial (Głębiny)\n"
+#~ "Mesopelagial (Średnie głębiny)\n"
+#~ "Epipelagial (Ton wodna)\n"
+#~ "Dno morskie\n"
+#~ "Basen pływowy\n"
+#~ "Estuarium\n"
+#~ "Kominy Hydrotermalne\n"
+#~ "Wybrzeże\n"
+#~ "Lodowiec Szelfowy\n"
+#~ "Jaskinie[/ul]\n"
+#~ "\n"
+#~ "[b][u]Biomy[/u][/b]\n"
+#~ "\n"
+#~ "[i]Artykuł główny: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomy Mikrobow</a>[/i]\n"
+#~ "\n"
+#~ "Każdy obszar reprezentuje określony biom. Biom definiuje właściwości fizyczne tego obszaru, takie jak temperatura, ciśnienie i poziom światła.\n"
+#~ "\n"
+#~ "[b][u]Edytor komórki[/u][/b]\n"
+#~ "\n"
+#~ "Strona edytora to miejsce, gdzie gracz może dostosować swoją komórkę część po części. Większość edytora zajmuje pole heksagonalne, na którym umieszczane są części komórki, przy czym środek zajmuje obecna komórka gracza. Na lewo od tej dużej przestrzeni znajduje się lista części, gdzie gracz wybiera części do umieszczenia na swojej komórce lub zmienia jej właściwości, takie jak kolor lub typ membrany. Prawy górny obszar zajmują statystyki organizmu opisujące, do czego zdolna jest komórka, a także pasek bilansu [thrive:compound type=\"atp\"][/thrive:compound], który informuje gracza o ilości wytwarzanego [thrive:compound type=\"atp\"][/thrive:compound] w porównaniu z ilością zużywaną. Gracz powinien zawsze upewnić się, że czerwony pasek jest krótszy niż zielony, inaczej spotka go przedwczesna śmierć z jego własnego powodu. W prawym dolnym rogu gracze znajdą ekran przewidywań autoewolucji, który szczegółowo opisuje, jak dobrze ich gatunek ma sobie radzić z wprowadzonymi zmianami według algorytmu autoewolucji. Wreszcie, w lewym górnym rogu edytora znajdują się karty używane do nawigacji między poprzednimi stronami, a także pasek PM, który wyświetla obecny stan PM gracza.\n"
+#~ "\n"
+#~ "Gracz może umieszczać nowe części lub heksy przylegające do dowolnego istniejącego zajętego heksa lub na heksie cytoplazmy, aby zastąpić ją nową częścią. Jeśli gracz sobie tego życzy, może usuwać części swojej komórki, klikając prawym przyciskiem myszy umieszczone części, kosztem 10 PM za każde usunięcie. Alternatywnie, gracz może użyć przycisków strzałek znajdujących się na dole ekranu edytora, aby cofnąć lub ponowić poprzednie działania, jednak ta funkcjonalność będzie działać tylko na zmiany made w bieżącej sekcji edytora. Przycisk pośrodku przycisków strzałek to klawisz symetrii, po kliknięciu którego zmienia się obecny tryb symetrii gracza. Wszystkie części można usuwać z wyjątkiem trzech: jądra, czynników wiążących i ostatniego heksa komórki. Części te można jednak nadal przesuwać, więc nie stresuj się, jeśli nie podoba ci się ich obecna pozycja!\n"
+#~ "\n"
+#~ "Edytor komórki zawiera trzy różne karty, każda o unikalnej funkcji.\n"
+#~ "\n"
+#~ "[b][u]Struktury[/u][/b]\n"
+#~ "\n"
+#~ "Karta struktury zawiera wszystkie części, które gracz może wybrać, takie jak białka, organella i struktury zewnątrzkomórkowe, jak pilusy. Gracz musi kliknąć na ikonę żądanej części, aby ją wybrać, a następnie kliknąć, gdzie chce ją umieścić w polu heksagonalnym, aby dodać część do swojego organizmu. Karta struktury jest podzielona na trzy kategorie: [b]struktury prokariotyczne[/b], [b]organella zewnętrzne[/b] i [b]organella wewnętrzne[/b]. Wewnętrznych organelli gracz w szczególności nie może używać, dopóki nie wyewoluuje jądra. Gracz może również swobodnie modyfikować, usuwać lub przenosić umieszczone części podczas korzystania z karty struktury.\n"
+#~ "\n"
+#~ "[b][u]Membrany[/u][/b]\n"
+#~ "\n"
+#~ "Karta membrany zawiera opcje dostosowywania membrany komórkowej. Tutaj graczowi przedstawiona jest lista przycisków reprezentujących różne odmiany membran i ścian komórkowych, każda z unikalnymi statystykami i zdolnościami. Aby wybrać typ membrany, gracz musi tylko upewnić się, że ma wystarczająco dużo PM i kliknąć żądany typ. Gracz otrzymuje również suwak, który reguluje płynność i sztywność kosztem 2 PM za zmianę. Im bardziej płynna jest komórka, tym jest szybsza i kruchsza, podczas gdy sztywne komórki są trwałe, ale wolne. Na dole karty membrany znajduje się koło kolorów, które pozwala graczowi wybrać kolor swojej komórki. Ta funkcja jest całkowicie kosmetyczna i nie kosztuje PM do zmiany.\n"
+#~ "\n"
+#~ "[b][u]Zachowania[/u][/b]\n"
+#~ "\n"
+#~ "Karta zachowania przedstawia graczowi listę skal behawioralnych i suwaków do ich regulacji. Regulacja tych suwaków pozwala graczowi kontrolować, jak sztuczna inteligencja jego gatunku reaguje na świat around, ale obecnie nie wpływa na samego gracza. Każdy suwak reprezentuje dwie skrajności skali osobowości, których pozycja określa, jak bardzo gatunek skłania się w danym nastawieniu.\n"
+#~ "\n"
+#~ "Aktualne skale osobowości to:\n"
+#~ "\n"
+#~ "[ul]Pokojowy/Agresywny: Określa, jak wrogi lub obojętny jest gatunek wobec innych gatunków.\n"
+#~ "Ostrożny/Oportunistyczny: Określa, jak bardzo gatunek jest skłonny narazić się dla potencjalnego zysku.\n"
+#~ "Odważny/Lękliwy: Określa, jak bardzo gatunek jest skłonny uciekać przed postrzeganymi zagrożeniami i jak groźne one muszą być.\n"
+#~ "Osiadły/Aktywny: Określa, jak bardzo gatunek jest skłonny się poruszać, jeśli w ogóle, bez bodźca.\n"
+#~ "Reaktywny/Skoncentrowany: Określa, jak szybko gatunek rezygnuje z realizacji celu, jeśli w ogóle.[/ul]"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Etap Mikroba"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Etap Mikroba"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-26 02:24+0300\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: Capivaresco <deepohsix@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/pt_BR/>\n"
@@ -340,19 +340,15 @@ msgstr ""
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Sem recursos externos"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr "Sem glicose"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr "Sem sulfeto de hidrogênio"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Sem ferro"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Com todos os compostos requeridos"
 
@@ -6478,6 +6474,15 @@ msgstr "Ganhar compostos para a reprodução passivamente"
 msgid "SFX_VOLUME"
 msgstr "Volume dos efeitos sonoros"
 
+msgid "SHADER_QUALITY"
+msgstr ""
+
+msgid "SHADER_QUALITY_HIGH"
+msgstr ""
+
+msgid "SHADER_QUALITY_LOW"
+msgstr ""
+
 #, fuzzy
 msgid "SHADOW_FILTERING"
 msgstr "Filtragem anisotrópica:"
@@ -8370,14 +8375,12 @@ msgstr "Em breve."
 msgid "WIKI_ASCENSION_INTRO"
 msgstr "Basicamente: Este é o final do jogo onde você pode viajar a galáxia como um ser metafísico, moldando e observando o que você quiser. Foi uma longa jornada e você merece."
 
-#, fuzzy
 msgid "WIKI_ASCENSION_OVERVIEW"
 msgstr ""
 "Ascensão é um conceito chave em Thrive, comparável a \"ganhar o jogo\" em outros videogames. É um estado em que um organismo senciente é transformado em energia por um Portal da Ascensão e assim ganha poderes quase divinos, usando a energia do próprio universo (essencialmente fazendo milagres de graça).\n"
 "\n"
 "O que a Ascensão faz é, desde que você tenha feito a pesquisa de Ferramentas Divinas, haverá um novo painel de \"Ferramentas Divinas\" acessível em qualquer lugar do jogo, que permitirá mudar qualquer coisa que você quiser. Desde criar sistemas solares inteiros até as menores bactérias, desde destruir civilizações inteiras até possuir um de seus membros, tudo é possível."
 
-#, fuzzy
 msgid "WIKI_ASCENSION_TRANSITIONS"
 msgstr "Você entrará em Ascensão quando sua espécie passar por um Portal da Ascensão. Provavelmente nós mostraremos os créditos do jogo depois da cutscene que ocorrerá ao entrar no estágio de ascensão. Quando os créditos terminarem, o jogador será levado de volta ao jogo no estágio de Ascensão com uma mensagem de parabéns. Para fazer desse o último desafio do jogo, o Portal da Ascensão precisará de muita pesquisa (incluindo as Ferramentas Divinas mencionadas acima) e muita energia, equivalente a diversos sóis, para criar e operar. Outras espécies potencialmente hostis terão sua última chance para atacar o jogador aqui antes que ele ganhe poder infinito e possa simplesmente eliminar os impérios interestelares competidores."
 
@@ -8737,7 +8740,6 @@ msgstr ""
 "\n"
 "[indent]—   O [thrive:compound type=\"atp\"][/thrive:compound] é criado pricipalmente por meio da [thrive:compound type=\"glucose\"][/thrive:compound] e é necessário para manter o seu organismo vivo.[/indent]"
 
-#, fuzzy
 msgid "WIKI_COMPOUND_SYSTEM_DEVELOPMENT_COMPOUNDS_LIST"
 msgstr "Para a lista completa de compostos no Estágio Microbial, veja a tabela de Compostos na página Apêndices do Estágio Microbial."
 
@@ -8789,7 +8791,6 @@ msgstr "Desenvolvimento"
 msgid "WIKI_DEVELOPMENT_INFO_BUTTON"
 msgstr "Detalhes de Desenvolvimento"
 
-#, fuzzy
 msgid "WIKI_DEVELOPMENT_ROOT_INTRO"
 msgstr "Estas são páginas relacionadas com o desenvolvimento de Thrive e contêm informação sobre teoria e implementações"
 
@@ -9380,7 +9381,6 @@ msgstr "Mate {0} / {1} micróbios"
 msgid "WIKI_MICROBE_PROGRESSION_PROGRESSION_IN_THE_MICROBE_STAGE"
 msgstr "Reprodução no Estágio Microbial"
 
-#, fuzzy
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
 msgstr "Existem algumas tabelas e outras coisas coletadas nos Apêndices do Estágio Microbial"
 
@@ -9453,7 +9453,6 @@ msgstr ""
 "\n"
 "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
 
-#, fuzzy
 msgid "WIKI_MICROBE_STAGE_GDD"
 msgstr "Existe um documento de game design separado para o estágio microbial que entra em mais detalhes: DGD do Estágio Microbial"
 
@@ -10439,263 +10438,11 @@ msgid "ZOOM_OUT"
 msgstr "Diminuir o zoom"
 
 #, fuzzy
-#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
-#~ msgstr "Dicas Gerais"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "Mutações e Pontos de Mutação"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
-#~ msgstr "Partes Microbiais"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TUTORIAL"
-#~ msgstr "Interface"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_INTRO"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "[b]Dados de Melhorias de Organelas:[/b]"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
-#~ msgstr "Editor de Micróbios"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_PARTS"
-#~ msgstr "Partes Microbiais"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_CONTROLS"
-#~ msgstr "Arte Conceitual"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_DISTRIBUTION"
-#~ msgstr "Transições"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_EASTER_EGGS"
-#~ msgstr "Funcionalidades"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_MODE"
-#~ msgstr "DGD"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
-#~ msgstr "Funcionalidades"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
-#~ msgstr "Transições"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
-#~ msgstr "Estágio Microbial"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
-#~ msgstr ""
-#~ "O editor é o lado estratégico do estágio microbial e é acessado sempre que o jogador se reproduz. É nesse editor que o jogador pode evoluir sua espécie, posicionando na sua célula partes, de uma lista de proteínas ou organelas disponíveis. Cada geração, o jogador recebe 100 Pontos de Mutação ou PM que são usados para comprar essas partes. O editor atualmente está dividido em três janelas diferentes; A página de relatórios, o mapa de regiões, e finalmente o próprio editor.\n"
-#~ "\n"
-#~ "[b][u]Relatórios[/u][/b]\n"
-#~ "\n"
-#~ "O menu de relatórios é a primeira página que o jogador verá quand entrar no editor. Esta página descreve todas as mudanças ambientais que ocorreram antes de entrar no editor, tais como mudanças na população da espécie, concentração de compostos, etc. As informações providenciadas no relatório podem ser úteis, mas não são necessárias para ter uma boa performance no jogo, então não é necessário se preocupar com uma analisar seu conteúdo.\n"
-#~ "\n"
-#~ "[b][u]Mapa de Regiões[/u][/b]\n"
-#~ "\n"
-#~ "A segunda página que um jogador visitará é o mapa de regiões. Este menu mostra o que é essencialmente o mapa-mundi, com regiões representando biomas que o jogador pode visitar, conectadas por linhas que representam caminhos percorríveis. O jogador pode selecionar cada região visível para mostrar as estatísticas ambientais daquele bioma, como concentração de compostos, espécies presentes etc. Se a região selecionada estiver conectada à região do jogador por um caminho, o jogador poderá escolher jogar na região selecionada ao sair do editor. Jogadores que quiserem ir para um ambiente novo devem tomar cuidado e analisar uma região antes de ir para ela para garantir que estão preparados para o que está por vir.\n"
-#~ "\n"
-#~ "Abaixo está uma lista completa das variedades de região atualmente encontradas no jogo.\n"
-#~ "\n"
-#~ "[indent]—   Abissopelágico[/indent]\n"
-#~ "[indent]—   Batipelágico[/indent]\n"
-#~ "[indent]—   Mesopelágico[/indent]\n"
-#~ "[indent]—   Epipelágico[/indent]\n"
-#~ "[indent]—   Fundo do Mar[/indent]\n"
-#~ "[indent]—   Poça de Maré[/indent]\n"
-#~ "[indent]—   Estuário[/indent]\n"
-#~ "[indent]—   fissuras[/indent]\n"
-#~ "[indent]—   Costa[/indent]\n"
-#~ "[indent]—   Plataforma de Gelo[/indent]\n"
-#~ "[indent]—   Cavernas[/indent]\n"
-#~ "\n"
-#~ "[b][u]Biomas[/u][/b]\n"
-#~ "\n"
-#~ "[i]Artigo Principal: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomas Microbiais</a>[/i]\n"
-#~ "\n"
-#~ "Cada região representa um certo bioma. O bioma define as propriedades físicas da região, como a temperatura, pressão e níveis de luz.\n"
-#~ "\n"
-#~ "[b][u]Editor de Células[/u][/b]\n"
-#~ "\n"
-#~ "The editor page is where the player will be able to customize their cell part by part. The majority of the editor is taken up by a hex field where the cell parts are placed, with the center being occupied by the player's current cell. To the left of this large space is the part list where the player will select parts to place on their cell, or otherwise change its qualities such as color or membrane type. The top right space is occupied by the organism statistics describing what the cell is capable of, as well as including the [thrive:compound type=\"atp\"][/thrive:compound] balance bar which informs the player on the amount of [thrive:compound type=\"atp\"][/thrive:compound] they produce versus how much they consume. The player should always make sure that the red bar is shorter than the green bar, or else they will meet an untimely demise of their own creation. In the bottom right, players will find the autoevo prediction screen which details how well their species is expected to perform with the changes they make according to the autoevo algorithm. Finally, the top left of the editor contains the tabs used to navigate between the previous pages, as well as the MP bar that displays the player's current bank of MP.\n"
-#~ "\n"
-#~ "The player is able to place new parts or hexes adjacent to any preexisting occupied hex, or atop a cytoplasm hex to replace it with a new part. Should the player desire to, they can delete parts of their cell by right-clicking placed parts at a cost of 10 MP per deletion. Alternatively, the player can use the arrow buttons located at the bottom of the editor screen to undo or redo previous actions, however this functionality will only work on changes made in the current editor section. The button in the middle of the arrow buttons is the symmetry key, which when clicked will change the player's current symmetry mode. All parts can be deleted except for three exceptions, the nucleus, binding agents, and the last hex of the cell. These parts can still be moved however, so don't stress if you don't like it's current position!\n"
-#~ "\n"
-#~ "The cell editor contains three different tabs, each with a unique function.\n"
-#~ "\n"
-#~ "The structure tab contains all of the parts the player can choose from such as proteins, organelles, and extracellular structures like the pili. The player must click on their desired part icon to select it, and then click where they want to place it within the hex field to add the part to their organism.The structure tab is divided into three categories; [b]prokaryotic structures[/b], [b]external organelles[/b], and [b]internal organelles[/b]. Internal organelles in particular cannot be used by the player until they have evolved the nucleus. The player can also freely modify, delete, or otherwise relocate placed parts while in the structure tab.\n"
-#~ "\n"
-#~ "The membrane tab contains options for customizing the cell's membrane. Here, the player is presented with a list of buttons representing various membrane and cell wall varieties, each with unique stats and abilities. In order to select a membrane type, the player need only ensure they have enough MP and click the desired type. The player is also granted a slider that adjusts fluidity and rigidity at the cost of 2 MP per change. The more fluid a cell is the faster and fragile it is, while rigid cells are durable but slow.At the bottom of the membrane tab is the color wheel, which allows the player to choose which color their cell will be. This feature is entirely cosmetic and does not cost any MP to change.\n"
-#~ "\n"
-#~ "The behavior tab presents the player with a list of behavioral scales and sliders to adjust them with. Adjusting these sliders allows the player to control how their species AI responds to the world around them, but currently does not effect the player themselves. Each slider represents two extremes of a personality scale, the position of which determining how far a species leans in either attitude. \n"
-#~ "\n"
-#~ "The current personality scales are;\n"
-#~ "\n"
-#~ "[indent]—   Peaceful/Aggressive: Determining how hostile or ambivalent a species is towards other species.[/indent]\n"
-#~ "[indent]—   Cautious/Opportunistic: Determining how willing a species is to endanger themselves for potential gain.[/indent]\n"
-#~ "[indent]—   Brave/Fearful: Determining how willing a species is to flee from perceived threats, and how threatening they need to be.[/indent]\n"
-#~ "[indent]—   Sessile/Active: Determining how willing a species is to move, if at all, without stimulus.[/indent]\n"
-#~ "[indent]—   Responsive/Focused: Determining how quickly a species gives up pursuing a goal, if ever.[/indent]"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
-#~ msgstr "Nitrogenase"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
-#~ msgstr ""
-#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
-#~ "\n"
-#~ "A vida.\n"
-#~ "\n"
-#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
-#~ "\n"
-#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
-#~ msgstr ""
-#~ "O editor é o lado estratégico do estágio microbial e é acessado sempre que o jogador se reproduz. É nesse editor que o jogador pode evoluir sua espécie, posicionando na sua célula partes, de uma lista de proteínas ou organelas disponíveis. Cada geração, o jogador recebe 100 Pontos de Mutação ou PM que são usados para comprar essas partes. O editor atualmente está dividido em três janelas diferentes; A página de relatórios, o mapa de regiões, e finalmente o próprio editor.\n"
-#~ "\n"
-#~ "[b][u]Relatórios[/u][/b]\n"
-#~ "\n"
-#~ "O menu de relatórios é a primeira página que o jogador verá quand entrar no editor. Esta página descreve todas as mudanças ambientais que ocorreram antes de entrar no editor, tais como mudanças na população da espécie, concentração de compostos, etc. As informações providenciadas no relatório podem ser úteis, mas não são necessárias para ter uma boa performance no jogo, então não é necessário se preocupar com uma analisar seu conteúdo.\n"
-#~ "\n"
-#~ "[b][u]Mapa de Regiões[/u][/b]\n"
-#~ "\n"
-#~ "A segunda página que um jogador visitará é o mapa de regiões. Este menu mostra o que é essencialmente o mapa-mundi, com regiões representando biomas que o jogador pode visitar, conectadas por linhas que representam caminhos percorríveis. O jogador pode selecionar cada região visível para mostrar as estatísticas ambientais daquele bioma, como concentração de compostos, espécies presentes etc. Se a região selecionada estiver conectada à região do jogador por um caminho, o jogador poderá escolher jogar na região selecionada ao sair do editor. Jogadores que quiserem ir para um ambiente novo devem tomar cuidado e analisar uma região antes de ir para ela para garantir que estão preparados para o que está por vir.\n"
-#~ "\n"
-#~ "Abaixo está uma lista completa das variedades de região atualmente encontradas no jogo.\n"
-#~ "\n"
-#~ "[indent]—   Abissopelágico[/indent]\n"
-#~ "[indent]—   Batipelágico[/indent]\n"
-#~ "[indent]—   Mesopelágico[/indent]\n"
-#~ "[indent]—   Epipelágico[/indent]\n"
-#~ "[indent]—   Fundo do Mar[/indent]\n"
-#~ "[indent]—   Poça de Maré[/indent]\n"
-#~ "[indent]—   Estuário[/indent]\n"
-#~ "[indent]—   fissuras[/indent]\n"
-#~ "[indent]—   Costa[/indent]\n"
-#~ "[indent]—   Plataforma de Gelo[/indent]\n"
-#~ "[indent]—   Cavernas[/indent]\n"
-#~ "\n"
-#~ "[b][u]Biomas[/u][/b]\n"
-#~ "\n"
-#~ "[i]Artigo Principal: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomas Microbiais</a>[/i]\n"
-#~ "\n"
-#~ "Cada região representa um certo bioma. O bioma define as propriedades físicas da região, como a temperatura, pressão e níveis de luz.\n"
-#~ "\n"
-#~ "[b][u]Editor de Células[/u][/b]\n"
-#~ "\n"
-#~ "The editor page is where the player will be able to customize their cell part by part. The majority of the editor is taken up by a hex field where the cell parts are placed, with the center being occupied by the player's current cell. To the left of this large space is the part list where the player will select parts to place on their cell, or otherwise change its qualities such as color or membrane type. The top right space is occupied by the organism statistics describing what the cell is capable of, as well as including the [thrive:compound type=\"atp\"][/thrive:compound] balance bar which informs the player on the amount of [thrive:compound type=\"atp\"][/thrive:compound] they produce versus how much they consume. The player should always make sure that the red bar is shorter than the green bar, or else they will meet an untimely demise of their own creation. In the bottom right, players will find the autoevo prediction screen which details how well their species is expected to perform with the changes they make according to the autoevo algorithm. Finally, the top left of the editor contains the tabs used to navigate between the previous pages, as well as the MP bar that displays the player's current bank of MP.\n"
-#~ "\n"
-#~ "The player is able to place new parts or hexes adjacent to any preexisting occupied hex, or atop a cytoplasm hex to replace it with a new part. Should the player desire to, they can delete parts of their cell by right-clicking placed parts at a cost of 10 MP per deletion. Alternatively, the player can use the arrow buttons located at the bottom of the editor screen to undo or redo previous actions, however this functionality will only work on changes made in the current editor section. The button in the middle of the arrow buttons is the symmetry key, which when clicked will change the player's current symmetry mode. All parts can be deleted except for three exceptions, the nucleus, binding agents, and the last hex of the cell. These parts can still be moved however, so don't stress if you don't like it's current position!\n"
-#~ "\n"
-#~ "The cell editor contains three different tabs, each with a unique function.\n"
-#~ "\n"
-#~ "The structure tab contains all of the parts the player can choose from such as proteins, organelles, and extracellular structures like the pili. The player must click on their desired part icon to select it, and then click where they want to place it within the hex field to add the part to their organism.The structure tab is divided into three categories; [b]prokaryotic structures[/b], [b]external organelles[/b], and [b]internal organelles[/b]. Internal organelles in particular cannot be used by the player until they have evolved the nucleus. The player can also freely modify, delete, or otherwise relocate placed parts while in the structure tab.\n"
-#~ "\n"
-#~ "The membrane tab contains options for customizing the cell's membrane. Here, the player is presented with a list of buttons representing various membrane and cell wall varieties, each with unique stats and abilities. In order to select a membrane type, the player need only ensure they have enough MP and click the desired type. The player is also granted a slider that adjusts fluidity and rigidity at the cost of 2 MP per change. The more fluid a cell is the faster and fragile it is, while rigid cells are durable but slow.At the bottom of the membrane tab is the color wheel, which allows the player to choose which color their cell will be. This feature is entirely cosmetic and does not cost any MP to change.\n"
-#~ "\n"
-#~ "The behavior tab presents the player with a list of behavioral scales and sliders to adjust them with. Adjusting these sliders allows the player to control how their species AI responds to the world around them, but currently does not effect the player themselves. Each slider represents two extremes of a personality scale, the position of which determining how far a species leans in either attitude. \n"
-#~ "\n"
-#~ "The current personality scales are;\n"
-#~ "\n"
-#~ "[indent]—   Peaceful/Aggressive: Determining how hostile or ambivalent a species is towards other species.[/indent]\n"
-#~ "[indent]—   Cautious/Opportunistic: Determining how willing a species is to endanger themselves for potential gain.[/indent]\n"
-#~ "[indent]—   Brave/Fearful: Determining how willing a species is to flee from perceived threats, and how threatening they need to be.[/indent]\n"
-#~ "[indent]—   Sessile/Active: Determining how willing a species is to move, if at all, without stimulus.[/indent]\n"
-#~ "[indent]—   Responsive/Focused: Determining how quickly a species gives up pursuing a goal, if ever.[/indent]"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
-#~ msgstr "Estágio Microbial"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
-#~ msgstr "Estágio Microbial"
-
-#, fuzzy
 #~ msgid "WIKI_FILEMELANOSOMEICONJPG"
 #~ msgstr "[b]Melanossomas[/b] fazem [b]Radiossíntese[/b], que captura energia de radiação, a capturando em melanina."
+
+#~ msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#~ msgstr "Ciclo dia/noite"
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "Não adaptado para as condições ambientais atuais. Custo da osmorregulação {0}%, velocidade dos bioprocessos {1}%, saúde {2}%"
@@ -11080,6 +10827,10 @@ msgstr "Diminuir o zoom"
 #, fuzzy
 #~ msgid "WIKI_LIPASE"
 #~ msgstr "Lipase"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_EDITOR"
+#~ msgstr "Editor de Micróbios"
 
 #, fuzzy
 #~ msgid "WIKI_MUCILAGE_SYNTHESIS"
@@ -11564,3 +11315,258 @@ msgstr "Diminuir o zoom"
 
 #~ msgid "DOT_RATE_SCALES"
 #~ msgstr ". Proporção aumenta"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Dicas Gerais"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutações e Pontos de Mutação"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Partes Microbiais"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Interface"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "[b]Dados de Melhorias de Organelas:[/b]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Editor de Micróbios"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Partes Microbiais"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Arte Conceitual"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Transições"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Funcionalidades"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "DGD"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Funcionalidades"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Transições"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr "Estágio Microbial"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr ""
+#~ "O editor é o lado estratégico do estágio microbial e é acessado sempre que o jogador se reproduz. É nesse editor que o jogador pode evoluir sua espécie, posicionando na sua célula partes, de uma lista de proteínas ou organelas disponíveis. Cada geração, o jogador recebe 100 Pontos de Mutação ou PM que são usados para comprar essas partes. O editor atualmente está dividido em três janelas diferentes; A página de relatórios, o mapa de regiões, e finalmente o próprio editor.\n"
+#~ "\n"
+#~ "[b][u]Relatórios[/u][/b]\n"
+#~ "\n"
+#~ "O menu de relatórios é a primeira página que o jogador verá quand entrar no editor. Esta página descreve todas as mudanças ambientais que ocorreram antes de entrar no editor, tais como mudanças na população da espécie, concentração de compostos, etc. As informações providenciadas no relatório podem ser úteis, mas não são necessárias para ter uma boa performance no jogo, então não é necessário se preocupar com uma analisar seu conteúdo.\n"
+#~ "\n"
+#~ "[b][u]Mapa de Regiões[/u][/b]\n"
+#~ "\n"
+#~ "A segunda página que um jogador visitará é o mapa de regiões. Este menu mostra o que é essencialmente o mapa-mundi, com regiões representando biomas que o jogador pode visitar, conectadas por linhas que representam caminhos percorríveis. O jogador pode selecionar cada região visível para mostrar as estatísticas ambientais daquele bioma, como concentração de compostos, espécies presentes etc. Se a região selecionada estiver conectada à região do jogador por um caminho, o jogador poderá escolher jogar na região selecionada ao sair do editor. Jogadores que quiserem ir para um ambiente novo devem tomar cuidado e analisar uma região antes de ir para ela para garantir que estão preparados para o que está por vir.\n"
+#~ "\n"
+#~ "Abaixo está uma lista completa das variedades de região atualmente encontradas no jogo.\n"
+#~ "\n"
+#~ "[indent]—   Abissopelágico[/indent]\n"
+#~ "[indent]—   Batipelágico[/indent]\n"
+#~ "[indent]—   Mesopelágico[/indent]\n"
+#~ "[indent]—   Epipelágico[/indent]\n"
+#~ "[indent]—   Fundo do Mar[/indent]\n"
+#~ "[indent]—   Poça de Maré[/indent]\n"
+#~ "[indent]—   Estuário[/indent]\n"
+#~ "[indent]—   fissuras[/indent]\n"
+#~ "[indent]—   Costa[/indent]\n"
+#~ "[indent]—   Plataforma de Gelo[/indent]\n"
+#~ "[indent]—   Cavernas[/indent]\n"
+#~ "\n"
+#~ "[b][u]Biomas[/u][/b]\n"
+#~ "\n"
+#~ "[i]Artigo Principal: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomas Microbiais</a>[/i]\n"
+#~ "\n"
+#~ "Cada região representa um certo bioma. O bioma define as propriedades físicas da região, como a temperatura, pressão e níveis de luz.\n"
+#~ "\n"
+#~ "[b][u]Editor de Células[/u][/b]\n"
+#~ "\n"
+#~ "The editor page is where the player will be able to customize their cell part by part. The majority of the editor is taken up by a hex field where the cell parts are placed, with the center being occupied by the player's current cell. To the left of this large space is the part list where the player will select parts to place on their cell, or otherwise change its qualities such as color or membrane type. The top right space is occupied by the organism statistics describing what the cell is capable of, as well as including the [thrive:compound type=\"atp\"][/thrive:compound] balance bar which informs the player on the amount of [thrive:compound type=\"atp\"][/thrive:compound] they produce versus how much they consume. The player should always make sure that the red bar is shorter than the green bar, or else they will meet an untimely demise of their own creation. In the bottom right, players will find the autoevo prediction screen which details how well their species is expected to perform with the changes they make according to the autoevo algorithm. Finally, the top left of the editor contains the tabs used to navigate between the previous pages, as well as the MP bar that displays the player's current bank of MP.\n"
+#~ "\n"
+#~ "The player is able to place new parts or hexes adjacent to any preexisting occupied hex, or atop a cytoplasm hex to replace it with a new part. Should the player desire to, they can delete parts of their cell by right-clicking placed parts at a cost of 10 MP per deletion. Alternatively, the player can use the arrow buttons located at the bottom of the editor screen to undo or redo previous actions, however this functionality will only work on changes made in the current editor section. The button in the middle of the arrow buttons is the symmetry key, which when clicked will change the player's current symmetry mode. All parts can be deleted except for three exceptions, the nucleus, binding agents, and the last hex of the cell. These parts can still be moved however, so don't stress if you don't like it's current position!\n"
+#~ "\n"
+#~ "The cell editor contains three different tabs, each with a unique function.\n"
+#~ "\n"
+#~ "The structure tab contains all of the parts the player can choose from such as proteins, organelles, and extracellular structures like the pili. The player must click on their desired part icon to select it, and then click where they want to place it within the hex field to add the part to their organism.The structure tab is divided into three categories; [b]prokaryotic structures[/b], [b]external organelles[/b], and [b]internal organelles[/b]. Internal organelles in particular cannot be used by the player until they have evolved the nucleus. The player can also freely modify, delete, or otherwise relocate placed parts while in the structure tab.\n"
+#~ "\n"
+#~ "The membrane tab contains options for customizing the cell's membrane. Here, the player is presented with a list of buttons representing various membrane and cell wall varieties, each with unique stats and abilities. In order to select a membrane type, the player need only ensure they have enough MP and click the desired type. The player is also granted a slider that adjusts fluidity and rigidity at the cost of 2 MP per change. The more fluid a cell is the faster and fragile it is, while rigid cells are durable but slow.At the bottom of the membrane tab is the color wheel, which allows the player to choose which color their cell will be. This feature is entirely cosmetic and does not cost any MP to change.\n"
+#~ "\n"
+#~ "The behavior tab presents the player with a list of behavioral scales and sliders to adjust them with. Adjusting these sliders allows the player to control how their species AI responds to the world around them, but currently does not effect the player themselves. Each slider represents two extremes of a personality scale, the position of which determining how far a species leans in either attitude. \n"
+#~ "\n"
+#~ "The current personality scales are;\n"
+#~ "\n"
+#~ "[indent]—   Peaceful/Aggressive: Determining how hostile or ambivalent a species is towards other species.[/indent]\n"
+#~ "[indent]—   Cautious/Opportunistic: Determining how willing a species is to endanger themselves for potential gain.[/indent]\n"
+#~ "[indent]—   Brave/Fearful: Determining how willing a species is to flee from perceived threats, and how threatening they need to be.[/indent]\n"
+#~ "[indent]—   Sessile/Active: Determining how willing a species is to move, if at all, without stimulus.[/indent]\n"
+#~ "[indent]—   Responsive/Focused: Determining how quickly a species gives up pursuing a goal, if ever.[/indent]"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogenase"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "Em um planeta distante, éons de atividades vulcânicas e impactos de meteoros causaram o desenvolvimento de um novo fenômeno no universo.\n"
+#~ "\n"
+#~ "A vida.\n"
+#~ "\n"
+#~ "Micróbios simples moram nas regiões mais profundas do oceano. Você é o Último Ancestral Comum Universal (LUCA) no planeta.\n"
+#~ "\n"
+#~ "Para sobreviver neste mundo hostil, você precisará coletar compostos e evoluir por gerações para competir contra outras espécies de micróbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr ""
+#~ "O editor é o lado estratégico do estágio microbial e é acessado sempre que o jogador se reproduz. É nesse editor que o jogador pode evoluir sua espécie, posicionando na sua célula partes, de uma lista de proteínas ou organelas disponíveis. Cada geração, o jogador recebe 100 Pontos de Mutação ou PM que são usados para comprar essas partes. O editor atualmente está dividido em três janelas diferentes; A página de relatórios, o mapa de regiões, e finalmente o próprio editor.\n"
+#~ "\n"
+#~ "[b][u]Relatórios[/u][/b]\n"
+#~ "\n"
+#~ "O menu de relatórios é a primeira página que o jogador verá quand entrar no editor. Esta página descreve todas as mudanças ambientais que ocorreram antes de entrar no editor, tais como mudanças na população da espécie, concentração de compostos, etc. As informações providenciadas no relatório podem ser úteis, mas não são necessárias para ter uma boa performance no jogo, então não é necessário se preocupar com uma analisar seu conteúdo.\n"
+#~ "\n"
+#~ "[b][u]Mapa de Regiões[/u][/b]\n"
+#~ "\n"
+#~ "A segunda página que um jogador visitará é o mapa de regiões. Este menu mostra o que é essencialmente o mapa-mundi, com regiões representando biomas que o jogador pode visitar, conectadas por linhas que representam caminhos percorríveis. O jogador pode selecionar cada região visível para mostrar as estatísticas ambientais daquele bioma, como concentração de compostos, espécies presentes etc. Se a região selecionada estiver conectada à região do jogador por um caminho, o jogador poderá escolher jogar na região selecionada ao sair do editor. Jogadores que quiserem ir para um ambiente novo devem tomar cuidado e analisar uma região antes de ir para ela para garantir que estão preparados para o que está por vir.\n"
+#~ "\n"
+#~ "Abaixo está uma lista completa das variedades de região atualmente encontradas no jogo.\n"
+#~ "\n"
+#~ "[indent]—   Abissopelágico[/indent]\n"
+#~ "[indent]—   Batipelágico[/indent]\n"
+#~ "[indent]—   Mesopelágico[/indent]\n"
+#~ "[indent]—   Epipelágico[/indent]\n"
+#~ "[indent]—   Fundo do Mar[/indent]\n"
+#~ "[indent]—   Poça de Maré[/indent]\n"
+#~ "[indent]—   Estuário[/indent]\n"
+#~ "[indent]—   fissuras[/indent]\n"
+#~ "[indent]—   Costa[/indent]\n"
+#~ "[indent]—   Plataforma de Gelo[/indent]\n"
+#~ "[indent]—   Cavernas[/indent]\n"
+#~ "\n"
+#~ "[b][u]Biomas[/u][/b]\n"
+#~ "\n"
+#~ "[i]Artigo Principal: <a href=\"/wiki/Microbe_Biomes\" title=\"Microbe Biomes\">Biomas Microbiais</a>[/i]\n"
+#~ "\n"
+#~ "Cada região representa um certo bioma. O bioma define as propriedades físicas da região, como a temperatura, pressão e níveis de luz.\n"
+#~ "\n"
+#~ "[b][u]Editor de Células[/u][/b]\n"
+#~ "\n"
+#~ "The editor page is where the player will be able to customize their cell part by part. The majority of the editor is taken up by a hex field where the cell parts are placed, with the center being occupied by the player's current cell. To the left of this large space is the part list where the player will select parts to place on their cell, or otherwise change its qualities such as color or membrane type. The top right space is occupied by the organism statistics describing what the cell is capable of, as well as including the [thrive:compound type=\"atp\"][/thrive:compound] balance bar which informs the player on the amount of [thrive:compound type=\"atp\"][/thrive:compound] they produce versus how much they consume. The player should always make sure that the red bar is shorter than the green bar, or else they will meet an untimely demise of their own creation. In the bottom right, players will find the autoevo prediction screen which details how well their species is expected to perform with the changes they make according to the autoevo algorithm. Finally, the top left of the editor contains the tabs used to navigate between the previous pages, as well as the MP bar that displays the player's current bank of MP.\n"
+#~ "\n"
+#~ "The player is able to place new parts or hexes adjacent to any preexisting occupied hex, or atop a cytoplasm hex to replace it with a new part. Should the player desire to, they can delete parts of their cell by right-clicking placed parts at a cost of 10 MP per deletion. Alternatively, the player can use the arrow buttons located at the bottom of the editor screen to undo or redo previous actions, however this functionality will only work on changes made in the current editor section. The button in the middle of the arrow buttons is the symmetry key, which when clicked will change the player's current symmetry mode. All parts can be deleted except for three exceptions, the nucleus, binding agents, and the last hex of the cell. These parts can still be moved however, so don't stress if you don't like it's current position!\n"
+#~ "\n"
+#~ "The cell editor contains three different tabs, each with a unique function.\n"
+#~ "\n"
+#~ "The structure tab contains all of the parts the player can choose from such as proteins, organelles, and extracellular structures like the pili. The player must click on their desired part icon to select it, and then click where they want to place it within the hex field to add the part to their organism.The structure tab is divided into three categories; [b]prokaryotic structures[/b], [b]external organelles[/b], and [b]internal organelles[/b]. Internal organelles in particular cannot be used by the player until they have evolved the nucleus. The player can also freely modify, delete, or otherwise relocate placed parts while in the structure tab.\n"
+#~ "\n"
+#~ "The membrane tab contains options for customizing the cell's membrane. Here, the player is presented with a list of buttons representing various membrane and cell wall varieties, each with unique stats and abilities. In order to select a membrane type, the player need only ensure they have enough MP and click the desired type. The player is also granted a slider that adjusts fluidity and rigidity at the cost of 2 MP per change. The more fluid a cell is the faster and fragile it is, while rigid cells are durable but slow.At the bottom of the membrane tab is the color wheel, which allows the player to choose which color their cell will be. This feature is entirely cosmetic and does not cost any MP to change.\n"
+#~ "\n"
+#~ "The behavior tab presents the player with a list of behavioral scales and sliders to adjust them with. Adjusting these sliders allows the player to control how their species AI responds to the world around them, but currently does not effect the player themselves. Each slider represents two extremes of a personality scale, the position of which determining how far a species leans in either attitude. \n"
+#~ "\n"
+#~ "The current personality scales are;\n"
+#~ "\n"
+#~ "[indent]—   Peaceful/Aggressive: Determining how hostile or ambivalent a species is towards other species.[/indent]\n"
+#~ "[indent]—   Cautious/Opportunistic: Determining how willing a species is to endanger themselves for potential gain.[/indent]\n"
+#~ "[indent]—   Brave/Fearful: Determining how willing a species is to flee from perceived threats, and how threatening they need to be.[/indent]\n"
+#~ "[indent]—   Sessile/Active: Determining how willing a species is to move, if at all, without stimulus.[/indent]\n"
+#~ "[indent]—   Responsive/Focused: Determining how quickly a species gives up pursuing a goal, if ever.[/indent]"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Estágio Microbial"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Estágio Microbial"

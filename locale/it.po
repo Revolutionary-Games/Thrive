@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-26 02:24+0300\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
-"Last-Translator: Checo09 <noreply+291@revolutionarygamesstudio.com>\n"
+"Last-Translator: fractalino <francescosollazzi37@gmail.com>\n"
 "Language-Team: Italian <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -75,7 +75,7 @@ msgid "ACTION_AWAKEN"
 msgstr "Risvegliato ({0:F1} / {1:F1})"
 
 msgid "ACTION_AWAKEN_TOOLTIP"
-msgstr "Spostati alla Fase di Risveglio. Disponibile una volta che hai abbastanza Capacità Intellettuale (un tipo di tessuto con assoni)."
+msgstr "Spostati alla Fase di Risveglio. Disponibile una volta che hai abbastanza Capacità Intellettuale (un tipo di tessuto con assoni)"
 
 msgid "ACTION_BLOCKED_WHILE_ANOTHER_IN_PROGRESS"
 msgstr "Azione bloccata mentre un'altra è in corso"
@@ -213,7 +213,7 @@ msgid "ALWAYS_VISIBLE"
 msgstr "Sempre visibile"
 
 msgid "AMBIANCE_VOLUME"
-msgstr "Volume ambientale "
+msgstr "Volume dell'ambiente"
 
 msgid "AMMONIA"
 msgstr "Ammoniaca"
@@ -246,7 +246,7 @@ msgid "ANTI_ALIASING_MODE"
 msgstr "Modalità Anti-aliasing:"
 
 msgid "ANTI_ALIASING_MSAA"
-msgstr "MSAA"
+msgstr "Anti-aliasing multicampionamento [MSAA]"
 
 msgid "ANTI_ALIASING_TAA"
 msgstr "TAA"
@@ -270,23 +270,23 @@ msgid "ARE_YOU_SURE_TO_RESET_INPUT_SETTINGS"
 msgstr "Sei sicuro di voler ripristinare i comandi ai valori iniziali?"
 
 msgid "ARTIST_COLON"
-msgstr "Artista:"
+msgstr "Autore:"
 
 msgid "ARTWORK_TITLE"
 msgstr "\"{0}\" - {1}"
 
 msgid "ART_BY"
-msgstr "Comparto artistico da: {0}"
+msgstr "Autore: {0}"
 
 msgid "ART_GALLERY"
-msgstr "Galleria artistica "
+msgstr "Galleria"
 
 msgid "ASCENSION_CONGRATULATIONS"
 msgstr "Congratulazioni!"
 
 msgid "ASCENSION_CONGRATULATIONS_CONTENT"
 msgstr ""
-"Sei asceso e hai completato il gioco. Congratulazioni per aver raggiunto la fine del gioco!\n"
+"Sei asceso e hai completato il gioco. Congratulazioni per aver raggiunto la fine!\n"
 "\n"
 "Puoi continuare a giocare nella Fase Spazio con Strumenti Divini sbloccati per sfogare la tua creatività.\n"
 "\n"
@@ -301,14 +301,14 @@ msgid "ASSEMBLY_CLASS_REQUIRED"
 msgstr "La classe dell'assembly è richiesta quando l'assembly è specificato"
 
 msgid "ASSEMBLY_REQUIRED_WITH_MOD_CLASS"
-msgstr "L’assembly è richiesto quando è specificata una classe mod"
+msgstr "La classe dell'assembly è richiesta quando la modalità Auto Harmony è selezionata"
 
 msgid "ASSUME_HYPERTHREADING"
-msgstr "Assumi che la CPU abbia attivato l'hyperthreading"
+msgstr "Supponi che la CPU abbia attivato l'hyperthreading"
 
 msgid "ASSUME_HYPERTHREADING_TOOLTIP"
 msgstr ""
-"Non è possibile stabilire automaticamente se l'hyperthreading è attivo o no.\n"
+"Non è possibile stabilire automaticamente se l'hyperthreading è attivo.\n"
 "Siccome i thread di hyperthreading non sono veloci quanto veri core di CPU, ciò influenza il numero di thread di default."
 
 msgid "ATMOSPHERIC_GASSES"
@@ -337,20 +337,17 @@ msgstr ""
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Senza risorse esterne"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr "Senza glucosio"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr "Senza Idrogeno solforato"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Senza ferro"
 
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
-msgstr "Con tutti i composti in questa zona "
+msgstr "Con tutti i composti richiesti"
 
 msgid "ATP_PRODUCTION"
 msgstr "Produzione di ATP"
@@ -388,7 +385,7 @@ msgstr ""
 "La simulazione di popolazione eseguita dall'Auto-Evo è uno dei due fattori che ha effetto sulla tua popolazione (l'altro è la tua prestazione personale)."
 
 msgid "AUTO-EVO_RESULTS_TITLE"
-msgstr "Risultati dell'Auto-Evo"
+msgstr "Risultati dell'Auto-Evo:"
 
 msgid "AUTO-EVO_STEPS_DONE"
 msgstr "{0:F1}% fatto. Passo {1:n0}/{2:n0}."
@@ -412,7 +409,7 @@ msgid "AUTO_EVO"
 msgstr "Auto-Evo"
 
 msgid "AUTO_EVO_EXPLORER_TOOL_BUTTON"
-msgstr "Utilizza lo strumento di esplorazione dell’Auto-Evo"
+msgstr "Strumento di esplorazione Auto-Evo"
 
 msgid "AUTO_EVO_EXPLORING_TOOL"
 msgstr "Strumento di esplorazione Auto-Evo"
@@ -484,10 +481,10 @@ msgid "BACKGROUND_BLUR"
 msgstr "Sfocatura dello sfondo:"
 
 msgid "BACKSLASH"
-msgstr "Backslash"
+msgstr "\\ Barra rovesciata [Backslash]"
 
 msgid "BACKSPACE"
-msgstr "Backspace"
+msgstr "Cancella [Backspace]"
 
 msgid "BACK_TO_SETTINGS"
 msgstr "Torna alle Impostazioni"
@@ -499,7 +496,7 @@ msgid "BALANCE_DISPLAY_AT_DAY_ALWAYS"
 msgstr "Calcola come se fosse giorno"
 
 msgid "BALANCE_DISPLAY_AT_DAY_ALWAYS_TOOLTIP"
-msgstr "Quando selezionato i numeri calcolati in questo pannello vengono calcolati come se fosse sempre giorno"
+msgstr "Quando selezionati, i numeri calcolati in questo pannello vengono calcolati come se fosse sempre giorno"
 
 msgid "BALANCE_DISPLAY_WHILE_MOVING"
 msgstr "Include il costo del movimento"
@@ -517,7 +514,7 @@ msgid "BASIC_VIEW"
 msgstr "Di base"
 
 msgid "BASIC_VIEW_BUTTON_TOOLTIP"
-msgstr "Torna al setup di base della visione"
+msgstr "Torna alla visione di base"
 
 msgid "BATHYPELAGIC"
 msgstr "Batipelagico"
@@ -556,7 +553,7 @@ msgid "BELOW_SEA_LEVEL"
 msgstr "{0}-{1}m sotto il livello del mare"
 
 msgid "BENCHMARKS"
-msgstr "Benchmarks"
+msgstr "parametri di riferimento"
 
 msgid "BENCHMARK_FINISHED"
 msgstr "Benchmark completato"
@@ -580,10 +577,10 @@ msgid "BEYOND_THE_MICROBE"
 msgstr "Oltre la fase microbica"
 
 msgid "BIG_IRON_CHUNK"
-msgstr "Grande Frammento di Ferro"
+msgstr "Frammento di ferro grande"
 
 msgid "BIG_IRON_CHUNK_BANANA"
-msgstr "Grande Frammento di Ferro a forma di Banana"
+msgstr "Frammento di ferro grande a forma di Banana"
 
 msgid "BIG_PHOSPHATE_CHUNK"
 msgstr "Frammento di fosfato grande"
@@ -598,19 +595,19 @@ msgid "BINDING_AGENT"
 msgstr "Agente legante"
 
 msgid "BINDING_AGENT_DESCRIPTION"
-msgstr "Permette di legarsi ad altre cellule. È il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
 
 msgid "BINDING_AGENT_PROCESSES_DESCRIPTION"
 msgstr "Premi [thrive:input]g_toggle_binding[/thrive:input] per attivare la modalità di legatura. In essa, puoi attaccarti ad altre cellule della tua specie per formare una colonia. Per abbandonare la colonia premi [thrive:input]g_unbind_all[/thrive:input]. Non puoi accedere all'editor quando sei legato ad altre cellule."
 
 msgid "BIND_AXES_SENSITIVITY"
-msgstr "Associa insieme gli assi"
+msgstr "Assegna insieme gli assi"
 
 msgid "BIOLUMINESCENT_VACUOLE"
 msgstr "Vacuolo bioluminescente"
 
 msgid "BIOLUMINESCENT_VACUOLE_DESCRIPTION"
-msgstr "Un Vacuolo dove il fenomeno del luciferasi si consuma, rilasciando luce visibile. È ipotizzato che la bioluminescenza si sia originalmente evoluta come protezione verso l’[thrive:compound type=\"oxygen\"][/thrive:compound]. Quando avvenne il Grande Evento Ossidativo, i microbi abituati a condizioni anaeoribiche riscontrarono molti problemi per via dell’alta reattività dell’ossigeno che causò molti danni. Questi vacuoli possono essere aggiunti per aumentare la resistenza all’ossigeno e per luci decorative. In futuro la bioluminescenza potrà essere usato come modalità di comunicazione."
+msgstr "Un Vacuolo dove il fenomeno del luciferasi si consuma, rilasciando luce visibile. È ipotizzato che la bioluminescenza si sia originalmente evoluta come protezione verso l’[thrive:compound type=\"oxygen\"][/thrive:compound]. Quando avvenne il Grande Evento Ossidativo, i microbi abituati a condizioni anaeoribiche riscontrarono molti problemi per via dell’alta reattività dell’ossigeno che causò molti danni. Queste vacuole possono essere aggiunte per aumentare la resistenza all’ossigeno e per luci decorative. In futuro la bioluminescenza potrà essere usato come modalità di comunicazione."
 
 msgid "BIOLUMINESCENT_VACUOLE_PROCESSES_DESCRIPTION"
 msgstr "Utilizza [thrive:compound type=\"atp\"][/thrive:compound] per trasformare [thrive:compound type=\"oxygen\"][/thrive:compound] in luce. Non ha ancora altri impatto di gioco eccetto aumentare la resistenza all’ossigeno."
@@ -637,7 +634,7 @@ msgid "BROWSE_WORKSHOP"
 msgstr "Naviga il Workshop"
 
 msgid "BUDDING_REPRODUCTION_METHOD_EXPLANATION"
-msgstr "Produce un singolo discendente: una nuova cellula che dà origine a una nuova colonia. "
+msgstr "(ottieni composti riproduttivi in modo passivo dall'ambiente, senza dover far nulla)"
 
 msgid "BUILD_CITY"
 msgstr "Costruisci una Città"
@@ -661,7 +658,7 @@ msgid "CACHE_MEMORY_MAX_ITEMS"
 msgstr "Massimo di items di cache da mantenere in memoria"
 
 msgid "CACHE_TIME_MEMORY"
-msgstr "Per quanto tempo si conservano i cache items in memoria"
+msgstr "Per quanto tempo conservare le cache in memoria"
 
 msgid "CACHE_TIME_MEMORY_ONLY"
 msgstr "Tempo della cache quando si utilizza solo la cache in memoria"
@@ -715,10 +712,10 @@ msgid "CANT_LOAD_INCOMPATIBLE_MOD"
 msgstr "Impossibil caricare una mod incompatibile con questa versione di Thrive: {0}"
 
 msgid "CANT_LOAD_MOD_INFO"
-msgstr "Impossibile caricare le info della mod per {0}"
+msgstr "Impossibile caricare le info per {0}"
 
 msgid "CAPSLOCK"
-msgstr "Bloc Maiusc "
+msgstr "Bloc Maiusc [Caps Lock]"
 
 msgid "CARBON_DIOXIDE"
 msgstr "Diossido di carbonio"
@@ -882,7 +879,7 @@ msgid "CHANGE_THE_SYMMETRY"
 msgstr "Cambia la simmetria"
 
 msgid "CHANNEL_INHIBITOR_TOXIN_SYNTHESIS"
-msgstr "Sintesi dell’inibitore del canale"
+msgstr "Sintesi Inibiote del canale"
 
 msgid "CHEATS"
 msgstr "Trucchi"
@@ -912,7 +909,7 @@ msgid "CHEMOPLAST"
 msgstr "Chemioplasto"
 
 msgid "CHEMOPLAST_DESCRIPTION"
-msgstr "Il chemoplasto è una struttura a doppia membrana contenente proteine in grado di convertire [thrive:compound type=\"hydrogensulfide\"][/thrive:compound], [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa e acqua in [thrive:compound type=\"glucose\"][/thrive:compound] tramite un processo chiamato [b]chemiosintesi a solfuro di idrogeno[/b]. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]."
+msgstr "Il chemioplasto è una struttura a doppia membrana. Contiene proteine capaci di convertire l[thrive:compound type=\"hydrogensulfide\"][/thrive:compound], l'acqua e il [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso in glucosio. Il tasso aumenta con la concentrazione di diossido di carbonio. Questo processo si chiama [b]chemiosintesi dell'idrogeno solforato[/b]."
 
 msgid "CHEMOPLAST_PROCESSES_DESCRIPTION"
 msgstr "Trasforma l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] in [thrive:compound type=\"glucose\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]."
@@ -945,7 +942,7 @@ msgid "CHEMOSYNTHESIZING_PROTEINS"
 msgstr "Proteine Chemiosintetizzanti"
 
 msgid "CHEMOSYNTHESIZING_PROTEINS_DESCRIPTION"
-msgstr "Le proteine chemiosintetiche sono piccoli ammassi proteici nel citoplasma in grado di convertire [thrive:compound type=\"hydrogensulfide\"][/thrive:compound], [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa e acqua in [thrive:compound type=\"glucose\"][/thrive:compound] tramite un processo chiamato [b]chemiosintesi a solfuro di idrogeno[/b]. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Poiché le proteine chemiosintetiche sono sospese direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
+msgstr "Le proteine chemiosintetizzanti sono piccoli gruppi di proteine presenti nel citoplasma. Convertono l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound], l'acqua e il [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso in [thrive:compound type=\"glucose\"][/thrive:compound]. Questo processo si chiama [b]chemiosintesi dell'idrogeno solforato[/b]. Il tasso di produzione aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Siccome le proteine chemiosintetizzanti sono sospese direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
 
 msgid "CHEMOSYNTHESIZING_PROTEINS_PROCESSES_DESCRIPTION"
 msgstr "Trasforma l'[thrive:compound type=\"hydrogensulfide\"][/thrive:compound] in [thrive:compound type=\"glucose\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Inoltre, trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]."
@@ -969,7 +966,7 @@ msgid "CHLOROPLAST"
 msgstr "Cloroplasto"
 
 msgid "CHLOROPLAST_DESCRIPTION"
-msgstr "Il cloroplasto è una struttura a doppia membrana contenente pigmenti fotosensibili impilati in sacchi membranosi. È un procariote che è stato assimilato dal suo ospite eucariote. I pigmenti nel cloroplasto sono in grado di utilizzare l'energia della luce per produrre [thrive:compound type=\"glucose\"][/thrive:compound] da [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa e acqua tramite un processo chiamato [b]fotosintesi[/b]. Questi pigmenti sono anche ciò che gli conferisce il suo colore caratteristico. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e all'intensità di [thrive:compound type=\"sunlight\"][/thrive:compound]."
+msgstr "Il cloroplasto è una struttura a doppia membrana. Si tratta di un organismo procariote, vivente all'interno di un eucariote. Contiene pigmenti fotosensibili impilati insieme in sacche membranose, che gli danno il colore distintivo e che sfruttano l'energia della luce per produrre [thrive:compound type=\"glucose\"][/thrive:compound] a partire dall'acqua e dal [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso. Questo processo si chiama [b]fotosintesi[/b]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e con l'intensità della [thrive:compound type=\"sunlight\"][/thrive:compound]."
 
 msgid "CHLOROPLAST_PROCESSES_DESCRIPTION"
 msgstr "Produce [thrive:compound type=\"glucose\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e con l'intensità della [thrive:compound type=\"sunlight\"][/thrive:compound]."
@@ -1818,9 +1815,9 @@ msgstr "Rimuovi"
 msgid "DELETE_ALL_OLD_SAVE_WARNING_2"
 msgstr ""
 "Eliminare tutti i vecchi salvataggi automatici e rapidi è un'azione irreversibile. Sei sicuro di voler eliminare definitivamente i seguenti?\n"
-" - {0} salvataggi(o) automatici/o\n"
-" - {1} salvataggi(o) rapidi/o\n"
-"- {2} salvataggi(o) di backup"
+" - {0} salvataggi(o) automatici/o;\n"
+" - {1} salvataggi(o) rapidi/o;\n"
+"- {2} salvataggi(o) di backup."
 
 msgid "DELETE_FOSSIL_CONFIRMATION"
 msgstr "Eliminare questo fossile non può essere annullato, sei sicuro di volerlo cancellare definitivamente?"
@@ -2115,7 +2112,7 @@ msgid "EASTEREGG_MESSAGE_13"
 msgstr "Un suggerimento: i biomi sono più che semplici sfondi differenti; a volte, i composti appaiono a ritmi diversi a seconda della zona in cui ti trovi."
 
 msgid "EASTEREGG_MESSAGE_14"
-msgstr "Fatto divertente: ci sono più di 8000 specie di ciliati sul pianeta terra."
+msgstr "Un suggerimento: più flagelli hai, più veloce vai, brum brum, ma ti costa anche più ATP"
 
 msgid "EASTEREGG_MESSAGE_15"
 msgstr "Un suggerimento: non solo nuvole! Puoi inghiottire anche frammenti di ferro e di altre cellule."
@@ -2559,7 +2556,7 @@ msgstr ""
 msgid "EVENT_METEOR_GLUCOSE"
 msgstr ""
 "Evento d'impatto di meteorite portante Glucosio\n"
-"Aumenta i livelli di glucosio e di diossido di carbonio."
+"Aumenta i livelli di glucosio e di diossido di carbonio"
 
 #, fuzzy
 msgid "EVENT_METEOR_IRON"
@@ -3176,7 +3173,7 @@ msgstr "GUI"
 
 msgid "GUI_LIGHT_EFFECTS_OPTION_DESCRIPTION"
 msgstr ""
-"Abilita gli effetti di lampeggiamento sulla GUI, come ad esempio il flash del pulsante dell'editor.\n"
+"Abilita gli effetti di luce nella GUI [graphical user interface], come ad esempio il flash del pulsante dell'editor.\n"
 "\n"
 "Nel caso dovessi riscontrare un bug per cui alcune parti del pulsante dell'editor spariscono,\n"
 "puoi provare a disattivare questa opzione per risolverlo."
@@ -3318,7 +3315,7 @@ msgid "IF_FALLBACK_RENDERER_USED_ALL_NOT_AVAILABLE"
 msgstr "(a seconda della modalità di rendering e dell'upscaling, non tutti i metodi sono disponibili)"
 
 msgid "IGNORE_FURTHER_ERRORS"
-msgstr "Ignorare errori ulteriori"
+msgstr "ignorare errori ulteriori"
 
 #, fuzzy
 msgid "IMAGE_FILE_TYPES"
@@ -3711,7 +3708,7 @@ msgid "KEY_PAUSE"
 msgstr "Pausa"
 
 msgid "KEY_PRINT"
-msgstr "Istantanea schermo "
+msgstr "Stamp [Print Screen]"
 
 msgid "KEY_REFRESH"
 msgstr "Aggiorna"
@@ -3779,19 +3776,19 @@ msgid "KPADD"
 msgstr "+ (tastierino numerico)"
 
 msgid "KPDIVIDE"
-msgstr "(Tastierino numerico) /"
+msgstr "/ (tastierino numerico)"
 
 msgid "KPENTER"
 msgstr "Invio (tastierino numerico)"
 
 msgid "KPMULTIPLY"
-msgstr "(Tastierino numerico) *"
+msgstr "* (tastierino numerico)"
 
 msgid "KPPERIOD"
-msgstr "(Tastierino numerico) ."
+msgstr ". (tastierino numerico)"
 
 msgid "KPSUBTRACT"
-msgstr "(Tastierino numerico) -"
+msgstr "- (tastierino numerico)"
 
 msgid "LANGUAGE"
 msgstr "Lingua:"
@@ -4339,7 +4336,7 @@ msgid "METABOLOSOMES"
 msgstr "Metabolosomi"
 
 msgid "METABOLOSOMES_DESCRIPTION"
-msgstr "I metabolosomi sono ammassi di proteine racchiusi in involucri proteici. Sono in grado di convertire [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] a una velocità molto maggiore rispetto a quanto avviene nel citoplasma tramite un processo chiamato [b]respirazione aerobica[/b]. Richiedono però [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli più bassi di [thrive:compound type=\"oxygen\"][/thrive:compound] nell'ambiente rallenteranno la velocità di produzione di [thrive:compound type=\"atp\"][/thrive:compound]. Poiché i metabolosomi sono sospesi direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
+msgstr "I metabolosomi sono ammassi di proteine avvolti in involucri proteici. Convertono il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] molto più velocemente rispetto a quanto farebbe il citoplasma. Questo processo si chiama [b]respirazione aerobica[/b]. Tuttavia, richiedono [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare: livelli più bassi li rallentano. Siccome i metabolosomi sono sospesi direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
 
 msgid "METABOLOSOMES_PROCESSES_DESCRIPTION"
 msgstr "Trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"oxygen\"][/thrive:compound]."
@@ -4434,7 +4431,7 @@ msgid "MICHE_METABOLIC_STABILITY_PRESSURE"
 msgstr "Stabilità pressione metabolica"
 
 msgid "MICHE_NO_OP_PRESSURE"
-msgstr "Nessuna pressione operativa"
+msgstr "assenza operazione pressione"
 
 msgid "MICHE_PREDATION_EFFECTIVENESS_PRESSURE"
 msgstr "Predazione efficienza pressione"
@@ -4499,7 +4496,7 @@ msgid "MICROBE_LOADING_TIP_11"
 msgstr "Nell'editor, premi il tasto \"Annulla l'ultima azione\" per correggere eventuali errori"
 
 msgid "MICROBE_LOADING_TIP_12"
-msgstr "Puoi inglobare oggetti più piccoli di te per nutrirti premendo [thrive:input]g_toggle_engulf[/thrive:input]. Questo comporterà un consumo extra di [thrive:compound type=\"atp\"][/thrive:compound] e ti rallenterà. Non dimenticare di premere di nuovo [thrive:input]g_toggle_engulf[/thrive:input] per smettere di inglobare."
+msgstr "Potete fagocitare gli elementi più piccoli di voi per nutrirvi di loro premendo [thrive:input]g_toggle_engulf[/thrive:input]. Questa azione comporta un costo aggiuntivo di [thrive:compound type=“atp”][/thrive:compound] e vi rallenterà. Non dimenticare di premere nuovamente [thrive:input]g_toggle_engulf[/thrive:input] per interrompere la fagocitazione."
 
 #, fuzzy
 msgid "MICROBE_LOADING_TIP_13"
@@ -4514,7 +4511,7 @@ msgid "MICROBE_LOADING_TIP_15"
 msgstr "Nell'editor, premi il tasto \"Annulla l'ultima azione\" per correggere eventuali errori"
 
 msgid "MICROBE_LOADING_TIP_16"
-msgstr "Usa [thrive:input]g_move_forward[/thrive:input],[thrive:input]g_move_left[/thrive:input],[thrive:input]g_move_backwards[/thrive:input] e [thrive:input]g_move_right[/thrive:input] per muoverti e il mouse per ruotare. Usa [thrive:input]g_fire_toxin[/thrive:input] per sparare [thrive:compound type=\"oxytoxy\"][/thrive:compound] se hai un vacuolo tossico. Premi [thrive:input]g_toggle_engulf[/thrive:input] per attivare o disattivare la modalità di inglobamento. Puoi ingrandire o ridurre la visuale con la rotellina del mouse."
+msgstr "Usate [thrive:input]g_move_forward[/thrive:input],[thrive:input]g_move_left[/thrive:input],[thrive:input]g_move_backwards[/thrive:input] e [thrive:input]g_move_right[/thrive:input] per muovervi e il mouse per ruotare. Usate [thrive:input]g_fire_toxin[/thrive:input] per sparare [thrive:compound type=“oxytoxy”][/thrive:compound] se avete un vacuolo di tossine. Premere [thrive:input]g_toggle_engulf[/thrive:input] per attivare la modalità di fagocitazione. È possibile ingrandire e rimpicciolire la mappa con la rotella del mouse."
 
 #, fuzzy
 msgid "MICROBE_LOADING_TIP_17"
@@ -4749,7 +4746,7 @@ msgstr ""
 "e sono meno inclini a sparare tossine ai propri predatori."
 
 msgid "MIGRATION_STEP_ONLY_ONE_ALLOWED"
-msgstr "È possibile eseguire una sola migrazione per sessione dell'editor. Di seguito è possibile visualizzare la migrazione in coda e mantenerla o annullarla per crearne una diversa"
+msgstr "È possibile eseguire una sola migrazione per sessione dell'editor. Di seguito è possibile visualizzare la migrazione in coda e mantenerla o annullarla per crearne una diversa."
 
 #, fuzzy
 msgid "MIGRATION_STEP_POPULATION_EXPLANATION"
@@ -4810,7 +4807,7 @@ msgid "MITOCHONDRION"
 msgstr "Mitocondrio"
 
 msgid "MITOCHONDRION_DESCRIPTION"
-msgstr "La centrale energetica della cellula. Il mitocondrio (plurale: mitocondri) è una struttura a doppia membrana ricca di proteine ed enzimi. È un procariote che è stato assimilato dal suo ospite eucariote. È in grado di convertire [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] con un'efficienza molto maggiore rispetto a quanto avviene nel citoplasma tramite un processo chiamato [b]respirazione aerobica[/b]. Richiede però [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli più bassi di [thrive:compound type=\"oxygen\"][/thrive:compound] nell'ambiente rallenteranno la velocità di produzione di [thrive:compound type=\"atp\"][/thrive:compound]."
+msgstr "La centrale energetica della cellula. Il mitocondrio è una struttura a doppia membrana piena di proteine ed enzimi. Si tratta di un organismo procariote, vivente all'interno di un eucariote. Converte il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound] con un'efficienza di gran lunga superiore a quella del citoplasma. Questo processo si chiama [b]respirazione aerobica[/b]. Tuttavia, ha bisogno di [thrive:compound type=\"oxygen\"][/thrive:compound] per funzionare, e livelli inferiori nell'ambiente lo rallentano."
 
 msgid "MITOCHONDRION_PROCESSES_DESCRIPTION"
 msgstr "Trasforma il [thrive:compound type=\"glucose\"][/thrive:compound] in [thrive:compound type=\"atp\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"oxygen\"][/thrive:compound]."
@@ -4826,7 +4823,7 @@ msgid "MODELS"
 msgstr "Modelli"
 
 msgid "MODE_CAN_BE_CHANGED_IN_OPTIONS"
-msgstr "La modalità di movimento 2D può essere modificata in qualsiasi momento nel menu delle opzioni"
+msgstr "La modalità di movimento 2D può essere modificata in qualsiasi momento nel menu delle opzioni."
 
 msgid "MODIFY"
 msgstr "Modifica"
@@ -5225,7 +5222,7 @@ msgid "MULTIPLE_ORGANELLES"
 msgstr "Organuli multipli"
 
 msgid "MULTISAMPLE_ANTI_ALIASING"
-msgstr "Anti-aliasing multicampionamento:"
+msgstr "Anti-aliasing multicampionamento [MSAA]:"
 
 msgid "MULTITHREADED_SIMULATION_ENABLED"
 msgstr "Esegui la simulazione di gioco con più stringhe di codice"
@@ -5337,7 +5334,7 @@ msgid "NITROGENASE"
 msgstr "Nitrogenasi"
 
 msgid "NITROGENASE_DESCRIPTION"
-msgstr "La nitrogenasi è una proteina in grado di utilizzare [thrive:compound type=\"nitrogen\"][/thrive:compound] gassoso e energia cellulare sotto forma di [thrive:compound type=\"atp\"][/thrive:compound] per produrre [thrive:compound type=\"ammonia\"][/thrive:compound], un nutriente chiave per la crescita delle cellule. Questo processo è noto come [b]fissazione anaerobica dell'azoto[/b]. Poiché la nitrogenasi è sospesa direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
+msgstr "La nitrogenasi è una proteina che converte l'[thrive:compound type=\"nitrogen\"][/thrive:compound] gassoso e l'energia della cellula (in forma di [thrive:compound type=\"atp\"][/thrive:compound]) in [thrive:compound type=\"ammonia\"][/thrive:compound], un nutriente essenziale per la crescita delle cellule. Questo processo si chiama [b]azotofissazione anaerobica[/b]. Siccome la nitrogenasi è sospesa direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
 
 msgid "NITROGENASE_PROCESSES_DESCRIPTION"
 msgstr "Trasforma l'[thrive:compound type=\"atp\"][/thrive:compound] in [thrive:compound type=\"ammonia\"][/thrive:compound]. Il tasso aumenta con la concentrazione di [thrive:compound type=\"nitrogen\"][/thrive:compound]."
@@ -5414,7 +5411,7 @@ msgid "NOTICE_RADIATION_DAMAGE"
 msgstr "Danneggiato da eccessive radiazioni"
 
 msgid "NOTICE_READY_TO_EDIT"
-msgstr "Pronto ad entrare nell'editor"
+msgstr "pronti ad entrare nell'Editor"
 
 #, fuzzy
 msgid "NOTICE_READY_TO_SHOOT_GAMETE"
@@ -5512,7 +5509,7 @@ msgid "NUCLEUS_SMALL_DESCRIPTION"
 msgstr "Permette l'evoluzione degli altri organuli membranosi. Inoltre, riduce il danno subito del 50%, ma consuma molta ATP. Questa mutazione è irreversibile."
 
 msgid "NUMLOCK"
-msgstr "Bloc Num"
+msgstr "Bloc Num [Num Lock]"
 
 #, fuzzy
 msgid "NUTRIENT_COST_TOOLTIP"
@@ -5874,7 +5871,7 @@ msgid "PATCH_NOTES_LAST_PLAYED_INFO"
 msgstr "Rimuovi Dati Locali"
 
 msgid "PATCH_NOTES_LAST_PLAYED_INFO_PLURAL"
-msgstr "L’ultima volta che hai giocato a thrive era il {0}, ci sono stati nuovi {1} aggiornamenti"
+msgstr "l'ultima volta che hai giocato a thrive era il {0}, ci sono stati nuovi {1} aggiornamenti"
 
 #, fuzzy
 msgid "PATCH_NOTES_RECENT_BOUNDARY"
@@ -6738,7 +6735,7 @@ msgid "SCREEN_RELATIVE_MOVEMENT_TOOLTIP"
 msgstr "per aumentare la"
 
 msgid "SCROLLLOCK"
-msgstr "Bloc Scroll "
+msgstr "Bloc Scroll [Scroll Lock]"
 
 msgid "SEARCH_DOT_DOT_DOT"
 msgstr "Cerca..."
@@ -6856,6 +6853,15 @@ msgstr "(velocità di mutazione delle specie controllate dall'intelligenza artif
 msgid "SFX_VOLUME"
 msgstr "Volume degli effetti sonori"
 
+msgid "SHADER_QUALITY"
+msgstr ""
+
+msgid "SHADER_QUALITY_HIGH"
+msgstr ""
+
+msgid "SHADER_QUALITY_LOW"
+msgstr ""
+
 #, fuzzy
 msgid "SHADOW_FILTERING"
 msgstr "Filtraggio anisotropico:"
@@ -6885,7 +6891,7 @@ msgid "SHADOW_RESOLUTION"
 msgstr "Automatica ({0}x{1})"
 
 msgid "SHIFT"
-msgstr "Maiusc"
+msgstr "Maiusc [Shift]"
 
 #, fuzzy
 msgid "SHOW_ALL_TUTORIALS"
@@ -7439,7 +7445,7 @@ msgid "SWITCH_TO_TOP_CAMERA"
 msgstr "Passa alla visione dall'alto"
 
 msgid "SYSREQ"
-msgstr "R Sist "
+msgstr "R Sist [SysRq]"
 
 #, fuzzy
 msgid "TAB_CHANGE_BLOCKED_WHILE_ACTION_IN_PROGRESS"
@@ -7463,7 +7469,7 @@ msgid "TAGS_IS_WHITESPACE"
 msgstr "I tag contengono solo spazi bianchi"
 
 msgid "TAKE_SCREENSHOT"
-msgstr "Cattura la schermata "
+msgstr "Cattura la schermata [screenshot]"
 
 #, fuzzy
 msgid "TARGET_TYPE_COLON"
@@ -7484,7 +7490,7 @@ msgid "TECHNOLOGY_HUNTER_GATHERING"
 msgstr "Raccoglitore-cacciatore"
 
 msgid "TECHNOLOGY_LEVEL_ADVANCED_SPACE"
-msgstr "Spazio Avanzato"
+msgstr "spazio avanzato"
 
 msgid "TECHNOLOGY_LEVEL_INDUSTRIAL"
 msgstr "Industriale"
@@ -7514,7 +7520,7 @@ msgid "TECHNOLOGY_SOCIETY_CENTER"
 msgstr ""
 
 msgid "TECHNOLOGY_STEAM_POWER"
-msgstr "Potenza del vapore "
+msgstr "potenza Vapore"
 
 msgid "TECHNOLOGY_UNLOCKED_NOTICE"
 msgstr ""
@@ -7725,7 +7731,7 @@ msgid "THYLAKOIDS"
 msgstr "Tilacoidi"
 
 msgid "THYLAKOIDS_DESCRIPTION"
-msgstr "I tilacoidi sono ammassi di proteine e pigmenti fotosensibili. I pigmenti sono in grado di utilizzare l'energia di [thrive:compound type=\"sunlight\"][/thrive:compound] per produrre [thrive:compound type=\"glucose\"][/thrive:compound] da acqua e [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassosa tramite un processo chiamato [b]fotosintesi[/b]. Questi pigmenti sono anche ciò che conferisce loro il loro colore caratteristico. La velocità di produzione di [thrive:compound type=\"glucose\"][/thrive:compound] varia in base alla concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e all'intensità di [thrive:compound type=\"sunlight\"][/thrive:compound]. Poiché i tilacoidi sono sospesi direttamente nel citoplasma, il fluido circostante svolge anche una parte di [b]glicolisi[/b]."
+msgstr "I tilacoidi sono ammassi di proteine e pigmenti fotosensibili dal colore distintivo. Sfruttano l'energia della [thrive:compound type=\"sunlight\"][/thrive:compound] per produrre [thrive:compound type=\"glucose\"][/thrive:compound] a partire dall'acqua e dal [thrive:compound type=\"carbondioxide\"][/thrive:compound] gassoso. Questo processo si chiama [b]fotosintesi[/b]. Il tasso di produzione aumenta con la concentrazione di [thrive:compound type=\"carbondioxide\"][/thrive:compound] e con l'intensità della [thrive:compound type=\"sunlight\"][/thrive:compound]. Siccome i tilacoidi sono sospesi direttamente nel citoplasma, il fuido circostante produce piccole quantità di [thrive:compound type=\"atp\"][/thrive:compound] tramite [b]glicolisi[/b]."
 
 msgid "TIDEPOOL"
 msgstr "Pozza di marea"
@@ -8345,7 +8351,7 @@ msgid "TUTORIAL_MICROBE_STAGE_UNBIND_TEXT"
 msgstr ""
 "Sei in modalità di slegatura: clicca sui membri della tua colonia per separartene.\n"
 "\n"
-"Per abbandonarla interamente, clicca sulla tua stessa cellula, oppure premi il tasto [thrive:input]g_unbind_all[/thrive:input]."
+"Per abbandonarla interamente, clicca sulla tua stessa cellula, oppure premi il tasto [thrive:input]g_unbind _all[/thrive:input]."
 
 #, fuzzy
 msgid "TUTORIAL_MULTICELLULAR_STAGE_WELCOME"
@@ -8973,7 +8979,6 @@ msgstr "Nessun processo"
 msgid "WIKI_AXON_REQUIREMENTS"
 msgstr ""
 
-#, fuzzy
 msgid "WIKI_AXON_SCIENTIFIC_BACKGROUND"
 msgstr "L'assone è una lunga e sottile estensione che va da una cellula neuronale a un'altra cellula, che può essere un'altra cellula neuronale o una cellula muscolare, tra molti altri tipi di cellule, e permette il passaggio di informazioni sotto forma di segnali elettrici tra due o più cellule. Questo a sua volta consente a un organismo di rispondere a stimoli esterni, come un improvviso aumento di temperatura, un graffio o persino l'odore di un letto che raggiunge alcune cellule sensoriali."
 
@@ -9052,7 +9057,7 @@ msgid "WIKI_BIOLUMINESCENT_VACUOLE_UPGRADES"
 msgstr "Vacuolo bioluminescente"
 
 msgid "WIKI_BODY_PLAN_EDITOR_COMMA_CELL_EDITOR"
-msgstr "Editor del Corpo, Editor Cellulare"
+msgstr "editore Piano corporeo, editore cellula"
 
 #, fuzzy
 msgid "WIKI_CHEMOPLAST_EFFECTS"
@@ -9410,7 +9415,7 @@ msgid "WIKI_HEADING_EDITOR"
 msgstr "Agente legante"
 
 msgid "WIKI_HEADING_EFFECTS"
-msgstr "Effetti"
+msgstr "effetti"
 
 #, fuzzy
 msgid "WIKI_HEADING_END_GAME"
@@ -9488,7 +9493,7 @@ msgid "WIKI_HEADING_MUTATIONS_AND_MUTATION_POINTS"
 msgstr "Mutazioni e punti mutazione"
 
 msgid "WIKI_HEADING_OVERVIEW"
-msgstr "Prospettiva"
+msgstr "prospettiva"
 
 #, fuzzy
 msgid "WIKI_HEADING_PATCHES"
@@ -9503,7 +9508,7 @@ msgid "WIKI_HEADING_PREVIOUS_CONCEPTS"
 msgstr "Chemiorecettore"
 
 msgid "WIKI_HEADING_PROCESSES"
-msgstr "Processi "
+msgstr "processi"
 
 #, fuzzy
 msgid "WIKI_HEADING_PROGRESSION_IN_THE_MICROBE_STAGE"
@@ -9514,7 +9519,7 @@ msgid "WIKI_HEADING_REGIONS"
 msgstr "Agente legante"
 
 msgid "WIKI_HEADING_REPRODUCTION_IN_THE_MICROBE_STAGE"
-msgstr "Riproduzione nello stadio microscopico "
+msgstr "riproduzione nello stadio microbico"
 
 msgid "WIKI_HEADING_REQUIREMENTS"
 msgstr ""
@@ -10946,166 +10951,6 @@ msgid "ZOOM_OUT"
 msgstr "Zoom indietro"
 
 #, fuzzy
-#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
-#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "Mutazioni e punti mutazione"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
-#~ msgstr "Fase Microbica"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TUTORIAL"
-#~ msgstr "Agente legante"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_INTRO"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "Statistiche dell'organismo"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
-#~ msgstr "Uccidi {0} / {1} microbi"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_PARTS"
-#~ msgstr "Fase Microbica"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_CONTROLS"
-#~ msgstr "Chemiorecettore"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_DISTRIBUTION"
-#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_EASTER_EGGS"
-#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_MODE"
-#~ msgstr "Agente legante"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
-#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
-#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
-#~ msgstr "Editor Microbico"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
-#~ msgstr "Nitrogenasi"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
-#~ msgstr ""
-#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
-#~ "\n"
-#~ "La vita.\n"
-#~ "\n"
-#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
-#~ "\n"
-#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
-#~ msgstr "Editor Microbico"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
-#~ msgstr "Nitrogenasi"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
-#~ msgstr "Nitrogenasi"
-
-#, fuzzy
 #~ msgid "WIKI_FILEMELANOSOMEICONJPG"
 #~ msgstr "Il lisosoma è un organulo membranoso contenente enzimi idrolitici in grado di spezzare diversi tipi di biomolecole; ciò permette alle cellule di digerire i materiali ingeriti attraverso l'endocitosi e di pulire i propri prodotti di scarto, in un processo detto [b]autofagia[/b]."
 
@@ -11923,3 +11768,163 @@ msgstr "Zoom indietro"
 
 #~ msgid "DOT_RATE_SCALES"
 #~ msgstr ". La produzione aumenta"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutazioni e punti mutazione"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Fase Microbica"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Agente legante"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Statistiche dell'organismo"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Uccidi {0} / {1} microbi"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Fase Microbica"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Chemiorecettore"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "Agente legante"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Permette di legarsi ad altre cellule: è il primo passo verso la multicellularità. All'interno di una colonia, le tue cellule si scambiano i composti liberamente, ma non puoi attivare l'editor. Per farlo, devi prima lasciarla."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "Editor Microbico"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogenasi"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "Su di un distante pianeta alieno, eoni di attività vulcanica e impatti meteoritici hanno portato allo sviluppo di un nuovo fenomeno nell'universo.\n"
+#~ "\n"
+#~ "La vita.\n"
+#~ "\n"
+#~ "Semplici microbi risiedono nelle profondità marine. Sei l'Ultimo Antenato Comune Universale (UACU) su questo pianeta.\n"
+#~ "\n"
+#~ "Per sopravvivere in questo mondo ostile, avrai bisogno di competere con le altre specie di microbi, raccogliere ogni composto che troverai... ed evolvere."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "Editor Microbico"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Nitrogenasi"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Nitrogenasi"

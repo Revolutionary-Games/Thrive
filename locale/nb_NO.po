@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-26 02:24+0300\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
 "Last-Translator: Henri Hyyryläinen <henri.hyyrylainen@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/nb_NO/>\n"
@@ -343,15 +343,12 @@ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (ve
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Uten eksterne ressurser"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr "Uten glukose"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr "Uten hydrogen sulfid"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Uten jern"
 
@@ -6204,6 +6201,15 @@ msgstr ""
 msgid "SFX_VOLUME"
 msgstr ""
 
+msgid "SHADER_QUALITY"
+msgstr ""
+
+msgid "SHADER_QUALITY_HIGH"
+msgstr ""
+
+msgid "SHADER_QUALITY_LOW"
+msgstr ""
+
 msgid "SHADOW_FILTERING"
 msgstr ""
 
@@ -9781,6 +9787,114 @@ msgid "ZOOM_OUT"
 msgstr ""
 
 #, fuzzy
+#~ msgid "WIKI_ENVIRONMENTAL_CONDITIONS_THE_DAY/NIGHT_CYCLE"
+#~ msgstr "Anaerob Nitrogenfiksering"
+
+#, fuzzy
+#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
+#~ msgstr "Mikrobestadiet"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#~ msgstr "3D Redigerer"
+
+#, fuzzy
+#~ msgid "PASSED_FULFILLED_CONDITION"
+#~ msgstr "og"
+
+#, fuzzy
+#~ msgid "DOUBLE_SPEED_TOGGLE_TOOLTIP"
+#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_PROTOPLASM"
+#~ msgstr "ATP Produksjon"
+
+#, fuzzy
+#~ msgid "WIKI_PROTOPLASM_INTRO"
+#~ msgstr "ATP PRODUKSJON FOR LAV!"
+
+#, fuzzy
+#~ msgid "WIKI_PROTOPLASM_MODIFICATIONS"
+#~ msgstr "Anaerob Nitrogenfiksering"
+
+#, fuzzy
+#~ msgid "WIKI_PROTOPLASM_STRATEGY"
+#~ msgstr "Mikrobestadiet"
+
+#, fuzzy
+#~ msgid "AEROBIC_NITROGEN_FIXATION"
+#~ msgstr "Anaerob Nitrogenfiksering"
+
+#~ msgid "AEROBIC_NITROGEN_FIXING"
+#~ msgstr "Aerob Nitrogenfiksering"
+
+#~ msgid "ANAEROBIC_NITROGEN_FIXATION"
+#~ msgstr "Anaerob Nitrogenfiksering"
+
+#, fuzzy
+#~ msgid "PROCESS_TOGGLE_TOOLTIP"
+#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
+
+#, fuzzy
+#~ msgid "KEEP_CURRENT_TOLERANCE_FLEXIBILITY_TOOLTIP"
+#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
+
+#, fuzzy
+#~ msgid "REPRODUCTION_COMPOUND_USAGE"
+#~ msgstr "ATP PRODUKSJON FOR LAV!"
+
+#, fuzzy
+#~ msgid "GENERATE_BUTTON"
+#~ msgstr "Generelt"
+
+#, fuzzy
+#~ msgid "CELL_TYPE_BUTTON_ATP_PRODUCTION"
+#~ msgstr "ATP Produksjon"
+
+#, fuzzy
+#~ msgid "WORLD_SEA_LEVEL"
+#~ msgstr "{0}-{1}m under havnivå"
+
+#, fuzzy
+#~ msgid "WORLD_SEA_LEVEL_DEEP"
+#~ msgstr "{0}-{1}m under havnivå"
+
+#, fuzzy
+#~ msgid "MICROBE_STAGE_DAY_NIGHT_TEXT"
+#~ msgstr "Mikrobestadiet"
+
+#, fuzzy
+#~ msgid "GLOBAL_GLACIATION_EVENT_LOG"
+#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
+
+#, fuzzy
+#~ msgid "WIKI_RADIOSYNTHESIS"
+#~ msgstr "Konseptkunst"
+
+#~ msgid "MICROBE_STAGE_HELP_MESSAGE_1"
+#~ msgstr "[thrive:input]g_move_forward[/thrive:input],[thrive:input]g_move_left[/thrive:input],[thrive:input]g_move_backwards[/thrive:input],[thrive:input]g_move_right[/thrive:input] og mus for bevegelse. [thrive:input]g_fire_toxin[/thrive:input] for skyting [thrive:compound type=\"oxytoxy\"][/thrive:compound] hvis du har toxin vacuole. [thrive:input]g_toggle_engulf[/thrive:input] for veksling av oppsluknings modus. Du kan zoome in og ut med mus hjulet."
+
+#, fuzzy
+#~ msgid "WIKI_MACROSCOPIC_STAGE"
+#~ msgstr "Mikrobestadiet"
+
+#, fuzzy
+#~ msgid "EARLY_MULTICELLULAR"
+#~ msgstr "Flercellestadiet"
+
+#, fuzzy
+#~ msgid "WIKI_AEROBIC_NITROGEN_FIXATION"
+#~ msgstr "Anaerob Nitrogenfiksering"
+
+#~ msgid "ALLOW_SPECIES_TO_NOT_MIGRATE"
+#~ msgstr "Tillat arter å ikke migrere (hvis ingen god migrasjon er funnet)"
+
+#, fuzzy
+#~ msgid "TARGET_TIME"
+#~ msgstr "Agenter:"
+
+#, fuzzy
 #~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
 #~ msgstr "3D Redigerer"
 
@@ -9883,103 +9997,3 @@ msgstr ""
 #, fuzzy
 #~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
 #~ msgstr "Mikrobestadiet"
-
-#, fuzzy
-#~ msgid "WIKI_FILEMELANOSOMEICONJPG"
-#~ msgstr "Mikrobestadiet"
-
-#, fuzzy
-#~ msgid "PASSED_FULFILLED_CONDITION"
-#~ msgstr "og"
-
-#, fuzzy
-#~ msgid "DOUBLE_SPEED_TOGGLE_TOOLTIP"
-#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_PROTOPLASM"
-#~ msgstr "ATP Produksjon"
-
-#, fuzzy
-#~ msgid "WIKI_PROTOPLASM_INTRO"
-#~ msgstr "ATP PRODUKSJON FOR LAV!"
-
-#, fuzzy
-#~ msgid "WIKI_PROTOPLASM_MODIFICATIONS"
-#~ msgstr "Anaerob Nitrogenfiksering"
-
-#, fuzzy
-#~ msgid "WIKI_PROTOPLASM_STRATEGY"
-#~ msgstr "Mikrobestadiet"
-
-#, fuzzy
-#~ msgid "AEROBIC_NITROGEN_FIXATION"
-#~ msgstr "Anaerob Nitrogenfiksering"
-
-#~ msgid "AEROBIC_NITROGEN_FIXING"
-#~ msgstr "Aerob Nitrogenfiksering"
-
-#~ msgid "ANAEROBIC_NITROGEN_FIXATION"
-#~ msgstr "Anaerob Nitrogenfiksering"
-
-#, fuzzy
-#~ msgid "PROCESS_TOGGLE_TOOLTIP"
-#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
-
-#, fuzzy
-#~ msgid "KEEP_CURRENT_TOLERANCE_FLEXIBILITY_TOOLTIP"
-#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
-
-#, fuzzy
-#~ msgid "REPRODUCTION_COMPOUND_USAGE"
-#~ msgstr "ATP PRODUKSJON FOR LAV!"
-
-#, fuzzy
-#~ msgid "GENERATE_BUTTON"
-#~ msgstr "Generelt"
-
-#, fuzzy
-#~ msgid "CELL_TYPE_BUTTON_ATP_PRODUCTION"
-#~ msgstr "ATP Produksjon"
-
-#, fuzzy
-#~ msgid "WORLD_SEA_LEVEL"
-#~ msgstr "{0}-{1}m under havnivå"
-
-#, fuzzy
-#~ msgid "WORLD_SEA_LEVEL_DEEP"
-#~ msgstr "{0}-{1}m under havnivå"
-
-#, fuzzy
-#~ msgid "MICROBE_STAGE_DAY_NIGHT_TEXT"
-#~ msgstr "Mikrobestadiet"
-
-#, fuzzy
-#~ msgid "GLOBAL_GLACIATION_EVENT_LOG"
-#~ msgstr "Dra til Oppvåknings Fasen. Tilgjengelig når du har nok hjernekraft (vevstype med aksoner)."
-
-#, fuzzy
-#~ msgid "WIKI_RADIOSYNTHESIS"
-#~ msgstr "Konseptkunst"
-
-#~ msgid "MICROBE_STAGE_HELP_MESSAGE_1"
-#~ msgstr "[thrive:input]g_move_forward[/thrive:input],[thrive:input]g_move_left[/thrive:input],[thrive:input]g_move_backwards[/thrive:input],[thrive:input]g_move_right[/thrive:input] og mus for bevegelse. [thrive:input]g_fire_toxin[/thrive:input] for skyting [thrive:compound type=\"oxytoxy\"][/thrive:compound] hvis du har toxin vacuole. [thrive:input]g_toggle_engulf[/thrive:input] for veksling av oppsluknings modus. Du kan zoome in og ut med mus hjulet."
-
-#, fuzzy
-#~ msgid "WIKI_MACROSCOPIC_STAGE"
-#~ msgstr "Mikrobestadiet"
-
-#, fuzzy
-#~ msgid "EARLY_MULTICELLULAR"
-#~ msgstr "Flercellestadiet"
-
-#, fuzzy
-#~ msgid "WIKI_AEROBIC_NITROGEN_FIXATION"
-#~ msgstr "Anaerob Nitrogenfiksering"
-
-#~ msgid "ALLOW_SPECIES_TO_NOT_MIGRATE"
-#~ msgstr "Tillat arter å ikke migrere (hvis ingen god migrasjon er funnet)"
-
-#, fuzzy
-#~ msgid "TARGET_TIME"
-#~ msgstr "Agenter:"

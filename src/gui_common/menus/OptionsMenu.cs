@@ -123,6 +123,9 @@ public partial class OptionsMenu : ControlWithInput
     private OptionButton colourblindSetting = null!;
 
     [Export]
+    private OptionButton shaderQualitySetting = null!;
+
+    [Export]
     private OptionButton shadowResolutionSetting = null!;
 
     [Export]
@@ -848,6 +851,7 @@ public partial class OptionsMenu : ControlWithInput
         renderScale.Value = settings.RenderScale;
         upscalingMethod.Selected = UpscalingMethodValueToIndex(settings.UpscalingMethod);
         upscalingSharpening.Editable = settings.UpscalingMethod.Value != Settings.UpscalingMode.Bilinear;
+        shaderQualitySetting.Selected = ShaderQualityValueToIndex(settings.ShaderQuality);
         shadowResolutionSetting.Selected = ShadowResolutionValueToIndex(settings.ShadowResolution.Value);
         shadowFilteringQualitySetting.Selected = ShadowFilteringValueToIndex(settings.ShadowFilteringQuality.Value);
         chromaticAberrationToggle.ButtonPressed = settings.ChromaticEnabled;
@@ -1385,6 +1389,34 @@ public partial class OptionsMenu : ControlWithInput
             default:
                 GD.PrintErr("invalid max frames per second index");
                 return 360;
+        }
+    }
+
+    private int ShaderQualityValueToIndex(Settings.ShaderQualityEnum value)
+    {
+        switch (value)
+        {
+            case Settings.ShaderQualityEnum.Low:
+                return 0;
+            case Settings.ShaderQualityEnum.High:
+                return 1;
+            default:
+                GD.PrintErr("invalid shader quality value");
+                return 0;
+        }
+    }
+
+    private Settings.ShaderQualityEnum ShaderQualityIndexToValue(int index)
+    {
+        switch (index)
+        {
+            case 0:
+                return Settings.ShaderQualityEnum.Low;
+            case 1:
+                return Settings.ShaderQualityEnum.High;
+            default:
+                GD.PrintErr("invalid shader quality index");
+                return Settings.ShaderQualityEnum.Low;
         }
     }
 
@@ -2228,6 +2260,17 @@ public partial class OptionsMenu : ControlWithInput
         Settings.Instance.ColourblindSetting.Value = index;
         Settings.Instance.ApplyGraphicsSettings();
 
+        UpdateResetSaveButtonState();
+    }
+
+    private void OnShaderQualityChanged(int index)
+    {
+        if (isProgrammaticControlUpdateInProgress)
+            return;
+
+        Settings.Instance.ShaderQuality.Value = ShaderQualityIndexToValue(index);
+
+        UpdateSelectedGraphicsPresetIfNeeded();
         UpdateResetSaveButtonState();
     }
 

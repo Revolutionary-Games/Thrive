@@ -49,6 +49,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 
     private readonly StringName brightnessParameterName = new("BrightnessMultiplier");
     private readonly StringName uvOffsetParameterName = new("UVOffset");
+    private readonly StringName useCubicBSplineParameterName = new("UseCubicBSpline");
 
 #if CACHE_WORLD_COORDINATES
     /// <summary>
@@ -85,6 +86,12 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     /// </summary>
     private Vector2 cachedWorldPosition;
 
+#pragma warning disable CA2213
+    private ShaderMaterial? material;
+
+    private Shader? originalShader;
+#pragma warning restore CA2213
+
     public int CloudResolution { get; private set; }
 
     public int PlaneSize { get; private set; }
@@ -94,6 +101,19 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     public ushort CurrentArchiveVersion => SERIALIZATION_VERSION;
     public ArchiveObjectType ArchiveObjectType => (ArchiveObjectType)ThriveArchiveObjectType.CompoundCloudPlane;
     public bool CanBeReferencedInArchive => false;
+
+    private ShaderMaterial Material
+    {
+        get
+        {
+            if (material == null)
+            {
+                material = (ShaderMaterial)MaterialOverride;
+            }
+
+            return material;
+        }
+    }
 
     public static void WriteToArchive(ISArchiveWriter writer, ArchiveObjectType type, object obj)
     {
@@ -282,6 +302,22 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 #endif
     }
 
+    public override void _EnterTree()
+    {
+        base._EnterTree();
+
+        originalShader ??= Material.Shader;
+        Settings.Instance.ShaderQuality.OnChanged += OnShaderQualityChanged;
+        OnShaderQualityChanged(Settings.Instance.ShaderQuality);
+    }
+
+    public override void _ExitTree()
+    {
+        base._ExitTree();
+
+        Settings.Instance.ShaderQuality.OnChanged -= OnShaderQualityChanged;
+    }
+
     /// <summary>
     ///   Initializes this cloud. cloud2 onwards can be <see cref="Compound.Invalid"/>
     /// </summary>
@@ -318,19 +354,17 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
             cloud3Definition?.DecayRate ?? 1.0f, cloud4Definition?.DecayRate ?? 1.0f);
 
         // Setup colours
-        var material = (ShaderMaterial)MaterialOverride;
-
-        material.SetShaderParameter("colour1", cloud1Definition.Colour);
+        Material.SetShaderParameter("colour1", cloud1Definition.Colour);
 
         var blank = new Color(0, 0, 0, 0);
 
-        material.SetShaderParameter("colour2", cloud2Definition?.Colour ?? blank);
-        material.SetShaderParameter("colour3", cloud3Definition?.Colour ?? blank);
-        material.SetShaderParameter("colour4", cloud4Definition?.Colour ?? blank);
+        Material.SetShaderParameter("colour2", cloud2Definition?.Colour ?? blank);
+        Material.SetShaderParameter("colour3", cloud3Definition?.Colour ?? blank);
+        Material.SetShaderParameter("colour4", cloud4Definition?.Colour ?? blank);
 
         // CompoundCloudPlanes need different render priorities to avoid the flickering effect
         // Which result from intersecting meshes.
-        material.RenderPriority = renderPriority;
+        Material.RenderPriority = renderPriority;
     }
 
     public void UpdatePosition(Vector2I newPosition)
@@ -498,7 +532,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
                     newValue = seenCurrentAmount + density;
                 }
                 while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Y, newValue,
-                           seenCurrentAmount) != seenCurrentAmount);
+                        seenCurrentAmount) != seenCurrentAmount);
 
                 break;
             }
@@ -851,8 +885,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 
     public void SetBrightness(float brightness)
     {
-        var material = (ShaderMaterial)MaterialOverride;
-        material.SetShaderParameter(brightnessParameterName, brightness);
+        Material.SetShaderParameter(brightnessParameterName, brightness);
     }
 
     public void ClearDensity()
@@ -868,6 +901,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
             {
                 brightnessParameterName.Dispose();
                 uvOffsetParameterName.Dispose();
+                useCubicBSplineParameterName.Dispose();
                 image.Dispose();
                 texture.Dispose();
             }
@@ -1365,17 +1399,29 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
         image = Image.CreateEmpty(PlaneSize, PlaneSize, false, Image.Format.Rgba8);
         texture = ImageTexture.CreateFromImage(image);
 
-        var material = (ShaderMaterial)MaterialOverride;
-        material.SetShaderParameter("densities", texture);
+        Material.SetShaderParameter("densities", texture);
     }
 
     private void SetMaterialUVForPosition()
     {
-        var material = (ShaderMaterial)MaterialOverride;
-
         // No clue how this math ends up with the right UV offsets - hhyyrylainen
-        material.SetShaderParameter(uvOffsetParameterName, new Vector2(
+        Material.SetShaderParameter(uvOffsetParameterName, new Vector2(
             playersPosition.X / (float)Constants.CLOUD_PLANE_SQUARES_PER_SIDE,
             playersPosition.Y / (float)Constants.CLOUD_PLANE_SQUARES_PER_SIDE));
+    }
+
+    private void OnShaderQualityChanged(Settings.ShaderQualityEnum value)
+    {
+        Material.SetShaderParameter(useCubicBSplineParameterName,
+            value == Settings.ShaderQualityEnum.Low ? false : true);
+
+        if (originalShader == null)
+        {
+            throw new Exception(
+                "Compound cloud's original (unmodified) shader was null while trying to switch quality");
+        }
+
+        Material.Shader = ShaderVariantCompiler.Instance.GetOrCreateShaderVariant(originalShader, "compoundCloudPlane",
+            value);
     }
 }

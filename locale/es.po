@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-26 02:24+0300\n"
 "PO-Revision-Date: 2026-12-18 15:18+0000\n"
-"Last-Translator: Pedri17 <pedrojalda@gmail.com>\n"
+"Last-Translator: Frank <fsanchezflorido@gmail.com>\n"
 "Language-Team: Spanish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -53,18 +53,18 @@ msgid "ACHIEVEMENTS"
 msgstr "Logros"
 
 msgid "ACHIEVEMENTS_LOAD_FAILED"
-msgstr "Error al cargar los datos de los logros"
+msgstr "Error al cargar datos de logros"
 
 msgid "ACHIEVEMENTS_LOAD_FAILED_DESCRIPTION"
 msgstr ""
-"El archivo de datos de los logros podría estar dañado.\n"
-"Los datos pueden ser reiniciados, lo que eliminará todo el progreso de los logros, borrándolos:\n"
+"El archivo de datos de logros podría estar dañado.\n"
+"Los datos pueden ser reiniciados, lo que eliminará todo el progreso de logros, borrándolos:\n"
 "{0}\n"
 "¿Quieres continuar jugando sin logros?\n"
 "Presionar cancelar cerrará el juego."
 
 msgid "ACHIEVEMENTS_TOTAL"
-msgstr "Logros {0} / {1}"
+msgstr "Logros {0}/{1}"
 
 msgid "ACHIEVEMENT_ACHIEVED"
 msgstr "Completado"
@@ -104,14 +104,14 @@ msgstr "Hilos actuales:"
 
 msgid "ACTIVITY_EXPLANATION"
 msgstr ""
-"Los microorganismos activos correrán y darán vueltas cuando no suceda nada interesante.\n"
-"Los microorganismos sésiles permanecerán en reposo y esperarán a que cambie el entorno antes de actuar."
+"Los microbios activos correrán y darán vueltas cuando no suceda nada interesante.\n"
+"Los microbios sésiles permanecerán en reposo y esperarán a que cambie el entorno antes de actuar."
 
 msgid "ACTOMYOSIN"
 msgstr "Actomiosina"
 
 msgid "ACTOMYOSIN_DESCRIPTION"
-msgstr "Las actomiosinas son estructuras musculares simples que las colonias celulares pueden emplear para desplazarse de forma más eficaz en una dirección o para rotar. No están disponibles para membranas de tipo pared, ya que dependen de la flexión de la colonia para funcionar. Como resultado de ello, son más efectivas cuando hay una sola por célula, pero muchas células de la colonia tienen este orgánulo."
+msgstr "La actomyosinas son estructuras musculares simples que las colonias celulares pueden usar para arrastrarse o girar con mayor eficacia. No están disponibles para membranas de tipo pared, ya que dependen de la flexión de la colonia para funcionar. Como resultado, son más efectivas cuando hay solo una por célula, pero muchas células de la colonia tienen este orgánulo."
 
 msgid "ACTOMYOSIN_PROCESSES_DESCRIPTION"
 msgstr "Aumenta la velocidad de movimiento base y la tasa de rotación de la colonia celular."
@@ -142,28 +142,28 @@ msgstr "{0} Agente"
 
 msgid "AGGRESSION_EXPLANATION"
 msgstr ""
-"Los microorganismos agresivos perseguirán a las presas por mayores distancias\n"
-"y son más propensos a contraatacar a sus depredadores cuando son atacados.\n"
-"Los microorganismos pacíficos no perseguirán a otros\n"
-"y son menos propensos a usar toxinas contra sus depredadores."
+"Los microbios agresivos perseguirán a las presas por mayores distancias\n"
+"y son más propensas a contra atacar a sus depredadores cuando son atacadas.\n"
+"Las pacíficas no perseguirán a otros microbios\n"
+"y son menos propensas a usar toxinas contra sus depredadores."
 
 msgid "AGGRESSIVE"
 msgstr "Agresiva"
 
 msgid "AI_MUTATION_RATE"
-msgstr "Velocidad de mutación de la IA"
+msgstr "Velocidad de mutación de la AI"
 
 msgid "AI_MUTATION_RATE_EXPLANATION"
-msgstr "(velocidad con la que las especies de la IA mutan)"
+msgstr "(Velocidad con la cual las species de la AI mutan)"
 
 msgid "ALL"
 msgstr "Todos"
 
 msgid "ALLOW_SPECIES_SWITCH_ON_EXTINCTION"
-msgstr "Permitir cambiar a especies emparentadas en caso de extinción"
+msgstr "Permitir cambiar a especies en extinción relacionadas"
 
 msgid "ALLOW_SPECIES_SWITCH_ON_EXTINCTION_EXPLANATION"
-msgstr "(permite continuar la partida con una especie diferente en caso de extinción en vez de finalizar la partida)"
+msgstr "(permite continuar la partida con una especie en extinción diferente en vez de finalizar la partida)"
 
 msgid "ALL_WORLDS_GENERAL_STATISTICS"
 msgstr "Estadísticas genéricas de todos los mundos"
@@ -178,11 +178,11 @@ msgstr ""
 "  Promedio {3}; Desviación estándar {4}\n"
 "[b]Especies aún vivas:[/b]\n"
 "  Promedio {5}; Desviación estándar {6}\n"
-"[b]Recuento de especies por región:[/b]\n"
+"[b]Recuento de especies por bioma:[/b]\n"
 "  Promedio {7}; Desviación estándar {8}\n"
-"[b]Población total por región:[/b]\n"
+"[b]Población total por bioma:[/b]\n"
 "  Promedio {9}; Desviación estándar {10}\n"
-"[b]Tamaño hexagonal promedio de las especies de microorganismos:[/b]\n"
+"[b]Tamaño hexagonal promedio de las especies de microbios:[/b]\n"
 "  Promedio {11}; Desviación estándar {12}\n"
 "\n"
 "[b]Datos genéricos de orgánulos:[/b]"
@@ -206,7 +206,7 @@ msgid "ALWAYS_RESET_ENVIRONMENT"
 msgstr "Restablecer siempre el entorno del mundo al salir del editor"
 
 msgid "ALWAYS_RESET_ENVIRONMENT_EXPLANATION"
-msgstr "(cuando está activado, las nubes, el terreno, los microorganismos, el organismo del jugador y su almacenamiento, otros seres vivos, etc. siempre se eliminan y el entorno se regenera al salir del editor, en lugar de solo cuando te mueves a una región o ubicación diferente)"
+msgstr "(Cuando está activado, las nubes, el terreno, los microbios, el organismo del jugador y su almacenamiento, otros seres vivos, etc. siempre se eliminan y el entorno se regenera al salir del editor, en lugar de solo cuando te mueves a un bioma o ubicación diferente)"
 
 msgid "ALWAYS_VISIBLE"
 msgstr "Siempre visible"
@@ -245,7 +245,7 @@ msgid "ANTI_ALIASING_MODE"
 msgstr "Modo de suavizado:"
 
 msgid "ANTI_ALIASING_MSAA"
-msgstr "MSAA"
+msgstr "MSAA:"
 
 msgid "ANTI_ALIASING_TAA"
 msgstr "TAA"
@@ -289,7 +289,7 @@ msgstr ""
 "\n"
 "Puedes seguir jugando en la Fase Espacial con Herramientas de Dios desbloqueadas para divertirte en la zona de pruebas.\n"
 "\n"
-"También es posible descender y volver al Estadio Microbiano en esta partida guardada y jugar todos los niveles de nuevo con funcionalidades extra.\n"
+"También es posible descender y volver al Estadio de Microbio en esta partida guardada y jugar todos los niveles de nuevo con funcionalidades extra.\n"
 "\n"
 "Total de veces que has ascendido en esta partida guardada: {0}"
 
@@ -338,20 +338,17 @@ msgstr ""
 msgid "ATP_BALANCE_WITHOUT_EXTERNAL_RESOURCES"
 msgstr "Sin recursos externos"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_GLUCOSE"
 msgstr "Sin glucosa"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_HYDROGEN_SULFIDE"
 msgstr "Sin sulfuro de hidrógeno"
 
-#, fuzzy
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Sin hierro"
 
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
-msgstr "Con todos los compuestos en esta región"
+msgstr "Con todos los compuestos requeridos"
 
 msgid "ATP_PRODUCTION"
 msgstr "Producción de ATP"
@@ -389,7 +386,7 @@ msgstr ""
 "El sistema auto-evo se encarga de la evolución de la parte de la población que no controlas, tu rendimiento afectara los cálculos del sistema."
 
 msgid "AUTO-EVO_RESULTS_TITLE"
-msgstr "Resultados de Auto-evo"
+msgstr "Resultados de Auto-evo:"
 
 msgid "AUTO-EVO_STEPS_DONE"
 msgstr "{0:F1}% hecho. {1:n0}/{2:n0} etapas."
@@ -434,7 +431,7 @@ msgid "AUTO_EVO_RESULTS_GLOBAL_TITLE"
 msgstr "Resultados Globales"
 
 msgid "AUTO_EVO_RESULTS_PATCH_TITLE"
-msgstr "Resultados de la región seleccionada"
+msgstr "Resultados del Auto-Evo"
 
 msgid "AUTO_EVO_RUN_STATUS"
 msgstr "Estado:"
@@ -530,7 +527,7 @@ msgid "BECOME_MACROSCOPIC_MISSING_CONDITIONS"
 msgstr "No es posible volverse macroscópico"
 
 msgid "BECOME_MULTICELLULAR"
-msgstr "Conviértete en Pluricelular ({0}/{1})"
+msgstr "Conviértete en Multicelular ({0}/{1})"
 
 msgid "BEGIN_THRIVING"
 msgstr "Comienza a prosperar"
@@ -569,7 +566,7 @@ msgid "BENCHMARK_RESULTS_COLON"
 msgstr "Resultados:"
 
 msgid "BEST_PATCH_COLON"
-msgstr "Mejor región:"
+msgstr "Mejor bioma:"
 
 msgid "BETTER_TOGETHER"
 msgstr "Mejor juntos"
@@ -578,7 +575,7 @@ msgid "BEYOND_THE_CELL"
 msgstr "Más allá de la célula"
 
 msgid "BEYOND_THE_MICROBE"
-msgstr "Más allá de los microorganismos"
+msgstr "Más allá de los microbios"
 
 msgid "BIG_IRON_CHUNK"
 msgstr "Fragmento de hierro grande"
@@ -599,7 +596,7 @@ msgid "BINDING_AGENT"
 msgstr "Agente de unión"
 
 msgid "BINDING_AGENT_DESCRIPTION"
-msgstr "Permite la unión con otras células. Este es el primer paso hacia un ser pluricelular. Cuando tu especie forma parte de una colonia, las células comparten sus compuestos. Mientras formes parte de una colonia no puedes entrar al editor, por lo que deberás romper la unión una vez recolectados los compuestos suficientes para dividir tu célula."
+msgstr "Permite la unión con otras células. Este es el primer paso hacia un ser multicelular. Cuando tu especie forma parte de una colonia, las células comparten sus compuestos. Mientras formes parte de una colonia no puedes entrar al editor, por lo que deberás romper la unión una vez recolectados los compuestos suficientes para dividir tu célula."
 
 msgid "BINDING_AGENT_PROCESSES_DESCRIPTION"
 msgstr "Presiona la tecla [thrive:input]g_toggle_binding[/thrive:input] para entrar al modo Unión. Cuando te encuentres en este modo, puedes unirte a otras células de tu misma especie entrando en contacto con ellas. Cuando desees abandonar una colonia, presiona la tecla [thrive:input]g_unbind_all[/thrive:input]."
@@ -611,7 +608,7 @@ msgid "BIOLUMINESCENT_VACUOLE"
 msgstr "Vacuola Bioluminiscente"
 
 msgid "BIOLUMINESCENT_VACUOLE_DESCRIPTION"
-msgstr "Una vacuola que contiene espacios reactantes dónde la luciferasa se consume para liberar luz visible. Se hipotetiza que la bioluminiscencia evolucionó originalmente como un mecanismo de protección contra el [thrive:compound type=\"oxygen\"][/thrive:compound]. Cuando sucedió la Gran Oxidación, los microorganismos, adaptados a las condiciones anaeróbicas de su entorno se enfrentaron a nuevos problemas debido a la gran reactividad del oxígeno y el daño que esta puede provocar. Estas vacuolas se pueden añadir para aumentar la resistencia al oxígeno y a la vez tener unas luces bonitas. En el futuro, la bioluminiscencia podría servir como una forma de comunicación."
+msgstr "Una Vacuola que contiene espacios reactantes donde la luciferasa se consume para liberar luz visible. Se hipotetiza que la bioluminiscencia evolucionó originalmente como un mecanismo de protección contra el [thrive:compound type=\"oxygen\"][/thrive:compound]. Cuando sucedió la Gran Oxidación, los microbios, adaptados a las condiciones anaeróbicas de su entorno se enfrentaron a nuevos problemas debido a la gran reactividad del oxígeno y el daño que esta puede provocar. Estas vacuolas se pueden añadir para aumentar la resistencia al oxígeno y a la vez tener unas luces bonitas. En el futuro, la bioluminiscencia podría servir como una forma de comunicación."
 
 msgid "BIOLUMINESCENT_VACUOLE_PROCESSES_DESCRIPTION"
 msgstr "Usa [thrive:compound type=\"atp\"][/thrive:compound] para convertir [thrive:compound type=\"oxygen\"][/thrive:compound] en luz. Aún no tiene ningún otro impacto en la jugabilidad, salvo aumentar la resistencia al oxígeno."
@@ -868,20 +865,20 @@ msgstr "Cambiar tipo de Membrana"
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE_EXPLANATION"
 msgstr ""
-"Cambiar el tipo de membrana todavía es posible en la Etapa Pluricelular, pero mucho más difícil.\n"
-"En la etapa macroscópica ya no será posible de ninguna forma cambiar el tipo de membrana.\n"
+"Cambiar el tipo de membrana todavía es posible en la etapa multicelular, pero mucho más difícil.\n"
+"En la etapa macroscópica ya no será posible cambiar el tipo de membrana en absoluto.\n"
 "Cambiar la membrana ahora requiere que todos los tipos de célula cambien a la vez al nuevo tipo.\n"
 "Esto requiere gastar todos los puntos de mutación [thrive:icon]MP[/thrive:icon] en este cambio.\n"
-"Tras ello saldrás del editor para aplicar el cambio.\n"
+"Y esto saldrá del editor para aplicar el cambio.\n"
 "¿Cambiar las membranas al tipo seleccionado?"
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE_EXPLANATION_NOT_ENOUGH_MP"
 msgstr ""
-"Cambiar el tipo de membrana todavía es posible en la Etapa Pluricelular, pero mucho más difícil.\n"
-"En la etapa macroscópica ya no será posible cambiar de ninguna forma el tipo de membrana.\n"
+"Cambiar el tipo de membrana todavía es posible en la etapa multicelular, pero mucho más difícil.\n"
+"En la etapa macroscópica ya no será posible cambiar el tipo de membrana en absoluto.\n"
 "Cambiar la membrana ahora requiere que todos los tipos de célula cambien a la vez al nuevo tipo.\n"
 "Esto requiere gastar todos los puntos de mutación [thrive:icon]MP[/thrive:icon] en este cambio.\n"
-"Tras esto saldrás del editor para aplicar el cambio.\n"
+"Y esto saldrá del editor para aplicar el cambio.\n"
 "[b]No hay suficientes PM.[/b] Puedes deshacer todos los cambios si necesitas cambiar la membrana."
 
 msgid "CHANGE_THE_SYMMETRY"
@@ -951,7 +948,7 @@ msgid "CHEMOSYNTHESIZING_PROTEINS"
 msgstr "Proteinas Quimiosintetizadoras"
 
 msgid "CHEMOSYNTHESIZING_PROTEINS_DESCRIPTION"
-msgstr "Las proteínas quimiosintetizadoras son aglomeraciones de proteínas en el citoplasma que pueden convertir [thrive:compound type=\"hydrogensulfide\"][/thrive:compound] [thrive:compound type=\"carbondioxide\"][/thrive:compound] y agua en gaseoso en [thrive:compound type=\"glucose\"][/thrive:compound] en un proceso llamado [b]hydrogen sulfide chemosynthesis[/b]. La tasa de su producción de [thrive:compound type=\"glucose\"][/thrive:compound] escala con la concentración de [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Dado que las proteínas quimiosintetizadoras están suspendidas directamente en el citoplasma, el fluido circundante realiza algo de [b]glucólisis[/b]."
+msgstr "Las proteínas quimiosintetizadoras son aglomeraciones de proteínas en el citoplasma que pueden convertir [thrive:compound type=\"hydrogensulfide\"][/thrive:compound] [thrive:compound type=\"carbondioxide\"][/thrive:compound] y agua en gaseoso en [thrive:compound type=\"glucose\"][/thrive:compound] en un proceso llamado [b]hydrogen sulfide chemosynthesis[/b]. La tasa de su producción de [thrive:compound type=\"glucose\"][/thrive:compound] escala con la concentración de [thrive:compound type=\"carbondioxide\"][/thrive:compound]. Dado que las proteínas quimiosintetizadoras están suspendidas directamente en el citoplasma, el fluido circundante realiza algo de [b]glucólisis[/b]"
 
 msgid "CHEMOSYNTHESIZING_PROTEINS_PROCESSES_DESCRIPTION"
 msgstr "Convierte [thrive:compound type=\"hydrogensulfide\"][/thrive:compound] en [thrive:compound type=\"glucose\"][/thrive:compound]. La tasa de conversión escala con la concentración de [thrive:compound type=\"carbondioxide\"][/thrive:compound]. También convierte [thrive:compound type=\"glucose\"][/thrive:compound] en [thrive:compound type=\"atp\"][/thrive:compound]."
@@ -1023,7 +1020,7 @@ msgid "CLIMATE_INSTABILITY"
 msgstr "Inestabilidad climática"
 
 msgid "CLIMATE_INSTABILITY_EXPLANATION"
-msgstr "(influye en la frecuencia y gravedad de los eventos de región, como la glaciación global)"
+msgstr "(influye en la frecuencia y gravedad de los eventos de bioma, como la glaciación global)"
 
 msgid "CLIMATE_STABILITY_AVERAGE"
 msgstr "Normal"
@@ -1097,7 +1094,7 @@ msgstr "Verde"
 msgid "COLOUR_PICKER_HSV_BUTTON_TOOLTIP"
 msgstr ""
 "Activar o desactivar el modo HSV (Matiz, Saturación, Brillo).\n"
-"No se puede activar mientras se esté en modo sin procesar."
+"No se puede activar cuando estás en modo Crudo"
 
 msgid "COLOUR_PICKER_H_TOOLTIP"
 msgstr "Matiz de color"
@@ -1216,7 +1213,7 @@ msgid "COMPOUND_HANDLE_TOP_UP"
 msgstr "Siempre rellenar al iniciar"
 
 msgid "COMPOUND_HANDLE_TOP_UP_ON_CHANGE"
-msgstr "Rellenar al cambiar de región"
+msgstr "Rellenar al cambiar de área"
 
 msgid "COMPOUND_LEVEL_AVERAGE"
 msgstr "Promedio"
@@ -1595,7 +1592,7 @@ msgid "CREATED_ON_PLATFORM"
 msgstr "Creado en Plataforma:"
 
 msgid "CREATE_A_NEW_MICROBE"
-msgstr "Crear un nuevo microorganismo"
+msgstr "Crear un nuevo microbio"
 
 msgid "CREATE_NEW"
 msgstr "Crear Nuevo"
@@ -2009,7 +2006,7 @@ msgid "DISPLAY_ABILITIES_BAR"
 msgstr "Mostrar la barra de habilidades"
 
 msgid "DISPLAY_BACKGROUND_DISTORTION_EFFECT"
-msgstr "Aplicar distorsión a los fondos de la Etapa Microbiana"
+msgstr "Aplicar distorsión a los fondos Microbio"
 
 msgid "DISPLAY_BACKGROUND_PARTICLES"
 msgstr "Mostrar particular de fondo"
@@ -2081,7 +2078,7 @@ msgid "EASTEREGG_MESSAGE_13"
 msgstr "Un consejo: los biomas son más que solo fondos diferentes, los compuestos en éstos se generan a ratios diferentes."
 
 msgid "EASTEREGG_MESSAGE_14"
-msgstr "Dato curioso: ¡hay más de 8000 especies de ciliados en la Tierra!"
+msgstr "Un consejo: mientras más flagelos tengas, mas rápido te mueves (wooosh!). Aunque también consumes más ATP"
 
 msgid "EASTEREGG_MESSAGE_15"
 msgstr "Dato curioso: el Stentor es un ciliado capaz de estirarse y capturar presas mediante una estructura similar a una trompeta, la cual atrae a las presas generando corrientes de agua con sus cilios."
@@ -2329,7 +2326,7 @@ msgid "ENDOSYMBIONT_ENGULFED_ALREADY_DONE"
 msgstr "El proceso de endosimbiosis ya está completo, termínalo en el editor"
 
 msgid "ENDOSYMBIONT_ENGULFED_PROGRESS"
-msgstr "Convertido objetivo de endosimbiosis en un orgánulo temporal, continuará la endosimbiosis desde el editor"
+msgstr "Convertido objetivo de Endosimbiosis en un organelo temporal, continuará la Endosimbiosis desde el editor"
 
 msgid "ENDOSYMBIONT_TYPE_ALREADY_PRESENT"
 msgstr "Tipo de endosimbionte ya presente, entra al editor para avanzar en el proceso de endosimbiosis"
@@ -2467,7 +2464,7 @@ msgid "ERROR_REQUIRED_AT_LEAST_TWO_CELLS_FOR_SEXUAL_REPRODUCTION"
 msgstr "Error: se necesitan al menos dos células para la reproducción sexual"
 
 msgid "ERROR_REQUIRED_AT_LEAST_X_CELLS_FOR_MASS_BUDDING"
-msgstr "Error: la gemación masiva requiere un tamaño inicial del brote de al menos {0} células"
+msgstr "Error: la gemación masiva requiere un tamaño inicial de yema de al menos {0} células."
 
 msgid "ERROR_SAVING"
 msgstr "Error al guardar"
@@ -2603,13 +2600,13 @@ msgid "EXTINCTION_CAPITAL"
 msgstr "EXTINCIÓN"
 
 msgid "EXTINCT_FROM_PATCH"
-msgstr "Se extinguió de la región"
+msgstr "Se extinguió del bioma"
 
 msgid "EXTINCT_FROM_THE_PLANET"
 msgstr "Se extinguió del planeta"
 
 msgid "EXTINCT_IN_PATCH"
-msgstr "La especie se extinguió de la región"
+msgstr "La especie se extinguió de la zona"
 
 msgid "EXTINCT_SPECIES"
 msgstr "EXTINCIÓN"
@@ -2640,10 +2637,10 @@ msgstr "Temerosa"
 
 msgid "FEAR_EXPLANATION"
 msgstr ""
-"Los microorganismos temerosos huirán a mayores distancias\n"
+"Los microbios temerosos huirán a mayores distancias\n"
 "y es más probable que huyan de los depredadores en general.\n"
-"Los microorganismos valientes no se dejan intimidar por los depredadores cercanos\n"
-"y lo más probable es que contraataquen."
+"Los Microbios valientes no se dejan intimidar por los depredadores cercanos\n"
+"y lo más probable es que contra ataquen."
 
 msgid "FEATURE_DISABLED"
 msgstr "Desactivado"
@@ -2679,7 +2676,7 @@ msgid "FILTER_ITEMS_BY_CATEGORY_COLON"
 msgstr "Filtrar objetos por categoría:"
 
 msgid "FIND_CURRENT_PATCH"
-msgstr "Ir a región actual"
+msgstr "Ir a Zona Actual"
 
 msgid "FINISHED_DOT"
 msgstr "Terminado."
@@ -2712,7 +2709,7 @@ msgid "FLAGELLUM_LENGTH_DESCRIPTION"
 msgstr "Longitud del flagelo. Un flagelo más largo genera más empuje pero consume más ATP."
 
 msgid "FLAGELLUM_PROCESSES_DESCRIPTION"
-msgstr "Utiliza [thrive:compound type=\"atp\"][/thrive:compound] para aumentar la velocidad de movimiento de la célula."
+msgstr "Los flagelos son grupos de fibras de proteínas en forma de látigo que se extienden desde la membrana de la célula. Usan ATP para propulsar a la célula en una dirección."
 
 msgid "FLEET_NAME_FROM_PLACE"
 msgstr "{0} Flotando"
@@ -2737,21 +2734,21 @@ msgstr "Concentrada"
 
 msgid "FOCUS_EXPLANATION"
 msgstr ""
-"Los microorganismos centrados buscarán recursos o presas más lejanas\n"
+"Los microbios centrados buscarán recursos o presas más lejanas\n"
 "y es posible codicien más los fragmentos de recursos.\n"
-"Los microorganismos reactivos cambiarán de objetivo después de un tiempo."
+"Los microbios reactivos cambiarán de objetivo después de un tiempo."
 
 msgid "FOG_OF_WAR_DISABLED"
 msgstr "Niebla de Guerra Desactivada"
 
 msgid "FOG_OF_WAR_DISABLED_DESCRIPTION"
-msgstr "(todas las regiones serán reveladas)"
+msgstr "(todas las áreas serán reveladas)"
 
 msgid "FOG_OF_WAR_INTENSE"
 msgstr "Intensa niebla de guerra"
 
 msgid "FOG_OF_WAR_INTENSE_DESCRIPTION"
-msgstr "(solo las regiones en las que el jugador ha estado serán reveladas)"
+msgstr "(solo las áreas en las que el jugador ha estado serán reveladas)"
 
 msgid "FOG_OF_WAR_MODE"
 msgstr "Modo de niebla de guerra"
@@ -2760,7 +2757,7 @@ msgid "FOG_OF_WAR_REGULAR"
 msgstr "Niebla de guerra normal"
 
 msgid "FOG_OF_WAR_REGULAR_DESCRIPTION"
-msgstr "(regiones en las que el jugador haya estado, y sus regiones adyacentes)"
+msgstr "(áreas en las que el jugador haya estado, y sus áreas adyacentes)"
 
 msgid "FOOD_CHAIN"
 msgstr "Cadena Trófica"
@@ -2884,7 +2881,7 @@ msgstr "Sistemas de Juego"
 
 msgid "GATHERED_ENERGY_TOOLTIP"
 msgstr ""
-"Muestra la energía total prevista recogida por su especie en todas las regiones y la población resultante (entre paréntesis).\n"
+"Muestra la energía total prevista recogida por su especie en todas las áreas y la población resultante (entre paréntesis).\n"
 "Energía anterior: {0}"
 
 msgid "GENERAL"
@@ -2948,7 +2945,7 @@ msgid "GLES3"
 msgstr "GLES3"
 
 msgid "GLOBAL_GLACIATION_END_EVENT_LOG"
-msgstr "El evento global de glaciación ha terminado para todas las regiones en superficie"
+msgstr "El evento global de glaciación ha terminado para todas las zonas de superficie"
 
 msgid "GLOBAL_GLACIATION_EVENT"
 msgstr "Evento de glaciación global"
@@ -2956,9 +2953,9 @@ msgstr "Evento de glaciación global"
 msgid "GLOBAL_GLACIATION_EVENT_TOOLTIP"
 msgstr ""
 "Evento de glaciación global\n"
-"El evento ha sido ocasionado por el incremento de la concentración de Oxígeno en la atmósfera.\n"
-"Continuará por varias generaciones, reduciendo la luz solar y la temperatura.\n"
-"Fragmentos de hielo también empezarán a aparecer en estas regiones."
+"El evento ha sido ocasionado por el incremento de la concentración de Oxígeno en la atmósfera\n"
+"Continuará por varias generaciones, reduciendo la luz solar y la temperatura\n"
+"Fragmentos de hielo también empezarán a aparecer en estos biomas."
 
 msgid "GLOBAL_GLACIATION_EVENT_WARNING_LOG_PLURAL"
 msgstr "Un evento de glaciación global se iniciará en {0} generaciones"
@@ -2967,7 +2964,7 @@ msgid "GLOBAL_GLACIATION_EVENT_WARNING_LOG_SINGULAR"
 msgstr "Un evento de glaciación global se iniciará en {0} generación"
 
 msgid "GLOBAL_GLACIATION_START_EVENT_LOG"
-msgstr "Un evento de glaciación global a comenzado en todas las regiones en superficie"
+msgstr "Un evento de glaciación global a comenzado en todas los biomas de la superficie"
 
 msgid "GLOBAL_INITIAL_LETTER"
 msgstr "G"
@@ -3172,7 +3169,7 @@ msgid "INCREASE_ITEM_SIZE"
 msgstr "Aumentar tamaño del objeto"
 
 msgid "INDICATOR_SPECIES_IS_NEW"
-msgstr "Indica que esta especie es nueva en dicha región o mundo"
+msgstr "Indica que esta especie es nueva en dicha área o mundo"
 
 msgid "INDICATOR_SPECIES_MUTATED"
 msgstr "Indica que esta especie ha mutado durante el ciclo de Auto-Evolución"
@@ -3810,13 +3807,13 @@ msgid "LOADING_MACROSCOPIC_EDITOR"
 msgstr "Cargando Editor Macroscópico"
 
 msgid "LOADING_MICROBE_EDITOR"
-msgstr "Cargando Editor de Microorganismos"
+msgstr "Cargando Editor de Microbio"
 
 msgid "LOADING_MICROBE_STAGE"
 msgstr "Cargando etapa microbiana"
 
 msgid "LOADING_MULTICELLULAR_EDITOR"
-msgstr "Cargando Editor Pluricelular"
+msgstr "Cargando Editor de Microbio Multicelular"
 
 msgid "LOADING_MULTICELLULAR_STAGE"
 msgstr "Cargando Etapa Pluricelular"
@@ -4083,10 +4080,10 @@ msgid "METEOR_IMPACT_EVENT"
 msgstr "Evento de impacto de meteorito"
 
 msgid "METEOR_STRIKE_START_EVENT_LOG_PLURAL"
-msgstr "Impacto de meteorito ha afectado a {0} regiones"
+msgstr "Impacto de meteorito ha afectado {0} biomas"
 
 msgid "METEOR_STRIKE_START_EVENT_LOG_SINGULAR"
-msgstr "El evento impacto de meteorito ha afectado a {0} regiones"
+msgstr "Impacto de meteorito ha afectado {0} bioma"
 
 msgid "METRICS"
 msgstr "Métricas de Rendimiento"
@@ -4116,7 +4113,7 @@ msgid "MICHE"
 msgstr "Micho"
 
 msgid "MICHES_FOR_PATCH"
-msgstr "Michos por región {0}"
+msgstr "Michos por Área{0}"
 
 msgid "MICHE_AVOID_PREDATION_SELECTION_PRESSURE"
 msgstr "Evitar la presión selectiva de la predación"
@@ -4176,7 +4173,7 @@ msgid "MICHE_TREE"
 msgstr "Árbol de miche"
 
 msgid "MICROBE"
-msgstr "Microorganismo"
+msgstr "Microbio"
 
 msgid "MICROBES_COUNT"
 msgstr "Cantidad de microorganismos:"
@@ -4191,13 +4188,13 @@ msgid "MICROBE_CURRENT_PARTICLES"
 msgstr "Partículas actuales en la Etapa Microbiana:"
 
 msgid "MICROBE_EDITOR"
-msgstr "Editor de Microorganismo"
+msgstr "Editor de microbio"
 
 msgid "MICROBE_ENZYME_STATISTICS"
 msgstr "[b]Información de enzimas:[/b]"
 
 msgid "MICROBE_FREEBUILD_EDITOR"
-msgstr "Editor libre de Microorganismos"
+msgstr "Editor de microbios"
 
 msgid "MICROBE_LOADING_TIP_1"
 msgstr "Cada hexágono de citoplasma consume 1 unidad de [thrive:compound type=\"atp\"][/thrive:compound] por segundo para mantenerse, pero genera 3 unidades de [thrive:compound type=\"atp\"][/thrive:compound]. Si te falta un poco de [thrive:compound type=\"atp\"][/thrive:compound], prueba a añadir un par de hexágonos de citoplasma o a eliminar algunos orgánulos."
@@ -4286,20 +4283,20 @@ msgstr "Efecto de ondulación del movimiento de microorganismos"
 msgid "MICROBE_SPECIES_DETAIL_TEXT"
 msgstr ""
 "[b]Etapa[/b]\n"
-"  Microbiana\n"
-"[b]Tipo de Membrana[/b]\n"
+"  Microbio\n"
+"[b]Ype de Membrana[/b]\n"
 "  {0}\n"
 "[b]Rigidez de la Membrana[/b]\n"
 "  {1}\n"
-"[b]Velocidad base[/b]\n"
+"[b]Velocidad[/b]\n"
 "  {2}\n"
-"[b]Velocidad base de rotación[/b]\n"
+"[b]Rotación[/b]\n"
 "  {3}\n"
 "[b]Tamaño[/b]\n"
 "  {4}"
 
 msgid "MICROBE_STAGE"
-msgstr "Etapa Microbiana"
+msgstr "Etapa de microbio"
 
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr ""
@@ -4436,7 +4433,7 @@ msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "¡No se pueden mostrar menos de {0} dataset(s)!"
 
 msgid "MISC"
-msgstr "Misc"
+msgstr "Misc."
 
 msgid "MISCELLANEOUS"
 msgstr "Diverso"
@@ -4717,7 +4714,7 @@ msgid "MOVE_RIGHT"
 msgstr "Moverse a la derecha"
 
 msgid "MOVE_TO_ANY_PATCH"
-msgstr "Ir a cualquier región"
+msgstr "Ir a Cualquier Zona"
 
 msgid "MOVE_TO_LAND"
 msgstr "Moverse a tierra"
@@ -4733,10 +4730,10 @@ msgstr ""
 "Consulta los requisitos pendientes en el editor y cúmplelos para activar este botón durante el siguiente ciclo."
 
 msgid "MOVE_TO_MULTICELLULAR_STAGE_TOOLTIP"
-msgstr "Avanza a la siguiente Etapa del juego: Pluricelular. Disponible una vez que tengas una colonia de células lo suficientemente grande."
+msgstr "Avanza a la siguiente etapa del juego (multicelular). Disponible una vez que tengas una colonia de células lo suficientemente grande."
 
 msgid "MOVE_TO_THIS_PATCH"
-msgstr "Moverse a esta región"
+msgstr "Moverse a este bioma"
 
 msgid "MOVE_UP_OR_JUMP"
 msgstr "Moverse hacia Arriba o Saltar"
@@ -4782,7 +4779,7 @@ msgid "MULTICELLULAR"
 msgstr "Pluricelular"
 
 msgid "MULTICELLULAR_EDITOR"
-msgstr "Editor Pluricelular"
+msgstr "Editor multicelular"
 
 msgid "MULTICELLULAR_FREEBUILD_EDITOR"
 msgstr "Editor libre pluricelular"
@@ -4823,7 +4820,7 @@ msgstr ""
 "{2}"
 
 msgid "MULTICELLULAR_STAGE"
-msgstr "Etapa Pluricelular"
+msgstr "Etapa multicelular"
 
 msgid "MULTIPLE_CELLS"
 msgstr "Multiples Células"
@@ -4847,7 +4844,7 @@ msgid "MUSEUM_WELCOME_TEXT"
 msgstr ""
 "¡Bienvenid@ al museo! Aquí puedes admirar todas las especies que has fosilizado a lo largo de tus partidas. Puedes incluso jugar con ellas seleccionándolas en el editor libre.\n"
 "\n"
-"Para fosilizar una especie dentro del juego, abre el menú de pausa y selecciona un microorganismo sobre la pantalla para fosilizarlo."
+"Para fosilizar una especie dentro del juego, abre el menú de pausa y selecciona un microbio sobre la pantalla para fosilizarlo."
 
 msgid "MUSIC"
 msgstr "Música"
@@ -4893,8 +4890,8 @@ msgstr "Balance de ATP Negativo"
 
 msgid "NEGATIVE_ATP_BALANCE_TEXT"
 msgstr ""
-"¡Tu microorganismo no está produciendo suficiente ATP para sobrevivir!\n"
-"¿Deseas continuar?"
+"Tu microbio no está produciendo suficiente ATP para sobrevivir!\n"
+"Deseas continuar?"
 
 msgid "NEW"
 msgstr "Nuevo"
@@ -5199,9 +5196,9 @@ msgstr "Pausado."
 
 msgid "OPPORTUNISM_EXPLANATION"
 msgstr ""
-"Los microorganismos oportunistas competirán con sus rivales por los nutrientes\n"
-"e intentarán cazar a sus presas con toxinas si no las pueden fagocitar.\n"
-"Los microorganismos cautelosos no se pondrán en peligro para conseguir nutrientes."
+"Los microbios oportunistas competirán con sus rivales por los nutrientes\n"
+"y intentarán cazar a sus presas con toxinas si no las pueden fagocitar (comer).\n"
+"Los microbios cautelosos no se pondrán en peligro para conseguir nutrientes."
 
 msgid "OPPORTUNISTIC"
 msgstr "Oportunista"
@@ -5398,17 +5395,17 @@ msgstr "Región:"
 
 msgid "PATCH_EXTINCTION_BOX_TEXT"
 msgstr ""
-"Tu especie se ha extinguido en esta región.\n"
-"Pero este no es el final, ¡puedes elegir otra región y continuar allí!"
+"Tu especie se ha extinguido en esta zona.\n"
+"Pero este no es el final, ¡puedes elegir otra zona y continuar allí!"
 
 msgid "PATCH_EXTINCTION_CAPITAL"
 msgstr "EXTINCIÓN"
 
 msgid "PATCH_MAP"
-msgstr "Mapa de regiones"
+msgstr "Mapa de Regiones"
 
 msgid "PATCH_MAP_NAVIGATION_TOOLTIP"
-msgstr "Haz click, arrastra, y haz zoon para moverte"
+msgstr "Clickea, arrastra, y haz zoon para moverte"
 
 msgid "PATCH_NAME"
 msgstr "{0} {1}"
@@ -5601,7 +5598,7 @@ msgid "PLAY_INTRO_VIDEO"
 msgstr "Reproducir vídeo introductorio"
 
 msgid "PLAY_MICROBE_INTRO_ON_NEW_GAME"
-msgstr "Reproducir introducción de la Etapa Microbiana al iniciar partida"
+msgstr "Reproducir introducción de Microbio al iniciar partida"
 
 msgid "PLAY_WITH_CURRENT_SETTING"
 msgstr "Jugar con la configuración actual"
@@ -5625,7 +5622,7 @@ msgid "POPULATION_COLON"
 msgstr "Población Total:"
 
 msgid "POPULATION_IN_PATCHES"
-msgstr "Población en regiones:"
+msgstr "Población en biomas:"
 
 msgid "POPULATION_IN_PATCH_SHORT"
 msgstr "{0} ({1})"
@@ -6282,7 +6279,7 @@ msgid "SEPTEMBER"
 msgstr "Septiembre"
 
 msgid "SESSILE"
-msgstr "Sésil"
+msgstr "sésil"
 
 msgid "SETTING_ONLY_APPLIES_TO_NEW_GAMES"
 msgstr "Este valor solo se aplica a nuevos juegos empezados tras cambiar esta opción"
@@ -6304,6 +6301,15 @@ msgstr "Mejorar a anisogamia ({0} PM)"
 
 msgid "SFX_VOLUME"
 msgstr "Volumen de efectos"
+
+msgid "SHADER_QUALITY"
+msgstr ""
+
+msgid "SHADER_QUALITY_HIGH"
+msgstr ""
+
+msgid "SHADER_QUALITY_LOW"
+msgstr ""
 
 msgid "SHADOW_FILTERING"
 msgstr "Filtrado de sombras suaves"
@@ -6455,10 +6461,10 @@ msgid "SLIDESHOW"
 msgstr "Diapositiva"
 
 msgid "SLIME_JET"
-msgstr "Propulsor de viscosidad"
+msgstr "Jet de Slime"
 
 msgid "SLIME_JET_DESCRIPTION"
-msgstr "Muchos organismos producen sustacias polisacáridas de consistencia viscosa, y el mucílago es uno de esos polisacáridos. Aunque muchas especies utilizan estas sustancias para desplazarse, ciertos tipos de bacterias las expulsan a alta presión a su paso. Estos propulsores de viscosidad funcionan como motores de cohetes, impulsando a las células hacia delante a una velocidad increíble. La secreción también se utiliza para obstaculizar a los depredadores, atrapándolos en una sustancia por la que solo pueden desplazarse los organismos que poseen estos propulsores."
+msgstr "Muchos organismos producen sustacias polisacáridas similares a un slime, y el mucílago es una de ellas. Mientras muchas especies utilizan slime para moverse, ciertos tipos de bacterias liberan estas sustacias a altas velocidades al moverse. Estas \"turbinas de slime\" actúan como motores de cohete, empujando a las células a mucha velocidad. El slime también es utilizado para inmovilizar depredadores, ya que estos son atrapados en una sustacia que solo puede ser navegada por organismos con \"turbinas de slime\"."
 
 msgid "SLIME_JET_PROCESSES_DESCRIPTION"
 msgstr "Transforma [thrive:compound type=\"glucose\"][/thrive:compound] en [thrive:compound type=\"mucilage\"][/thrive:compound]. Aprete [thrive:input]g_secrete_slime[/thrive:input] para liberar el [thrive:compound type=\"mucilage\"][/thrive:compound] guardado, aumentando la velocidad de esta célula y haciendo más lentos a los depredadores."
@@ -7584,9 +7590,9 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_LEAVE_COLONY_TEXT"
 msgstr ""
-"Tienes suficientes [thrive:compound type=\"ammonia\"][/thrive:compound] y [thrive:compound type=\"phosphates\"][/thrive:compound]. No obstante, al ser parte de una colonia no pluricelular, eres incapaz de progresar hacia la reproducción.\n"
+"Tienes suficientes [thrive:compound type=\"ammonia\"][/thrive:compound] and [thrive:compound type=\"phosphates\"][/thrive:compound]. No obstante, al ser parte de una colonia no multicelular, eres incapaz de progresar hacia la reproducción.\n"
 "\n"
-"Debes dejar la colonia para utilizar el editor salvo que planees volverte pluricelular.\n"
+"Debes dejar la colonia para utilizar el editor salvo que planees volverte multicelular.\n"
 "Deja la colonia para continuar tu crecimiento apretando [thrive:input]g_unbind_all[/thrive:input]."
 
 msgid "TUTORIAL_MICROBE_STAGE_MEMBER_DIED"
@@ -7796,10 +7802,10 @@ msgid "UNLOCK_CONDITION_COMPOUND_IS_BETWEEN"
 msgstr "[thrive:compound type=\"{0}\"][/thrive:compound] en bioma está entre {1} y {2}"
 
 msgid "UNLOCK_CONDITION_DIGESTED_MICROBES_ABOVE"
-msgstr "{0} microorganismos están digeridos  (actualmente en {1})"
+msgstr "{0} microbios están digeridos  (Actualmente en {1})"
 
 msgid "UNLOCK_CONDITION_ENGULFED_MICROBES_ABOVE"
-msgstr "{0} microorganismos están engullidos (actualmente en {1})"
+msgstr "{0} microbios están engullidos ( actualmente en {1})"
 
 msgid "UNLOCK_CONDITION_EXCESS_ATP_ABOVE"
 msgstr "exceso de [thrive:compound type=\"atp\"][/thrive:compound] llega a {0}"
@@ -8149,7 +8155,6 @@ msgstr "Efectos externos:"
 msgid "WIKI_ASCENSION_INTRO"
 msgstr "La Rusticianina es una proteína capaz de usar dióxido de carbono gaseoso y oxigeno para oxidar el hierro de un estado químico a otro. Este proceso, llamado Respiración Férrica, libera energía para la célula."
 
-#, fuzzy
 msgid "WIKI_ASCENSION_OVERVIEW"
 msgstr ""
 "Ascender es un concepto clave en Thrive, comparable a \"ganar el juego\" en otros videojuegos. Es un estado donde un organismo sentiente es transformado en energía por una puerta de ascensión y por lo tanto da poderes de Dios, usando la energía del universo (esencialmente haciendo milagros de forma gratuita).\n"
@@ -8189,7 +8194,7 @@ msgid "WIKI_AWAKENING_STAGE_UI"
 msgstr "Estadio del despertar"
 
 msgid "WIKI_AWARE_STAGE_CURRENT_DEVELOPMENT"
-msgstr "Se ha iniciado el prototipo del desarrollo de etapas posteriores. Los prototipos son mucho más toscos que el prototipo de la etapa Pluricelular, que en sí mismo no alcanza la calidad que queremos en el juego final."
+msgstr "Se ha iniciado el nivel de prototipo del desarrollo de etapas posteriores. Los prototipos son mucho más toscos que el prototipo de la etapa Multicelular, que en sí mismo no alcanza la calidad que queremos que tenga el juego terminado."
 
 #, fuzzy
 msgid "WIKI_AWARE_STAGE_FEATURES"
@@ -8500,7 +8505,6 @@ msgstr "Las entrañas de una célula. El citoplasma es la mezcla básica de ione
 msgid "WIKI_COMPOUNDS_TYPES_OF_COMPOUNDS"
 msgstr ""
 
-#, fuzzy
 msgid "WIKI_COMPOUND_SYSTEM_DEVELOPMENT_COMPOUNDS_LIST"
 msgstr "Para una lista completa de compuestos en la Etapa Microbiana, observa la tabla de Compuestos en la página de apéndices de la Etapa Microbiana."
 
@@ -8568,14 +8572,12 @@ msgstr "Cada vez que entras en un [b]Editor[/b] en Thrive avanzas una [b]Generat
 msgid "WIKI_EDITORS_AND_MUTATIONS_INTRO"
 msgstr "Mitocondria"
 
-#, fuzzy
 msgid "WIKI_EDITORS_AND_MUTATIONS_MUTATIONS_AND_MUTATION_POINTS"
 msgstr ""
 "Cada modificación que le hagas a tu especie es una [b]Mutación[/b]. Esto incluye colocar Organelas, mejorarlas y también [u]incluso eliminarlas[/u]. \n"
 "\n"
 "Cada mutación que le hagas a tu especie te costará [b]Puntos de Mutación[/b] [thrive:icon]MP[/thrive:icon], o también referidos como [b]PM[/b]. Siempre tendrás [b]100[/b] Puntos de Mutación por Sesión del Editor. [u]No se guardan ni se acumulan[/u]."
 
-#, fuzzy
 msgid "WIKI_ENVIRONMENTAL_CONDITIONS_ENVIRONMENTAL_GASSES"
 msgstr "Estos son [color=#3796e1][url=thriveopedia:Compounds]Compuestos[/url][/color] que solo están presentes como porcentajes en el ambiente. De forma similar, cambian el [b]ritmo[/b] en el cual ciertos [b]procesos[/b] ocurren. Afectan mayormente a las Organelas."
 
@@ -8851,7 +8853,6 @@ msgstr "Las entrañas de una célula. El citoplasma es la mezcla básica de ione
 msgid "WIKI_HELP_AND_TIPS_COMPOUND_CLOUDS"
 msgstr "Estadio del despertar"
 
-#, fuzzy
 msgid "WIKI_HELP_AND_TIPS_GENERAL_TIPS"
 msgstr ""
 "Esta sección lista todos los consejos del juego aplicables a varias etapas que se muestran en la pantalla de carga\n"
@@ -9323,7 +9324,7 @@ msgid "WIKI_MULTICELLULAR_STAGE_UI"
 msgstr "Etapa multicelular"
 
 msgid "WIKI_MYOFIBRIL_EFFECTS"
-msgstr "Por cada célula en un organismo pluricelular que contiene una [b]Miofibrilla[/b], la velocidad de movimiento de ese organismo incrementa proporcionalmente al volumen de esa célula. Células con [b]Miofibrillas[/b] son clasificadas como poseedoras de tejido muscular."
+msgstr "Por cada célula en un organismo multicelular que contiene una [b]Miofibrilla[/b], la velocidad de movimiento de ese organismo incrementa proporcionalmente al volumen de esa célula. Células con [b]Miofibrillas[/b] son clasificadas como poseedoras de tejido muscular."
 
 #, fuzzy
 msgid "WIKI_MYOFIBRIL_INTRO"
@@ -9345,7 +9346,7 @@ msgid "WIKI_MYOFIBRIL_SCIENTIFIC_BACKGROUND"
 msgstr "TBA"
 
 msgid "WIKI_MYOFIBRIL_STRATEGY"
-msgstr "Recomendamos añadir una [b]Miofibrilla[/b] a varios tipos de células en tu organismo pluricelular, pero añadir más de una es redundante. Por el momento, añadir más [b]Miofibrillas[/b] no aportan un beneficio extra."
+msgstr "Recomendamos añadir una [b]Miofibrilla[/b] a varios tipos de células en tu organismo multicelular, pero añadir más de una es redundante. Por el momento, añadir más [b]Miofibrillas[/b] no aportan un beneficio extra."
 
 msgid "WIKI_MYOFIBRIL_UPGRADES"
 msgstr "Sin mejoras"
@@ -9852,7 +9853,7 @@ msgid "WIKI_SLIME_JET_REQUIREMENTS"
 msgstr "Sin requisitos."
 
 msgid "WIKI_SLIME_JET_SCIENTIFIC_BACKGROUND"
-msgstr "Bacterias y otros microorganismos pueden producir propulsores de sustancias viscosas polisacáridas como una de muchas formas de [color=#3796e1][url=https://en.wikipedia.org/wiki/Gliding_motility]motilidad por deslizamiento[/url][/color], empujando a la célula en la dirección opuesta a la del propulsor y dejando un rastro de [b]Mucílago[/b] detrás."
+msgstr "Bacterias y otros microbios pueden producir jets de \"mucosa\" polisacárida como una de muchas formas de [color=#3796e1][url=https://en.wikipedia.org/wiki/Gliding_motility]motilidad deslplazadora[/url][/color], empujando a la célula en la dirección opuesta a la del jet y dejando un rastro de [b]Mucílago[/b] detrás."
 
 msgid "WIKI_SLIME_JET_STRATEGY"
 msgstr ""
@@ -10279,168 +10280,12 @@ msgid "ZOOM_OUT"
 msgstr "Alejar el zoom"
 
 #, fuzzy
-#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "Mutaciones y Puntos de Mutación"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TUTORIAL"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_INTRO"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
-#~ msgstr "  Estadísticas del Organismo"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
-#~ msgstr "Editor de microbio"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_PARTS"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_CONTROLS"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_DISTRIBUTION"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_EASTER_EGGS"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_MODE"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
-#~ msgstr "Estadio del despertar"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
-#~ msgstr "Editor de microbio"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
-#~ msgstr "Nitrogenasa"
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
-#~ msgstr ""
-#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
-#~ "\n"
-#~ "La vida.\n"
-#~ "\n"
-#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
-#~ "\n"
-#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
-
-#, fuzzy
-#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
-#~ msgstr "Editor de microbio"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
-#~ msgstr "Nitrogenasa"
-
-#, fuzzy
-#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
-#~ msgstr "Nitrogenasa"
-
-#, fuzzy
 #~ msgid "WIKI_FILEMELANOSOMEICONJPG"
 #~ msgstr "El lisosoma es un orgánulo integrado a la membrana que contiene enzimas hidrolícas que pueden quebrar las cadenas de ciertas biomoléculas. El Lisosoma permite que la célula obtenga mas compuestos a través de endocitosis, con agua como el único residuo en un proceso llamado [b]autofagia[/b]."
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_THE_DAY/NIGHT_CYCLE"
+#~ msgstr "Estadio del despertar"
 
 #~ msgid "TOLERANCES_UNSUITABLE_DEBUFFS"
 #~ msgstr "No adaptado a las condiciones ambientales actuales. Coste de Osmoregulación {0} %, velocidad de bioprocesamiento {1}%, salud {2} %"
@@ -11283,3 +11128,163 @@ msgstr "Alejar el zoom"
 
 #~ msgid "DOT_RATE_SCALES"
 #~ msgstr ". La eficiencia escala"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EXTERNAL_PARTS"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "Mutaciones y Puntos de Mutación"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_STRUCTURAL_AND_PROTEIN_PARTS"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TUTORIAL"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_EXTERNAL_PARTS"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_INTRO"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PARTS_ORGANELLES_AND_EUKARYOTIC_STRUCTURES"
+#~ msgstr "  Estadísticas del Organismo"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_PROGRESSION_TUTORIAL"
+#~ msgstr "Editor de microbio"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_PARTS"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_CONTROLS"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_DISTRIBUTION"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_EASTER_EGGS"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_MODE"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_ONLINE_RESOURCES"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_HEADING_TEAM_ORGANISATION"
+#~ msgstr "Estadio del despertar"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_DISTRIBUTION"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_EASTER_EGGS"
+#~ msgstr "Editor de microbio"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_INTRO"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_MISCELLANEOUS_TEAM_ORGANISATION"
+#~ msgstr "Nitrogenasa"
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_CONTROLS"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_INTRO"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_MODE"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_ONLINE_RESOURCES"
+#~ msgstr ""
+#~ "En un planeta distante, eones de actividad volcánica e impactos meteóricos han llevado al desarrollo de un nuevo fenómeno en el universo.\n"
+#~ "\n"
+#~ "La vida.\n"
+#~ "\n"
+#~ "Simples microbios residen en las regiones más profundas del océano. Eres el último ancestro universal común (LUCA) en este planeta.\n"
+#~ "\n"
+#~ "Para sobrevivir en este mundo hostil, necesitarás conseguir compuestos y evolucionar durante generaciones para competir contra los otros microbios."
+
+#, fuzzy
+#~ msgid "WIKI_MICROBE_STAGE_UI_OVERVIEW"
+#~ msgstr "Editor de microbio"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_MISCELLANEOUS"
+#~ msgstr "Nitrogenasa"
+
+#, fuzzy
+#~ msgid "WIKI_PAGE_MICROBE_STAGE_UI"
+#~ msgstr "Nitrogenasa"
