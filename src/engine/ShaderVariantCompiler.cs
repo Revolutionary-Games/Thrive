@@ -22,6 +22,11 @@ public class ShaderVariantCompiler
         int qualityId = (int)quality;
         int variantCount = Enum.GetValues(typeof(Settings.ShaderQualityEnum)).Length;
 
+        if (qualityId >= variantCount)
+        {
+            throw new ArgumentException("Shader quality value is outside of the enum", nameof(quality));
+        }
+
         if (variants.TryGetValue(shaderName, out var shaders))
         {
             if (shaders[qualityId] != null)
