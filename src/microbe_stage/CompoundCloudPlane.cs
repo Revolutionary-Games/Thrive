@@ -106,10 +106,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
     {
         get
         {
-            if (material == null)
-            {
-                material = (ShaderMaterial)MaterialOverride;
-            }
+            material ??= (ShaderMaterial)MaterialOverride;
 
             return material;
         }
@@ -532,7 +529,7 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
                     newValue = seenCurrentAmount + density;
                 }
                 while (Interlocked.CompareExchange(ref Density[x + y * PlaneSize].Y, newValue,
-                        seenCurrentAmount) != seenCurrentAmount);
+                           seenCurrentAmount) != seenCurrentAmount);
 
                 break;
             }
