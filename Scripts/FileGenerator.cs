@@ -2,12 +2,15 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Reflection;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -68,6 +71,12 @@ public class FileGenerator
                     return 1;
 
                 break;
+
+            case FileTypeToGenerate.GalleryThumbnails:
+                if (!await GenerateGalleryThumbnails(cancellationToken))
+                    return 1;
+
+                break;
             default:
                 ColourConsole.WriteErrorLine($"Unhandled file type to generate: {options.Type}");
                 return 2;
@@ -75,6 +84,71 @@ public class FileGenerator
 
         ColourConsole.WriteSuccessLine($"Finished generating {options.Type}");
         return 0;
+    }
+
+    private async Task<bool> GenerateGalleryThumbnails(CancellationToken cancellationToken)
+    {
+        var imageMagick = ExecutableFinder.Which("magick");
+
+        if (imageMagick == null)
+        {
+            ColourConsole.WriteErrorLine(
+                "Failed to find 'magick'. Please install ImageMagick and make sure it is in PATH.");
+            return false;
+        }
+
+        var galleries = JsonNode.Parse(await File.ReadAllTextAsync(GalleryThumbnails.GALLERY_FILE,
+            cancellationToken)) ?? throw new NullDecodedJsonException();
+
+        // Assets are images if they don't specify their type
+        var images = galleries.AsObject().SelectMany(g => g.Value!["AssetCategories"]!.AsObject())
+            .SelectMany(c => c.Value!["Assets"]!.AsArray())
+            .Where(a => a!["Type"] == null || a["Type"]!.GetValue<string>() == "Texture2D")
+            .Select(a => a!["ResourcePath"]!.GetValue<string>()).Distinct().ToList();
+
+        var usedTargets = new HashSet<string>();
+
+        foreach (var image in images)
+        {
+            var target = GodotPathToFilePath(GalleryThumbnails.GetThumbnailPath(image));
+
+            if (!usedTargets.Add(target))
+            {
+                ColourConsole.WriteErrorLine($"Multiple gallery images would use the same thumbnail: {target}");
+                return false;
+            }
+
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+
+            ColourConsole.WriteNormalLine($"Generating {target}");
+
+            var startInfo = new ProcessStartInfo(imageMagick);
+            startInfo.ArgumentList.Add(GodotPathToFilePath(image));
+            startInfo.ArgumentList.Add("-resize");
+
+            // "^" makes the size apply to the shorter side and ">" prevents making small images bigger
+            startInfo.ArgumentList.Add($"{GalleryThumbnails.THUMBNAIL_SIZE}x{GalleryThumbnails.THUMBNAIL_SIZE}^>");
+            startInfo.ArgumentList.Add("-strip");
+            startInfo.ArgumentList.Add("-quality");
+            startInfo.ArgumentList.Add("90");
+            startInfo.ArgumentList.Add(target);
+
+            var result = await ProcessRunHelpers.RunProcessAsync(startInfo, cancellationToken, true);
+
+            if (result.ExitCode != 0)
+            {
+                ColourConsole.WriteErrorLine(
+                    $"Failed to generate a thumbnail (exit: {result.ExitCode}): {result.FullOutput}");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private string GodotPathToFilePath(string path)
+    {
+        return path.Replace("res://", string.Empty);
     }
 
     private async Task<bool> DownloadAndWriteOldGithubReleases(CancellationToken cancellationToken)

@@ -270,8 +270,7 @@ public partial class GalleryViewer : CustomWindow
 
                 item.Thumbnail = resourceManager.LoadingIcon;
 
-                var loadingResource =
-                    new TextureThumbnailResource(asset.ResourcePath, Constants.GALLERY_THUMBNAIL_MAX_WIDTH);
+                var loadingResource = new TextureThumbnailResource(asset.ResourcePath);
 
                 loadingResource.OnComplete = _ =>
                 {
