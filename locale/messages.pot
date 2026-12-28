@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Thrive VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:41+0200\n"
+"POT-Creation-Date: 2026-12-28 13:48-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5986,7 +5986,7 @@ msgstr ""
 msgid "MICROBE_RIPPLE_EFFECT"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeSpecies.cs:563
+#: ../src/microbe_stage/MicrobeSpecies.cs:574
 msgid "MICROBE_SPECIES_DETAIL_TEXT"
 msgstr ""
 
@@ -6605,7 +6605,7 @@ msgstr ""
 msgid "MULTICELLULAR_PROCESS_PANEL_EXPLANATION"
 msgstr ""
 
-#: ../src/multicellular_stage/MulticellularSpecies.cs:1282
+#: ../src/multicellular_stage/MulticellularSpecies.cs:1306
 msgid "MULTICELLULAR_SPECIES_DETAIL_TEXT"
 msgstr ""
 
@@ -8117,8 +8117,8 @@ msgstr ""
 msgid "REPRODUCE"
 msgstr ""
 
-#: ../src/microbe_stage/systems/MicrobeReproductionSystem.cs:590
-#: ../src/microbe_stage/systems/MicrobeReproductionSystem.cs:600
+#: ../src/microbe_stage/systems/MicrobeReproductionSystem.cs:593
+#: ../src/microbe_stage/systems/MicrobeReproductionSystem.cs:603
 #: ../src/multicellular_stage/systems/GameteSystem.cs:400
 #: ../src/multicellular_stage/systems/MulticellularGrowthSystem.cs:402
 msgid "REPRODUCED"
@@ -9137,7 +9137,7 @@ msgstr ""
 msgid "SPECIES_COLON"
 msgstr ""
 
-#: ../src/general/Species.cs:442
+#: ../src/general/Species.cs:483
 msgid "SPECIES_DETAIL_TEXT"
 msgstr ""
 
@@ -9978,8 +9978,8 @@ msgstr ""
 msgid "TOLERANCES_TOO_LOW_UV_PROTECTION"
 msgstr ""
 
-#: ../src/microbe_stage/MicrobeSpecies.cs:568
-#: ../src/multicellular_stage/MulticellularSpecies.cs:1285
+#: ../src/microbe_stage/MicrobeSpecies.cs:579
+#: ../src/multicellular_stage/MulticellularSpecies.cs:1309
 msgid "TOLERANCE_DETAIL_TEXT"
 msgstr ""
 
@@ -12239,10 +12239,6 @@ msgstr ""
 msgid "WIKI_MICROBE_STAGE_APPENDICES"
 msgstr ""
 
-#: ../src/thriveopedia/pages/ThriveopediaWikiRootPage.tscn:69
-msgid "WIKI_MICROBE_STAGE_BUTTON"
-msgstr ""
-
 #: ../simulation_parameters/common/wiki.json:2717
 msgid "WIKI_MICROBE_STAGE_EDITOR"
 msgstr ""
@@ -12735,6 +12731,7 @@ msgid "WIKI_PAGE_SPACE_STAGE"
 msgstr ""
 
 #: ../simulation_parameters/common/wiki.json:2688
+#: ../src/thriveopedia/pages/ThriveopediaWikiRootPage.tscn:69
 msgid "WIKI_PAGE_STAGES_ROOT"
 msgstr ""
 

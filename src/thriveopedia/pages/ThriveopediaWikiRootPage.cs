@@ -20,11 +20,7 @@ public partial class ThriveopediaWikiRootPage : ThriveopediaPage, IThriveopediaP
 
     public void OnStagesPressed()
     {
-        // TODO: fix this
-        // ThriveopediaManager.OpenPage("StagesRoot");
-
-        // For now opens the microbe stage page as a workaround
-        ThriveopediaManager.OpenPage("microbe_stage");
+        ThriveopediaManager.OpenPage("StagesRoot");
     }
 
     public void OnMechanicsPressed()
