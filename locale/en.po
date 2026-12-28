@@ -5337,7 +5337,7 @@ msgid "OXYGEN_RESISTANCE_NEEDS_ORGANELLES"
 msgstr "High oxygen resistance requires adding organelles that provide such resistance as the tolerance slider for oxygen has a limited range."
 
 msgid "OXYGEN_TOLERANCE_TOOLTIP"
-msgstr "How much oxygen-caused damage your species can mitigate before harmful effects. If you are in a patch with too much oxygen compared to your resistance, you will receive negative effects."
+msgstr "Adjusts target oxygen from a 0% baseline by up to +20%. Costs 1.5 mutation points and +1% upkeep per 1%. Falling too low can halve health and slow cell processes to as low as 80%."
 
 msgid "OXYTOXISOME_PROCESSES_DESCRIPTION"
 msgstr "Turns [thrive:compound type=\"atp\"][/thrive:compound] into [thrive:compound type=\"oxytoxy\"][/thrive:compound]. Can release toxins by pressing [thrive:input]g_fire_toxin[/thrive:input]. When [thrive:compound type=\"oxytoxy\"][/thrive:compound] amount is low, shooting is still possible but will have reduced damage."
@@ -7923,7 +7923,7 @@ msgid "UV_PROTECTION"
 msgstr "UV Resistance"
 
 msgid "UV_TOLERANCE_TOOLTIP"
-msgstr "How much ultraviolet radiation your species can resist before harmful effects. If you are in a patch with too much light, you will receive negative effects until the resistance is increased."
+msgstr "Adjusts target UV from a 100% baseline by up to +20%, minus 2% per hex of cell size. Costs 1 mutation point and +1% upkeep per 1%. Falling too low can halve health and slow cell processes to as low as 80%."
 
 msgid "VACUOLE"
 msgstr "Vacuole"
