@@ -1480,6 +1480,12 @@ public class Settings
             GD.PrintErr($"{nameof(MaxSpawnedEntities)} is below the minimum value, resetting to normal");
             settings.MaxSpawnedEntities.Value = Constants.NORMAL_MAX_SPAWNED_ENTITIES;
         }
+
+        if (!Enum.IsDefined(settings.ShaderQuality.Value))
+        {
+            GD.PrintErr($"{nameof(ShaderQuality)} value isn't defined by the enum, defaulting to high");
+            settings.ShaderQuality.Value = ShaderQualityEnum.High;
+        }
     }
 
     /// <summary>

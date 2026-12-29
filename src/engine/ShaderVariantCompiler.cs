@@ -19,13 +19,16 @@ public class ShaderVariantCompiler
 
     public Shader GetOrCreateShaderVariant(Shader defaultShader, string shaderName, Settings.ShaderQualityEnum quality)
     {
+        if (!Enum.IsDefined(quality))
+        {
+            GD.PrintErr($"Unknown quality value requested from the shader variant compiler: {(int)quality}, defaulting"
+                + " to high");
+
+            quality = Settings.ShaderQualityEnum.High;
+        }
+
         int qualityId = (int)quality;
         int variantCount = Enum.GetValues(typeof(Settings.ShaderQualityEnum)).Length;
-
-        if (qualityId >= variantCount)
-        {
-            throw new ArgumentException("Shader quality value is outside of the enum", nameof(quality));
-        }
 
         if (variants.TryGetValue(shaderName, out var shaders))
         {
