@@ -49,7 +49,6 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 
     private readonly StringName brightnessParameterName = new("BrightnessMultiplier");
     private readonly StringName uvOffsetParameterName = new("UVOffset");
-    private readonly StringName useCubicBSplineParameterName = new("UseCubicBSpline");
 
 #if CACHE_WORLD_COORDINATES
     /// <summary>
@@ -898,7 +897,6 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
             {
                 brightnessParameterName.Dispose();
                 uvOffsetParameterName.Dispose();
-                useCubicBSplineParameterName.Dispose();
                 image.Dispose();
                 texture.Dispose();
             }
@@ -1409,9 +1407,6 @@ public partial class CompoundCloudPlane : MeshInstance3D, ISaveLoadedTracked, IA
 
     private void OnShaderQualityChanged(Settings.ShaderQualityEnum value)
     {
-        Material.SetShaderParameter(useCubicBSplineParameterName,
-            value == Settings.ShaderQualityEnum.Low ? false : true);
-
         if (originalShader == null)
         {
             throw new Exception(
