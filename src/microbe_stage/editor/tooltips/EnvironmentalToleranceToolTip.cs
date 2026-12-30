@@ -104,6 +104,18 @@ public partial class EnvironmentalToleranceToolTip : Control, ICustomToolTip
         UpdateMPCost();
     }
 
+    /// <summary>
+    ///   Sets the values shown in the description. Needs to be called again when the language changes.
+    /// </summary>
+    /// <param name="arguments">Values for the placeholders in the translated <see cref="Description"/></param>
+    public void SetDescriptionValues(params object[] arguments)
+    {
+        if (Description == null)
+            return;
+
+        descriptionLabel.ExtendedBbcode = Localization.Translate(Description).FormatSafe(arguments);
+    }
+
     public void UpdateStats(ResolvedMicrobeTolerances tolerances)
     {
         // Convert stats to percentages and show

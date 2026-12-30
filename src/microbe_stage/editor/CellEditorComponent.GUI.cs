@@ -566,7 +566,6 @@ public partial class CellEditorComponent
             (int)Math.Min(Constants.MEMBRANE_RIGIDITY_COST_PER_STEP * CostMultiplier,
                 Constants.MAX_SINGLE_EDIT_MP_COST);
 
-        tolerancesEditor.MPDisplayCostMultiplier = CostMultiplier;
         tolerancesEditor.UpdateMPCostInToolTips();
     }
 
