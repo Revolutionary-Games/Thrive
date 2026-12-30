@@ -2196,8 +2196,6 @@ public static class Constants
     public const bool REPORT_ALL_LOAD_TIMES = false;
     public const float REPORT_LOAD_TIMES_OF_BY = 0.100f;
 
-    public const int GALLERY_THUMBNAIL_MAX_WIDTH = 500;
-
     /// <summary>
     ///   Regex for species name validation.
     /// </summary>

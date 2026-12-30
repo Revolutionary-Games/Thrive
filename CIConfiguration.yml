@@ -6,12 +6,12 @@ jobs:
     image: thrive/godot-ci:v38
     cache:
       loadFrom:
-        - v23-{Branch}-build
-        - v23-master-build
-      writeTo: v23-{Branch}-build
+        - v24-{Branch}-build
+        - v24-master-build
+      writeTo: v24-{Branch}-build
       shared:
         .git/lfs: v10-lfs
-        .godot/imported: v21-import
+        .godot/imported: v22-import
         builds: v13-builds
         native_libs: v4-native
       system:
@@ -98,12 +98,12 @@ jobs:
     image: thrive/godot-ci:v38
     cache:
       loadFrom:
-        - v18-{Branch}-format
-        - v18-master-format
-      writeTo: v18-{Branch}-format
+        - v19-{Branch}-format
+        - v19-master-format
+      writeTo: v19-{Branch}-format
       shared:
         .git/lfs: v10-lfs
-        .godot/imported: v21-import
+        .godot/imported: v22-import
         native_libs: v4-native
       system:
         /root/.nuget: v11-nuget
