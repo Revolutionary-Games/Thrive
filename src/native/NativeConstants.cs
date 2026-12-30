@@ -87,10 +87,12 @@ public class NativeConstants
                 {
                     case PackagePlatform.Linux:
                     case PackagePlatform.LinuxArm64:
+                    {
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_native_without_avx.so";
 
                         return "libthrive_native.so";
+                    }
                     case PackagePlatform.Windows:
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_native_without_avx.dll";
@@ -134,10 +136,12 @@ public class NativeConstants
                 {
                     case PackagePlatform.Linux:
                     case PackagePlatform.LinuxArm64:
+                    {
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_extension_without_avx.so";
 
                         return "libthrive_extension.so";
+                    }
                     case PackagePlatform.Windows:
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_extension_without_avx.dll";

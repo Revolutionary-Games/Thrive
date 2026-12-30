@@ -150,7 +150,8 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
             {
                 DefaultPlatforms = ThrivePlatforms.Where(p =>
                     p != PackagePlatform.Mac && p != PackagePlatform.Web && p != PackagePlatform.Windows32 &&
-                    p != (OperatingSystem.IsLinux() && PlatformUtilities.GetCurrentPlatform() == PackagePlatform.LinuxArm64 ?
+                    p != (OperatingSystem.IsLinux() &&
+                        PlatformUtilities.GetCurrentPlatform() == PackagePlatform.LinuxArm64 ?
                         PackagePlatform.Linux : PackagePlatform.LinuxArm64)).ToList();
             }
         }

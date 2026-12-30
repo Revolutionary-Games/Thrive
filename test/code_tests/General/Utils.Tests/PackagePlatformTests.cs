@@ -1,4 +1,4 @@
-namespace ThriveTest.General.Utils.Tests;
+﻿namespace ThriveTest.General.Utils.Tests;
 
 using System;
 using System.Runtime.InteropServices;
