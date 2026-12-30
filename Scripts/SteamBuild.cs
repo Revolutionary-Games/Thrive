@@ -202,6 +202,7 @@ public static class SteamBuild
         switch (platform)
         {
             case PackagePlatform.Linux:
+            case PackagePlatform.LinuxArm64:
                 return SteamPlatform.Linux;
             case PackagePlatform.Windows32:
             case PackagePlatform.Windows:

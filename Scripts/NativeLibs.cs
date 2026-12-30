@@ -113,7 +113,8 @@ public class NativeLibs
                 "operations this may cause issues)");
 
             platforms = new List<PackagePlatform>
-                { PackagePlatform.Linux, PackagePlatform.Windows, PackagePlatform.Mac };
+                { OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() : PackagePlatform.Linux,
+                    PackagePlatform.Windows, PackagePlatform.Mac };
         }
         else if (OperatingSystem.IsMacOS())
         {
@@ -130,7 +131,9 @@ public class NativeLibs
         else
         {
             // Default platforms for non-Mac usage
-            platforms = new List<PackagePlatform> { PackagePlatform.Linux, PackagePlatform.Windows };
+            platforms = new List<PackagePlatform>
+                { OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() : PackagePlatform.Linux,
+                    PackagePlatform.Windows };
         }
     }
 
@@ -303,24 +306,12 @@ public class NativeLibs
         return true;
     }
 
-    public async Task<bool> InstallEditorLibrariesBeforeRelease()
+    public async Task<bool> InstallEditorLibrariesBeforeRelease(IEnumerable<PackagePlatform> targetPlatforms)
     {
-        if (!await PerformLibraryInstallForEditor(NativeConstants.Library.ThriveExtension, PackagePlatform.Linux, true,
-                false))
+        foreach (var platform in targetPlatforms.Where(p => p != PackagePlatform.Web).Distinct())
         {
-            return false;
-        }
-
-        if (!await PerformLibraryInstallForEditor(NativeConstants.Library.ThriveExtension, PackagePlatform.Windows,
-                true, false))
-        {
-            return false;
-        }
-
-        if (!await PerformLibraryInstallForEditor(NativeConstants.Library.ThriveExtension, PackagePlatform.Mac,
-                true, false))
-        {
-            return false;
+            if (!await PerformLibraryInstallForEditor(NativeConstants.Library.ThriveExtension, platform, true, false))
+                return false;
         }
 
         ColourConsole.WriteSuccessLine("Editor libraries installed");
@@ -329,13 +320,17 @@ public class NativeLibs
 
     private static IEnumerable<PrecompiledTag> GetVariantTags(PrecompiledTag baseTag, PackagePlatform platform)
     {
-        var isArm64 = platform == PackagePlatform.Mac ||
-            (platform == PackagePlatform.Linux && RuntimeInformation.OSArchitecture == Architecture.Arm64);
+        var isArm64 = platform is PackagePlatform.Mac or PackagePlatform.LinuxArm64;
 
         if (isArm64)
             return [baseTag | PrecompiledTag.WithoutAvx];
 
         return [baseTag, baseTag | PrecompiledTag.WithoutAvx];
+    }
+
+    private bool ShouldDisableLocalAvx()
+    {
+        return options.DisableLocalAvx || RuntimeInformation.OSArchitecture == Architecture.Arm64;
     }
 
     private PrecompiledTag GetTag(bool localBuild)
@@ -345,7 +340,7 @@ public class NativeLibs
         if (options.DebugLibrary == true)
             tag |= PrecompiledTag.Debug;
 
-        if (localBuild && options.DisableLocalAvx)
+        if (localBuild && ShouldDisableLocalAvx())
             tag |= PrecompiledTag.WithoutAvx;
 
         return tag;
@@ -612,7 +607,7 @@ public class NativeLibs
             if (!releaseMode)
             {
                 // Mac does not support AVX, so we cannot test those variants for it, which is why this if is here
-                if (platform != PackagePlatform.Mac)
+                if (platform is not (PackagePlatform.Mac or PackagePlatform.LinuxArm64))
                 {
                     // Using a different AVX variant is fine locally, then try the original tag but distributable
                     // version
@@ -665,7 +660,14 @@ public class NativeLibs
             ColourConsole.WriteDebugLine($"Using library from: {linkTo}");
         }
 
-        var linkFile = Path.Join(target, NativeConstants.GetLibraryDllName(library, platform, targetTags));
+        var dllName = NativeConstants.GetLibraryDllName(library, platform, targetTags);
+        if (platform == PackagePlatform.LinuxArm64 &&
+            library == NativeConstants.Library.ThriveExtension && dllName.EndsWith(".so", StringComparison.Ordinal))
+        {
+            dllName = dllName[..^3] + ".arm64.so";
+        }
+
+        var linkFile = Path.Join(target, dllName);
 
         CreateLinkTo(linkFile, linkTo);
 
@@ -779,7 +781,7 @@ public class NativeLibs
             startInfo.ArgumentList.Add("-DGODOTCPP_TARGET=template_release");
         }
 
-        if (options.DisableLocalAvx || RuntimeInformation.OSArchitecture == Architecture.Arm64)
+        if (ShouldDisableLocalAvx())
         {
             startInfo.ArgumentList.Add("-DTHRIVE_AVX=OFF");
         }
@@ -989,6 +991,9 @@ public class NativeLibs
         startInfo.ArgumentList.Add("--rm");
         startInfo.ArgumentList.Add("-t");
 
+        if (platform is PackagePlatform.Linux or PackagePlatform.LinuxArm64)
+            startInfo.ArgumentList.Add(platform == PackagePlatform.LinuxArm64 ? "--arch=arm64" : "--arch=amd64");
+
         startInfo.ArgumentList.Add($"--volume={Path.GetFullPath(".")}:{thriveContainerFolder}:ro,z");
         startInfo.ArgumentList.Add($"--volume={Path.GetFullPath(compileInstallFolder)}:/install-target:rw,z");
 
@@ -1030,9 +1035,15 @@ public class NativeLibs
 
         shCommandBuilder.Append($"-DCMAKE_BUILD_TYPE={buildType} ");
 
-        if (RuntimeInformation.OSArchitecture != Architecture.Arm64)
+        var isLinuxArm64 = platform == PackagePlatform.LinuxArm64;
+
+        if (!isLinuxArm64)
         {
             shCommandBuilder.Append("-DTHRIVE_AVX=ON ");
+        }
+        else
+        {
+            shCommandBuilder.Append("-DTHRIVE_AVX=OFF ");
         }
 
         shCommandBuilder.Append($"-DTHRIVE_GODOT_API_FILE={APIInContainer} ");
@@ -1045,7 +1056,7 @@ public class NativeLibs
 
         shCommandBuilder.Append("-DCMAKE_INSTALL_PREFIX=/install-target ");
 
-        if (RuntimeInformation.OSArchitecture != Architecture.Arm64)
+        if (!isLinuxArm64)
         {
             // ReSharper disable once CommentTypo
             // Specify the CPU type to tune for and make available instructions for checking the available instructions
@@ -1059,6 +1070,7 @@ public class NativeLibs
         switch (platform)
         {
             case PackagePlatform.Linux:
+            case PackagePlatform.LinuxArm64:
             {
                 shCommandBuilder.Append("-DCMAKE_CXX_COMPILER=clang++ ");
                 shCommandBuilder.Append("-DCMAKE_C_COMPILER=clang ");
@@ -1106,8 +1118,8 @@ public class NativeLibs
 
         // ReSharper restore StringLiteralTypo
 
-        // Cmake build inside the container; x86 also builds a non-AVX Nehalem compatibility pass
-        var buildCount = RuntimeInformation.OSArchitecture != Architecture.Arm64 ? 2 : 1;
+        // Cmake build inside the container; non-ARM64-Linux targets also build a non-AVX Nehalem pass
+        var buildCount = !isLinuxArm64 ? 2 : 1;
         for (int i = 0; i < buildCount; ++i)
         {
             if (i > 0)
