@@ -13,7 +13,7 @@ ENV NINJA_BUILD_VERSION "1.13.1"
 ENV PARALLEL_LINK_JOBS "4"
 
 # Install ninja build
-RUN NINJA_ARCH=$(case $(uname -m) in aarch64|arm64) echo "-aarch64" ;; *) echo "" ;; esac) && \
+RUN NINJA_ARCH=$(case "$(uname -m)" in aarch64|arm64) echo "-aarch64" ;; *) echo "" ;; esac) && \
     curl -L https://github.com/ninja-build/ninja/releases/download/v${NINJA_BUILD_VERSION}/ninja-linux${NINJA_ARCH}.zip \
     -o /ninja.zip && unzip /ninja.zip -d /usr/bin/ && rm -f /ninja.zip && \
     chmod +x /usr/bin/ninja
@@ -43,7 +43,7 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     -DLLVM_ENABLE_PROJECTS="clang;lld" \
     # "all" runtimes is not used as it includes libclc which only supports GPU targets \
     -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt;openmp" \
-    -DLLVM_TARGETS_TO_BUILD="$(case $(uname -m) in aarch64|arm64) echo AArch64 ;; *) echo X86 ;; esac)" \
+    -DLLVM_TARGETS_TO_BUILD="$(case "$(uname -m)" in aarch64|arm64) echo AArch64 ;; *) echo X86 ;; esac)" \
     # stage1 replaces the system clang on install, which then breaks rebuilding with existing PCH files \
     -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
     # configuring the built libc++ \
@@ -55,7 +55,7 @@ RUN mkdir /build && cd /build && cmake /llvm-project/llvm -DCLANG_ENABLE_BOOTSTR
     -DCLANG_BOOTSTRAP_PASSTHROUGH="CMAKE_BUILD_TYPE;LLVM_PARALLEL_LINK_JOBS;LLVM_ENABLE_LLD;LLVM_LIBDIR_SUFFIX;LIBCXXABI_USE_LLVM_UNWINDER;LIBCXX_USE_COMPILER_RT;LLVM_ENABLE_PIC;CMAKE_INSTALL_PREFIX" \
     -DBOOTSTRAP_LLVM_ENABLE_PROJECTS="clang;clang-tools-extra;libc;lld;polly" \
     -DBOOTSTRAP_LLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt;openmp" \
-    -DBOOTSTRAP_LLVM_TARGETS_TO_BUILD="$(case $(uname -m) in aarch64|arm64) echo "AArch64;WebAssembly" ;; *) echo "X86;WebAssembly" ;; esac)" \
+    -DBOOTSTRAP_LLVM_TARGETS_TO_BUILD="$(case "$(uname -m)" in aarch64|arm64) echo "AArch64;WebAssembly" ;; *) echo "X86;WebAssembly" ;; esac)" \
     -DBOOTSTRAP_LLVM_ENABLE_LLVM_LIBC=OFF -DBOOTSTRAP_LLVM_ENABLE_LIBCXX=ON \
     # try to force linking against gcc_s off
     -DBOOTSTRAP_LIBCXX_HAS_GCC_S_LIB=OFF -DBOOTSTRAP_LIBCXX_HAS_ATOMIC_LIB=OFF \
@@ -117,7 +117,7 @@ RUN curl -L \
     cp -R /cmake-${CMAKE_VERSION}-linux-$(uname -m)/share /usr/ && rm -rf /cmake.tar.gz /cmake-${CMAKE_VERSION}-linux-*
 
 # Install ninja build (for consistency with the non-cross build image)
-RUN NINJA_ARCH=$(case $(uname -m) in aarch64|arm64) echo "-aarch64" ;; *) echo "" ;; esac) && \
+RUN NINJA_ARCH=$(case "$(uname -m)" in aarch64|arm64) echo "-aarch64" ;; *) echo "" ;; esac) && \
     curl -L https://github.com/ninja-build/ninja/releases/download/v${NINJA_BUILD_VERSION}/ninja-linux${NINJA_ARCH}.zip \
     -o /ninja.zip && unzip /ninja.zip -d /usr/bin/ && rm -f /ninja.zip && \
     chmod +x /usr/bin/ninja
