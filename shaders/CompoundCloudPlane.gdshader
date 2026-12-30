@@ -74,12 +74,22 @@ float cloudNoise(vec2 noiseUV, float offset) {
 void fragment() {
     vec2 scaledUV = UV + UVOffset;
     vec2 noiseUV = scaledUV * NoiseScale;
-
-    // Old, Cheap Sampling
-    //vec4 concentrations = texture(densities, scaledUV);
+    
+    vec4 concentrations;
+    
+#ifdef SHADER_QUALITY
+#if SHADER_QUALITY == 1
 
     // New Cubic B-Spline Sampling
-    vec4 concentrations = sampleDensitiesBSpline(scaledUV);
+    concentrations = sampleDensitiesBSpline(scaledUV);
+
+#else
+    // Old, Cheap Sampling
+    concentrations = texture(densities, scaledUV);
+#endif
+#else
+    concentrations = texture(densities, scaledUV);
+#endif
 
     // Calculates the intensities for each color channel containing the concentrations,
     // skipping channels with no compounds at a pixel.
