@@ -193,8 +193,6 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
 
     public override bool IsSubComponent => true;
 
-    public float MPDisplayCostMultiplier { get; set; } = 1;
-
     public override ushort CurrentArchiveVersion => SERIALIZATION_VERSION;
 
     public override ArchiveObjectType ArchiveObjectType =>
@@ -273,6 +271,7 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
             ResetToCurrentSpeciesTolerances();
         }
 
+        UpdateMPCostInToolTips();
         UpdateToolTipStats();
     }
 
@@ -311,11 +310,19 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
 
     public void UpdateMPCostInToolTips()
     {
+        // The cell type editor has an unused instance of this, which must not overwrite the shared tooltips
+        if (!IsComponentInitialized)
+            return;
+
+        // Tolerances apply to the whole species, so the cheaper cell editing in multicellular doesn't affect them
+        var costMultiplier = Editor.CurrentGame.GameWorld.WorldSettings.MPMultiplier *
+            Editor.MutationPointCostModifier;
+
         if (temperatureToolTip != null)
         {
             // Multiply costs by minimum step size to make the costs more reasonably display
             var temperatureCost = temperatureSlider.Step * Constants.TOLERANCE_CHANGE_MP_PER_TEMPERATURE *
-                MPDisplayCostMultiplier;
+                costMultiplier;
 
             temperatureToolTip.MPCost = (float)temperatureCost;
         }
@@ -323,7 +330,7 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
         if (pressureToolTip != null)
         {
             var pressureCost = pressureSlider.Step * Constants.TOLERANCE_CHANGE_MP_PER_PRESSURE_MINIMUM *
-                MPDisplayCostMultiplier;
+                costMultiplier;
 
             pressureToolTip.MPCost = (float)pressureCost;
         }
@@ -331,26 +338,26 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
         if (oxygenResistanceToolTip != null)
         {
             var oxygenCost = oxygenResistanceSlider.Step * Constants.TOLERANCE_CHANGE_MP_PER_OXYGEN *
-                MPDisplayCostMultiplier;
+                costMultiplier;
 
             oxygenResistanceToolTip.MPCost = (float)oxygenCost;
 
             // The description shows the costs per one percent
             oxygenResistanceToolTip.SetDescriptionValues(
-                MathF.Round(Constants.TOLERANCE_OXYGEN_RANGE_MAX * 100, 1),
-                MathF.Round(Constants.TOLERANCE_CHANGE_MP_PER_OXYGEN * MPDisplayCostMultiplier / 100, 2),
+                Math.Round(oxygenResistanceSlider.MaxValue * 100, 1),
+                MathF.Round(Constants.TOLERANCE_CHANGE_MP_PER_OXYGEN * costMultiplier / 100, 2),
                 MathF.Round(Constants.TOLERANCE_OXYGEN_OSMOREGULATION_MODIFIER, 2));
         }
 
         if (uvResistanceToolTip != null)
         {
-            var uvCost = uvResistanceSlider.Step * Constants.TOLERANCE_CHANGE_MP_PER_UV * MPDisplayCostMultiplier;
+            var uvCost = uvResistanceSlider.Step * Constants.TOLERANCE_CHANGE_MP_PER_UV * costMultiplier;
 
             uvResistanceToolTip.MPCost = (float)uvCost;
 
             uvResistanceToolTip.SetDescriptionValues(
-                MathF.Round(Constants.TOLERANCE_UV_RANGE_MAX * 100, 1),
-                MathF.Round(Constants.TOLERANCE_CHANGE_MP_PER_UV * MPDisplayCostMultiplier / 100, 2),
+                Math.Round(uvResistanceSlider.MaxValue * 100, 1),
+                MathF.Round(Constants.TOLERANCE_CHANGE_MP_PER_UV * costMultiplier / 100, 2),
                 MathF.Round(Constants.TOLERANCE_UV_OSMOREGULATION_MODIFIER, 2),
                 MathF.Round(Constants.TOLERANCE_UV_HEX_DEBUFF * 100, 1));
         }
