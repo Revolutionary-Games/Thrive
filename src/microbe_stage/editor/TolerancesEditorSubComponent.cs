@@ -343,8 +343,7 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
             oxygenResistanceToolTip.MPCost = (float)oxygenCost;
 
             // The description shows the costs per one percent
-            oxygenResistanceToolTip.SetDescriptionValues(
-                Math.Round(oxygenResistanceSlider.MaxValue * 100, 1),
+            oxygenResistanceToolTip.SetDescriptionValues(Math.Round(oxygenResistanceSlider.MaxValue * 100, 1),
                 MathF.Round(Constants.TOLERANCE_CHANGE_MP_PER_OXYGEN * costMultiplier / 100, 2),
                 MathF.Round(Constants.TOLERANCE_OXYGEN_OSMOREGULATION_MODIFIER, 2));
         }
@@ -355,8 +354,7 @@ public partial class TolerancesEditorSubComponent : EditorComponentBase<ICellEdi
 
             uvResistanceToolTip.MPCost = (float)uvCost;
 
-            uvResistanceToolTip.SetDescriptionValues(
-                Math.Round(uvResistanceSlider.MaxValue * 100, 1),
+            uvResistanceToolTip.SetDescriptionValues(Math.Round(uvResistanceSlider.MaxValue * 100, 1),
                 MathF.Round(Constants.TOLERANCE_CHANGE_MP_PER_UV * costMultiplier / 100, 2),
                 MathF.Round(Constants.TOLERANCE_UV_OSMOREGULATION_MODIFIER, 2),
                 MathF.Round(Constants.TOLERANCE_UV_HEX_DEBUFF * 100, 1));
