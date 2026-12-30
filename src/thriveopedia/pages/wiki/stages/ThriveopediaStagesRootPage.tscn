@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://c1np4snfcdevm"]
 
 [ext_resource type="PackedScene" uid="uid://cckki1kx0cnol" path="res://src/thriveopedia/ThriveopediaPage.tscn" id="1_jefn7"]
+[ext_resource type="Script" uid="uid://cy4k56toreanr" path="res://src/thriveopedia/pages/wiki/stages/ThriveopediaStagesRootPage.cs" id="2_stgrt"]
 
-[node name="ThriveopediaPage" unique_id=1682953798 instance=ExtResource("1_jefn7")]
+[node name="ThriveopediaPage" unique_id=1682953798 node_paths=PackedStringArray("stageListContainer", "mainArticle", "noticeContainer") instance=ExtResource("1_jefn7")]
+script = ExtResource("2_stgrt")
+stageListContainer = NodePath("MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/HFlowContainer")
+mainArticle = NodePath("MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/VBoxContainer")
+noticeContainer = NodePath("MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/Notices")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(830321364) index="1" unique_id=916929296]
 layout_mode = 2
