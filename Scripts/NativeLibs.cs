@@ -113,8 +113,10 @@ public class NativeLibs
                 "operations this may cause issues)");
 
             platforms = new List<PackagePlatform>
-                { OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() : PackagePlatform.Linux,
-                    PackagePlatform.Windows, PackagePlatform.Mac };
+            {
+                OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() : PackagePlatform.Linux,
+                PackagePlatform.Windows, PackagePlatform.Mac,
+            };
         }
         else if (OperatingSystem.IsMacOS())
         {
@@ -132,8 +134,10 @@ public class NativeLibs
         {
             // Default platforms for non-Mac usage
             platforms = new List<PackagePlatform>
-                { OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() : PackagePlatform.Linux,
-                    PackagePlatform.Windows };
+            {
+                OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() : PackagePlatform.Linux,
+                PackagePlatform.Windows,
+            };
         }
     }
 

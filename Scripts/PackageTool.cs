@@ -152,7 +152,7 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
                     p != PackagePlatform.Mac && p != PackagePlatform.Web && p != PackagePlatform.Windows32 &&
                     p != (OperatingSystem.IsLinux() &&
                         PlatformUtilities.GetCurrentPlatform() == PackagePlatform.LinuxArm64 ?
-                        PackagePlatform.Linux : PackagePlatform.LinuxArm64)).ToList();
+                            PackagePlatform.Linux : PackagePlatform.LinuxArm64)).ToList();
             }
         }
 
