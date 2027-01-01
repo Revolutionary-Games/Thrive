@@ -7,10 +7,10 @@ public class MetaballPlacementActionData<TMetaball> : EditorCombinableActionData
 {
     public TMetaball PlacedMetaball;
     public Vector3 Position;
-    public float Size;
+    public Vector3 Size;
     public Metaball? Parent;
 
-    public MetaballPlacementActionData(TMetaball metaball, Vector3 position, float size, Metaball? parent)
+    public MetaballPlacementActionData(TMetaball metaball, Vector3 position, Vector3 size, Metaball? parent)
     {
         PlacedMetaball = metaball;
         Position = position;

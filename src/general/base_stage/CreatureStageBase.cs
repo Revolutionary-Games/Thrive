@@ -584,22 +584,22 @@ public partial class CreatureStageBase<TPlayer, TSimulation> : StageBase, ICreat
         switch (species)
         {
             case MicrobeSpecies microbeSpecies:
-            {
-                optimal = currentPatch.GenerateTolerancesForMicrobe(microbeSpecies.Organelles,
-                    microbeSpecies.CellTypeSpecializationBonus);
-                current = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(microbeSpecies,
-                    currentPatch.Biome);
-                break;
-            }
+                {
+                    optimal = currentPatch.GenerateTolerancesForMicrobe(microbeSpecies.Organelles,
+                        microbeSpecies.CellTypeSpecializationBonus);
+                    current = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(microbeSpecies,
+                        currentPatch.Biome);
+                    break;
+                }
 
             case MulticellularSpecies multicellularSpecies:
-            {
-                optimal = currentPatch.GenerateTolerancesForMicrobe(multicellularSpecies.ModifiableEditorCells,
-                    multicellularSpecies.GetSizeCostMultiplier(GameWorld.WorldSettings));
-                current = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies,
-                    currentPatch.Biome, GameWorld.WorldSettings);
-                break;
-            }
+                {
+                    optimal = currentPatch.GenerateTolerancesForMicrobe(multicellularSpecies.ModifiableEditorCells,
+                        multicellularSpecies.GetSizeCostMultiplier(GameWorld.WorldSettings));
+                    current = MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies,
+                        currentPatch.Biome, GameWorld.WorldSettings);
+                    break;
+                }
 
             default:
                 GD.PrintErr("Unhandled species type for tolerances when player continues from patch extinction");

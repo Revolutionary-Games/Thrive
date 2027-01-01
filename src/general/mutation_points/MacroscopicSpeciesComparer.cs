@@ -51,7 +51,7 @@ public class MacroscopicSpeciesComparer
             {
                 var tempCost = Math.Min(Constants.METABALL_MOVE_COST * costMultiplier, maxSingleActionCost);
 
-                if (Math.Abs(unusedNewMetaball.Size - unusedOldMetaball.Size) > 0.001f)
+                if (Math.Abs((unusedNewMetaball.Size - unusedOldMetaball.Size).Length()) > 0.001f)
                 {
                     tempCost += Math.Min(Constants.METABALL_RESIZE_COST * costMultiplier, maxSingleActionCost);
                 }
@@ -99,7 +99,7 @@ public class MacroscopicSpeciesComparer
 
         double cost = 0;
 
-        if (Math.Abs(metaballA.Size - metaballB.Size) > 0.01f)
+        if ((metaballA.Size - metaballB.Size).SumOfAbsoluteCoordinates() > 0.01f)
         {
             // TODO: scale cost based on the size change
             cost += Math.Min(Constants.METABALL_RESIZE_COST * costMultiplier, maxSingleActionCost);

@@ -371,7 +371,7 @@ cannotReduceBrainPowerPopup = NodePath("CannotReduceBrainPowerStage")
 moveToolButton = NodePath("LeftPanel/HBoxContainer/VBoxContainer/RotateToolButton")
 creatureSkinTypeChoiceButton = NodePath("LeftPanel/HBoxContainer/MainPanel/VBoxContainer/MarginContainer/EditingPanel/Appearance/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/OptionButton")
 creatureGenerationSpinner = NodePath("LoadingSpinner")
-metaballResizeScroll = NodePath("MetaballSizeControls/MetaballSize")
+metaballResizeScroll = NodePath("MetaballSizeControls/VBoxContainer/MetaballSize")
 islandPopup = NodePath("IslandError")
 componentBottomLeftButtons = NodePath("EditorComponentBottomLeftButtons")
 mutationPointsBar = NodePath("LeftPanel/HBoxContainer/MainPanel/VBoxContainer/MarginContainer2/MutationPointsBar")
@@ -838,7 +838,26 @@ offset_bottom = -62.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="MetaballSize" type="HSlider" parent="MetaballSizeControls" unique_id=905291012]
+[node name="VBoxContainer" type="VBoxContainer" parent="MetaballSizeControls" unique_id=1160707111]
+layout_mode = 2
+
+[node name="MetaballSize" type="HSlider" parent="MetaballSizeControls/VBoxContainer" unique_id=905291012]
+layout_mode = 2
+tooltip_text = "RESIZE_METABALL_TOOLTIP"
+min_value = 0.4
+max_value = 5.0
+step = 0.1
+value = 1.0
+
+[node name="MetaballSize2" type="HSlider" parent="MetaballSizeControls/VBoxContainer" unique_id=1808387592]
+layout_mode = 2
+tooltip_text = "RESIZE_METABALL_TOOLTIP"
+min_value = 0.4
+max_value = 5.0
+step = 0.1
+value = 1.0
+
+[node name="MetaballSize3" type="HSlider" parent="MetaballSizeControls/VBoxContainer" unique_id=1424900414]
 layout_mode = 2
 tooltip_text = "RESIZE_METABALL_TOOLTIP"
 min_value = 0.4
@@ -953,7 +972,9 @@ grow_vertical = 2
 [connection signal="pressed" from="BottomRight/HBoxContainer/CancelButton" to="." method="OnCancelActionClicked"]
 [connection signal="pressed" from="BottomRight/HBoxContainer/ConfirmButton" to="." method="NextOrFinishClicked"]
 [connection signal="animation_finished" from="BottomRight/HBoxContainer/ConfirmButton/MarginContainer/WarningBadge/AnimationPlayer" to="." method="HideFinishButtonWarningAfterAnimation"]
-[connection signal="value_changed" from="MetaballSizeControls/MetaballSize" to="." method="OnResizeMetaballSliderDragged"]
+[connection signal="value_changed" from="MetaballSizeControls/VBoxContainer/MetaballSize" to="." method="OnResizeMetaballSliderXDragged"]
+[connection signal="value_changed" from="MetaballSizeControls/VBoxContainer/MetaballSize2" to="." method="OnResizeMetaballSliderYDragged"]
+[connection signal="value_changed" from="MetaballSizeControls/VBoxContainer/MetaballSize3" to="." method="OnResizeMetaballSliderZDragged"]
 [connection signal="Confirmed" from="NewTissueTypeSetup" to="." method="OnNewCellTypeConfirmed"]
 [connection signal="text_changed" from="NewTissueTypeSetup/VBoxContainer2/NewName" to="." method="OnNewCellTypeNameChanged"]
 [connection signal="text_submitted" from="NewTissueTypeSetup/VBoxContainer2/NewName" to="." method="OnNewCellTextAccepted"]

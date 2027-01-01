@@ -161,7 +161,7 @@ public partial class ThriveopediaSpeciesInfoPage : ThriveopediaPage, IThriveoped
 
             foreach (var metaball in macroscopicSpecies.BodyLayout)
             {
-                var sphereVolume = metaball.Radius * metaball.Radius * Math.PI;
+                var sphereVolume = metaball.Radius.X * metaball.Radius.X * Math.PI;
                 size += (float)sphereVolume;
             }
 

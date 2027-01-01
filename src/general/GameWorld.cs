@@ -919,7 +919,7 @@ public class GameWorld : IArchivable
             var metaball = new MacroscopicMetaball(cellTemplate.ModifiableCellType)
             {
                 Position = Hex.AxialToCartesian(cellTemplate.Position),
-                Size = 1,
+                Size = Vector3.One,
             };
 
             metaballs.Add(metaball);

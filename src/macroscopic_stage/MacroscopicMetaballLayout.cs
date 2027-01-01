@@ -18,7 +18,7 @@ public class MacroscopicMetaballLayout : MetaballLayout<MacroscopicMetaball>, IR
             center += metaball.Position;
 
             // Make the bottom edge of the lowest metaball touch the "ground"
-            var bottom = metaball.Position.Y - metaball.Radius;
+            var bottom = metaball.Position.Y - metaball.Radius.Y;
 
             if (bottom < lowestCoordinate)
                 lowestCoordinate = bottom;

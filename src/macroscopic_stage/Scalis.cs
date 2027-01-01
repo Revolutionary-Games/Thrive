@@ -58,7 +58,7 @@ public class Scalis : IMeshGeneratingFunction
                 continue;
 
             float maxDistanceFromCenter = (point.Position - pointParent.Position).Length() * 0.5f
-                + point.Radius + pointParent.Radius;
+                + point.Radius.X + pointParent.Radius.X;
             maxDistanceFromCenter *= CutoffPointMultiplier;
 
             boneMaxSquareDistanceCache[i] = MathF.Pow(maxDistanceFromCenter, 2.0f);
@@ -66,7 +66,7 @@ public class Scalis : IMeshGeneratingFunction
 
         if (points.Length == 1)
         {
-            boneMaxSquareDistanceCache[0] = MathF.Pow(points[0].Radius * 2.0f, 2.0f);
+            boneMaxSquareDistanceCache[0] = MathF.Pow(points[0].Radius.X * 2.0f, 2.0f);
         }
     }
 
@@ -94,16 +94,16 @@ public class Scalis : IMeshGeneratingFunction
             if (point.Parent == null && points.Length > 1)
                 continue;
 
-            float aRadius = point.Radius;
+            float aRadius = point.Radius.X;
             float bRadius;
 
             if (points.Length == 1)
             {
-                bRadius = point.Radius;
+                bRadius = point.Radius.X;
             }
             else
             {
-                bRadius = point.Parent!.Radius;
+                bRadius = point.Parent!.Radius.X;
             }
 
             Vector3 a = point.Position * inverseSigma;
@@ -159,7 +159,7 @@ public class Scalis : IMeshGeneratingFunction
         {
             float dist = pos.DistanceSquaredTo(point.Position);
 
-            float contribution = 1.0f - dist / MathF.Pow(point.Size, 2.0f);
+            float contribution = 1.0f - dist / MathF.Pow(point.Size.X, 2.0f);
             contribution = MathF.Max(contribution, 0.0f);
 
             contributionSum += contribution;

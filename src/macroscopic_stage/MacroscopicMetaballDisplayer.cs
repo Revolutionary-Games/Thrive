@@ -106,7 +106,7 @@ public partial class MacroscopicMetaballDisplayer : MultiMeshInstance3D, IMetaba
             if (i >= instances)
                 throw new ArgumentException("List count doesn't matches indexes when setting parameters");
 
-            var basis = Basis.Identity.Scaled(new Vector3(metaball.Size, metaball.Size, metaball.Size));
+            var basis = Basis.Identity.Scaled(metaball.Size);
 
             var colour = metaball.Colour;
 
@@ -127,7 +127,7 @@ public partial class MacroscopicMetaballDisplayer : MultiMeshInstance3D, IMetaba
             // mesh.SetInstanceCustomData();
 
             // Keep track of the farthest points for AABB building
-            var absPosition = metaball.Position.Abs() + new Vector3(metaball.Size, metaball.Size, metaball.Size);
+            var absPosition = metaball.Position.Abs() + metaball.Size;
 
             if (absPosition.X > extends.X)
                 extends.X = absPosition.X;

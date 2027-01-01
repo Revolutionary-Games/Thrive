@@ -45,7 +45,7 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
     protected AudioStream hexPlacementSound = null!;
 #pragma warning restore CA2213
 
-    protected float metaballSize = 1.0f;
+    protected Vector3 metaballSize = Vector3.One;
 
     protected string? activeActionName;
 
@@ -95,7 +95,13 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
     // Another section of Godot objects here as these are private (and not protected like the above set)
 #pragma warning disable CA2213
     [Export]
-    private HSlider? metaballResizeScroll;
+    private HSlider? metaballResizeScrollX;
+
+    [Export]
+    private HSlider? metaballResizeScrollY;
+
+    [Export]
+    private HSlider? metaballResizeScrollZ;
 
     [Export]
     private CustomConfirmationDialog islandPopup = null!;
@@ -247,15 +253,37 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
         hoverMetaballsChanged = true;
         hoverMetaballData.Clear();
 
-        if (metaballResizeScroll != null)
+        if (metaballResizeScrollX != null)
         {
-            metaballResizeScroll.Value = metaballSize;
-            metaballResizeScroll.MinValue = Constants.METABALL_MIN_SIZE;
-            metaballResizeScroll.MaxValue = Constants.METABALL_MAX_SIZE;
+            metaballResizeScrollX.Value = metaballSize.X;
+            metaballResizeScrollX.MinValue = Constants.METABALL_MIN_SIZE;
+            metaballResizeScrollX.MaxValue = Constants.METABALL_MAX_SIZE;
 
             // Allow GUI to have a smaller step but not bigger
-            if (metaballResizeScroll.Step > Constants.METABALL_SIZE_STEP)
-                metaballResizeScroll.Step = Constants.METABALL_SIZE_STEP;
+            if (metaballResizeScrollX.Step > Constants.METABALL_SIZE_STEP)
+                metaballResizeScrollX.Step = Constants.METABALL_SIZE_STEP;
+        }
+
+        if (metaballResizeScrollY != null)
+        {
+            metaballResizeScrollY.Value = metaballSize.Y;
+            metaballResizeScrollY.MinValue = Constants.METABALL_MIN_SIZE;
+            metaballResizeScrollY.MaxValue = Constants.METABALL_MAX_SIZE;
+
+            // Allow GUI to have a smaller step but not bigger
+            if (metaballResizeScrollY.Step > Constants.METABALL_SIZE_STEP)
+                metaballResizeScrollY.Step = Constants.METABALL_SIZE_STEP;
+        }
+
+        if (metaballResizeScrollZ != null)
+        {
+            metaballResizeScrollZ.Value = metaballSize.Z;
+            metaballResizeScrollZ.MinValue = Constants.METABALL_MIN_SIZE;
+            metaballResizeScrollZ.MaxValue = Constants.METABALL_MAX_SIZE;
+
+            // Allow GUI to have a smaller step but not bigger
+            if (metaballResizeScrollZ.Step > Constants.METABALL_SIZE_STEP)
+                metaballResizeScrollZ.Step = Constants.METABALL_SIZE_STEP;
         }
     }
 
@@ -311,7 +339,7 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
 
         base.ReadPropertiesFromArchive(reader, reader.ReadUInt16());
 
-        metaballSize = reader.ReadFloat();
+        metaballSize = reader.ReadVector3();
         activeActionName = reader.ReadString();
         editedMetaballs = reader.ReadObject<MetaballLayout<TMetaball>>();
         symmetry = (HexEditorSymmetry)reader.ReadInt32();
@@ -454,7 +482,7 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
         var actions = new List<TAction>();
         int alreadyDeleted = 0;
 
-        RunWithSymmetry(0, basePosition, baseMetaball, (_, metaball) =>
+        RunWithSymmetry(Vector3.Zero, basePosition, baseMetaball, (_, metaball) =>
         {
             if (metaball == null)
                 return;
@@ -488,23 +516,51 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
     [RunOnKeyDown("e_increase_size", Priority = 1)]
     public void IncreaseMetaballSize()
     {
-        metaballSize += Constants.METABALL_SIZE_STEP;
+        metaballSize.X += Constants.METABALL_SIZE_STEP;
 
-        if (metaballSize > Constants.METABALL_MAX_SIZE)
-            metaballSize = Constants.METABALL_MAX_SIZE;
+        if (metaballSize.X > Constants.METABALL_MAX_SIZE)
+            metaballSize.X = Constants.METABALL_MAX_SIZE;
 
-        metaballResizeScroll?.Value = metaballSize;
+        metaballResizeScrollX?.Value = metaballSize.X;
+
+        metaballSize.Y += Constants.METABALL_SIZE_STEP;
+
+        if (metaballSize.Y > Constants.METABALL_MAX_SIZE)
+            metaballSize.Y = Constants.METABALL_MAX_SIZE;
+
+        metaballResizeScrollY?.Value = metaballSize.Y;
+
+        metaballSize.Z += Constants.METABALL_SIZE_STEP;
+
+        if (metaballSize.Z > Constants.METABALL_MAX_SIZE)
+            metaballSize.Z = Constants.METABALL_MAX_SIZE;
+
+        metaballResizeScrollZ?.Value = metaballSize.Z;
     }
 
     [RunOnKeyDown("e_decrease_size", Priority = 1)]
     public void DecreaseMetaballSize()
     {
-        metaballSize -= Constants.METABALL_SIZE_STEP;
+        metaballSize.X -= Constants.METABALL_SIZE_STEP;
 
-        if (metaballSize < Constants.METABALL_MIN_SIZE)
-            metaballSize = Constants.METABALL_MIN_SIZE;
+        if (metaballSize.X < Constants.METABALL_MIN_SIZE)
+            metaballSize.X = Constants.METABALL_MIN_SIZE;
 
-        metaballResizeScroll?.Value = metaballSize;
+        metaballResizeScrollX?.Value = metaballSize.X;
+
+        metaballSize.Y -= Constants.METABALL_SIZE_STEP;
+
+        if (metaballSize.Y < Constants.METABALL_MIN_SIZE)
+            metaballSize.Y = Constants.METABALL_MIN_SIZE;
+
+        metaballResizeScrollY?.Value = metaballSize.Y;
+
+        metaballSize.Z -= Constants.METABALL_SIZE_STEP;
+
+        if (metaballSize.Z < Constants.METABALL_MIN_SIZE)
+            metaballSize.Z = Constants.METABALL_MIN_SIZE;
+
+        metaballResizeScrollZ?.Value = metaballSize.Z;
     }
 
     public override bool CanFinishEditing(IEnumerable<EditorUserOverride> userOverrides)
@@ -745,21 +801,24 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
         {
             // TODO: check if the math is faster if we roll our custom sphere intersection rather than call into native
             // Godot code here
-            var potentialIntersection = Geometry3D.SegmentIntersectsSphere(rayOrigin, rayEnd, testedMetaball.Position,
-                testedMetaball.Size * 0.5f);
+            var potentialIntersection = Geometry3D.SegmentIntersectsSphere(
+                (rayOrigin - testedMetaball.Position) / testedMetaball.Size,
+                (rayEnd - testedMetaball.Position) / testedMetaball.Size, Vector3.Zero, 0.5f);
 
             if (potentialIntersection.Length < 1)
                 continue;
 
+            var realIntersectionPos = potentialIntersection[0] * testedMetaball.Size + testedMetaball.Position;
+
             // Because multiple metaballs can be hit with a single ray, we actually want to pick the one with the hit
             // location being closest to the camera
-            var distance = rayOrigin.DistanceSquaredTo(potentialIntersection[0]);
+            var distance = rayOrigin.DistanceSquaredTo(realIntersectionPos);
 
             if (distance < closestMetaball)
             {
                 closestMetaball = distance;
                 metaball = testedMetaball;
-                position = potentialIntersection[0];
+                position = realIntersectionPos;
             }
         }
 
@@ -786,12 +845,12 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
     /// <summary>
     ///   Runs given callback for all symmetry positions
     /// </summary>
-    /// <param name="diameter">Diameter of placed metaball</param>
+    /// <param name="diameters">Ellipsoid metaball's diameters</param>
     /// <param name="position">The base position</param>
     /// <param name="parent">The base parent</param>
     /// <param name="callback">The callback that is called based on symmetry, parameters are: q, r, rotation</param>
     /// <param name="overrideSymmetry">If set, overrides the current symmetry</param>
-    protected void RunWithSymmetry(float diameter, Vector3 position, TMetaball? parent,
+    protected void RunWithSymmetry(Vector3 diameters, Vector3 position, TMetaball? parent,
         Action<Vector3, TMetaball?> callback, HexEditorSymmetry? overrideSymmetry = null)
     {
         overrideSymmetry ??= Symmetry;
@@ -799,43 +858,43 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
         switch (overrideSymmetry)
         {
             case HexEditorSymmetry.None:
-            {
-                callback(position, parent);
-                break;
-            }
+                {
+                    callback(position, parent);
+                    break;
+                }
 
             case HexEditorSymmetry.XAxisSymmetry:
-            {
-                var symmetryPosition = position * new Vector3(-1, 1, 1);
-
-                if (position.DistanceTo(symmetryPosition) < diameter / 2)
                 {
-                    // If too close with the symmetry position, run as if symmetry was turned off to not have
-                    // overlapping metaballs
-                    callback(position, parent);
-                }
-                else
-                {
-                    callback(position, parent);
+                    var symmetryPosition = position * new Vector3(-1, 1, 1);
 
-                    if (parent != null)
+                    if (position.DistanceTo(symmetryPosition) < diameters.Length() / 2)
                     {
-                        // Resolve symmetry position's parent if there was a parent for the primary position
-                        var symmetryParent = editedMetaballs.GetClosestMetaballToPosition(
-                            parent.Position * new Vector3(-1, 1, 1));
-
-                        // TODO: should this verify that the parent is close enough to the actual position to use?
-
-                        callback(symmetryPosition, symmetryParent);
+                        // If too close with the symmetry position, run as if symmetry was turned off to not have
+                        // overlapping metaballs
+                        callback(position, parent);
                     }
                     else
                     {
-                        callback(symmetryPosition, null);
-                    }
-                }
+                        callback(position, parent);
 
-                break;
-            }
+                        if (parent != null)
+                        {
+                            // Resolve symmetry position's parent if there was a parent for the primary position
+                            var symmetryParent = editedMetaballs.GetClosestMetaballToPosition(
+                                parent.Position * new Vector3(-1, 1, 1));
+
+                            // TODO: should this verify that the parent is close enough to the actual position to use?
+
+                            callback(symmetryPosition, symmetryParent);
+                        }
+                        else
+                        {
+                            callback(symmetryPosition, null);
+                        }
+                    }
+
+                    break;
+                }
 
             default:
                 throw new NotSupportedException("Other symmetry modes are not implemented");
@@ -981,8 +1040,18 @@ public partial class MetaballEditorComponentBase<TEditor, TCombinedAction, TActi
         componentBottomLeftButtons.SetSymmetry(symmetry);
     }
 
-    private void OnResizeMetaballSliderDragged(float value)
+    private void OnResizeMetaballSliderXDragged(float value)
     {
-        metaballSize = value;
+        metaballSize.X = value;
+    }
+
+    private void OnResizeMetaballSliderYDragged(float value)
+    {
+        metaballSize.Y = value;
+    }
+
+    private void OnResizeMetaballSliderZDragged(float value)
+    {
+        metaballSize.Z = value;
     }
 }

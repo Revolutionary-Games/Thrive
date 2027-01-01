@@ -11,12 +11,12 @@ public abstract class Metaball : IReadOnlyMetaball, IArchivable
     /// <summary>
     ///   The diameter of the metaball
     /// </summary>
-    public float Size { get; set; } = 1.0f;
+    public Vector3 Size { get; set; } = Vector3.One;
 
     /// <summary>
     ///   The radius of the metaball
     /// </summary>
-    public float Radius => Size * 0.5f;
+    public Vector3 Radius => Size * 0.5f;
 
     /// <summary>
     ///   Volume of the metaball sphere. Do not scale the result returned from this, use <see cref="GetVolume"/>
@@ -55,7 +55,7 @@ public abstract class Metaball : IReadOnlyMetaball, IArchivable
             throw new InvalidArchiveVersionException(version, SERIALIZATION_VERSION_BASE);
 
         Position = reader.ReadVector3();
-        Size = reader.ReadFloat();
+        Size = reader.ReadVector3();
         ModifiableParent = reader.ReadObjectOrNull<Metaball>();
     }
 
@@ -69,7 +69,37 @@ public abstract class Metaball : IReadOnlyMetaball, IArchivable
 
     public float GetVolume(float multiplier = 1)
     {
-        return (float)(4.0f * Math.PI * Math.Pow(Radius * multiplier, 3) / 3.0f);
+        return (Radius.X * Radius.Y * Radius.Z) * MathF.PI * (4.0f / 3.0f);
+    }
+
+    public float SurfaceArea()
+    {
+        float p = 1.6075f;
+
+        float ap = Mathf.Pow(Radius.X, p);
+        float bp = Mathf.Pow(Radius.Y, p);
+        float cp = Mathf.Pow(Radius.Z, p);
+
+        float surfaceArea = 4f * MathF.PI *
+            Mathf.Pow((ap * bp + ap * cp + bp * cp) / 3f, 1f / p);
+
+        return surfaceArea;
+    }
+
+    public float SurfaceDistanceTo(Vector3 pos)
+    {
+        float radius = RadiusInDirection((pos - Position).Normalized());
+
+        return (pos - Position).Length() - radius;
+    }
+
+    public float RadiusInDirection(Vector3 dir)
+    {
+        if (dir.LengthSquared() == 0.0f)
+            return 0.0f;
+
+        return 1.0f / MathF.Sqrt(MathF.Pow(dir.X / Radius.X, 2) + MathF.Pow(dir.Y / Radius.Y, 2)
+            + MathF.Pow(dir.Z / Radius.Z, 2));
     }
 
     /// <summary>
@@ -122,7 +152,8 @@ public abstract class Metaball : IReadOnlyMetaball, IArchivable
         precomputedDirection ??=
             DirectionToParent() ?? throw new Exception("direction to parent should have returned a value");
 
-        float wantedDistance = ModifiableParent.Radius + Radius;
+        float wantedDistance = ModifiableParent.RadiusInDirection(-precomputedDirection.Value)
+            + RadiusInDirection(precomputedDirection.Value);
 
         var offset = precomputedDirection.Value * wantedDistance;
 

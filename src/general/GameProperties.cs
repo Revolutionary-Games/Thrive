@@ -579,8 +579,10 @@ public class GameProperties : IArchivable
         species.RepositionToOrigin();
     }
 
-    private static void AddBrainTissue(MacroscopicSpecies species, float brainTissueSize = 1)
+    private static void AddBrainTissue(MacroscopicSpecies species, Vector3? brainTissueSize = null)
     {
+        brainTissueSize ??= Vector3.One;
+
         var axonType = species.ModifiableCellTypes.First(c => c.IsBrainTissueType());
 
         // TODO: a more intelligent algorithm
@@ -599,7 +601,7 @@ public class GameProperties : IArchivable
 
         var metaball = new MacroscopicMetaball(axonType)
         {
-            Size = brainTissueSize,
+            Size = brainTissueSize.Value,
         };
 
         // Start at a slightly positive value to put the brain above

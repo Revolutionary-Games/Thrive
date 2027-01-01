@@ -7,10 +7,10 @@ public class MetaballResizeActionData<TMetaball> : EditorCombinableActionData, I
     where TMetaball : Metaball
 {
     public TMetaball ResizedMetaball;
-    public float OldSize;
-    public float NewSize;
+    public Vector3 OldSize;
+    public Vector3 NewSize;
 
-    public MetaballResizeActionData(TMetaball resizedMetaball, float oldSize, float newSize)
+    public MetaballResizeActionData(TMetaball resizedMetaball, Vector3 oldSize, Vector3 newSize)
     {
         ResizedMetaball = resizedMetaball;
         OldSize = oldSize;
@@ -55,13 +55,13 @@ public class MetaballResizeActionData<TMetaball> : EditorCombinableActionData, I
     {
         if (other is MetaballResizeActionData<TMetaball> resizeActionData)
         {
-            if (MathF.Abs(OldSize - resizeActionData.NewSize) < MathUtils.EPSILON)
+            if ((OldSize - resizeActionData.NewSize).SumOfAbsoluteCoordinates() < MathUtils.EPSILON)
             {
                 OldSize = resizeActionData.NewSize;
                 return;
             }
 
-            if (MathF.Abs(NewSize - resizeActionData.OldSize) < MathUtils.EPSILON)
+            if ((NewSize - resizeActionData.OldSize).SumOfAbsoluteCoordinates() < MathUtils.EPSILON)
             {
                 NewSize = resizeActionData.NewSize;
                 return;

@@ -7,9 +7,9 @@ public interface IReadOnlyMetaball
     /// <summary>
     ///   The diameter of the metaball
     /// </summary>
-    public float Size { get; }
+    public Vector3 Size { get; }
 
-    public float Radius => Size * 0.5f;
+    public Vector3 Radius => Size * 0.5f;
 
     public IReadOnlyMetaball? Parent { get; }
 

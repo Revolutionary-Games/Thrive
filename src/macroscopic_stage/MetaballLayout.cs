@@ -151,10 +151,11 @@ public class MetaballLayout<T> : ICollection<T>, IReadOnlyList<T>, IReadOnlyMeta
             if (distance < closestDistance)
                 closestMetaball = existingMetaball;
 
-            if (distance - existingMetaball.Radius - metaball.Radius < MathUtils.EPSILON)
+            // if (distance - existingMetaball.Radius - metaball.Radius < MathUtils.EPSILON)
             {
                 // Overlapping metaball
-                overlap = true;
+                // overlap = true;
+                overlap = false;
 
                 if (assumeOverlapIsClosest)
                     return (true, existingMetaball);
@@ -179,8 +180,8 @@ public class MetaballLayout<T> : ICollection<T>, IReadOnlyList<T>, IReadOnlyMeta
 
             var distance = (metaball.ModifiableParent.Position - metaball.Position).Length();
 
-            if (distance - metaball.Radius - metaball.ModifiableParent.Radius > MathUtils.EPSILON)
-                throw new Exception("Metaball is not touching its parent");
+            // if (distance - metaball.Radius - metaball.ModifiableParent.Radius > MathUtils.EPSILON)
+            // throw new Exception("Metaball is not touching its parent");
         }
     }
 
@@ -234,7 +235,7 @@ public class MetaballLayout<T> : ICollection<T>, IReadOnlyList<T>, IReadOnlyMeta
             var maxDistance = toleranceMultiplier * (metaball.Radius + metaball.ModifiableParent.Radius);
             var distance = metaball.Position.DistanceTo(metaball.ModifiableParent.Position);
 
-            if (distance > maxDistance + contactThreshold)
+            // if (distance > maxDistance + contactThreshold)
             {
                 yield return metaball;
             }

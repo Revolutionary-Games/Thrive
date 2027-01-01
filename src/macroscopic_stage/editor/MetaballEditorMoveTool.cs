@@ -25,7 +25,8 @@ public partial class MetaballEditorMoveTool : Node3D
     private Vector3 rotationAxis;
     private Vector3 parentOrigin;
     private Vector3 rotationOrigin;
-    private Vector3 initialRotation;
+    private Vector3 initialDirection;
+    private Vector3 combinedRadii;
 
     public bool IsDragging { get; private set; }
 
@@ -64,7 +65,7 @@ public partial class MetaballEditorMoveTool : Node3D
 
         var angle = GetRotationAngle(camera.UnprojectPosition(rotationOrigin), mousePos);
 
-        return rotationOrigin + initialRotation.Rotated(rotationAxis, angle - angleOffset);
+        return rotationOrigin + initialDirection.Rotated(rotationAxis, angle - angleOffset) * combinedRadii;
     }
 
     public void EndDisplay()
@@ -74,7 +75,7 @@ public partial class MetaballEditorMoveTool : Node3D
         StopDragging();
     }
 
-    public bool TryStartDragging(Vector3 parentPos, Vector3 metaballPos, float combinedScale)
+    public bool TryStartDragging(Vector3 parentPos, Vector3 metaballPos, Vector3 radii)
     {
         var viewPort = GetViewport();
 
@@ -92,7 +93,7 @@ public partial class MetaballEditorMoveTool : Node3D
 
         if (ring != null)
         {
-            StartDraggingArrow(ring, camera, mousePos, parentPos, metaballPos, combinedScale);
+            StartDraggingArrow(ring, camera, mousePos, parentPos, metaballPos, radii);
             return true;
         }
 
@@ -141,7 +142,7 @@ public partial class MetaballEditorMoveTool : Node3D
     }
 
     private void StartDraggingArrow(MeshInstance3D ring, Camera3D camera, Vector2 mousePos, Vector3 parentPos,
-        Vector3 metaballPos, float combinedScale)
+        Vector3 metaballPos, Vector3 radii)
     {
         parentOrigin = parentPos;
 
@@ -168,7 +169,8 @@ public partial class MetaballEditorMoveTool : Node3D
         if (rotationAxis.Dot(camera.Quaternion * Vector3.Forward) < 0.0f)
             rotationAxis *= -1.0f;
 
-        initialRotation = (metaballPos - rotationOrigin) * combinedScale / parentPos.DistanceTo(metaballPos);
+        combinedRadii = radii;
+        initialDirection = (metaballPos - rotationOrigin).Normalized();
 
         angleOffset = GetRotationAngle(camera.UnprojectPosition(rotationOrigin), mousePos);
 

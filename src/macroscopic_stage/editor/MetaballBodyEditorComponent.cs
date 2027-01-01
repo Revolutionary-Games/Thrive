@@ -277,7 +277,7 @@ public partial class MetaballBodyEditorComponent :
             var effectiveSymmetry = Symmetry;
 
             CellType cellType;
-            float size;
+            Vector3 size;
 
             if (MovingPlacedMetaball == null)
             {
@@ -571,8 +571,8 @@ public partial class MetaballBodyEditorComponent :
         if (metaballSelectedForMoving != null)
         {
             if (moveTool.TryStartDragging(metaballSelectedForMoving.Parent!.Position,
-                    metaballSelectedForMoving.Position, metaballSelectedForMoving.Size * 0.5f
-                    + metaballSelectedForMoving.Parent.Size * 0.5f))
+                    metaballSelectedForMoving.Position, metaballSelectedForMoving.Radius
+                    + metaballSelectedForMoving.Parent.Radius))
             {
                 // Return false to prevent the input from being consumed
                 return false;
@@ -915,7 +915,7 @@ public partial class MetaballBodyEditorComponent :
         return CellTypeVisualsOverride.GetCellType(cellType);
     }
 
-    private Vector3 FinalMetaballPosition(Vector3 position, MacroscopicMetaball parent, float? size = null)
+    private Vector3 FinalMetaballPosition(Vector3 position, MacroscopicMetaball parent, Vector3? size = null)
     {
         size ??= metaballSize;
         var direction = (position - parent.Position).Normalized();
@@ -924,7 +924,7 @@ public partial class MetaballBodyEditorComponent :
     }
 
     private void RenderHighlightedMetaball(Vector3 position, MacroscopicMetaball? parent, CellType cellToPlace,
-        float size)
+        Vector3 size)
     {
         var metaball = new MacroscopicMetaball(GetEditedCellDataIfEdited(cellToPlace))
         {
@@ -1000,7 +1000,7 @@ public partial class MetaballBodyEditorComponent :
     /// <summary>
     ///   Helper for AddMetaball
     /// </summary>
-    private EditorAction? CreatePlaceActionIfPossible(CellType cellType, Vector3 position, float size,
+    private EditorAction? CreatePlaceActionIfPossible(CellType cellType, Vector3 position, Vector3 size,
         MacroscopicMetaball parent)
     {
         // TODO: should this always get the edited data? That ensures further colour updates work but is a bit
@@ -1530,44 +1530,44 @@ public partial class MetaballBodyEditorComponent :
         switch (selectedSelectionMenuTab)
         {
             case SelectionMenuTab.Structure:
-            {
-                structureTab.Show();
-                structureTabButton.ButtonPressed = true;
-                PreviewMode = false;
-                break;
-            }
+                {
+                    structureTab.Show();
+                    structureTabButton.ButtonPressed = true;
+                    PreviewMode = false;
+                    break;
+                }
 
             case SelectionMenuTab.Reproduction:
-            {
-                reproductionTab.Show();
-                reproductionTabButton.ButtonPressed = true;
-                PreviewMode = false;
-                break;
-            }
+                {
+                    reproductionTab.Show();
+                    reproductionTabButton.ButtonPressed = true;
+                    PreviewMode = false;
+                    break;
+                }
 
             case SelectionMenuTab.Behaviour:
-            {
-                behaviourEditor.Show();
-                behaviourTabButton.ButtonPressed = true;
-                PreviewMode = false;
-                break;
-            }
+                {
+                    behaviourEditor.Show();
+                    behaviourTabButton.ButtonPressed = true;
+                    PreviewMode = false;
+                    break;
+                }
 
             case SelectionMenuTab.Appearance:
-            {
-                appearanceTab.Show();
-                appearanceTabButton.ButtonPressed = true;
-                PreviewMode = true;
-                break;
-            }
+                {
+                    appearanceTab.Show();
+                    appearanceTabButton.ButtonPressed = true;
+                    PreviewMode = true;
+                    break;
+                }
 
             case SelectionMenuTab.Tolerance:
-            {
-                toleranceTab.Show();
-                tolerancesTabButton.ButtonPressed = true;
-                PreviewMode = false;
-                break;
-            }
+                {
+                    toleranceTab.Show();
+                    tolerancesTabButton.ButtonPressed = true;
+                    PreviewMode = false;
+                    break;
+                }
 
             default:
                 throw new Exception("Invalid selection menu tab");
