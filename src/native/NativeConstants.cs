@@ -86,10 +86,14 @@ public class NativeConstants
                 switch (platform)
                 {
                     case PackagePlatform.Linux:
+                    case PackagePlatform.LinuxArm64:
+                    {
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_native_without_avx.so";
 
                         return "libthrive_native.so";
+                    }
+
                     case PackagePlatform.Windows:
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_native_without_avx.dll";
@@ -114,6 +118,7 @@ public class NativeConstants
                     // TODO: if this is started to be used again, this probably needs AVX handling as well (and should
                     // always use the non-avx variant)
                     case PackagePlatform.Linux:
+                    case PackagePlatform.LinuxArm64:
                         return "libearly_checks.so";
                     case PackagePlatform.Windows:
                         return "libearly_checks.dll";
@@ -131,10 +136,14 @@ public class NativeConstants
                 switch (platform)
                 {
                     case PackagePlatform.Linux:
+                    case PackagePlatform.LinuxArm64:
+                    {
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_extension_without_avx.so";
 
                         return "libthrive_extension.so";
+                    }
+
                     case PackagePlatform.Windows:
                         if ((tags & PrecompiledTag.WithoutAvx) != 0)
                             return "libthrive_extension_without_avx.dll";
@@ -177,9 +186,11 @@ public class NativeConstants
     private static string GetPathToLibrary(Library library, PackagePlatform platform, string version,
         bool distributableVersion, PrecompiledTag tags)
     {
+        var platformSegment = platform.ToString().ToLowerInvariant();
+
         if (distributableVersion)
         {
-            return Path.Combine(LibraryFolder, DistributableFolderName, platform.ToString().ToLowerInvariant(),
+            return Path.Combine(LibraryFolder, DistributableFolderName, platformSegment,
                 library.ToString(), version, (tags & PrecompiledTag.Debug) != 0 ? "debug" : "release");
         }
 
@@ -187,7 +198,7 @@ public class NativeConstants
         // which makes this a bit difficult)
 
         // The paths are a bit convoluted to easily be able to install with cmake to the target
-        return Path.Combine(LibraryFolder, platform.ToString().ToLowerInvariant(), version,
+        return Path.Combine(LibraryFolder, platformSegment, version,
             (tags & PrecompiledTag.Debug) != 0 ? "debug" : "release");
     }
 }

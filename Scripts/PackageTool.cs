@@ -45,6 +45,7 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
     private static readonly IReadOnlyList<PackagePlatform> ThrivePlatforms = new List<PackagePlatform>
     {
         PackagePlatform.Linux,
+        PackagePlatform.LinuxArm64,
         PackagePlatform.Windows,
         PackagePlatform.Windows32,
         PackagePlatform.Mac,
@@ -116,6 +117,8 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
     {
         new("assets/misc/Thrive.desktop", "Thrive.desktop", PackagePlatform.Linux),
         new("assets/misc/thrive_logo_big.png", "Thrive.png", PackagePlatform.Linux),
+        new("assets/misc/Thrive.desktop", "Thrive.desktop", PackagePlatform.LinuxArm64),
+        new("assets/misc/thrive_logo_big.png", "Thrive.png", PackagePlatform.LinuxArm64),
     };
 
     private static bool checkedGodot;
@@ -132,7 +135,8 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
     {
         if (options.Dehydrated)
         {
-            DefaultPlatforms = [PackagePlatform.Linux, PackagePlatform.Windows];
+            DefaultPlatforms = [OperatingSystem.IsLinux() ? PlatformUtilities.GetCurrentPlatform() :
+                PackagePlatform.Linux, PackagePlatform.Windows];
         }
         else
         {
@@ -145,7 +149,10 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
             else
             {
                 DefaultPlatforms = ThrivePlatforms.Where(p =>
-                    p != PackagePlatform.Mac && p != PackagePlatform.Web && p != PackagePlatform.Windows32).ToList();
+                    p != PackagePlatform.Mac && p != PackagePlatform.Web && p != PackagePlatform.Windows32 &&
+                    p != (OperatingSystem.IsLinux() &&
+                        PlatformUtilities.GetCurrentPlatform() == PackagePlatform.LinuxArm64 ?
+                            PackagePlatform.Linux : PackagePlatform.LinuxArm64)).ToList();
             }
         }
 
@@ -261,7 +268,7 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
             PrepareGodotAPI = true,
         });
 
-        if (!await nativeLibraryTool.InstallEditorLibrariesBeforeRelease())
+        if (!await nativeLibraryTool.InstallEditorLibrariesBeforeRelease(Options.Platforms))
         {
             ColourConsole.WriteErrorLine(
                 "Failed to prepare editor libraries. Please run the native 'Fetch' tool first.");
@@ -363,6 +370,12 @@ public class PackageTool : PackageToolBase<Program.PackageOptions>
 
     protected override async Task<bool> PrepareToExport(PackagePlatform platform, CancellationToken cancellationToken)
     {
+        if (platform == PackagePlatform.LinuxArm64 && Options.Steam == true)
+        {
+            ColourConsole.WriteErrorLine("Steam builds are not supported for Linux ARM64");
+            return false;
+        }
+
         if (Options.Steam != null && platform is not PackagePlatform.Web)
         {
             if (!await SteamBuild.SetBuildMode(Options.Steam.Value, true, cancellationToken,
