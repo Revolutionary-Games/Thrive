@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://dw3ubsraoopin" path="res://src/gui_common/TabButtons.tscn" id="14"]
 [ext_resource type="FontVariation" uid="uid://dgd4ajpji2jb1" path="res://assets/fonts/variants/Jura-SemiBold.tres" id="14_oqvj0"]
 [ext_resource type="PackedScene" uid="uid://d0tfe6i1offy" path="res://src/gui_common/PatchNotesDisplayer.tscn" id="15"]
+[ext_resource type="PackedScene" uid="uid://bibdu64h85xmp" path="res://src/gui_common/ShowWhenInputTypeMatches.tscn" id="16_unbind"]
+[ext_resource type="PackedScene" uid="uid://ci8b4cca0q55h" path="res://src/gui_common/KeyPrompt.tscn" id="17_unbind"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_pge5w"]
 
@@ -2897,11 +2899,34 @@ layout_mode = 2
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer" unique_id=793381248]
+[node name="KeybindingHints" type="MarginContainer" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer" unique_id=793381248]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
-mouse_filter = 0
+mouse_filter = 2
+
+[node name="ControllerHints" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer/KeybindingHints" instance=ExtResource("16_unbind")]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="UnbindHint" type="HBoxContainer" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer/KeybindingHints/ControllerHints"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="KeyPrompt" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer/KeybindingHints/ControllerHints/UnbindHint" instance=ExtResource("17_unbind")]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+ShowPress = false
+ActionName = "ui_select"
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer/KeybindingHints/ControllerHints/UnbindHint"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "DELETE"
+label_settings = ExtResource("12_ajn4i")
 
 [node name="ResetInputsButton" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer/VBoxContainer/PanelContainer/Inputs/MarginContainer/VBoxContainer/HBoxContainer" unique_id=671437720]
 layout_mode = 2
